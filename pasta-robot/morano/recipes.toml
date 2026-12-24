@@ -1,0 +1,78 @@
+# Morano recipes, transcribed from the Drive folder "Morano / מתכונים / חדש".
+# Amounts are written the way the kitchen writes them (g, tsp, tbsp, cup).
+# A trailing "?" marks an amount the recipe document does NOT give: weigh it once and fix it here.
+# "sauce" is heated first; "finish" goes in after the heat is off, exactly as the documents say.
+# Fresh basil leaves, schnitzel, shrimp and chicken are garnish/extras added by hand.
+
+[tomato]
+name = "Pasta pomodoro"
+name_he = "פסטה עגבניות"
+pasta = "pasta"
+sauce = { tomato_sauce = "300 g", salt = "0.5 tsp", paprika = "0.5 tsp", spice = "1 tsp", tomatoes = "0.25 cup" }
+finish = { parmesan = "1 tbsp", mozzarella = "20 g" }
+garnish = "2 basil leaves"
+
+[alfredo]
+name = "Pasta alfredo"
+name_he = "פסטה אלפרדו"
+pasta = "pasta"
+sauce = { cream = "300 g", spice = "4 tsp", salt = "1 tsp", mushrooms = "40 g?" }
+finish = { parmesan = "3 tbsp", mozzarella = "20 g", truffle_oil = "0.5 tsp" }
+
+[rosa]
+name = "Pasta rosa"
+name_he = "פסטה רוזה"
+pasta = "pasta"
+sauce = { tomato_sauce = "280 g", cream = "40 g", salt = "0.25 tsp", spice = "1 tsp", mushrooms = "40 g?" }
+finish = { parmesan = "1 tbsp", mozzarella = "20 g" }
+
+[pesto]
+name = "Pasta pesto"
+name_he = "פסטה פסטו"
+pasta = "pasta"
+sauce = { cream = "100 g", pesto = "6 tbsp", spice = "1 tsp", salt = "0.75 tsp", tomatoes = "0.25 cup" }
+finish = { parmesan = "1 tbsp", mozzarella = "20 g" }
+garnish = "2 basil leaves"
+
+[bolognese]
+name = "Pasta bolognese"
+name_he = "פסטה בולונז"
+pasta = "pasta"
+sauce = { cream = "60 g", pesto = "3 tbsp", spice = "1 tsp", salt = "0.25 tsp", tomatoes = "0.25 cup", meat = "120 g?" }
+finish = { parmesan = "1 tbsp", mozzarella = "30 g" }
+garnish = "2 basil leaves"
+
+[ravioli_alfredo]
+name = "Ravioli alfredo"
+name_he = "רביולי אלפרדו"
+pasta = "ravioli"
+sauce = { cream = "220 g", spice = "2 tsp", salt = "0.25 tsp", mushrooms = "40 g?" }
+finish = { parmesan = "2 tbsp", mozzarella = "20 g", truffle_oil = "0.5 tsp" }
+
+[ravioli_rosa]
+name = "Ravioli rosa"
+name_he = "רביולי רוזה"
+pasta = "ravioli"
+sauce = { tomato_sauce = "210 g", cream = "30 g", salt = "0.125 tsp", spice = "1 tsp", mushrooms = "40 g?" }
+finish = { parmesan = "1 tbsp", mozzarella = "20 g" }
+
+[gnocchi_alfredo]
+name = "Gnocchi chestnut alfredo"
+name_he = "ניוקי ערמונים אלפרדו"
+pasta = "gnocchi"
+sauce = { cream = "220 g", spice = "2 tsp", salt = "0.25 tsp", chestnuts = "0.25 cup" }
+finish = { parmesan = "2 tbsp", mozzarella = "20 g", truffle_oil = "0.125 tsp" }
+
+[gnocchi_rosa]
+name = "Gnocchi rosa"
+name_he = "ניוקי רוזה"
+pasta = "gnocchi"
+sauce = { tomato_sauce = "210 g", cream = "30 g", salt = "0.125 tsp", spice = "1 tsp", chestnuts = "0.25 cup?" }
+finish = { parmesan = "1 tbsp", mozzarella = "20 g" }
+
+[mac_cheese]
+name = "Mac & cheese"
+name_he = "מק אנד צ׳יז"
+pasta = "macaroni"
+sauce = { cream = "200 g", paprika = "0.25 tsp", salt = "0.125 tsp", cheddar = "180 g?" }
+finish = { parmesan = "1 tbsp" }

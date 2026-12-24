@@ -1,0 +1,201 @@
+"""Break it on purpose. The rule: never crash, never serve bad food, always tell staff what to do."""
+import random
+
+import pytest
+from helpers import Cook, build, run
+
+
+def feed(ctl, n=6, keys=("alfredo", "tomato", "bolognese")):
+    for i in range(n):
+        ctl.place(keys[i % len(keys)])
+
+
+def all_ready(ctl):
+    return lambda: all(o.state == "ready" for o in ctl.orders)
+
+
+def good(sim):
+    for _, _, f in sim.served:
+        assert f.peak_c >= 75 and f.temp >= 75 and f.scorch < 1 and 0.9 <= f.doneness <= 1.25
+
+
+def test_jammed_topping_is_handed_to_a_person_and_the_dish_still_goes_out():
+    _, sim, ctl = build(("A",))
+    sim.bridged["S2"] = 99
+    ctl.place("tomato")
+    assert run(sim, ctl, 600, until=lambda: sim.served)
+    assert ctl.orders[0].by_hand == ["20 g mozzarella"] and "S2" in ctl.alerts
+    sim.bridged["S2"] = 0
+    ctl.refilled("S2")
+    ctl.place("tomato")
+    assert run(sim, ctl, 600, until=lambda: len(sim.served) == 2)
+    assert ctl.orders[1].by_hand == [] and "S2" not in ctl.alerts and sim.violations == []
+
+
+def test_a_light_jam_clears_itself():
+    _, sim, ctl = build(("A",))
+    sim.bridged["S2"] = 2
+    ctl.place("tomato")
+    assert run(sim, ctl, 600, until=lambda: sim.served)
+    assert ctl.orders[0].by_hand == [] and sim.served[0][2].parts["mozzarella"] > 18
+
+
+def test_portion_that_does_not_drop():
+    _, sim, ctl = build(("A",))
+    sim.lanes["A"].cells[1] = None               # the machine believes ravioli is in here
+    ctl.place("ravioli_rosa")
+    assert run(sim, ctl, 600, until=lambda: sim.served)
+    assert sim.served[0][2].pasta == "ravioli" and sim.violations == []
+
+
+@pytest.mark.parametrize("axis", ["basket", "tilt", "drawer", "carousel"])
+def test_a_stuck_motor_stops_one_lane_and_the_other_finishes_the_work(axis):
+    _, sim, ctl = build()
+    feed(ctl)
+    run(sim, ctl, 100)
+    getattr(sim.lanes["A"], axis).stalled = True
+    cook = Cook(sim, ctl)                        # someone still refills pasta when asked
+    assert run(sim, ctl, 3000, until=all_ready(ctl), every=cook, dt=0.1), (ctl.alerts, ctl.log[-5:])
+    assert ctl.lanes["A"].fault and not ctl.lanes["B"].fault
+    assert sim.violations == []
+    good(sim)
+    getattr(sim.lanes["A"], axis).stalled = False
+    sim.staff_clean("A")
+    ctl.reset_lane("A")
+    feed(ctl, 4)
+    assert run(sim, ctl, 1500, until=all_ready(ctl), every=cook, dt=0.1)
+    assert not ctl.lanes["A"].fault and sim.violations == []
+
+
+def test_stuck_shuttle_then_repaired():
+    _, sim, ctl = build()
+    feed(ctl)
+    run(sim, ctl, 100)
+    sim.shuttle.stalled = True
+    run(sim, ctl, 200)
+    assert "shuttle" in ctl.alerts
+    sim.shuttle.stalled = False
+    ctl.reset_shuttle()
+    for n in ("A", "B"):
+        sim.staff_clean(n)
+        ctl.reset_lane(n)
+    assert run(sim, ctl, 2500, until=all_ready(ctl), every=Cook(sim, ctl), dt=0.1)
+    assert sim.violations == []
+    good(sim)
+
+
+@pytest.mark.parametrize("seed", range(12))
+def test_emergency_stop_at_any_moment(seed):
+    _, sim, ctl = build(seed=seed)
+    feed(ctl, 8, ("alfredo", "ravioli_rosa", "mac_cheese", "gnocchi_alfredo"))
+    run(sim, ctl, random.Random(seed).uniform(5, 600))
+    sim.safety_ok = False
+    before = (sim.shuttle.pos, *(a.pos for ln in sim.lanes.values() for a in (ln.basket, ln.tilt, ln.drawer)))
+    run(sim, ctl, 30)
+    after = (sim.shuttle.pos, *(a.pos for ln in sim.lanes.values() for a in (ln.basket, ln.tilt, ln.drawer)))
+    assert max(abs(a - b) for a, b in zip(before, after)) < 30      # nothing kept moving
+    assert all(ln.power == 0 for ln in sim.lanes.values())
+    sim.safety_ok = True
+    run(sim, ctl, 5)
+    assert all(ln.fault for ln in ctl.lanes.values())                # does not restart by itself
+    for n in ("A", "B"):
+        sim.staff_clean(n)
+        ctl.reset_lane(n)
+    cook = Cook(sim, ctl)
+    assert run(sim, ctl, 4000, until=all_ready(ctl), every=cook, dt=0.1), (ctl.alerts, ctl.log[-6:])
+    assert sim.violations == []
+    good(sim)
+
+
+def test_no_bowl_then_bowl():
+    _, sim, ctl = build(("A",))
+    sim.lanes["A"].bowl = None
+    ctl.place("tomato")
+    run(sim, ctl, 300)
+    assert "A.bowl" in ctl.alerts and sim.violations == []
+    from morano.sim import Food
+    sim.lanes["A"].bowl = Food()
+    assert run(sim, ctl, 100, until=lambda: sim.served)
+    good(sim)
+
+
+def test_bowl_that_never_comes_means_the_dish_is_not_served():
+    _, sim, ctl = build(("A",))
+    sim.lanes["A"].bowl = None
+    ctl.place("tomato")
+    run(sim, ctl, 700)
+    assert ctl.lanes["A"].fault and not sim.served and sim.violations == []
+
+
+def test_warm_fridge_stops_orders_only_after_the_limit():
+    _, sim, ctl = build(("A",))
+    sim.fridge_c = 9
+    run(sim, ctl, 600, dt=0.1)
+    ctl.place("tomato")
+    run(sim, ctl, 400, dt=0.1)
+    with pytest.raises(ValueError):
+        ctl.place("tomato")
+    sim.fridge_c = 3
+    run(sim, ctl, 5)
+    ctl.place("tomato")
+
+
+def test_dead_heater_never_serves_cold_food():
+    _, sim, ctl = build(("A",))
+    real = sim.lanes["A"].step
+    def cold(dt):
+        sim.lanes["A"].power = 0
+        real(dt)
+    sim.lanes["A"].step = cold
+    ctl.place("bolognese")
+    run(sim, ctl, 700)
+    assert not sim.served and ctl.lanes["A"].fault
+
+
+def test_food_thermometer_stuck_hot_never_serves_cold_food():
+    _, sim, ctl = build(("A",))
+    sim.frozen["A.drum.food_c"] = 85.0
+    ctl.place("bolognese")
+    run(sim, ctl, 700)
+    good(sim)
+    assert ctl.lanes["A"].fault
+
+
+def test_wall_thermometer_stuck_cold_never_overheats_the_drum():
+    _, sim, ctl = build(("A",))
+    sim.frozen["A.drum.wall_c"] = 30.0
+    ctl.place("alfredo")
+    hottest = [0]
+    run(sim, ctl, 700, every=lambda: hottest.__setitem__(0, max(hottest[0], sim.lanes["A"].wall_c)))
+    good(sim)
+    assert sim.violations == [] and hottest[0] < 200
+
+
+def test_dead_topping_scale_does_not_bury_the_dish_in_cheese():
+    _, sim, ctl = build(("A",))
+    sim.frozen["cup.mass_g"] = 0.0
+    ctl.place("tomato")
+    run(sim, ctl, 500)
+    for _, _, f in sim.served:
+        assert f.parts.get("mozzarella", 0) < 30
+    assert "shuttle" in ctl.alerts
+
+
+def test_sauce_tank_runs_dry_although_the_count_says_it_is_full():
+    _, sim, ctl = build(("A",))
+    sim.tank["P1"] = 120.0
+    ctl.place("alfredo")
+    run(sim, ctl, 170)
+    assert "P1" in ctl.alerts
+    sim.tank["P1"] = 8000.0
+    ctl.refilled("P1")
+    assert run(sim, ctl, 400, until=lambda: sim.served)
+    assert sim.served[0][2].parts["cream"] == pytest.approx(300, abs=20)
+    good(sim)
+
+
+def test_boiler_low_on_water():
+    _, sim, ctl = build(("A",))
+    sim.lanes["A"].level_ok = False
+    run(sim, ctl, 5)
+    assert "A.boiler" in ctl.alerts

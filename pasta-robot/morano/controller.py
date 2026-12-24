@@ -1,0 +1,569 @@
+"""The brain: takes orders, runs both lanes and the shared shuttle, and asks people for help.
+
+Each activity is a generator that yields once per tick, so everything runs in one thread and the
+same code drives the simulator (virtual clock) and the real machine (wall clock).
+"""
+from __future__ import annotations
+
+import itertools
+from collections import Counter, deque
+from dataclasses import dataclass, field
+
+from .config import Config, Recipe
+from .guard import Guard, Interlock
+
+
+class Fault(Exception):
+    """Something physical did not happen in time. The lane stops and staff are told."""
+
+
+@dataclass
+class Order:
+    id: int
+    recipe: Recipe
+    placed: float
+    state: str = "queued"
+    lane: str | None = None
+    ready_at: float | None = None
+    by_hand: list[str] = field(default_factory=list)
+    dosed: dict = field(default_factory=dict)      # ingredient -> grams measured or metered
+    peak_c: float = 0.0
+    boil_done: float = 0.0
+    pasta_due: float = 0.0
+    sauce_in: bool = False
+    sauce_ready: bool = False
+    pasta_in: bool = False
+    note: str = ""
+
+
+@dataclass
+class Kit:
+    """One shuttle trip: weigh the solids, then add them and the liquids to a drum."""
+    lane: "Lane"
+    order: Order
+    doses: tuple
+    urgent: bool
+    posted: float
+    open: bool = False      # the drum is ready to receive
+    done: bool = False
+
+
+class Lane:
+    def __init__(self, name, cells):
+        self.name, self.cells = name, list(cells)
+        self.basket_order: Order | None = None
+        self.drum_order: Order | None = None
+        self.drum_q: deque[Order] = deque()
+        self.zone: str | None = None       # who may use the space above the drum
+        self.fault = ""
+        self.drum_free_at = 0.0
+        self.sauce_mean, self.sauce_dev = 65.0, 10.0      # learned: how long a sauce takes to be hot
+        self.tail_s = 110.0                # learned: from pasta done to a clean, empty drum
+        self.enabled = True
+        self.drum_busy = False
+
+    @property
+    def sauce_s(self):
+        """Allow for a slow delivery: hot sauce can wait a minute, boiled pasta cannot."""
+        return self.sauce_mean + 3 * self.sauce_dev
+
+    def learn_sauce(self, took):
+        self.sauce_dev += 0.25 * (abs(took - self.sauce_mean) - self.sauce_dev)
+        self.sauce_mean += 0.25 * (took - self.sauce_mean)
+
+
+class Controller:
+    def __init__(self, hal, cfg: Config, lanes=("A", "B"), cells=None, clock=lambda: 0.0):
+        self.cfg, self.m, self.clock = cfg, cfg.machine, clock
+        self.io = Guard(hal, self.m, lanes)
+        kinds = list(self.m["pasta"])
+        default = ["pasta", kinds[1], "pasta", kinds[2], "pasta", kinds[3]] * 2
+        self.lanes = {n: Lane(n, (cells or {}).get(n, default)) for n in lanes}
+        self.ids = itertools.count(1)
+        self.queue: deque[Order] = deque()
+        self.orders: list[Order] = []
+        self.kits: list[Kit] = []
+        self.stock = {k: float(p["tank_g"]) for k, p in self.m["pumps"].items()}
+        self.stock |= {k: float(a["hopper_g"]) for k, a in self.m["augers"].items()}
+        self.jammed: set[str] = set()
+        self.log: list[tuple[float, str]] = []
+        self.alerts: dict[str, str] = {}
+        self.warm_since: dict[str, float] = {}
+        self.accepting, self.stopped, self.next_slow = True, False, 0.0
+        self.tasks = {}
+        self.start_tasks()
+
+    # -- what staff can do ----------------------------------------------------------------------
+    def place(self, key, extras=(), without=()):
+        if not self.accepting:
+            raise ValueError("the machine is not taking orders: " + "; ".join(self.alerts.values()))
+        r = self.cfg.with_changes(self.cfg.recipes[key], extras, without)
+        o = Order(next(self.ids), r, self.clock())
+        self.orders.append(o)
+        self.queue.append(o)
+        return o
+
+    def refilled(self, channel):
+        t = self.m["pumps"].get(channel) or self.m["augers"][channel]
+        self.stock[channel] = float(t.get("tank_g") or t["hopper_g"])
+        self.jammed.discard(channel)
+        self.clear(channel)
+
+    def fill_plan(self, lane):
+        """Which pasta to put in each empty cell: what is waiting now, then what sells most."""
+        ln, plan = self.lanes[lane], {}
+        have = Counter(c for x in self.lanes.values() for c in x.cells if c)
+        waiting = Counter(o.recipe.pasta for o in self.queue)
+        sold = Counter(o.recipe.pasta for o in self.orders[-40:])
+        for i, c in enumerate(ln.cells):
+            if c is None:
+                kind = max(self.m["pasta"], key=lambda k: (
+                    waiting[k] - have[k] > 0, (sold[k] + 2) / (have[k] + 1)))
+                plan[i] = kind
+                have[kind] += 1
+        return plan
+
+    def loaded(self, lane, plan):
+        """Staff have put these portions in: {cell number from 0: pasta}."""
+        for i, kind in plan.items():
+            self.lanes[lane].cells[i] = kind
+        self.clear(f"{lane}.carousel")
+
+    def reset_lane(self, lane):
+        """Staff have emptied and checked the lane."""
+        ln = self.lanes[lane]
+        ln.fault, ln.zone, ln.drum_free_at = "", None, self.clock()
+        self.io.food_in[lane] = False
+        self.clear(lane)
+        self.start_lane(ln)
+
+    def reset_shuttle(self):
+        self.clear("shuttle")
+        self.tasks["shuttle"] = self.shuttle_task()
+
+    def alert(self, key, text):
+        if self.alerts.get(key) != text:
+            self.alerts[key] = text
+            self.say(f"ALERT {text}")
+
+    def clear(self, key):
+        self.alerts.pop(key, None)
+
+    def say(self, text):
+        self.log.append((round(self.clock(), 1), text))
+
+    # -- running --------------------------------------------------------------------------------
+    def start_lane(self, ln):
+        self.tasks[f"{ln.name}.basket"] = self.basket_task(ln)
+        self.tasks[f"{ln.name}.drum"] = self.drum_task(ln)
+
+    def start_tasks(self):
+        self.tasks = {"shuttle": self.shuttle_task()}
+        for ln in self.lanes.values():
+            self.start_lane(ln)
+
+    def tick(self):
+        if self.watch():
+            return
+        for key in list(self.tasks):
+            if key not in self.tasks:            # its lane was stopped earlier in this same tick
+                continue
+            try:
+                next(self.tasks[key])
+            except StopIteration:
+                del self.tasks[key]
+            except (Fault, Interlock) as e:
+                self.on_fault(key, e)
+
+    def watch(self):
+        """Safety chain and food temperatures. Returns True while the machine is stopped."""
+        g, now = self.io.get, self.clock()
+        if not g("safety.ok"):
+            if not self.stopped:
+                self.stopped = True
+                self.alert("safety", "Stopped: emergency stop or a guard door is open")
+                for ln in self.lanes.values():
+                    self.fail_lane(ln, "stopped with food inside" if ln.drum_busy or ln.basket_order else "stopped")
+                self.tasks = {}
+            return True
+        if self.stopped:
+            self.stopped = False
+            self.clear("safety")
+            self.kits.clear()
+            self.tasks = {"shuttle": self.shuttle_task()}
+        if now < self.next_slow:
+            return False
+        self.next_slow = now + 1.0
+        for ln in self.lanes.values():
+            self.io.set(f"{ln.name}.boiler.setpoint", 99.5 if ln.enabled else 0.0)
+            if not g(f"{ln.name}.boiler.level_ok"):
+                self.alert(f"{ln.name}.boiler", f"Lane {ln.name}: boiler water is low")
+            else:
+                self.clear(f"{ln.name}.boiler")
+        for tag, what in (("fridge.temp_c", "fridge"), ("chill.temp_c", "topping box")):
+            if g(tag) <= self.m["limits"]["fridge_max_c"]:
+                self.warm_since.pop(tag, None)
+                self.clear(tag)
+            elif now - self.warm_since.setdefault(tag, now) > self.m["limits"]["fridge_alarm_s"]:
+                self.alert(tag, f"The {what} is too warm: check the food before using it")
+        self.watch_carousels()
+        self.accepting = not any(t in self.alerts for t in ("fridge.temp_c", "chill.temp_c"))
+        return False
+
+    def on_fault(self, key, e):
+        if key == "shuttle":
+            self.alert("shuttle", f"Shuttle: {e}")
+            self.kits.clear()
+            for ln in self.lanes.values():
+                self.fail_lane(ln, str(e))
+            return
+        self.fail_lane(self.lanes[key.split(".")[0]], str(e))
+
+    def fail_lane(self, ln, text):
+        if ln.fault:
+            return
+        ln.fault = text
+        self.alert(ln.name, f"Lane {ln.name}: {text}. Empty it, check it, press reset.")
+        self.io.set(f"{ln.name}.drum.power", 0.0)
+        for o in {id(o): o for o in (ln.basket_order, ln.drum_order, *ln.drum_q) if o}.values():
+            if o.state not in ("ready", "served"):          # cook it again from the start
+                fresh = Order(o.id, o.recipe, o.placed, note="restarted")
+                self.orders[self.orders.index(o)] = fresh
+                self.queue.appendleft(fresh)
+        ln.basket_order = ln.drum_order = None
+        ln.drum_q.clear()
+        ln.drum_busy = False
+        self.kits = [k for k in self.kits if k.lane is not ln]
+        self.tasks.pop(f"{ln.name}.basket", None)
+        self.tasks.pop(f"{ln.name}.drum", None)
+
+    def wait(self, cond, timeout, what):
+        t0 = self.clock()
+        while not cond():
+            if self.clock() - t0 > timeout:
+                raise Fault(what)
+            yield
+
+    def pause(self, seconds):
+        t0 = self.clock()
+        while self.clock() - t0 < seconds:
+            yield
+
+    def move(self, target_tag, pos_tag, value, tol, timeout, what):
+        self.io.set(target_tag, value)
+        yield from self.wait(lambda: abs(self.io.get(pos_tag) - value) <= tol, timeout, what)
+
+    # -- choosing work ---------------------------------------------------------------------------
+    def cookable(self, o, ln):
+        if o.recipe.pasta not in ln.cells:
+            return False
+        for d in o.recipe.sauce + o.recipe.finish:
+            if d.channel.startswith("P") and self.stock[d.channel] < d.grams * 1.1:
+                self.alert(d.channel, f"Refill {self.m['pumps'][d.channel]['fluid']}")
+                return False
+        return True
+
+    def next_order(self, ln):
+        for o in self.queue:
+            if self.cookable(o, ln):
+                self.queue.remove(o)
+                return o
+        return None
+
+    def watch_carousels(self):
+        need = {o.recipe.pasta for o in self.queue}
+        for ln in self.lanes.values():
+            missing = [k for k in need if k not in ln.cells]
+            if ln.cells.count(None) >= 6 or missing:
+                self.alert(f"{ln.name}.carousel", f"Lane {ln.name}: refill the pasta carousel")
+
+    # -- lane: pasta -----------------------------------------------------------------------------
+    def basket_task(self, ln):
+        L, g, s = ln.name, self.io.get, self.io.set
+        yield from self.move(f"{L}.basket.target", f"{L}.basket.pos", 0, 1, 10, "the basket did not return")
+        while True:
+            yield
+            if not ln.enabled or g(f"{L}.boiler.temp_c") < self.m["cook"]["boil_c"] - 6:
+                continue
+            o = self.next_order(ln)
+            if o is None:
+                continue
+            ln.basket_order, o.lane = o, L
+            p = self.m["pasta"][o.recipe.pasta]
+            # start the pasta so that it finishes when the drum is clean and the new sauce is hot
+            while self.clock() < ln.drum_free_at + ln.sauce_s - p["boil_s"] - 10:
+                yield
+            o.state = "pasta"
+            yield from self.drop_portion(ln, o.recipe.pasta)
+            o.pasta_due = self.clock() + p["boil_s"]
+            ln.drum_q.append(o)
+            t = self.clock()
+            while o.boil_done < 0.88:                        # it finishes cooking in the sauce
+                yield
+                o.boil_done += (self.clock() - t) * max(0.0, (g(f"{L}.boiler.temp_c") - 75) / 23) / p["boil_s"]
+                t = self.clock()
+            # Lift out of the water to a resting angle that is clear of the shuttle, drain, and wait
+            # there. Only then ask for the space over the drum: claiming it before the sauce is in
+            # made the basket and the shuttle wait for each other for ever.
+            yield from self.move(f"{L}.basket.target", f"{L}.basket.pos", self.m["basket"]["hold"], 1, 5,
+                                 "the basket is stuck")
+            yield from self.pause(self.m["cook"]["drain_s"])
+            yield from self.wait(lambda: o.sauce_in, 300, "the sauce never arrived")
+            yield from self.take_zone(ln, "basket")
+            yield from self.wait(lambda: o.sauce_ready, 240, "the sauce never got hot")
+            yield from self.wait(lambda: g(f"{L}.drum.tilt") > 77, 10, "the drum did not stand up")
+            yield from self.move(f"{L}.basket.target", f"{L}.basket.pos", 180, 1, 8, "the basket is stuck")
+            for a in (165, 180, 165, 180):
+                yield from self.move(f"{L}.basket.target", f"{L}.basket.pos", a, 1, 3, "the basket is stuck")
+            self.io.set(f"{L}.basket.target", 0)
+            yield from self.wait(lambda: g(f"{L}.basket.pos") < 55, 8, "the basket is stuck")
+            o.pasta_in = True
+            yield from self.wait(lambda: g(f"{L}.basket.pos") < 1, 8, "the basket did not return")
+            ln.zone, ln.basket_order = None, None
+
+    def drop_portion(self, ln, kind):
+        L, g, s = ln.name, self.io.get, self.io.set
+        for _ in range(3):
+            if kind not in ln.cells:
+                break
+            yield from self.wait(lambda: g(f"{L}.lid.closed"), 300, "the carousel lid was left open")
+            if kind not in ln.cells:
+                break
+            here = round(g(f"{L}.carousel.pos"))
+            step = next(i for i in range(12) if ln.cells[(here + i) % 12] == kind)
+            yield from self.move(f"{L}.carousel.target", f"{L}.carousel.pos", here + step, 0.02, 10, "the carousel is stuck")
+            before = g(f"{L}.portion.seen")
+            s(f"{L}.gate.open", True)
+            t0 = self.clock()
+            while g(f"{L}.portion.seen") == before and self.clock() - t0 < 2.5:
+                yield
+            yield from self.pause(0.5)
+            s(f"{L}.gate.open", False)
+            ln.cells[(here + step) % 12] = None
+            if g(f"{L}.portion.seen") > before:
+                return
+            self.say(f"Lane {L}: cell {(here + step) % 12 + 1} did not drop, trying the next one")
+        raise Fault(f"no {kind} portion dropped")
+
+    def take_zone(self, ln, who):
+        yield from self.wait(lambda: ln.zone is None, 120, f"the {who} could not get over the drum")
+        ln.zone = who
+
+    # -- lane: sauce, toss, pour, rinse ------------------------------------------------------------
+    def heat(self, ln, hold_c=None):
+        """One control step: as much heat as the wall temperature limit allows."""
+        L, g = ln.name, self.io.get
+        room = self.m["cook"]["wall_max_c"] - g(f"{L}.drum.wall_c")
+        power = max(0.0, min(100.0, room * 5))
+        if hold_c is not None:
+            power = min(power, max(0.0, (hold_c - g(f"{L}.drum.food_c")) * 12))
+        self.io.set(f"{L}.drum.power", power)
+
+    def drum_task(self, ln):
+        L, g, s, c = ln.name, self.io.get, self.io.set, self.m["cook"]
+        ang = self.m["angles"]
+        tilt = lambda a, t=8: self.move(f"{L}.drum.tilt_target", f"{L}.drum.tilt", a, 1.5, t, "the drum tilt is stuck")
+        yield from self.move(f"{L}.drawer.target", f"{L}.drawer.pos", 0, 3, 6, "the drawer is stuck")
+        yield from tilt(ang["cook"])
+        early = None
+        while True:
+            if not ln.drum_q:
+                yield
+                continue
+            o = ln.drum_order = ln.drum_q.popleft()
+            ln.drum_busy = True
+            ln.drum_free_at = o.pasta_due + ln.tail_s
+            while self.clock() < o.pasta_due - ln.sauce_s:
+                yield
+            t0 = self.clock()
+            if early and early.order is o:
+                kit = early
+            else:
+                kit = Kit(ln, o, o.recipe.sauce, False, t0)
+                self.kits.append(kit)
+            kit.open = True
+            yield from self.wait(lambda: kit.done, 300, "the sauce ingredients never arrived")
+            if g(f"{L}.drum.food_c") > 60:                   # fridge-cold sauce just went in
+                raise Fault("the food thermometer reads hot with cold sauce in the drum")
+            o.sauce_in = True
+            o.state = "sauce"
+            s(f"{L}.drum.rpm", 18)
+            while g(f"{L}.drum.food_c") < c["sauce_ready_c"]:
+                self.heat(ln)
+                if self.clock() - t0 > 240:
+                    raise Fault("the sauce never got hot")
+                yield
+            ln.learn_sauce(self.clock() - t0)
+            yield from tilt(ang["load"])
+            o.sauce_ready = True
+            t1 = self.clock()
+            while not o.pasta_in:
+                self.heat(ln, hold_c=c["sauce_ready_c"])
+                if self.clock() - t1 > 240:
+                    raise Fault("the pasta never arrived")
+                yield
+            yield from tilt(ang["cook"])
+
+            o.state = "toss"
+            t2, finish = self.clock(), None
+            while self.clock() - t2 < c["toss_s"] or g(f"{L}.drum.food_c") < c["serve_c"]:
+                self.heat(ln, hold_c=c["toss_c"])
+                o.peak_c = max(o.peak_c, g(f"{L}.drum.food_c"))
+                if finish is None and self.clock() - t2 > c["toss_s"] - 20:
+                    finish = Kit(ln, o, o.recipe.finish, True, self.clock())
+                    self.kits.append(finish)
+                if self.clock() - t2 > 180:
+                    raise Fault("the dish never got hot")
+                yield
+            s(f"{L}.drum.power", 0.0)                        # "turn off the heat, then add the cheese"
+            finish.open = True
+            yield from self.wait(lambda: finish.done, 120, "the cheese never arrived")
+            o.state = "finish"
+            yield from self.pause(c["finish_s"])
+            yield from self.pour(ln, o, tilt)
+            early = None
+            if ln.drum_q and ln.drum_q[0].pasta_due - self.clock() < ln.sauce_s + 30:
+                early = Kit(ln, ln.drum_q[0], ln.drum_q[0].recipe.sauce, False, self.clock())
+                self.kits.append(early)
+            yield from self.rinse(ln, tilt)
+            ln.tail_s += 0.25 * (self.clock() - o.pasta_due - ln.tail_s)
+            ln.drum_order, ln.drum_busy = None, False
+
+    def pour(self, ln, o, tilt):
+        L, g, s = ln.name, self.io.get, self.io.set
+        t0 = self.clock()
+        while not (g(f"{L}.bowl.empty") and g(f"{L}.drawer.pos") < 5):
+            self.alert(f"{L}.bowl", f"Lane {L}: take the finished dish and put in an empty bowl")
+            if self.clock() - t0 > self.m["limits"]["wait_bowl_s"]:
+                raise Fault("the dish waited too long for a bowl; throw it away")
+            yield
+        self.clear(f"{L}.bowl")
+        yield from self.move(f"{L}.drawer.target", f"{L}.drawer.pos", 400, 3, 6, "the drawer is stuck")
+        yield from tilt(self.m["angles"]["pour"])
+        s(f"{L}.drum.rpm", 25)
+        yield from self.pause(6)
+        yield from tilt(self.m["angles"]["cook"])
+        self.io.food_in[L] = False
+        yield from self.move(f"{L}.drawer.target", f"{L}.drawer.pos", 0, 3, 6, "the drawer is stuck")
+        o.state, o.ready_at = "ready", self.clock()
+        extra = "; add by hand: " + ", ".join(o.by_hand) if o.by_hand else ""
+        garnish = f"; garnish: {o.recipe.garnish}" if o.recipe.garnish else ""
+        self.say(f"Order {o.id} {o.recipe.name} ready in lane {L}{garnish}{extra}")
+
+    def rinse(self, ln, tilt):
+        L, s, c = ln.name, self.io.set, self.m["cook"]
+        for _ in range(c["rinses"]):
+            s(f"{L}.drum.rpm", 35)
+            s(f"{L}.rinse.on", True)
+            yield from self.pause(c["rinse_s"])
+            s(f"{L}.rinse.on", False)
+            yield from tilt(self.m["angles"]["empty"])
+            yield from self.pause(4)
+            yield from tilt(self.m["angles"]["cook"])
+        s(f"{L}.drum.rpm", 0)
+
+    # -- the shuttle -------------------------------------------------------------------------------
+    def shuttle_task(self):
+        g, s = self.io.get, self.io.set
+        go = lambda x: self.move("shuttle.target", "shuttle.pos", x, 1, 8, "the shuttle is stuck")
+        def discard():
+            yield from go(self.m["shuttle"]["waste_x"])
+            s("cup.open", True)
+            yield from self.wait(lambda: g("cup.mass_g") < 3, 5, "the topping cup did not empty")
+            s("cup.open", False)
+            yield from go(0)
+
+        s("cup.open", False)
+        yield from discard()                        # after a stop, whatever is in the cup is thrown away
+        while True:
+            yield
+            if not self.kits:
+                continue
+            kit = min(self.kits, key=lambda k: (not k.urgent, k.posted))
+            self.kits.remove(kit)
+            ln, L = kit.lane, kit.lane.name
+            for d in (d for d in kit.doses if d.channel.startswith("S")):
+                yield from go(self.m["augers"][d.channel]["x"])
+                yield from self.weigh(kit.order, d)
+            live = lambda: not ln.fault and (kit.order is ln.drum_order or kit.order in ln.drum_q)
+            yield from self.wait(lambda: not live() or (kit.open and ln.zone is None), 200,
+                                 "the shuttle could not get over the drum")
+            if not live():
+                yield from discard()
+                continue
+            ln.zone = "shuttle"
+            yield from go(self.m["lanes"][L]["x"])
+            self.io.food_in[L] = True
+            s("cup.open", True)
+            yield from self.pump(kit)
+            yield from self.wait(lambda: g("cup.mass_g") < 3, 5, "the topping cup did not empty")
+            s("cup.open", False)
+            yield from go(0)
+            ln.zone = None
+            kit.done = True
+
+    def weigh(self, o, d):
+        g, s, a = self.io.get, self.io.set, self.m["augers"][d.channel]
+        if d.channel in self.jammed:
+            o.by_hand.append(f"{d.grams:.0f} g {d.ingredient}")
+            return
+        yield from self.pause(0.3)
+        tare = g("cup.mass_g")
+        last, last_t, tries, seen = 0.0, self.clock(), 0, set()
+        while (got := g("cup.mass_g") - tare) < d.grams:
+            left = d.grams - got
+            seen.add(got)
+            s(f"auger.{d.channel}", 100 if left > max(3.0, a["g_s"]) else 25)
+            if got > last + 0.8:
+                last, last_t = got, self.clock()
+            elif self.clock() - last_t > 2.5:                # nothing falling: back it off and retry
+                if len(seen) == 1:
+                    s(f"auger.{d.channel}", 0)
+                    raise Fault("the topping scale is not reading")
+                tries += 1
+                if tries > 3:
+                    s(f"auger.{d.channel}", 0)
+                    self.jammed.add(d.channel)
+                    self.alert(d.channel, f"{a['solid']} hopper is empty or jammed: refill it, then press refilled")
+                    o.by_hand.append(f"{left if got > 2 else d.grams:.0f} g {d.ingredient}")
+                    break
+                s(f"auger.{d.channel}", -100)
+                yield from self.pause(0.6)
+                last_t = self.clock()
+            yield
+        s(f"auger.{d.channel}", 0)
+        yield from self.pause(0.3)
+        got = g("cup.mass_g") - tare
+        o.dosed[d.ingredient] = round(got, 1)
+        self.stock[d.channel] = max(0.0, self.stock[d.channel] - got)
+
+    def pump(self, kit):
+        g, s = self.io.get, self.io.set
+        todo = {}
+        for d in kit.doses:
+            if d.channel.startswith("P"):
+                todo[d.channel] = (g(f"pump.{d.channel}.ml"), d.grams / self.m["pumps"][d.channel]["density"], d)
+                s(f"pump.{d.channel}", 100)
+        t0, dry = self.clock(), {}
+        while todo:
+            for ch, (start, ml, d) in list(todo.items()):
+                if ch in dry:
+                    if ch in self.alerts:                    # paused until someone presses "refilled"
+                        continue
+                    del dry[ch]
+                    t0 = self.clock()                        # the wait for a refill does not count
+                    s(f"pump.{ch}", 100)
+                    continue
+                elif not g(f"pump.{ch}.wet"):
+                    s(f"pump.{ch}", 0)
+                    dry[ch] = True
+                    self.alert(ch, f"Refill {self.m['pumps'][ch]['fluid']}: a dish is waiting for it")
+                    continue
+                if g(f"pump.{ch}.ml") - start >= ml:
+                    s(f"pump.{ch}", 0)
+                    kit.order.dosed[d.ingredient] = round(d.grams, 1)
+                    self.stock[ch] -= d.grams
+                    del todo[ch]
+            if self.clock() - t0 > (180 if dry else 60):
+                raise Fault("a sauce tank stayed empty" if dry else "a pump did not finish")
+            yield

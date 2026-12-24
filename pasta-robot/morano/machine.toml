@@ -1,0 +1,77 @@
+# Machine set-up. Everything here is a number you change during commissioning, not code.
+
+[grams]                 # grams per kitchen measure. tsp of salt and tbsp of parmesan come from weights
+salt_tsp = 4.7          # in your own documents (garlic sauce: 2 tsp salt = 9.4 g)
+parmesan_tbsp = 7.5     # (old alfredo: 2 tsp parmesan = 5 g)
+paprika_tsp = 2.3       # typical value, not from your documents
+spice_tsp = 5.0         # typical for a wet onion/garlic paste
+truffle_oil_tsp = 4.5
+pesto_tbsp = 15.0
+tomatoes_cup = 180.0
+chestnuts_cup = 140.0
+
+[pasta]                 # raw portion in a carousel cell and boiling time. CONFIRM with your pasta.
+pasta    = { portion_g = 180, cooked_g = 280, boil_s = 150 }
+ravioli  = { portion_g = 220, cooked_g = 270, boil_s = 240 }
+gnocchi  = { portion_g = 240, cooked_g = 270, boil_s = 150 }
+macaroni = { portion_g = 170, cooked_g = 280, boil_s = 180 }
+
+[pumps]                 # ml/s at full speed, container size in grams
+P1 = { fluid = "cream",        ml_s = 20.0, density = 1.00, tank_g = 8000 }
+P2 = { fluid = "tomato_sauce", ml_s = 20.0, density = 1.04, tank_g = 8000 }
+P3 = { fluid = "pesto",        ml_s = 10.0, density = 0.98, tank_g = 3000 }
+P4 = { fluid = "spice",        ml_s = 3.0,  density = 1.00, tank_g = 1500 }
+P5 = { fluid = "brine",        ml_s = 2.5,  density = 1.19, tank_g = 1500 }
+P6 = { fluid = "truffle_oil",  ml_s = 1.0,  density = 0.91, tank_g = 400 }
+P7 = { fluid = "paprika_oil",  ml_s = 1.5,  density = 0.92, tank_g = 500 }
+
+[solutions]             # dry ingredients dosed as liquids: grams of dry ingredient per gram of liquid
+brine = { of = "salt", strength = 0.25 }
+paprika_oil = { of = "paprika", strength = 0.25 }
+
+[augers]                # g/s at full speed, hopper size in grams, x position under the bank in mm
+S1 = { solid = "parmesan",   g_s = 4.0,  hopper_g = 1000, x = -255 }
+S2 = { solid = "mozzarella", g_s = 8.0,  hopper_g = 900,  x = -170 }
+S3 = { solid = "mushrooms",  g_s = 8.0,  hopper_g = 700,  x = -85 }
+S4 = { solid = "tomatoes",   g_s = 8.0,  hopper_g = 1500, x = 0 }
+S5 = { solid = "chestnuts",  g_s = 8.0,  hopper_g = 1200, x = 85 }
+S6 = { solid = "meat",       g_s = 10.0, hopper_g = 1400, x = 170 }
+S7 = { solid = "cheddar",    g_s = 10.0, hopper_g = 1000, x = 255 }
+
+[lanes]
+A = { x = -660 }
+B = { x = 660 }
+
+[shuttle]
+waste_x = -300          # tub for toppings that can no longer be used
+
+[angles]                # drum mouth above horizontal, degrees
+load = 80
+cook = 35
+pour = -30              # the drum cooker found tilts no lower than -30
+empty = -30
+
+[basket]
+hold = 35               # out of the water, still clear of the shuttle
+
+[drawer]                # mm from the pickup position
+out = 0
+pour = 400
+
+[cook]
+boil_c = 98.0
+sauce_ready_c = 78.0    # sauce hot enough to take pasta
+toss_c = 86.0           # held here while tossing, so the cheese does not go into a boiling pan
+serve_c = 80.0          # food temperature needed before the heat goes off
+wall_max_c = 140.0      # drum wall limit so cream and cheese do not scorch
+toss_s = 30
+finish_s = 15
+drain_s = 6
+rinse_s = 8
+rinses = 2
+
+[limits]                # food safety
+fridge_max_c = 5.0
+fridge_alarm_s = 900    # above the limit this long: stop taking orders and call staff
+reheat_min_c = 75.0     # bolognese and cream sauces must reach this before serving
+wait_bowl_s = 180       # a finished dish waiting for a bowl longer than this is thrown away
