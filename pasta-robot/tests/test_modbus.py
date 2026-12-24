@@ -50,7 +50,7 @@ class FakeBus:
             if kind == "bit":
                 body = bytes([1, int(bool(v))])
             else:
-                raw = v * r.get("per_unit", 1)
+                raw = (r["mask"] if v else 0) if "mask" in r else v * r.get("per_unit", 1)
                 data = struct.pack(TYPES[r["as"]], raw if r["as"] == "float32" else round(raw))
                 body = bytes([len(data)]) + data
         elif fn == 5:
@@ -61,7 +61,11 @@ class FakeBus:
         else:
             if (unit, "write", "reg", None, addr) in self.by:       # otherwise it is the "go" register
                 tag, w = self.by[(unit, "write", "reg", None, addr)]
-                self.sim.set(tag, struct.unpack(TYPES[w["as"]], f[7:-2])[0] / w.get("per_unit", 1))
+                if "value" in w:
+                    if struct.unpack(TYPES[w["as"]], f[7:-2])[0] == w["value"]:
+                        self.sim.set(tag, True)
+                else:
+                    self.sim.set(tag, struct.unpack(TYPES[w["as"]], f[7:-2])[0] / w.get("per_unit", 1))
             body = f[2:6]
         r = bytes([unit, fn]) + body
         r += crc(r)
@@ -131,6 +135,23 @@ def test_commands_are_sent_once_and_sent_again_after_a_break():
     sent.clear()
     hal.set("A.drum.rpm", 18)
     assert len(sent) == 1
+
+
+def test_emergency_stop_in_mid_dish_then_cooks_again_over_the_bus():
+    sim, hal, ctl, _ = rig()
+    ctl.place("alfredo")
+    drive(sim, hal, ctl, 170)
+    sim.safety_ok = False
+    drive(sim, hal, ctl, 5)
+    assert not sim.shuttle.homed and not sim.lanes["A"].basket.homed
+    sim.safety_ok = True
+    for n in ("A", "B"):
+        sim.staff_clean(n)
+    drive(sim, hal, ctl, 3)
+    for n in ("A", "B"):
+        ctl.reset_lane(n)
+    assert drive(sim, hal, ctl, 900, lambda: sim.served), (ctl.alerts, hal.down)
+    assert sim.violations == [] and sim.shuttle.homed
 
 
 def test_refuses_to_start_with_unchecked_registers():

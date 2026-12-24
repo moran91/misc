@@ -550,15 +550,15 @@
    "group": "Sensors",
    "name": "Position sensor M12: Omron E2B-M12LS04-M1-B1",
    "bench": 0,
-   "lane_a": 6,
-   "lane_b": 5,
+   "lane_a": 5,
+   "lane_b": 4,
    "price": 29.6,
    "currency": "USD",
    "ils": 98,
    "url": "https://www.tme.com/us/en-us/details/e2bm12ls04m1b1/dc-cylindrical-inductive-sensors/omron/e2b-m12ls04-m1-b1-oms/",
    "backup": "https://otomatic.co.il/product-category/sensors/proximity/inductive/",
    "opened": false,
-   "check": "Start positions and carousel lid switches. Add an M12 cable for each."
+   "check": "Each motor's start position, so it can find itself again after a stop. Add an M12 cable for each."
   },
   {
    "id": 36,
@@ -628,17 +628,17 @@
    "id": 40,
    "key": "e11c",
    "group": "Safety and power",
-   "name": "Door safety switch, steel, washable: IDEM LMC",
+   "name": "Safety switch, steel, washable: IDEM LMC",
    "bench": 0,
-   "lane_a": 2,
-   "lane_b": 2,
+   "lane_a": 3,
+   "lane_b": 3,
    "price": 112.72,
    "currency": "GBP",
    "ils": 489,
    "url": "https://uk.rs-online.com/web/p/non-contact-safety-switches/1237521",
    "backup": "https://www.otomatic.co.il/product/xcsa701",
    "opened": false,
-   "check": "Any door that opens is meant to stop everything."
+   "check": "Per lane two for the doors, which are meant to stop everything, and one for the pasta wheel's lid, which is meant to cut only that motor."
   },
   {
    "id": 41,
@@ -845,8 +845,8 @@
  ],
  "totals": {
   "bench": 6179,
-  "lane_a": 38419,
-  "lane_b": 16648
+  "lane_a": 38810,
+  "lane_b": 17039
  },
  "rate": {
   "ILS": 1.0,

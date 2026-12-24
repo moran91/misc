@@ -22,20 +22,39 @@ whatever the controller believes.
 | 13 | Slow waiters: only 35 of 138 dishes came out | No new pasta while a finished dish waits; a dish that got soft is thrown away and cooked again | 138 of 138, none of them soft |
 | 14 | With real cable delays, up to 29% too much truffle oil and 19% too much spice paste. Earlier tests missed it because they checked the amount asked for, not the amount pumped | Pumps slow down near the end; the test now measures what left the tank | Pumps within 3%, toppings within about 1 to 2 g |
 | 15 | The input module could not see a pasta portion fall (too fast) | Changed on the order list to a module that counts pulses | Needs checking on the real part |
+| 16 | Motors forget where they are when an emergency stop cuts their power. Nothing in the program found the positions again, and the simulator had hidden that | Simulated motors now forget too; after every stop they look for their start position slowly, basket first | Works from any position |
+| 17 | Releasing the emergency stop restarted a broken shuttle by itself | It stays off until someone presses reset | |
+| 18 | A stuck lid switch let the pasta wheel turn with its lid open | The switch now cuts that motor's power directly, without the computer | |
+| 19 | A dirty light sensor put two portions into one basket | After two "unseen" portions the lane stops; a doubtful dish is marked CHECK IT | No double portion served without a warning |
+| 20 | "Reset" pressed while the emergency stop was being released left a lane silent for ever | Refused during a stop; a lane whose program has died now says so | |
+| 21 | Both drum thermometers stuck together: drum at over 230 C | A reading that never changes while heating stops the lane | No overheating since |
+| 22 | One stuck bowl sensor and a missing bowl: food on the drawer | Two sensors must agree before pouring, and must notice the food afterwards | No spill since |
 
 ## Latest results
 
-103 automatic checks, all passing: `./run_tests.sh`
+121 automatic checks, all passing: `./run_tests.sh`
 
 | Simulated evening of 3 hours | Dishes an hour | 9 in 10 wait under |
 |---|---|---|
-| One lane, 15 orders an hour | 14 to 16 | 11 to 13 min |
-| One lane, more orders than it can cook | **18 to 19** (its limit) | 21 to 29 min |
-| Two lanes, 25 orders an hour | 26 | 6 to 8 min |
-| Two lanes, more orders than they can cook | **36 to 37** (their limit) | 18 to 28 min |
+| One lane, 15 orders an hour | 14 to 16 | 10 to 13 min |
+| One lane, more orders than it can cook | **18 to 19** (its limit) | 22 to 30 min |
+| Two lanes, 25 orders an hour | 26 to 29 | 6 to 9 min |
+| Two lanes, more orders than they can cook | **35 to 36** (their limit) | 23 to 34 min |
 
 16 evenings with two lanes at 25 orders an hour: 1,212 dishes, all served, none overcooked,
 undercooked or scorched, no crash and no spill.
+
+## Bad nights
+
+`python3 tests/chaos.py 150`: 150 simulated evenings of 90 minutes, each with about 23 random faults on top
+of each other: stuck motors, frozen sensors, emergency stops, open lids, borrowed bowls, empty tanks, jammed
+toppings, low water. One person repairs what breaks a minute after the screen says so.
+
+| Faults | Orders | Came out | Spills, crashes, overheating | Bad dishes served without a warning | Pasta portions wasted |
+|---|---|---|---|---|---|
+| 3,402 | 4,576 | 4,576 | 0 | 0 | 33 |
+
+The same test found numbers 16 to 22 in the list above.
 
 ## How wrong can the assumptions be?
 
@@ -43,16 +62,16 @@ One lane, 12 orders an hour, four evenings for each line (`python3 tests/what_if
 
 | What if | dishes served | bad dishes served | thrown away, cooked again | toppings added by hand | lane stops | spills or crashes | wait, 9 in 10 under |
 |---|---|---|---|---|---|---|---|
-| as designed | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 11.9 min |
-| heat reaches the food 40% slower | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 12.5 min |
-| heat reaches the food 60% slower | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 13.6 min |
-| toppings jam 10x more often | 138 of 138 | 0 | 0 | 6 | 0 | 0 | 11.9 min |
-| toppings jam 50x more often | 138 of 138 | 0 | 0 | 66 | 0 | 0 | 12.1 min |
-| augers feed at half speed | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 12.2 min |
-| augers feed at a quarter speed | 138 of 138 | 1 | 0 | 58 | 0 | 0 | 17.5 min |
-| pumps give 10% too little | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 11.9 min |
-| staff take 2 min to collect a dish | 138 of 138 | 0 | 9 | 0 | 0 | 0 | 21.4 min |
-| staff take 5 min to refill anything | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 11.9 min |
+| as designed | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 11.8 min |
+| heat reaches the food 40% slower | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 12.6 min |
+| heat reaches the food 60% slower | 138 of 138 | 1 | 0 | 0 | 0 | 0 | 13.7 min |
+| toppings jam 10x more often | 138 of 138 | 0 | 0 | 6 | 0 | 0 | 11.8 min |
+| toppings jam 50x more often | 138 of 138 | 0 | 0 | 58 | 0 | 0 | 12.1 min |
+| augers feed at half speed | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 12.3 min |
+| augers feed at a quarter speed | 138 of 138 | 0 | 0 | 52 | 0 | 0 | 17.7 min |
+| pumps give 10% too little | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 11.8 min |
+| staff take 2 min to collect a dish | 138 of 138 | 0 | 14 | 0 | 0 | 0 | 24.6 min |
+| staff take 5 min to refill anything | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 11.7 min |
 
 "Bad" means overcooked, undercooked or scorched. When a topping jams, the dish still comes out and the
 screen tells staff what to add by hand.

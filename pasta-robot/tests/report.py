@@ -21,7 +21,7 @@ def grade(cfg, sim, ctl):
         "peak_min_c": round(min(f.peak_c for f in foods)),
         "doneness": (round(min(f.doneness for f in foods), 2), round(max(f.doneness for f in foods), 2)),
         "overcooked": sum(f.doneness > 1.15 for f in foods), "undercooked": sum(f.doneness < 0.95 for f in foods),
-        "scorched": sum(f.scorch > 1 for f in foods), "soft_warned": sum(o.soft for o in done), "by_hand": sum(bool(o.by_hand) for o in ctl.orders),
+        "scorched": sum(f.scorch > 1 for f in foods), "soft_warned": sum(bool(o.warn) for o in done), "by_hand": sum(bool(o.by_hand) for o in ctl.orders),
         "thrown_away": sum(not fit for n in ctl.lanes for _, fit in ctl.poured[n]),
         "restarted": sum(o.note == "restarted" for o in ctl.orders),
         "crashes_spills": dict(Counter(v for _, v in sim.violations)),

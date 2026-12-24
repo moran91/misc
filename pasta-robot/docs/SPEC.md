@@ -28,7 +28,7 @@ the lanes share nothing but the pantry shuttle; one lane can be down while the o
 | Drum angles (mouth axis above horizontal, facing front) | pasta load +80, cook +35, pour -30, rinse-out -30 (the lowest the drum cooker tilts) |
 | Boiler (bought: Bartscher 132260, 305 x 410 x 315, 3.4 kW) | rim z=1140, tank 240 x 300 x 200 deep, water line z=1040 |
 | Flip basket | dia 150 x 150 deep with a dia 190 flared collar, on an arm turning about X on a stub axle at the lane side wall, y=+223 z=1210; 0 deg = in water (centre y=470 z=1030), 180 deg = upside down over the upright drum (centre y=-24 z=1390). Waits and drains at 35 deg: out of the water and clear of the shuttle. Two hard stops |
-| Pasta carousel | 12 open-bottom cells on a fixed floor, ring centre y=270, mean radius 200, outer radius 260, floor z=1660, cells 120 high; one hole at y=470 with a slide gate; hinged lid with a switch, so the wheel does not turn under a hand; light sensor that counts each falling portion |
+| Pasta carousel | 12 open-bottom cells on a fixed floor, ring centre y=270, mean radius 200, outer radius 260, floor z=1660, cells 120 high; one hole at y=470 with a slide gate; hinged lid with a safety switch that cuts the wheel motor's power directly, not through the computer; light sensor that counts each falling portion |
 | Steam | slot extraction along the rear of the boiler, so steam is pulled away from the carousel |
 
 ## Pantry

@@ -102,7 +102,7 @@ async function refresh() {
     el('span', { className:'cells' }, ...l.cells.map((c, i) => el('i', { className:c ? '' : 'none', textContent:c ? c.slice(0, 4) : i + 1 }))))));
   $('orders').replaceChildren(...s.orders.map(o => el('tr', {},
     el('td', { textContent:'#' + o.id }),
-    el('td', {}, o.name + ' ', el('div', { className:'dim', textContent:[o.by_hand.length && 'Add by hand: ' + o.by_hand.join(', '), o.state === 'ready' && o.garnish && 'Garnish: ' + o.garnish, o.soft && 'TASTE IT: the pasta may be soft'].filter(Boolean).join('. ') })),
+    el('td', {}, o.name + ' ', el('div', { className:'dim', textContent:[o.by_hand.length && 'Add by hand: ' + o.by_hand.join(', '), o.state === 'ready' && o.garnish && 'Garnish: ' + o.garnish, ...o.warn].filter(Boolean).join('. ') })),
     el('td', { className:o.state === 'ready' ? 'ready' : '', textContent:steps[o.state] + (o.lane ? ' ' + o.lane : '') }),
     el('td', { className:'n', textContent:`${Math.floor(o.waited_s / 60)}:${String(o.waited_s % 60).padStart(2, '0')}` }))));
   $('stock').replaceChildren(...s.stock.map(i => el('div', {}, words(i.name) + ' ' + i.pct + '%', el('div', { className:'bar' }, Object.assign(el('i', { className:i.pct < 20 ? 'low' : '' }), { style:`width:${i.pct}%` })))));

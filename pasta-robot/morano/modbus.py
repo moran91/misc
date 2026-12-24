@@ -100,6 +100,8 @@ class ModbusHal:
             self.beat = not self.beat                    # keeps the watchdog relay from dropping out
             self.set("heartbeat", self.beat, force=True)
             self.down = ""
+            if not self.values.get("safety.ok"):
+                self.sent.clear()                        # the drives lost power and forgot their commands
         except BusError as e:
             self.down = str(e)
             self.sent.clear()                            # after a break, send every command afresh
@@ -119,6 +121,8 @@ class ModbusHal:
             return v != r.get("invert", False)
         fmt = TYPES[r["as"]]
         v = struct.unpack(fmt, bus.read_regs(unit, r.get("fn", 3), r["addr"], struct.calcsize(fmt) // 2))[0]
+        if "mask" in r:                                  # one bit out of a status word
+            return bool(v & r["mask"])
         return v / r.get("per_unit", 1) + r.get("offset", 0)
 
     def get(self, tag):
@@ -130,14 +134,19 @@ class ModbusHal:
         t = self.tags[tag]
         if not force and (self.down or self.sent.get(tag) == value):
             return
-        self.sent[tag] = value
         bus, unit = self._place(t)
         w = t["write"]
+        if "value" in w:                                 # a command word: send it once, each time it is asked for
+            for other in [x for x in self.sent if self.tags[x]["device"] == t["device"]]:
+                del self.sent[other]                     # e.g. after homing, the same target must be sent again
+        self.sent[tag] = value
+        if "value" in w and not value:
+            return
         try:
             if w["as"] == "bit":
                 bus.write_bit(unit, w["addr"], bool(value))
                 return
-            raw = (float(value) - w.get("offset", 0)) * w.get("per_unit", 1)
+            raw = w["value"] if "value" in w else (float(value) - w.get("offset", 0)) * w.get("per_unit", 1)
             raw = raw if w["as"] == "float32" else round(raw)
             bus.write_regs(unit, w["addr"], struct.pack(TYPES[w["as"]], raw))
             if "go" in w:                                # some drives need "start moving now" as well

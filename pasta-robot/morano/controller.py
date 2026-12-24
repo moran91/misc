@@ -33,7 +33,7 @@ class Order:
     sauce_in: bool = False
     sauce_ready: bool = False
     pasta_in: bool = False
-    soft: bool = False              # staff were told to taste this one
+    warn: list = field(default_factory=list)      # what staff must check before serving it
     note: str = ""
 
 
@@ -63,6 +63,7 @@ class Lane:
         self.tail_s = 110.0                # learned: from pasta done to a clean, empty drum
         self.enabled = True
         self.drum_busy = False
+        self.still, self.heated_at = {}, 0.0      # last different thermometer readings, and when
         self.soft_t: float | None = None   # last time the pasta in the drum was counted as cooking
 
     @property
@@ -137,6 +138,8 @@ class Controller:
     def reset_lane(self, lane):
         """Staff have emptied and checked the lane."""
         ln = self.lanes[lane]
+        if self.stopped:
+            raise ValueError("release the emergency stop and close the doors first")
         if not ln.fault:
             raise ValueError(f"lane {lane} is working; there is nothing to reset")
         ln.fault, ln.zone, ln.drum_free_at = "", None, self.clock()
@@ -145,6 +148,8 @@ class Controller:
         self.start_lane(ln)
 
     def reset_shuttle(self):
+        if self.stopped:
+            raise ValueError("release the emergency stop and close the doors first")
         if "shuttle" in self.tasks:
             raise ValueError("the shuttle is working; there is nothing to reset")
         self.clear("shuttle")
@@ -163,6 +168,19 @@ class Controller:
 
     # -- running --------------------------------------------------------------------------------
     def start_lane(self, ln):
+        self.tasks[f"{ln.name}.home"] = self.home_lane(ln)
+
+    def home(self, axis, timeout):
+        """A motor whose power was cut does not know where it is: send it slowly to its home switch."""
+        if not self.io.get(f"{axis}.homed"):
+            self.io.set(f"{axis}.home", True)
+            yield from self.wait(lambda: self.io.get(f"{axis}.homed"), timeout,
+                                 f"the {axis.split('.')[-1]} did not find its start position")
+            self.io.set(f"{axis}.home", False)
+
+    def home_lane(self, ln):
+        yield from self.home(f"{ln.name}.basket", 20)        # first, down into the water: away from drum and shuttle
+        yield from self.home(f"{ln.name}.drawer", 10)
         self.tasks[f"{ln.name}.basket"] = self.basket_task(ln)
         self.tasks[f"{ln.name}.drum"] = self.drum_task(ln)
 
@@ -212,11 +230,15 @@ class Controller:
             self.stopped = False
             self.clear("safety")
             self.kits.clear()
-            self.tasks = {"shuttle": self.shuttle_task()}
+            # A shuttle that was broken before the stop stays off until someone presses reset for it.
+            if "shuttle" not in self.alerts:
+                self.tasks["shuttle"] = self.shuttle_task()
         if now < self.next_slow:
             return False
         self.next_slow = now + 1.0
         for ln in self.lanes.values():
+            if not ln.fault and not any(k.startswith(ln.name + ".") for k in self.tasks):
+                self.fail_lane(ln, "its program stopped")        # never go quiet without saying so
             self.io.set(f"{ln.name}.boiler.setpoint", 99.5 if ln.enabled else 0.0)
             if not g(f"{ln.name}.boiler.level_ok"):
                 self.alert(f"{ln.name}.boiler", f"Lane {ln.name}: boiler water is low")
@@ -255,6 +277,7 @@ class Controller:
         ln.drum_q.clear()
         ln.drum_busy = False
         self.kits = [k for k in self.kits if k.lane is not ln]
+        self.tasks.pop(f"{ln.name}.home", None)
         self.tasks.pop(f"{ln.name}.basket", None)
         self.tasks.pop(f"{ln.name}.drum", None)
 
@@ -328,7 +351,7 @@ class Controller:
             while self.clock() < ln.drum_free_at + ln.sauce_s - p["boil_s"] - 10:
                 yield
             o.state = "pasta"
-            yield from self.drop_portion(ln, o.recipe.pasta)
+            yield from self.drop_portion(ln, o)
             o.pasta_due = self.clock() + p["boil_s"]
             ln.drum_q.append(o)
             t = self.clock()
@@ -339,6 +362,7 @@ class Controller:
             # Lift out of the water to a resting angle that is clear of the shuttle, drain, and wait
             # there. Only then ask for the space over the drum: claiming it before the sauce is in
             # made the basket and the shuttle wait for each other for ever.
+            lifted = self.clock()
             yield from self.move(f"{L}.basket.target", f"{L}.basket.pos", self.m["basket"]["hold"], 1, 5,
                                  "the basket is stuck")
             yield from self.pause(self.m["cook"]["drain_s"])
@@ -352,20 +376,16 @@ class Controller:
             self.io.set(f"{L}.basket.target", 0)
             yield from self.wait(lambda: g(f"{L}.basket.pos") < 55, 8, "the basket is stuck")
             o.pasta_in = True
+            o.boil_done += (self.clock() - lifted) * self.m["cook"]["steaming"] / p["boil_s"]
             yield from self.wait(lambda: g(f"{L}.basket.pos") < 1, 8, "the basket did not return")
             ln.zone, ln.basket_order = None, None
 
-    def drop_portion(self, ln, kind):
-        L, g, s = ln.name, self.io.get, self.io.set
-        for _ in range(3):
-            if kind not in ln.cells:
-                break
-            yield from self.wait(lambda: g(f"{L}.lid.closed"), 300, "the carousel lid was left open")
-            if kind not in ln.cells:
-                break
-            here = round(g(f"{L}.carousel.pos"))
-            step = next(i for i in range(12) if ln.cells[(here + i) % 12] == kind)
-            yield from self.move(f"{L}.carousel.target", f"{L}.carousel.pos", here + step, 0.02, 10, "the carousel is stuck")
+    def drop_portion(self, ln, o):
+        L, g, s, kind, missed = ln.name, self.io.get, self.io.set, o.recipe.pasta, 0
+        while kind in ln.cells:
+            cell = yield from self.turn_to(ln, kind)
+            if cell is None:
+                continue                                     # someone opened the lid: start over
             before = g(f"{L}.portion.seen")
             s(f"{L}.gate.open", True)
             t0 = self.clock()
@@ -373,11 +393,43 @@ class Controller:
                 yield
             yield from self.pause(0.5)
             s(f"{L}.gate.open", False)
-            ln.cells[(here + step) % 12] = None
+            ln.cells[cell] = None
             if g(f"{L}.portion.seen") > before:
+                if missed:
+                    o.warn.append("CHECK IT: there may be two portions of pasta")
                 return
-            self.say(f"Lane {L}: cell {(here + step) % 12 + 1} did not drop, trying the next one")
+            missed += 1
+            self.say(f"Lane {L}: cell {cell + 1} did not drop")
+            if missed == 2:                                  # do not go on filling the basket blindly
+                raise Fault("two pasta portions did not drop, or their light sensor is dirty")
         raise Fault(f"no {kind} portion dropped")
+
+    def turn_to(self, ln, kind):
+        """Bring a cell with this pasta over the hole. The lid switch cuts the wheel's motor on its own."""
+        L, g = ln.name, self.io.get
+        yield from self.wait(lambda: g(f"{L}.lid.closed") and not g(f"{L}.gate.open"), 300, "the carousel lid was left open")
+        if kind not in ln.cells:
+            return None
+        if not g(f"{L}.carousel.homed"):
+            self.io.set(f"{L}.carousel.home", True)
+        else:
+            here = round(g(f"{L}.carousel.pos"))
+            goal = here + next(i for i in range(12) if ln.cells[(here + i) % 12] == kind)
+            self.io.set(f"{L}.carousel.target", goal)
+        t0, homing = self.clock(), not g(f"{L}.carousel.homed")
+        yield
+        while g(f"{L}.lid.closed") and self.clock() - t0 < 25:
+            if homing and g(f"{L}.carousel.homed"):
+                self.io.set(f"{L}.carousel.home", False)
+                return None                                  # now it knows where it is: choose again
+            if not homing and not g(f"{L}.carousel.homed"):
+                return None
+            if not homing and abs(g(f"{L}.carousel.pos") - goal) <= 0.02:
+                return goal % 12
+            yield
+        if g(f"{L}.lid.closed"):
+            raise Fault("the carousel is stuck")
+        return None
 
     def take_zone(self, ln, who):
         yield from self.wait(lambda: ln.zone is None, 120, f"the {who} could not get over the drum")
@@ -386,7 +438,17 @@ class Controller:
     # -- lane: sauce, toss, pour, rinse ------------------------------------------------------------
     def heat(self, ln, hold_c=None):
         """One control step: as much heat as the wall temperature limit allows."""
-        L, g = ln.name, self.io.get
+        L, g, now = ln.name, self.io.get, self.clock()
+        # A living thermometer never shows exactly the same tenth of a degree for long while we heat.
+        if now - ln.heated_at > 2:
+            ln.still.clear()
+        ln.heated_at = now
+        for tag, name, limit in (("wall_c", "wall", 6), ("food_c", "food", 12)):
+            v = g(f"{L}.drum.{tag}")
+            if ln.still.setdefault(tag, (v, now))[0] != v:
+                ln.still[tag] = (v, now)
+            elif now - ln.still[tag][1] > limit:
+                raise Fault(f"the drum's {name} thermometer is stuck")
         room = self.m["cook"]["wall_max_c"] - g(f"{L}.drum.wall_c")
         power = max(0.0, min(100.0, room * 5))
         if hold_c is not None:
@@ -466,7 +528,7 @@ class Controller:
     def pour(self, ln, o, tilt):
         L, g, s = ln.name, self.io.get, self.io.set
         t0, stale = self.clock(), False
-        while not (g(f"{L}.bowl.empty") and g(f"{L}.drawer.pos") < 5):
+        while not (g(f"{L}.bowl.present") and g(f"{L}.bowl.empty") and g(f"{L}.drawer.pos") < 5):
             self.alert(f"{L}.bowl", f"Lane {L}: take the finished dish and put in an empty bowl")
             if not stale and self.clock() - t0 > 20 and (o.boil_done > self.m["cook"]["soft_at"]
                                                          or self.clock() - t0 > self.m["limits"]["wait_bowl_s"]):
@@ -490,10 +552,12 @@ class Controller:
         o.state, o.ready_at = "ready", self.clock()
         extra = "; add by hand: " + ", ".join(o.by_hand) if o.by_hand else ""
         if o.boil_done > self.m["cook"]["soft_at"]:
-            extra += "; TASTE IT: the pasta may be soft"
-            o.soft = True
+            o.warn.append("TASTE IT: the pasta may be soft")
+        extra += "".join("; " + w for w in o.warn)
         garnish = f"; garnish: {o.recipe.garnish}" if o.recipe.garnish else ""
         self.say(f"Order {o.id} {o.recipe.name} ready in lane {L}{garnish}{extra}")
+        if g(f"{L}.bowl.present") and g(f"{L}.bowl.empty"):
+            raise Fault("the bowl sensor says empty, but a dish was just poured: serve it and clean the sensor")
 
     def rinse(self, ln, tilt):
         L, s, c = ln.name, self.io.set, self.m["cook"]
@@ -518,6 +582,7 @@ class Controller:
             s("cup.open", False)
             yield from go(0)
 
+        yield from self.home("shuttle", 15)         # its home switch is on the pantry, so this enters no lane
         s("cup.open", False)
         yield from discard()                        # after a stop, whatever is in the cup is thrown away
         while True:

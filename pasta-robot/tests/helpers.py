@@ -1,4 +1,9 @@
 import random
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent))       # so the scripts here run from anywhere
+
 from morano import config
 from morano.controller import Controller
 from morano.sim import Sim
@@ -64,7 +69,7 @@ class Cook:
             self.job = None
         for k, t in {**ctl.m["pumps"], **ctl.m["augers"]}.items():
             full = float(t.get("tank_g") or t["hopper_g"])
-            if ctl.stock[k] < 0.2 * full or k in ctl.jammed:
+            if ctl.stock[k] < 0.2 * full or k in ctl.jammed or k in ctl.alerts:
                 if self.waited(k):
                     (sim.tank if k[0] == "P" else sim.hopper)[k] = full
                     if k[0] == "S":

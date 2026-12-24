@@ -28,7 +28,7 @@ def snapshot(ctl):
                   for ln in ctl.lanes.values()],
         "stock": [{"channel": k, "name": names[k], "pct": round(100 * v / full[k])} for k, v in ctl.stock.items()],
         "orders": [{"id": o.id, "name": o.recipe.name, "name_he": o.recipe.name_he, "state": o.state, "lane": o.lane,
-                    "waited_s": round((o.ready_at or now) - o.placed), "by_hand": o.by_hand, "soft": o.soft,
+                    "waited_s": round((o.ready_at or now) - o.placed), "by_hand": o.by_hand, "warn": o.warn,
                     "garnish": o.recipe.garnish} for o in ctl.orders[-14:]][::-1],
     }
 

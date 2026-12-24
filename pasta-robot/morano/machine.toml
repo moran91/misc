@@ -70,6 +70,7 @@ drain_s = 6
 rinse_s = 8
 rinses = 2
 softening = 0.35        # pasta in hot sauce cooks this fast compared with boiling water: CHECK BY TASTING
+steaming = 0.25          # the same for pasta waiting in its basket above the water: CHECK BY TASTING
 soft_at = 1.12          # more cooked than this counts as too soft (1.0 = perfect)
 
 [limits]                # food safety

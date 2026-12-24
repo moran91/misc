@@ -30,6 +30,9 @@ def axis(pos_tag, target_tag, dev, per_unit):
     tag(pos_tag, dev, read=f'as = "int32", addr = 0x602C, per_unit = {per_unit}')
     tag(target_tag, dev, write=f'as = "int32", addr = 0x6201, per_unit = {per_unit}, '
                                'go = { addr = 0x6002, value = 0x10 }')
+    name = pos_tag.removesuffix(".pos")
+    tag(f"{name}.homed", dev, read='as = "uint16", addr = 0x1003, mask = 0x40')     # "homing done" status bit
+    tag(f"{name}.home", dev, write='as = "uint16", addr = 0x6002, value = 0x20')    # "start homing" command
 
 
 STEPS = 10000                                                      # drive counts per motor turn

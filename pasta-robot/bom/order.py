@@ -62,14 +62,14 @@ ROWS = [
 
  (4, "Temperature probe PT100, steel", "e4c", (0, 3, 1), 47.73, "GBP", "Two fridges and one per boiler.", {}),
  (4, "Infrared thermometer: DFRobot TC01, RS485", "e10", (0, 2, 2), 129, "USD", "Per lane: one looks at the drum wall, one at the food. Reads shiny steel too low, so the wall needs a matt patch.", {}),
- (4, "Position sensor M12: Omron E2B-M12LS04-M1-B1", "e14a", (0, 6, 5), 29.6, "USD", "Start positions and carousel lid switches. Add an M12 cable for each.", {}),
+ (4, "Position sensor M12: Omron E2B-M12LS04-M1-B1", "e14a", (0, 5, 4), 29.6, "USD", "Each motor's start position, so it can find itself again after a stop. Add an M12 cable for each.", {}),
  (4, "Light sensor M18: Lanbao PR18S-BC40DPO-E2", "e14b", (0, 3, 3), 35.81, "USD", "Per lane: bowl there, bowl empty, pasta portion falling.", {}),
 
  (5, "Safety relay: Omron G9SE-401 DC24", "e11a", (0, 1, 0), 173.36, "USD", "One relay stops the whole machine.", {}),
  (5, "Watchdog relay: Finder 83.01.0.240.0000", None, (0, 1, 0), 74.13, "USD", "Set it to mode WD, 2 seconds. It is meant to cut motor and heating power if the computer freezes. Do not swap it for a normal delay timer: that one can stay on for ever.",
   dict(url="https://tameson.com/products/finder-83-series-multifunction-timer-relay-16a-24-240v-83-01-0-240-0000", fallback_url="https://www.buerklin.com/en/p/finder/time-relays/83-01-0-240-0000/27G461")),
  (5, "Emergency stop button: Schneider XB5AS8444", "e11b", (0, 1, 1), 38.48, "USD", "", {}),
- (5, "Door safety switch, steel, washable: IDEM LMC", "e11c", (0, 2, 2), 112.72, "GBP", "Any door that opens is meant to stop everything.", {}),
+ (5, "Safety switch, steel, washable: IDEM LMC", "e11c", (0, 3, 3), 112.72, "GBP", "Per lane two for the doors, which are meant to stop everything, and one for the pasta wheel's lid, which is meant to cut only that motor.", {}),
  (5, "Contactor 25 A, 24 V coil: Schneider LC1D25BD", "e11d", (0, 2, 2), 488, "ILS", "", {}),
  (5, "Leakage breaker 30 mA, 4-pole 40 A: Schneider A9R21440", "e11e", (0, 1, 0), 289, "ILS", "The electrician chooses the final type. Induction heaters may need type F or B.", {}),
  (5, "Power supply 24 V, 480 W: Mean Well NDR-480-24", "e12a", (1, 1, 1), 424.2, "ILS", "", {}),

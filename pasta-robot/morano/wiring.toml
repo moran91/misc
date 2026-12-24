@@ -219,6 +219,14 @@ read = { as = "int32", addr = 0x602C, per_unit = 133.33333333333334 }
 device = "shuttle"
 write = { as = "int32", addr = 0x6201, per_unit = 133.33333333333334, go = { addr = 0x6002, value = 0x10 } }
 
+[tag."shuttle.homed"]
+device = "shuttle"
+read = { as = "uint16", addr = 0x1003, mask = 0x40 }
+
+[tag."shuttle.home"]
+device = "shuttle"
+write = { as = "uint16", addr = 0x6002, value = 0x20 }
+
 [tag."A.basket.pos"]
 device = "A_basket"
 read = { as = "int32", addr = 0x602C, per_unit = 833.3333 }
@@ -226,6 +234,14 @@ read = { as = "int32", addr = 0x602C, per_unit = 833.3333 }
 [tag."A.basket.target"]
 device = "A_basket"
 write = { as = "int32", addr = 0x6201, per_unit = 833.3333, go = { addr = 0x6002, value = 0x10 } }
+
+[tag."A.basket.homed"]
+device = "A_basket"
+read = { as = "uint16", addr = 0x1003, mask = 0x40 }
+
+[tag."A.basket.home"]
+device = "A_basket"
+write = { as = "uint16", addr = 0x6002, value = 0x20 }
 
 [tag."A.carousel.pos"]
 device = "A_carousel"
@@ -235,6 +251,14 @@ read = { as = "int32", addr = 0x602C, per_unit = 4166.6667 }
 device = "A_carousel"
 write = { as = "int32", addr = 0x6201, per_unit = 4166.6667, go = { addr = 0x6002, value = 0x10 } }
 
+[tag."A.carousel.homed"]
+device = "A_carousel"
+read = { as = "uint16", addr = 0x1003, mask = 0x40 }
+
+[tag."A.carousel.home"]
+device = "A_carousel"
+write = { as = "uint16", addr = 0x6002, value = 0x20 }
+
 [tag."A.drawer.pos"]
 device = "A_drawer"
 read = { as = "int32", addr = 0x602C, per_unit = 133.3333 }
@@ -242,6 +266,14 @@ read = { as = "int32", addr = 0x602C, per_unit = 133.3333 }
 [tag."A.drawer.target"]
 device = "A_drawer"
 write = { as = "int32", addr = 0x6201, per_unit = 133.3333, go = { addr = 0x6002, value = 0x10 } }
+
+[tag."A.drawer.homed"]
+device = "A_drawer"
+read = { as = "uint16", addr = 0x1003, mask = 0x40 }
+
+[tag."A.drawer.home"]
+device = "A_drawer"
+write = { as = "uint16", addr = 0x6002, value = 0x20 }
 
 [tag."A.drum.tilt"]
 device = "A_drum"
@@ -312,6 +344,14 @@ read = { as = "int32", addr = 0x602C, per_unit = 833.3333 }
 device = "B_basket"
 write = { as = "int32", addr = 0x6201, per_unit = 833.3333, go = { addr = 0x6002, value = 0x10 } }
 
+[tag."B.basket.homed"]
+device = "B_basket"
+read = { as = "uint16", addr = 0x1003, mask = 0x40 }
+
+[tag."B.basket.home"]
+device = "B_basket"
+write = { as = "uint16", addr = 0x6002, value = 0x20 }
+
 [tag."B.carousel.pos"]
 device = "B_carousel"
 read = { as = "int32", addr = 0x602C, per_unit = 4166.6667 }
@@ -320,6 +360,14 @@ read = { as = "int32", addr = 0x602C, per_unit = 4166.6667 }
 device = "B_carousel"
 write = { as = "int32", addr = 0x6201, per_unit = 4166.6667, go = { addr = 0x6002, value = 0x10 } }
 
+[tag."B.carousel.homed"]
+device = "B_carousel"
+read = { as = "uint16", addr = 0x1003, mask = 0x40 }
+
+[tag."B.carousel.home"]
+device = "B_carousel"
+write = { as = "uint16", addr = 0x6002, value = 0x20 }
+
 [tag."B.drawer.pos"]
 device = "B_drawer"
 read = { as = "int32", addr = 0x602C, per_unit = 133.3333 }
@@ -327,6 +375,14 @@ read = { as = "int32", addr = 0x602C, per_unit = 133.3333 }
 [tag."B.drawer.target"]
 device = "B_drawer"
 write = { as = "int32", addr = 0x6201, per_unit = 133.3333, go = { addr = 0x6002, value = 0x10 } }
+
+[tag."B.drawer.homed"]
+device = "B_drawer"
+read = { as = "uint16", addr = 0x1003, mask = 0x40 }
+
+[tag."B.drawer.home"]
+device = "B_drawer"
+write = { as = "uint16", addr = 0x6002, value = 0x20 }
 
 [tag."B.drum.tilt"]
 device = "B_drum"

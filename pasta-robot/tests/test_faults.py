@@ -145,7 +145,7 @@ def test_soft_pasta_is_never_handed_over_without_a_warning():
     ctl.m["cook"]["finish_s"] = 200                 # cheese step dragging on: the pasta sits in hot sauce
     ctl.place("tomato")
     assert run(sim, ctl, 1200, until=lambda: ctl.orders[0].state == "ready")
-    assert ctl.orders[0].soft and any("TASTE IT" in x for _, x in ctl.log)
+    assert ctl.orders[0].warn and any("TASTE IT" in x for _, x in ctl.log)
 
 
 def test_warm_fridge_stops_orders_only_after_the_limit():
@@ -220,3 +220,105 @@ def test_boiler_low_on_water():
     sim.lanes["A"].level_ok = False
     run(sim, ctl, 5)
     assert "A.boiler" in ctl.alerts
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_power_up_with_every_motor_somewhere_unknown(seed):
+    """Switched on after a power cut: arms, drawers and shuttle stand anywhere and do not know where."""
+    _, sim, ctl = build()
+    rng = random.Random(seed)
+    sim.shuttle.pos = sim.shuttle.target = rng.uniform(-390, 390)
+    for ln in sim.lanes.values():
+        ln.basket.pos = ln.basket.target = rng.uniform(0, 180)
+        ln.tilt.pos = ln.tilt.target = 80.0
+        ln.drawer.pos = ln.drawer.target = rng.uniform(0, 400)
+        ln.carousel.pos = ln.carousel.target = rng.uniform(0, 12)
+    sim.safety_ok = False
+    run(sim, ctl, 1)
+    sim.safety_ok = True
+    run(sim, ctl, 1)
+    for n in ctl.lanes:
+        ctl.reset_lane(n)
+    feed(ctl, 4)
+    assert run(sim, ctl, 1500, until=all_ready(ctl), every=Cook(sim, ctl), dt=0.1), ctl.alerts
+    assert sim.violations == []
+    good(sim)
+
+
+def test_emergency_stop_does_not_restart_a_broken_shuttle():
+    _, sim, ctl = build()
+    feed(ctl)
+    run(sim, ctl, 100)
+    sim.shuttle.stalled = True
+    run(sim, ctl, 200)
+    sim.safety_ok = False
+    run(sim, ctl, 5)
+    sim.safety_ok, sim.shuttle.stalled = True, False
+    run(sim, ctl, 30)
+    assert "shuttle" in ctl.alerts and not sim.shuttle.homed       # it waits for a person
+    ctl.reset_shuttle()
+    run(sim, ctl, 30)
+    assert sim.shuttle.homed
+
+
+def test_dirty_portion_sensor_stops_the_lane_instead_of_piling_up_pasta():
+    _, sim, ctl = build(("A",))
+    sim.frozen["A.portion.seen"] = 0
+    ctl.place("tomato")
+    run(sim, ctl, 200)
+    assert "light sensor" in ctl.lanes["A"].fault and not sim.served
+
+
+def test_lid_opened_while_the_wheel_turns():
+    _, sim, ctl = build(("A",))
+    ctl.place("gnocchi_rosa")
+    assert run(sim, ctl, 60, until=lambda: sim.lanes["A"].carousel.pos > 0.3)
+    sim.lanes["A"].lid_closed = False
+    run(sim, ctl, 20)
+    sim.lanes["A"].lid_closed = True
+    assert run(sim, ctl, 900, until=lambda: sim.served)
+    assert sim.served[0][2].pasta == "gnocchi" and sim.violations == [] and not ctl.lanes["A"].fault
+
+
+def test_reset_during_an_emergency_stop_is_refused():
+    _, sim, ctl = build()
+    run(sim, ctl, 20)
+    sim.safety_ok = False
+    run(sim, ctl, 2)
+    with pytest.raises(ValueError):
+        ctl.reset_lane("A")
+    sim.safety_ok = True                         # released, but the controller has not seen it yet
+    with pytest.raises(ValueError):
+        ctl.reset_lane("A")
+
+
+def test_a_lane_whose_program_died_says_so():
+    _, sim, ctl = build(("A",))
+    run(sim, ctl, 20)
+    ctl.tasks = {k: t for k, t in ctl.tasks.items() if not k.startswith("A.")}
+    run(sim, ctl, 3)
+    assert "program" in ctl.lanes["A"].fault
+
+
+def test_both_thermometers_stuck_never_overheats_the_drum():
+    _, sim, ctl = build(("A",))
+    ctl.place("alfredo")
+    assert run(sim, ctl, 400, until=lambda: ctl.orders[0].state == "sauce")
+    run(sim, ctl, 5)
+    for tag in ("A.drum.wall_c", "A.drum.food_c"):
+        sim.frozen[tag] = sim.get(tag)
+    run(sim, ctl, 60)
+    assert "thermometer is stuck" in ctl.lanes["A"].fault and sim.violations == []
+
+
+@pytest.mark.parametrize("sensor", ["bowl.present", "bowl.empty"])
+def test_one_dirty_bowl_sensor_never_makes_a_spill(sensor):
+    _, sim, ctl = build(("A",))
+    sim.frozen[f"A.{sensor}"] = True
+    feed(ctl, 3)
+    ln = sim.lanes["A"]
+    assert run(sim, ctl, 600, until=lambda: ctl.lanes["A"].drum_busy and ln.drawer.pos == ln.drawer.target == 0)
+    ln.bowl = None                               # and someone takes the bowl while the drawer is out
+    sim.staff_bring_bowl = False
+    run(sim, ctl, 1500, dt=0.1)
+    assert sim.violations == []

@@ -39,24 +39,29 @@ class Guard:
     def check(self, tag, value):
         g = self.get
         head, rest = tag.split(".", 1)
+        if tag.endswith(".target") and not g(tag[:-6] + "homed"):
+            return "it has not found its start position yet"
+        up = lambda L: not g(f"{L}.basket.homed") or g(f"{L}.basket.pos") > 60      # unknown counts as up
         if head in self.lanes:
             L = head
             if rest == "basket.target":
+                if value > self.CLEAR and not g("shuttle.homed"):
+                    return "nobody knows where the shuttle is"
                 if value > self.CLEAR and self.shuttle_in(L):
                     return "the shuttle is over this lane"
                 if value > 60 and g(f"{L}.drum.tilt") < 75:
                     return "the drum is not upright"
             elif rest == "drum.tilt_target":
-                if value < 75 and g(f"{L}.basket.pos") > 60:
+                if value < 75 and up(L):
                     return "the basket is over the drum"
                 if value < 0:
                     inside = g(f"{L}.drawer.pos")
-                    if self.food_in[L] and not (inside > 395 and g(f"{L}.bowl.empty")):
+                    if self.food_in[L] and not (inside > 395 and g(f"{L}.bowl.present") and g(f"{L}.bowl.empty")):
                         return "no empty bowl under the drum"
                     if not self.food_in[L] and inside > 5:
                         return "the drawer is in the way of the rinse water"
             elif rest == "drawer.target" and value > 0:
-                if not g(f"{L}.bowl.empty"):
+                if not (g(f"{L}.bowl.present") and g(f"{L}.bowl.empty")):
                     return "no empty bowl in the drawer"
                 if not self.food_in[L] or g(f"{L}.drum.tilt") > 60:
                     return "nothing to pour yet"
@@ -66,9 +71,9 @@ class Guard:
                 if g(f"{L}.drawer.pos") > 5:
                     return "the drawer is in"
             elif rest == "gate.open" and value:
-                if g(f"{L}.basket.pos") > 5:
+                if up(L) or g(f"{L}.basket.pos") > 5:
                     return "the basket is not in the water"
-            elif rest == "carousel.target":
+            elif rest == "carousel.target" or (rest == "carousel.home" and value):
                 if g(f"{L}.gate.open"):
                     return "the gate is open"
                 if not g(f"{L}.lid.closed"):
@@ -81,6 +86,7 @@ class Guard:
         elif tag == "shuttle.target":
             for L in self.lanes:
                 if abs(value - self.lane_x(L)) < self.ZONE and (
+                        not g(f"{L}.basket.homed") or
                         g(f"{L}.basket.pos") > self.CLEAR or self.last.get(f"{L}.basket.target", 0) > self.CLEAR):
                     return f"basket {L} is up"
         elif head == "pump" and value > 0:

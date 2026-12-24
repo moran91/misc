@@ -27,7 +27,7 @@ One topping feeder, one sauce pump, one small pump, the scale and the computer, 
 
 Do not order stage 2 until this passes. Most robot kitchens fail at exactly this step.
 
-## Stage 2: pantry and lane A, about 38,400 ILS plus steel and trades
+## Stage 2: pantry and lane A, about 38,800 ILS plus steel and trades
 1. **Drum first.** Order one drum cooker once the four answers are in writing. Cook all ten dishes in it
    by hand: heat-up time, tossing, pouring at -30 degrees, rinsing after cheese.
 2. **Measure what arrived.** Boiler, drum and fridges are drawn from sellers' pages. Correct the 3D
@@ -41,7 +41,7 @@ Do not order stage 2 until this passes. Most robot kitchens fail at exactly this
 7. **Electrician and plumber** connect power, water, drain, steam fan.
 8. **Wire the signals** as in the table below. Then commissioning.
 
-## Stage 3: lane B, about 16,600 ILS plus steel
+## Stage 3: lane B, about 17,000 ILS plus steel
 Only after lane A has cooked for at least a month. Same parts, same order.
 
 ## Wiring
@@ -50,6 +50,8 @@ Only after lane A has cooked for at least a month. Same parts, same order.
 - **The safety chain does not go through the computer.** Emergency stops and door switches go to the
   safety relay on two wires each. The safety relay switches two contactors in series. Those carry motor
   power, induction, boiler heating and the main water valve.
+- **The lid of the pasta wheel** has its own safety switch. One contact cuts that motor's power, the other tells
+  the computer.
 - **The watchdog relay sits in the same chain.** The computer sends it a pulse on every round. Mode WD,
   2 seconds: no pulse, no power.
 - The computer only *reads* the safety chain, to know why it stopped.
@@ -61,7 +63,10 @@ Only after lane A has cooked for at least a month. Same parts, same order.
    `morano/wiring.toml`, set `checked = true`. The program will not start before all are done.
 2. **Safety chain.** Press each stop and open each door while something moves. Everything must stop and
    stay stopped until someone presses reset. Pull the USB cable: power must drop within 2 seconds.
-3. **Motion at 10% speed, no food.** Then full speed, 200 cycles of each axis.
+3. **Motion at 10% speed, no food.** First set each drive's homing: a motor forgets where it is when its power
+   is cut, so it must find its start switch again. The shuttle's switch sits on the pantry (x = +300) with a
+   long flag, so that it knows which way to go. Press the emergency stop in ten different positions and check
+   that everything finds itself again without touching. Then full speed, 200 cycles of each axis.
 4. **Water only.** Boiler, pumps, rinse, drawer. Look for leaks and for water near the cabinet.
 5. **Dosing.** Repeat the bench-test table with all channels.
 6. **Food nobody eats.** Each dish 5 times. Probe thermometer: 75 C or more in the middle.
@@ -76,5 +81,5 @@ Record every test with date, result and signature.
 | Before opening | Fill hoppers and pans from the fridge, load the carousel, put in two frozen cold plates, change the boiler water, check fridge temperatures on the screen |
 | During service | Do what the screen asks: refill, reload, take the bowl. Swap the cold plates after about 3 hours |
 | Closing | Empty and wash hoppers, spirals, cup and basket; flush all sauce tubes with hot water, then sanitiser, then rinse; clean the drum by hand |
-| Weekly | Press each emergency stop, open each door while running; clean steam channel and fan |
+| Weekly | Press each emergency stop, open each door while running; wipe the light sensors; clean steam channel and fan |
 | Every 200 hours | New pump tubes |

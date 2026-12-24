@@ -25,6 +25,7 @@ class Food:
     doneness: float = 0.0
     scorch: float = 0.0
     peak_c: float = 0.0
+    double: bool = False         # two portions of pasta went in
 
     @property
     def mass(self):
@@ -37,17 +38,39 @@ class Food:
 
 
 class Axis:
-    """A motor that moves at a limited speed and may be told to stall."""
+    """A motor that moves at a limited speed and may be told to stall.
 
-    def __init__(self, pos, speed):
-        self.pos = self.target = float(pos)
+    Like the real drives it forgets where it is when its power is cut: it then reads 0 wherever it
+    stands, until it has gone slowly to its home switch.
+    """
+
+    def __init__(self, pos, speed, home=0.0, turn=None):
+        self.pos = self.target = float(pos)          # where it really is, and where it is going
         self.speed, self.stalled = speed, False
+        self.home_at, self.turn = home, turn         # turn: a wheel, home is every `turn` units
+        self.zero, self.homed, self.homing = 0.0, True, False
+
+    def lose_power(self):
+        self.target = self.zero = self.pos
+        self.homed = self.homing = False
+
+    def go_home(self):
+        self.homing, self.homed = True, False
+        self.target = math.ceil(self.pos / self.turn - 1e-9) * self.turn if self.turn else self.home_at
+
+    def read(self):
+        return self.pos - self.zero
+
+    def command(self, value):
+        self.target = float(value) + self.zero
 
     def step(self, dt):
-        before = self.pos
+        before, speed = self.pos, self.speed * (0.4 if self.homing else 1.0)
         if not self.stalled:
             d = self.target - self.pos
-            self.pos += max(-self.speed * dt, min(self.speed * dt, d))
+            self.pos += max(-speed * dt, min(speed * dt, d))
+        if self.homing and abs(self.pos - self.target) < 1e-9:
+            self.homing, self.homed, self.zero = False, True, self.pos - (0.0 if self.turn else self.home_at)
         return abs(self.pos - before) > 1e-9
 
 
@@ -55,7 +78,7 @@ class Lane:
     def __init__(self, sim, name, x):
         c = sim.cfg["pasta"]
         self.sim, self.name, self.x = sim, name, x
-        self.carousel, self.basket = Axis(0, 2.0), Axis(0, 45.0)          # cells/s, deg/s
+        self.carousel, self.basket = Axis(0, 2.0, turn=12), Axis(0, 45.0)          # cells/s, deg/s
         self.tilt, self.drawer = Axis(35, 40.0), Axis(0, 250.0)           # deg/s, mm/s
         self.gate, self.rpm, self.power, self.rinse = False, 0.0, 0.0, False
         kinds = list(c)
@@ -66,7 +89,7 @@ class Lane:
         self.seen = 0
         self.drum, self.wall_c, self.residue, self.rinse_water = Food(), 30.0, 0.0, 0.0
         self.bowl: Food | None = Food()
-        self.jam_portion = 0
+        self.jam_portion, self.double = 0, False
         self.pouring = False
         self.lid_closed = True
         self.staff_at: float | None = None
@@ -74,10 +97,11 @@ class Lane:
     # -- physics ------------------------------------------------------------------------------
     def step(self, dt):
         s, v = self.sim, self.sim.violation
-        for a in (self.carousel, self.basket, self.tilt, self.drawer):
-            a.step(dt)
+        if not self.lid_closed:                                # the lid switch cuts this motor's power by itself
+            self.carousel.lose_power()
+        wheel_moved = [a.step(dt) for a in (self.carousel, self.basket, self.tilt, self.drawer)][0]
         ang, tilt = self.basket.pos, self.tilt.pos
-        if not self.lid_closed and self.carousel.pos != self.carousel.target:
+        if wheel_moved and not self.lid_closed:
             v(f"{self.name}: carousel turned with the lid open")
 
         # carousel: a portion falls if a cell is over the hole and the gate is open
@@ -96,6 +120,7 @@ class Lane:
                         v(f"{self.name}: pasta dropped while the basket was away")
                     elif self.in_basket:
                         v(f"{self.name}: two portions in one basket")
+                        self.double = True
                     else:
                         self.in_basket, self.doneness = kind, 0.0
                         self.water_c -= s.cfg["pasta"][kind]["portion_g"] * 3.4 * 90 / (WATER_G * 4.19)
@@ -122,6 +147,7 @@ class Lane:
                 self.drum.add("pasta", p["cooked_g"], 88.0)
                 self.drum.add("water", self.basket_water, 88.0)
                 self.drum.pasta, self.drum.doneness = self.in_basket, self.doneness
+                self.drum.double, self.double = self.double, False
             self.in_basket = None
         if ang > 60 and tilt < 70:
             v(f"{self.name}: basket at {ang:.0f} deg hits the drum (tilt {tilt:.0f})")
@@ -169,7 +195,7 @@ class Lane:
                     d.parts[k] -= g
                     self.bowl.parts[k] = self.bowl.parts.get(k, 0.0) + g
                 b, self.pouring = self.bowl, True
-                b.temp, b.pasta, b.doneness, b.scorch, b.peak_c = d.temp, d.pasta, d.doneness, d.scorch, d.peak_c
+                b.temp, b.pasta, b.doneness, b.scorch, b.peak_c, b.double = d.temp, d.pasta, d.doneness, d.scorch, d.peak_c, d.double
                 if d.mass < 8:
                     self.drum = Food()
         if tilt > 5:
@@ -198,7 +224,7 @@ class Sim:
         self.cfg, self.rng, self.t = machine, random.Random(seed), 0.0
         self.staff_delay, self.staff_bring_bowl = staff_delay, True
         self.lanes = {n: Lane(self, n, machine["lanes"][n]["x"]) for n in lanes}
-        self.shuttle = Axis(0, 500.0)
+        self.shuttle = Axis(0, 500.0, home=300.0)
         self.cup, self.cup_open, self.cup_stuck, self.wasted_g = {}, False, False, 0.0
         self.pump = {k: 0.0 for k in machine["pumps"]}
         self.pumped = {k: 0.0 for k in machine["pumps"]}
@@ -230,7 +256,7 @@ class Sim:
         """Someone empties and wipes a stopped lane and leaves a clean bowl."""
         ln = self.lanes[lane]
         ln.drum, ln.in_basket, ln.bowl, ln.rinse, ln.rinse_water = Food(), None, Food(), False, 0.0
-        ln.pouring, ln.staff_at, ln.gate = False, None, False
+        ln.pouring, ln.staff_at, ln.gate, ln.double = False, None, False, False
 
     def lane_under_shuttle(self):
         for ln in self.lanes.values():
@@ -242,9 +268,10 @@ class Sim:
         if not self.safety_ok:                                 # safety relay has cut the motor power
             for ln in self.lanes.values():
                 ln.power = 0.0
-                for a in (ln.carousel, ln.basket, ln.tilt, ln.drawer):
-                    a.target = a.pos
-            self.shuttle.target = self.shuttle.pos
+                for a in (ln.carousel, ln.basket, ln.drawer):
+                    a.lose_power()
+                ln.tilt.target = ln.tilt.pos                   # the bought drum cooker keeps its own angle
+            self.shuttle.lose_power()
             self.pump = dict.fromkeys(self.pump, 0.0)
             self.auger = dict.fromkeys(self.auger, 0.0)
         moving = self.shuttle.step(dt)
@@ -300,13 +327,15 @@ class Sim:
             return self.frozen[tag]
         head, rest = tag.split(".", 1)
         noise = self.rng.gauss
+        if rest.endswith("homed"):
+            return self.axis(tag).homed
         if head in self.lanes:
             ln = self.lanes[head]
             return {
-                "lid.closed": lambda: ln.lid_closed, "carousel.pos": lambda: ln.carousel.pos, "gate.open": lambda: ln.gate,
-                "portion.seen": lambda: ln.seen, "basket.pos": lambda: ln.basket.pos,
+                "lid.closed": lambda: ln.lid_closed, "carousel.pos": ln.carousel.read, "gate.open": lambda: ln.gate,
+                "portion.seen": lambda: ln.seen, "basket.pos": ln.basket.read,
                 "drum.tilt": lambda: ln.tilt.pos, "drum.wall_c": lambda: ln.wall_c + noise(0, 1.5),
-                "drum.food_c": lambda: ln.drum.temp + noise(0, 1.0), "drawer.pos": lambda: ln.drawer.pos,
+                "drum.food_c": lambda: ln.drum.temp + noise(0, 1.0), "drawer.pos": ln.drawer.read,
                 "bowl.present": lambda: ln.bowl is not None,
                 "bowl.empty": lambda: ln.bowl is not None and ln.bowl.mass < 1,
                 "boiler.temp_c": lambda: ln.water_c + noise(0, 0.2), "boiler.level_ok": lambda: ln.level_ok,
@@ -315,21 +344,30 @@ class Sim:
             ch, what = rest.split(".")
             return self.pumped[ch] if what == "ml" else self.tank[ch] > 0.5
         return {
-            "shuttle.pos": lambda: self.shuttle.pos, "safety.ok": lambda: self.safety_ok,
+            "shuttle.pos": self.shuttle.read, "safety.ok": lambda: self.safety_ok,
             "cup.mass_g": lambda: sum(self.cup.values()) + noise(0, 0.25),
             "fridge.temp_c": lambda: self.fridge_c, "chill.temp_c": lambda: self.chill_c,
         }[tag]()
+
+    def axis(self, tag):
+        """The motor behind a tag such as A.basket.homed or shuttle.home."""
+        name = tag.rsplit(".", 1)[0]
+        return self.shuttle if name == "shuttle" else getattr(self.lanes[name[0]], name[2:])
 
     def set(self, tag, value):
         if not self.safety_ok:
             return
         head, rest = tag.split(".", 1)
+        if rest.endswith("home"):
+            if value:
+                self.axis(tag).go_home()
+            return
         if head in self.lanes:
             ln = self.lanes[head]
             axis = {"carousel.target": ln.carousel, "basket.target": ln.basket,
                     "drum.tilt_target": ln.tilt, "drawer.target": ln.drawer}.get(rest)
             if axis:
-                axis.target = float(value)
+                axis.command(value)
             else:
                 attr = {"gate.open": "gate", "drum.rpm": "rpm", "drum.power": "power",
                         "rinse.on": "rinse", "boiler.setpoint": "boil_set"}[rest]
@@ -339,7 +377,7 @@ class Sim:
         elif head == "auger":
             self.auger[rest] = float(value)
         elif tag == "shuttle.target":
-            self.shuttle.target = float(value)
+            self.shuttle.command(value)
         elif tag == "cup.open":
             self.cup_open = bool(value)
         else:
