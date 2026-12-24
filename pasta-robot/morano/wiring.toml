@@ -275,6 +275,10 @@ read = { as = "uint16", addr = 0x1003, mask = 0x40 }
 device = "A_drawer"
 write = { as = "uint16", addr = 0x6002, value = 0x20 }
 
+[tag."A.drawer.stop"]
+device = "A_drawer"
+write = { as = "uint16", addr = 0x6002, value = 0x40 }
+
 [tag."A.basket.speed"]
 device = "A_basket"
 write = { as = "uint16", addr = 0x6203, per_unit = 5 }
@@ -336,9 +340,25 @@ read = { as = "bit", addr = 3 }
 device = "A_inputs"
 read = { as = "uint16", addr = 4, fn = 4 }
 
+[tag."A.bowl.presses"]
+device = "A_inputs"
+read = { as = "uint16", addr = 5, fn = 4 }
+
+[tag."A.boiler.full"]
+device = "A_inputs"
+read = { as = "bit", addr = 6 }
+
 [tag."A.rinse.on"]
 device = "outputs"
 write = { as = "bit", addr = 1 }
+
+[tag."A.boiler.fill"]
+device = "outputs"
+write = { as = "bit", addr = 2 }
+
+[tag."A.bowl.lamp"]
+device = "outputs"
+write = { as = "bit", addr = 3 }
 
 [tag."B.basket.pos"]
 device = "B_basket"
@@ -387,6 +407,10 @@ read = { as = "uint16", addr = 0x1003, mask = 0x40 }
 [tag."B.drawer.home"]
 device = "B_drawer"
 write = { as = "uint16", addr = 0x6002, value = 0x20 }
+
+[tag."B.drawer.stop"]
+device = "B_drawer"
+write = { as = "uint16", addr = 0x6002, value = 0x40 }
 
 [tag."B.basket.speed"]
 device = "B_basket"
@@ -449,9 +473,25 @@ read = { as = "bit", addr = 3 }
 device = "B_inputs"
 read = { as = "uint16", addr = 4, fn = 4 }
 
+[tag."B.bowl.presses"]
+device = "B_inputs"
+read = { as = "uint16", addr = 5, fn = 4 }
+
+[tag."B.boiler.full"]
+device = "B_inputs"
+read = { as = "bit", addr = 6 }
+
 [tag."B.rinse.on"]
 device = "outputs"
 write = { as = "bit", addr = 17 }
+
+[tag."B.boiler.fill"]
+device = "outputs"
+write = { as = "bit", addr = 18 }
+
+[tag."B.bowl.lamp"]
+device = "outputs"
+write = { as = "bit", addr = 19 }
 
 [tag."cup.mass_g"]
 device = "scale"

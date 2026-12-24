@@ -25,7 +25,7 @@ class FakeBus:
                 for way in ("read", "write"):
                     if way in t:
                         kind = "bit" if t[way]["as"] == "bit" else "reg"
-                        key = (d["unit"], way, kind, t[way].get("fn") if way == "read" else None, t[way]["addr"])
+                        key = (d["unit"], way, kind, t[way].get("fn", t[way].get("value")), t[way]["addr"])     # value: a command word
                         assert key not in self.by, f"{tag} shares an address with {self.by.get(key)}"
                         self.by[key] = (tag, t[way])
 
@@ -59,13 +59,12 @@ class FakeBus:
                 self.sim.set(tag, f[4:6] == b"\xff\x00")
             body = f[2:6]
         else:
-            if (unit, "write", "reg", None, addr) in self.by:       # otherwise it is the "go" register
+            word = struct.unpack(">H", f[7:9])[0]
+            if (unit, "write", "reg", None, addr) in self.by:
                 tag, w = self.by[(unit, "write", "reg", None, addr)]
-                if "value" in w:
-                    if struct.unpack(TYPES[w["as"]], f[7:-2])[0] == w["value"]:
-                        self.sim.set(tag, True)
-                else:
-                    self.sim.set(tag, struct.unpack(TYPES[w["as"]], f[7:-2])[0] / w.get("per_unit", 1))
+                self.sim.set(tag, struct.unpack(TYPES[w["as"]], f[7:-2])[0] / w.get("per_unit", 1))
+            elif (unit, "write", "reg", word, addr) in self.by:     # a command word; otherwise it means "go"
+                self.sim.set(self.by[(unit, "write", "reg", word, addr)][0], True)
             body = f[2:6]
         r = bytes([unit, fn]) + body
         r += crc(r)

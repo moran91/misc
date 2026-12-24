@@ -66,3 +66,18 @@ def test_reset_cannot_disturb_a_lane_that_is_cooking(shop):
     run(sim, ctl, 120)
     assert call("/reset", {"lane": "A"})[0] == 400 and call("/reset", {"lane": "shuttle"})[0] == 400
     assert run(sim, ctl, 400, until=lambda: sim.served) and sim.violations == []
+
+
+def test_refill_break_from_the_screen(shop):
+    sim, ctl, call = shop
+    assert call("/break", {})[0] == 200
+    run(sim, ctl, 3)
+    assert "refill" in call("/state")[1]["alerts"]
+    sim.refill_door = True
+    run(sim, ctl, 3)
+    assert call("/start", {"filled": True})[0] == 400          # the door is still open
+    sim.refill_door = False
+    run(sim, ctl, 3)
+    assert call("/start", {"filled": True})[0] == 200 and call("/boiler", {"lane": "A"})[0] == 200
+    call("/order", {"dish": "tomato"})
+    assert run(sim, ctl, 600, until=lambda: sim.served) and sim.violations == []

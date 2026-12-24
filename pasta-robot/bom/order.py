@@ -69,35 +69,43 @@ ROWS = [
  (4, "Temperature probe PT100, steel", "e4c", (0, 3, 1), 47.73, "GBP", "Two fridges and one per boiler.", {}),
  (4, "Infrared thermometer: DFRobot TC01, RS485", "e10", (0, 2, 2), 129, "USD", "Per lane: one looks at the drum wall, one at the food. Reads shiny steel too low, so the wall needs a matt patch.", {}),
  (4, "Position sensor M12: Omron E2B-M12LS04-M1-B1", "e14a", (0, 5, 4), 29.6, "USD", "Each motor's start position, so it can find itself again after a stop. Add an M12 cable for each.", {}),
+ (4, "Float switch, steel, for hot water: Deeter 60 series", None, (0, 2, 2), 120, "USD", "Two per boiler, on a bracket over the rim so that nobody drills into it: one keeps the water level, one cuts the heating when it is low. Sizes cost 94 to 151 USD; 120 is my guess. Ask for one rated for boiling salt water.",
+  dict(url="https://www.deeterelectronics.com/us/?p=181", fallback_url="https://uk.rs-online.com/web/p/float-switches/8668128")),
  (4, "Light sensor M18: Lanbao PR18S-BC40DPO-E2", "e14b", (0, 3, 3), 35.81, "USD", "Per lane: bowl there, bowl empty, pasta portion falling.", {}),
 
  (5, "Safety relay: Omron G9SE-401 DC24", "e11a", (0, 1, 0), 173.36, "USD", "One relay stops the whole machine.", {}),
  (5, "Watchdog relay: Finder 83.01.0.240.0000", None, (0, 1, 0), 74.13, "USD", "Set it to mode WD, 2 seconds. It is meant to cut motor and heating power if the computer freezes. Do not swap it for a normal delay timer: that one can stay on for ever.",
   dict(url="https://tameson.com/products/finder-83-series-multifunction-timer-relay-16a-24-240v-83-01-0-240-0000", fallback_url="https://www.buerklin.com/en/p/finder/time-relays/83-01-0-240-0000/27G461")),
- (5, "Emergency stop button: Schneider XB5AS8444", "e11b", (0, 1, 1), 38.48, "USD", "", {}),
- (5, "Safety switch, steel, washable: IDEM LMC", "e11c", (0, 3, 3), 112.72, "GBP", "Per lane two for the doors, which are meant to stop everything, and one for the pasta wheel's lid, which is meant to cut only that motor.", {}),
- (5, "Contactor 25 A, 24 V coil: Schneider LC1D25BD", "e11d", (0, 2, 2), 488, "ILS", "", {}),
+ (5, "Small safety relay for the wheel lid: Omron G9SE-201 DC24", None, (0, 1, 1), 102.90, "GBP", "One per lane. The lid switch only gives it a signal; the relay and a contactor cut the motor. Farnell showed a 20 week wait and prices differ a lot, so ask two sellers.",
+  dict(url="https://uk.farnell.com/omron/g9se201/safety-relay-dpst-no-24vdc-5a/dp/2812046", fallback_url="https://www.digikey.co.uk/en/products/detail/omron-automation-and-safety/G9SE-201/7495167")),
+ (5, "Emergency stop button: Schneider XB5AS8444", "e11b", (1, 1, 1), 38.48, "USD", "One for the bench test, which later goes on the pantry, and one on each lane.", {}),
+ (5, "Lit push button, green, 24 V: Schneider XB5AW33B5", None, (0, 2, 1), 25.35, "EUR", "One beside each bowl drawer: it lights when the machine needs an empty bowl, and the drawer waits for the press. One as reset button for the safety relay.",
+  dict(url="https://www.buerklin.com/en/p/schneider-electric/actuators-signal-elements-and-front-elements/xb5aw33b5/05P3347", fallback_url="https://uk.rs-online.com/web/p/push-button-switches/6096344")),
+ (5, "Safety switch, steel, washable: IDEM LMC", "e11c", (0, 4, 2), 112.72, "GBP", "First four: Lane A's door, both pantry doors, the wheel's lid. Then Lane B's door and lid. Its contacts are for signals only (one old catalogue says 0.2 A): wire them to a safety relay, never straight to a motor.", {}),
+ (5, "Contactor 25 A, 24 V coil: Schneider LC1D25BD", "e11d", (1, 3, 4), 488, "ILS", "Four per lane: two in a row for motors and heating, one for the wheel's motor, one for the boiler's heating. The first one serves the bench test's stop button.", {}),
  (5, "Leakage breaker 30 mA, 4-pole 40 A: Schneider A9R21440", "e11e", (0, 1, 0), 289, "ILS", "The electrician chooses the final type. Induction heaters may need type F or B.", {}),
  (5, "Power supply 24 V, 480 W: Mean Well NDR-480-24", "e12a", (1, 1, 1), 424.2, "ILS", "", {}),
  (5, "Steel control cabinet, 800 x 600 x 250 mm, IP66", None, (0, 1, 0), 220, "GBP", "Ask Erco or Otomatic for this size locally. The 600 x 400 cabinet I first found is too small.",
   dict(url="https://uk.rs-online.com/web/p/wall-boxes/1833505", fallback_url="https://www.erco.co.il/b2c/arvn-mtkt-200-400-600-plth.html")),
 
- (6, "Water valve 24 V, hot water: Tameson ST-SA012S080E", "k6a", (0, 2, 1), 97.19, "USD", "One per drum rinse, one main valve that is meant to close when the machine stops.", {}),
+ (6, "Water valve 24 V, hot water: Tameson ST-SA012S080E", "k6a", (0, 3, 2), 97.19, "USD", "Two per lane, for the drum rinse and for topping up the boiler, and one main valve that is meant to close when the machine stops.", {}),
  (6, "Rinse nozzle: Spraying Systems B1/4HH-SS6.5", "k6b", (0, 1, 1), None, "USD", "Price on request.", {}),
  (6, "Mixing valve for rinse water: Caleffi 521", "k6c", (0, 1, 0), 164.97, "USD", "US thread. Buy the G 1/2 version from a local plumbing shop.", {}),
  (6, "Backflow preventer: Caleffi 573", "k6d", (0, 1, 0), 71.1, "USD", "Let the plumber choose and fit the type the water authority accepts.", {}),
  (6, "Food tube 9.5 x 12.7 mm, 15 m reel: Tygon A-60-F", "k8a", (1, 0, 0), 119.85, "USD", "", {}),
- (6, "Steam fan 125 mm: Vortice CA 125 MD", "k7", (0, 1, 1), 707, "ILS", "For steam only. The kitchen hood stays above the machine.", {}),
+ (6, "Steam fan 125 mm: Vortice CA 125 MD", "k7", (0, 1, 1), 707, "ILS", "For steam only, behind a washable grease filter. The kitchen hood stays above the machine.", {}),
 ]
 
 # No link to order from: a person has to look at the kitchen or quote from drawings.
 LOCAL = [
- ("Steel frame, panels, topping hoppers, pasta carousel, basket arm, bowl drawer", "Stainless steel workshop, 304 food grade, from the cut lists in the 3D model. Ask for one price for the pantry with lane A and one for lane B."),
- ("Clear guard door panes, polycarbonate, sizes in the 3D model's Build it list", "Any plastics cutter near you. Must be polycarbonate, not acrylic, which shatters."),
+ ("Steel frame, panels, topping hoppers, pasta carousel, basket arm, bowl drawer", "Stainless steel workshop, 304 food grade, from the cut lists in the 3D model. Ask for one price for the pantry, lane A and lane B's empty frame with its doors and covers, which holds the pantry up from the start, and one for the rest of lane B."),
+ ("Clear guard door panes, polycarbonate, sizes in the 3D model's Build it list", "Any plastics cutter near you. 5 mm thick, and polycarbonate only: acrylic and glass can shatter."),
+ ("Fixed step for loading the pasta wheel", "The workshop, or a ready-made one. The wheel is loaded at 1.78 m, about every 20 minutes at full pace: 400 to 500 mm high, non-slip, with a handrail. No loose stool."),
+ ("Washable grease filter in each steam duct", "Kitchen ventilation shop. Ask the same person how the hood's fire suppression can reach inside the machine: its closed top keeps it out today."),
  ("Wiring and mains supply", "Licensed electrician. One lane needs about 8.4 kW, the full machine about 17 kW, so a three-phase supply."),
  ("Water, drain and backflow", "Licensed plumber."),
  ("Safety check before first use with staff", "Machine safety engineer: risk assessment, guards, stop times."),
- ("Small parts", "M12 cables, cable glands, terminals, fuses, 24 V fused outlets, food-grade silicone, tube fittings: about 1,500 to 2,500 ILS (my estimate)."),
+ ("Small parts", "M10 wall anchors that suit your wall, M12 cables, cable glands, terminals, fuses, 24 V fused outlets, food-grade silicone, tube fittings: about 1,500 to 2,500 ILS (my estimate)."),
 ]
 
 READY = [

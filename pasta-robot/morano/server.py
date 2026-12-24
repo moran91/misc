@@ -42,6 +42,12 @@ def act(ctl, path, body):
         ctl.refilled(str(body["channel"]))
     elif path == "/loaded":
         ctl.loaded(str(body["lane"]), ctl.fill_plan(str(body["lane"])))
+    elif path == "/break":
+        ctl.plan_break()
+    elif path == "/start":
+        ctl.start(filled=body.get("filled") is True)
+    elif path == "/boiler":
+        ctl.boiler_checked(str(body["lane"]))
     elif path == "/reset":
         if ctl.stopped:
             raise ValueError("release the emergency stop and close the doors first")

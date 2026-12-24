@@ -11,7 +11,15 @@
 > 4. Is it built for 230 V, 50 Hz, one phase, 5 kW? Which type of leakage breaker does it need?
 > 5. Mouth diameter, drum depth, a 3D file (STEP) or dimensioned drawing.
 > 6. Is there a version with automatic drum washing?
-> 7. Price with delivery to Israel, warranty, spare parts, delivery time.
+> 7. Does it have an over-temperature cut-out of its own, which switches the heating off without any external controller
+>    and must be reset by hand? At what wall temperature? Where is it in the circuit diagram? Please send the diagram.
+> 8. Price with delivery to Israel, warranty, spare parts, delivery time.
+
+**Do not order without a clear yes to numbers 1, 2, 3 and 7.**
+
+## To the seller of the boiler (Bartscher 132260)
+> Hello. I want to use this pasta cooker inside an automatic machine. Does it have a dry-run cut-out that works by itself?
+> Does it have a drain connection, and which thread? Can its heating be switched by an external contactor all day?
 
 ## To makers of ready-made machines (Future Chef, Next Robot)
 > Hello. I run an Italian restaurant in Israel and cook about 10 pasta dishes: cream, tomato and pesto sauces
@@ -24,7 +32,13 @@
 > 6. Price with delivery, monthly fees, and a video of it cooking a cream pasta with cheese.
 > 7. Can we send ingredients or visit for a trial before paying?
 
+## To the kitchen hood company
+> Hello. A closed steel machine with two heated drums will stand under our hood. Its closed top keeps the hood's fire
+> suppression out. What would it cost to add one nozzle inside each side, and a washable grease filter in each 125 mm duct?
+
 ## To the steel workshop
 > Food-grade 304, all welds ground smooth, no open tubes or hidden corners, corners at least 3 mm radius
-> where food touches. Drawings and cut lists attached. Please quote the pantry with lane A, and lane B
-> separately, and tell me what you would change to make it cheaper or easier to clean.
+> where food touches. Drawings and cut lists attached. Please quote two parts
+> separately: (1) the pantry, lane A, and lane B's empty frame with doors and covers, (2) the rest of lane B, a fixed non-slip step with a handrail, and tell me what you would
+> change to make it cheaper or easier to clean. Two changes I already want: a pasta basket that comes off its arm without tools,
+> and a drain pipe from the boiler to a tap I can reach from outside.

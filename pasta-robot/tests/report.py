@@ -26,6 +26,7 @@ def grade(cfg, sim, ctl):
         "restarted": sum(o.note == "restarted" for o in ctl.orders),
         "crashes_spills": dict(Counter(v for _, v in sim.violations)),
         "cook_busy_pct": round(100 * sim.cook.busy_s / sim.t), "cook_trips": sim.cook.trips,
+        "refill_breaks": sim.cook.breaks,
         "lane_faults": [t for _, t in ctl.log if "Empty it" in t],
     }
 

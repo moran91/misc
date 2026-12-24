@@ -47,11 +47,13 @@ def run(sim, ctl, seconds, until=None, every=None, dt=DT):
 
 
 class Cook:
-    """One person who does what the screen asks: tops up tanks and hoppers, refills carousels."""
+    """One person who does what the screen asks: tops up tanks, refills carousels, and fills the topping hoppers
+    in a refill break, behind the door that stops the machine."""
 
-    def __init__(self, sim, ctl, react_s=60, fill_s=40):
+    def __init__(self, sim, ctl, react_s=60, fill_s=40, door_s=60):
         self.sim, self.ctl, self.react, self.fill = sim, ctl, react_s, fill_s
         self.job, self.since, self.busy_s, self.trips = None, {}, 0.0, 0
+        self.door_s, self.breaks, self.filled = door_s, 0, False
 
     def __call__(self):
         sim, ctl = self.sim, self.ctl
@@ -60,20 +62,31 @@ class Cook:
             self.busy_s += SERVICE_DT
             if sim.t < until:
                 return
-            if lane:
+            if lane == "door":
+                for k, a in ctl.m["augers"].items():
+                    sim.hopper[k], sim.bridged[k] = float(a["hopper_g"]), 0
+                sim.refill_door, self.filled = False, True
+            elif lane:
                 plan = ctl.fill_plan(lane)
                 for i, kind in plan.items():
                     sim.lanes[lane].cells[i] = kind
                 ctl.loaded(lane, plan)
                 sim.lanes[lane].lid_closed = True
             self.job = None
-        for k, t in {**ctl.m["pumps"], **ctl.m["augers"]}.items():
-            full = float(t.get("tank_g") or t["hopper_g"])
-            if ctl.stock[k] < 0.2 * full or k in ctl.jammed or k in ctl.alerts:
+        if self.filled and ("start" in ctl.alerts or "refill" in ctl.alerts) and not ctl.stopped and ctl.io.get("safety.ok"):
+            self.filled = False
+            ctl.start(filled=True)
+        if "toppings" in ctl.alerts and self.waited("toppings"):
+            ctl.plan_break()
+        if "refill" in ctl.alerts and not self.filled and sim.safe and self.waited("refill", 10):
+            sim.refill_door = True
+            self.job, self.trips, self.breaks = (sim.t + self.door_s, "door"), self.trips + 1, self.breaks + 1
+            return
+        for k, t in ctl.m["pumps"].items():
+            full = float(t["tank_g"])
+            if ctl.stock[k] < 0.2 * full or k in ctl.alerts:
                 if self.waited(k):
-                    (sim.tank if k[0] == "P" else sim.hopper)[k] = full
-                    if k[0] == "S":
-                        sim.bridged[k] = 0
+                    sim.tank[k] = full
                     ctl.refilled(k)
                     self.job, self.trips = (sim.t + 20, None), self.trips + 1
                     return
@@ -84,10 +97,10 @@ class Cook:
                 self.job, self.trips = (sim.t + self.fill, n), self.trips + 1
                 return
 
-    def waited(self, key):
+    def waited(self, key, react=None):
         """People do not react at once."""
         t0 = self.since.setdefault(key, self.sim.t)
-        if self.sim.t - t0 < self.react:
+        if self.sim.t - t0 < (self.react if react is None else react):
             return False
         del self.since[key]
         return True

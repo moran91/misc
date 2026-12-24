@@ -14,7 +14,11 @@ from morano.sim import Sim
 
 LAG, DT = 0.3, 0.1
 SENSORS = ["drum.food_c", "drum.wall_c", "basket.pos", "drum.tilt", "drawer.pos", "bowl.empty", "bowl.present",
-           "portion.seen", "boiler.temp_c", "lid.closed"]
+           "portion.seen", "boiler.temp_c", "lid.closed", "bowl.presses", "boiler.full", "boiler.level_ok"]
+
+
+def hal_ok(ctl):
+    return ctl.io.get("safety.ok")
 
 
 class Trouble:
@@ -38,7 +42,7 @@ class Trouble:
             tag = f"{L}.{rng.choice(SENSORS)}"
             sim.frozen[tag] = sim.get(tag)
             kind += " " + tag[2:]
-            if tag.endswith(("wall_c", "boiler.temp_c", "portion.seen", "lid.closed", "present")):
+            if tag.endswith(("wall_c", "boiler.temp_c", "portion.seen", "lid.closed", "present", "presses", "full", "level_ok")):
                 later(400, lambda: sim.frozen.pop(tag, None))        # these need not stop a lane; found on a round
         elif kind == "stop":
             sim.safety_ok = False
@@ -74,19 +78,24 @@ class Trouble:
         for job in [j for j in self.undo if j[0] <= sim.t]:
             self.undo.remove(job)
             job[1]()
-        broken = [n for n in ("shuttle", *ctl.lanes) if n in ctl.alerts]
+        broken = [n for n in ("shuttle", *ctl.lanes, "start", "A.fill", "B.fill") if n in ctl.alerts]
         for n in list(self.seen):
             if n not in broken:
                 del self.seen[n]
         for n in broken:
-            if sim.t - self.seen.setdefault(n, sim.t) < 60 or not sim.safety_ok:
+            if sim.t - self.seen.setdefault(n, sim.t) < 60 or not sim.safe:
                 continue
-            if ctl.stopped:
+            if ctl.stopped or not hal_ok(ctl):
                 continue
             if n == "shuttle":
                 sim.shuttle.stalled = False
                 sim.frozen.pop("cup.mass_g", None)
                 ctl.reset_shuttle()
+            elif n == "start":
+                ctl.start()
+            elif n.endswith(".fill"):                       # they look at the water and free the float
+                sim.frozen.pop(f"{n[0]}.boiler.full", None)
+                ctl.boiler_checked(n[0])
             elif "shuttle" not in broken:
                 ln = sim.lanes[n]
                 for a in (ln.basket, ln.tilt, ln.drawer, ln.carousel):

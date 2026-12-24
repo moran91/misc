@@ -343,3 +343,121 @@ def test_big_toppings_come_in_two_cups_and_nothing_heaps_over_the_rim():
     assert run(sim, ctl, 900, until=lambda: sim.served) and sim.violations == []
     assert len(trips) == 3 and abs(o.dosed["cheddar"] - 180) < 6
     good(sim)
+
+
+# -- found by the safety review of 24 Dec 2026 --------------------------------------------------------
+
+def test_the_boiler_keeps_itself_full_all_evening():
+    from helpers import service
+    lowest = [9e9]
+    def tweak(sim, ctl):
+        real = sim.lanes["A"].step
+        sim.lanes["A"].step = lambda dt: (real(dt), lowest.__setitem__(0, min(lowest[0], sim.lanes["A"].water_g)))
+    _, sim, ctl = service(hours=3, per_hour=14, lanes=("A",), seed=7, tweak=tweak)
+    assert lowest[0] > 6300 and sim.violations == [] and all(o.state == "ready" for o in ctl.orders)
+
+
+def test_a_dry_tap_switches_the_boiler_off_before_it_runs_dry():
+    _, sim, ctl = build(("A",))
+    ln = sim.lanes["A"]
+    real = sim.set
+    sim.set = lambda tag, v: None if tag == "A.boiler.fill" else real(tag, v)      # no water comes
+    run(sim, ctl, 5400, dt=0.1)
+    assert "A.fill" in ctl.alerts and "A.boiler" in ctl.alerts and ln.boil_set == 0 and ln.water_g > 4000
+    ctl.place("tomato")
+    run(sim, ctl, 60)
+    assert ctl.orders[0].state == "queued"                    # no pasta into a boiler that is low
+    sim.set = real
+    ctl.boiler_checked("A")
+    assert run(sim, ctl, 900, until=lambda: sim.served) and sim.violations == []
+
+
+def test_a_float_that_sticks_low_cannot_flood_the_boiler():
+    _, sim, ctl = build(("A",))
+    sim.frozen["A.boiler.full"] = False
+    run(sim, ctl, 3600, dt=0.1)
+    assert "A.fill" in ctl.alerts and sim.lanes["A"].water_g < 8200 and sim.violations == []
+
+
+def test_the_drawer_waits_for_the_green_button():
+    _, sim, ctl = build(("A",))
+    ln, real = sim.lanes["A"], sim.get
+    sim.get = lambda tag: 0 if tag == "A.bowl.presses" else real(tag)              # nobody presses
+    moved = [0]
+    ctl.place("tomato")
+    run(sim, ctl, 340, every=lambda: moved.__setitem__(0, max(moved[0], ln.drawer.pos)))
+    assert moved[0] == 0 and "green button" in ctl.alerts["A.bowl"] and not sim.served
+    sim.get = real
+    assert run(sim, ctl, 60, until=lambda: ln.drawer.pos > 390)
+
+
+def test_the_drawer_lets_go_of_a_hand():
+    _, sim, ctl = build(("A",))
+    ln = sim.lanes["A"]
+    ctl.place("tomato")
+    assert run(sim, ctl, 600, until=lambda: ln.drawer.pos > 100)
+    ln.drawer.stalled, t = True, sim.t
+    assert run(sim, ctl, 10, until=lambda: ln.drawer.target < ln.drawer.pos)       # opens again
+    assert sim.t - t < 4
+    run(sim, ctl, 10)
+    assert "drawer" in ctl.lanes["A"].fault and ln.drawer.target == ln.drawer.pos  # and stops pushing
+    assert not sim.served and sim.violations == []
+
+
+def test_the_drawer_stands_still_while_the_wheel_lid_is_open():
+    _, sim, ctl = build(("A",))
+    ln = sim.lanes["A"]
+    ctl.place("tomato")
+    assert run(sim, ctl, 600, until=lambda: ln.drawer.pos > 100)
+    ln.lid_closed = False
+    run(sim, ctl, 0.2)
+    here = ln.drawer.pos
+    run(sim, ctl, 30)
+    assert ln.drawer.pos == here and not sim.served
+    ln.lid_closed = True
+    assert run(sim, ctl, 100, until=lambda: sim.served) and sim.violations == []
+
+
+@pytest.mark.parametrize("seed", range(4))
+def test_a_refill_break_throws_no_food_away(seed):
+    _, sim, ctl = build(seed=seed)
+    feed(ctl, 8)
+    cook = Cook(sim, ctl)
+    run(sim, ctl, random.Random(seed).uniform(20, 400), every=cook)
+    ctl.plan_break()
+    assert run(sim, ctl, 900, until=lambda: "refill" in ctl.alerts, every=lambda: None)
+    sim.refill_door = True
+    run(sim, ctl, 60)
+    sim.refill_door = False
+    run(sim, ctl, 20)
+    assert "start" in ctl.alerts and not sim.shuttle.homed and not sim.lanes["A"].basket.homed    # nothing moves by itself
+    ctl.start(filled=True)
+    assert run(sim, ctl, 2500, until=all_ready(ctl), every=cook, dt=0.1)
+    assert not any(o.note for o in ctl.orders) and sim.violations == [] and "start" not in ctl.alerts
+    good(sim)
+
+
+def test_after_switching_on_nothing_moves_until_someone_has_looked_inside():
+    _, sim, ctl = build()
+    ctl.stop_all(know_food=False)
+    sim.lanes["A"].basket.pos = sim.lanes["A"].basket.target = 20.0
+    run(sim, ctl, 60)
+    assert sim.lanes["A"].basket.pos == 20.0 and "food inside" in ctl.lanes["A"].fault
+    ctl.start()                                               # not enough for a lane that may hold food
+    run(sim, ctl, 5)
+    assert sim.lanes["A"].basket.pos == 20.0
+
+
+def test_low_toppings_ask_for_a_refill_break():
+    _, sim, ctl = build(("A",))
+    ctl.stock["S3"] = 100.0
+    run(sim, ctl, 3)
+    assert "mushrooms" in ctl.alerts["toppings"]
+    ctl.plan_break()
+    run(sim, ctl, 3)
+    assert "toppings" not in ctl.alerts and "refill" in ctl.alerts
+    ctl.place("tomato")
+    run(sim, ctl, 30)
+    assert ctl.orders[0].state == "queued"
+    ctl.start(filled=True)
+    assert run(sim, ctl, 600, until=lambda: sim.served) and "toppings" not in ctl.alerts

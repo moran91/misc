@@ -13,6 +13,7 @@ CP_FOOD = 3.6        # J/gK, sauce and pasta mix
 LATENT = 2257.0      # J/g
 TANK_C, ROOM_C = 4.0, 25.0
 WATER_G, BOILER_W = 7000.0, 3400.0      # the 7 l / 3.4 kW countertop boiler on the order list
+LOW_G, BRIM_G, FILL_G_S, FILL_C = 5000.0, 10000.0, 17.0, 45.0     # low float, too full, top-up of 1 l/min from the mixing valve
 DRUM_W = 5000.0                          # rated input of the induction drum cooker, 85% reaches the wall
 
 
@@ -55,6 +56,9 @@ class Axis:
         self.target = self.zero = self.pos
         self.homed = self.homing = False
 
+    def halt(self):
+        self.homing, self.target = False, self.pos
+
     def go_home(self):
         self.homing, self.homed = True, False
         self.target = math.ceil(self.pos / self.turn - 1e-9) * self.turn if self.turn else self.home_at
@@ -84,7 +88,8 @@ class Lane:
         self.gate, self.rpm, self.power, self.rinse = False, 0.0, 0.0, False
         kinds = list(c)
         self.cells = ["pasta", kinds[1], "pasta", kinds[2], "pasta", kinds[3]] * 2
-        self.water_c, self.level_ok, self.boil_set = 98.5, True, 0.0
+        self.water_c, self.level_ok, self.boil_set = 98.5, True, 0.0          # level_ok = False: the float says low
+        self.water_g, self.fill = WATER_G, False
         self.in_basket: str | None = None
         self.doneness = self.basket_water = 0.0
         self.seen = 0
@@ -94,6 +99,7 @@ class Lane:
         self.pouring = False
         self.lid_closed = True
         self.staff_at: float | None = None
+        self.lamp, self.presses, self.press_at = False, 0, None          # the lit button beside the drawer
 
     # -- physics ------------------------------------------------------------------------------
     def step(self, dt):
@@ -128,12 +134,22 @@ class Lane:
                         self.double = True
                     else:
                         self.in_basket, self.doneness = kind, 0.0
-                        self.water_c -= s.cfg["pasta"][kind]["portion_g"] * 3.4 * 90 / (WATER_G * 4.19)
+                        self.water_c -= s.cfg["pasta"][kind]["portion_g"] * 3.4 * 90 / (self.water_g * 4.19)
+                        self.water_g -= s.cfg["pasta"][kind]["cooked_g"] - s.cfg["pasta"][kind]["portion_g"]    # soaked up
 
         # boiler: losses and steam
-        heat = BOILER_W if (self.level_ok and self.water_c < self.boil_set and s.safety_ok) else 0.0
-        loss = 500.0 + (1300.0 if self.water_c > 97 else 0.0)
-        self.water_c = min(100.0, self.water_c + (heat - loss) * dt / (WATER_G * 4.19))
+        heat = BOILER_W if (self.has_water() and self.water_c < self.boil_set and s.safe) else 0.0
+        steam = 1300.0 if self.water_c > 97 else 0.0
+        self.water_c = min(100.0, self.water_c + (heat - 500.0 - steam) * dt / (self.water_g * 4.19))
+        self.water_g -= steam * dt / LATENT
+        if self.fill and s.safe:                               # the main valve closes when the machine stops
+            g = FILL_G_S * dt
+            self.water_c += (FILL_C - self.water_c) * g / (self.water_g + g)
+            self.water_g += g
+        if self.water_g > BRIM_G:
+            v(f"{self.name}: the boiler overflowed")
+        if self.water_g < 1500 and heat:
+            v(f"{self.name}: the boiler was heated almost dry")
         if self.in_basket:
             if ang < 15:
                 self.doneness += dt * max(0.0, (self.water_c - 75) / 23) / s.cfg["pasta"][self.in_basket]["boil_s"]
@@ -161,7 +177,7 @@ class Lane:
 
         # drum wall and food: 2.4 kg steel wall, heat goes in through the wall
         d = self.drum
-        q = DRUM_W * 0.85 * self.power / 100 if s.safety_ok else 0.0
+        q = DRUM_W * 0.85 * self.power / 100 if s.safe else 0.0
         turning = self.rpm > 5
         area = min(1.0, d.mass / 350)
         ua = (38.0 if turning else 9.0) * area * s.heat_scale
@@ -217,6 +233,14 @@ class Lane:
         if self.rinse and d.mass > 1:
             v(f"{self.name}: rinsed a drum that still had food in it")
 
+        # staff see the lamp, check that an empty bowl is in and press the button
+        if not (self.lamp and self.drawer.pos < 5 and self.bowl and self.bowl.mass < 1):
+            self.press_at = None
+        elif self.press_at is None:
+            self.press_at = s.t + 3
+        elif s.t > self.press_at:
+            self.presses, self.press_at = self.presses + 1, None
+
         # staff collect a full bowl and leave an empty one
         if self.drawer.pos < 5 and self.bowl and self.bowl.mass > 50:
             if self.staff_at is None:
@@ -225,6 +249,9 @@ class Lane:
                 self.staff_at = None
                 s.served.append((s.t, self.name, self.bowl))
                 self.bowl = Food() if s.staff_bring_bowl else None
+
+    def has_water(self):
+        return self.level_ok and self.water_g > LOW_G
 
 
 class Sim:
@@ -245,10 +272,14 @@ class Sim:
         self.last_dir = {k: 1 for k in machine["augers"]}
         self.fridge_c, self.chill_c = 3.5, 3.8
         self.heat_scale = 1.0                                 # how well heat passes from wall to food
-        self.safety_ok = True
+        self.safety_ok, self.refill_door = True, False         # emergency stop chain; the upper pantry door is open
         self.frozen: dict[str, float] = {}                    # tag -> stuck sensor value
         self.violations: list[tuple[float, str]] = []
         self.served: list[tuple[float, str, Food]] = []
+
+    @property
+    def safe(self):
+        return self.safety_ok and not self.refill_door
 
     def violation(self, text):
         if not self.violations or self.violations[-1][1] != text:
@@ -273,7 +304,7 @@ class Sim:
 
     def step(self, dt):
         self.t += dt
-        if not self.safety_ok:                                 # safety relay has cut the motor power
+        if not self.safe:                                      # safety relay has cut the motor power
             for ln in self.lanes.values():
                 ln.power = 0.0
                 for a in (ln.carousel, ln.basket, ln.drawer):
@@ -347,15 +378,17 @@ class Sim:
                 "portion.seen": lambda: ln.seen, "basket.pos": ln.basket.read,
                 "drum.tilt": lambda: ln.tilt.pos, "drum.wall_c": lambda: ln.wall_c + noise(0, 1.5),
                 "drum.food_c": lambda: ln.drum.temp + noise(0, 1.0), "drawer.pos": ln.drawer.read,
-                "bowl.present": lambda: ln.bowl is not None,
-                "bowl.empty": lambda: ln.bowl is not None and ln.bowl.mass < 1,
-                "boiler.temp_c": lambda: ln.water_c + noise(0, 0.2), "boiler.level_ok": lambda: ln.level_ok,
+                # the two bowl sensors look at the place under the drum, not at the place where staff put the bowl
+                "bowl.present": lambda: ln.bowl is not None and ln.drawer.pos > 390,
+                "bowl.empty": lambda: ln.bowl is not None and ln.drawer.pos > 390 and ln.bowl.mass < 1,
+                "bowl.presses": lambda: ln.presses, "boiler.full": lambda: ln.water_g >= WATER_G,
+                "boiler.temp_c": lambda: ln.water_c + noise(0, 0.2), "boiler.level_ok": ln.has_water,
             }[rest]()
         if head == "pump":
             ch, what = rest.split(".")
             return self.pumped[ch] if what == "ml" else self.tank[ch] > 0.5
         return {
-            "shuttle.pos": self.shuttle.read, "safety.ok": lambda: self.safety_ok,
+            "shuttle.pos": self.shuttle.read, "safety.ok": lambda: self.safe,
             "cup.mass_g": lambda: sum(self.cup.values()) + noise(0, 0.25),
             "fridge.temp_c": lambda: self.fridge_c, "chill.temp_c": lambda: self.chill_c,
         }[tag]()
@@ -366,9 +399,13 @@ class Sim:
         return self.shuttle if name == "shuttle" else getattr(self.lanes[name[0]], name[2:])
 
     def set(self, tag, value):
-        if not self.safety_ok:
+        if not self.safe:
             return
         head, rest = tag.split(".", 1)
+        if rest == "drawer.stop":
+            if value:
+                self.lanes[head].drawer.halt()
+            return
         if rest.endswith("home"):
             if value:
                 self.axis(tag).go_home()
@@ -383,7 +420,8 @@ class Sim:
                 ln.basket.speed = float(value)
             else:
                 attr = {"gate.open": "gate", "drum.rpm": "rpm", "drum.power": "power",
-                        "rinse.on": "rinse", "boiler.setpoint": "boil_set"}[rest]
+                        "rinse.on": "rinse", "boiler.setpoint": "boil_set", "boiler.fill": "fill",
+                        "bowl.lamp": "lamp"}[rest]
                 setattr(ln, attr, value)
         elif head == "pump":
             self.pump[rest] = float(value)

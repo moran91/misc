@@ -46,6 +46,7 @@ for L, base in (("A", 0), ("B", 16)):
         device(f"{L}_{name}", "motion", unit, what)
         axis(f"{L}.{name}.pos", f"{L}.{name}.target", f"{L}_{name}", round(per, 4))
         unit += 1
+    tag(f"{L}.drawer.stop", f"{L}_drawer", write='as = "uint16", addr = 0x6002, value = 0x40')                       # "stop now" command
     tag(f"{L}.basket.speed", f"{L}_basket", write='as = "uint16", addr = 0x6203, per_unit = 5')   # deg/s to motor rpm at 30:1
     device(f"{L}_drum", "sensors", 20 + base // 16, "drum cooker: ask the maker for its register list")
     tag(f"{L}.drum.tilt", f"{L}_drum", read='as = "int16", addr = 0, per_unit = 10')
@@ -64,7 +65,10 @@ for L, base in (("A", 0), ("B", 16)):
         tag(f"{L}.{t}", f"{L}_inputs", read=f'as = "bit", addr = {i}')
     # A portion falls past its sensor in under 0.1 s, faster than we read, so the module must count it.
     tag(f"{L}.portion.seen", f"{L}_inputs", read='as = "uint16", addr = 4, fn = 4')
-    tag(f"{L}.rinse.on", "outputs", write=f'as = "bit", addr = {base + 1}')
+    tag(f"{L}.bowl.presses", f"{L}_inputs", read='as = "uint16", addr = 5, fn = 4')       # counted too: a press can be short
+    tag(f"{L}.boiler.full", f"{L}_inputs", read='as = "bit", addr = 6')
+    for i, t in enumerate(("rinse.on", "boiler.fill", "bowl.lamp")):
+        tag(f"{L}.{t}", "outputs", write=f'as = "bit", addr = {base + 1 + i}')
 device("rtd", "sensors", 1, "Seneca Z-4RTD2-SI, PT100 inputs")
 device("scale", "dosing", 1, "Seneca Z-SG3 weighing converter with the 3 kg load cell")
 device("analog", "sensors", 2, "Waveshare analog output 8CH (B), boiler set point")

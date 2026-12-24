@@ -66,6 +66,11 @@ flip_max_s = 2.2
 [drawer]                # mm from the pickup position
 out = 0
 pour = 400
+stuck_s = 3.0           # it needs 1.6 s; after this it lets go
+
+[boiler]                # kept full by a float and a valve, a little at a time
+fill_every_s = 120
+fill_max_s = 60         # longer than this and something is wrong: 1 litre at most
 
 [cook]
 boil_c = 98.0

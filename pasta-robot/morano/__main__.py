@@ -31,6 +31,7 @@ def run():
     hal = ModbusHal(load_wiring(Path(__file__).parent / "wiring.toml"), serial_port)
     hal.poll()
     ctl = Controller(hal, cfg, clock=time.monotonic)
+    ctl.stop_all(know_food=False)            # nothing moves until someone has looked inside and pressed reset
     _, lock = serve_in_background(ctl)
     loop = Watchful(hal, ctl)
     while True:

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pasta robot plan</title>
-<meta name="claude:search" content="Plan and shopping list for a pasta-cooking robot in a restaurant kitchen. Shows how the machine works in a cutaway drawing, what each building stage costs, and 53 parts with shop links to tick off as they are ordered. Tomato red and semolina yellow. Also known as a bill of materials, BOM or build plan.">
+<meta name="claude:search" content="Plan and shopping list for a pasta-cooking robot in a restaurant kitchen. Shows how the machine works in a cutaway drawing, what each building stage costs, and 56 parts with shop links to tick off as they are ordered. Tomato red and semolina yellow. Also known as a bill of materials, BOM or build plan.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1110);--ink:light-dark(#221512,#f7ece6);--dim:light-dark(#6a5650,#c3aca3);--red:light-dark(#c9281a,#b5231a);--link:light-dark(#b01f13,#ff9d8d);--sem:light-dark(#fbd65a,#6b4c0c);--semink:light-dark(#2b1d02,#fff1c4);--line:light-dark(#e6dad4,#402c27);--steel:light-dark(#d9dde0,#58595c);--steel2:light-dark(#a9b0b5,#808388);--water:light-dark(#8fd0ea,#27789a)}
@@ -40,7 +40,7 @@ footer{font-size:14.5px;color:var(--dim)}
 @media(max-width:600px){.st,.cap{grid-template-columns:minmax(0,1fr)}.cap{gap:4px}.cap .bar{margin-bottom:12px}.r{grid-template-columns:44px minmax(0,1fr) auto}.r .q{grid-column:2;grid-row:2;text-align:left;padding:0}.r .p{grid-column:3;grid-row:1}}
 </style></head><body>
 <header class="band hero"><div class="in"><div>
-<h1>Start with a 6,200 shekel test, not the whole robot</h1>
+<h1>Start with a 6,800 shekel test, not the whole robot</h1>
 <p>The robot is designed, and its program cooks all ten dishes on a simulated machine. Nothing real has been bought, built or tasted yet. The first test shows whether your cheese, mushrooms and sauces really run through the feeders. Everything else depends on that.</p>
 <a class="go" href="#order">Order list</a><a class="go alt" href="https://claude.ai/artifact/UKSTYVNnpbd6jF6JSuSJpe">3D model</a>
 </div><svg viewBox="-620 -1840 1330 1100" role="img" aria-label="Side view of one cooking lane: pasta carousel on top, boiler at the back, flip basket, tilting drum in the middle, sauce shuttle above it, bowl in the drawer at the front">
@@ -65,24 +65,25 @@ footer{font-size:14.5px;color:var(--dim)}
 <p>These are parts only. Shipping, import VAT, the stainless steel work, the electrician, the plumber and the safety check come on top, and I have no quotes for them. My guess is that the steel work alone could cost as much as the parts.</p></div></section>
 <section class="band"><div class="in"><h2>Before you spend anything</h2><ul class="do">
 <li><strong>Ask for a price on a ready-made machine.</strong> If one does the job, buying is safer than building. Two candidates are further down.</li>
-<li><strong>Get four answers from the drum maker in writing:</strong> remote control with a register list, motor tilt, CE certificate, 230 V.</li>
+<li><strong>Get five answers from the drum maker in writing:</strong> remote control with a register list, motor tilt, CE certificate, 230 V, and its own over-temperature cut-out that you reset by hand. Without the last one, do not buy it: oil on an overheated drum can catch fire.</li>
 <li><strong>Weigh and time one portion</strong> of fettuccine, ravioli, gnocchi and macaroni. I assumed 180, 220, 240 and 170 g, and 2.5 to 4 minutes.</li>
 <li><strong>Fill in what the recipes leave out:</strong> I assumed 40 g mushrooms, 120 g bolognese meat and 180 g cheddar (9 slices).</li>
 <li><strong>Check the bolognese recipe.</strong> The document lists cream and pesto but no tomato sauce. Is that right?</li>
 <li><strong>Taste alfredo made with 25% salt water</strong> in place of salt, and paprika steeped in oil. Dry powders clump in steam, so the robot doses them as liquids.</li>
 <li><strong>Count your busiest hour.</strong> Up to about 15 pasta dishes an hour, one lane is enough.</li></ul></div></section>
 <section class="band" id="order" style="padding-top:0"><div class="in"><h2>Order list</h2>
-<p>I could open only one of these 53 product pages from here. The other links and prices come from search results on 24 December 2026, so check price, stock and shipping to Israel on the page before you pay.</p>
+<p>I could open only one of these 56 product pages from here. The other links and prices come from search results on 24 December 2026, so check price, stock and shipping to Israel on the page before you pay.</p>
 <div class="tools" role="group" aria-label="Stage"><button data-s="bench">Bench test</button><button data-s="lane_a">Pantry and lane A</button><button data-s="lane_b">Lane B</button><button data-s="all">Everything</button></div>
 <div class="tools"><input type="search" id="q" placeholder="Search parts" aria-label="Search parts"><button id="hide" aria-pressed="false">Hide ordered</button><button id="copy">Copy this list</button></div>
 <p class="sum" id="sum" aria-live="polite"></p><p id="note" style="font-size:14.5px;color:var(--dim)"></p><div id="list"></div></div></section>
 <section class="band" style="padding-top:0"><div class="in"><h2>Not sold in a shop</h2><div class="two" id="local"></div></div></section>
 <section class="band sem"><div class="in"><h2>Ready-made machines to compare first</h2><div class="two" id="ready"></div></div></section>
 <section class="band"><div class="in"><h2>What the simulated kitchen shows</h2>
-<div class="cap"><div>One lane, comfortable</div><div class="bar"><i class="m" style="width:27%"></i>15 an hour</div><div>One lane, flat out</div><div class="bar"><i style="width:33%"></i>18 an hour</div><div>Two lanes, comfortable</div><div class="bar"><i class="m" style="width:46%"></i>25 an hour</div><div>Two lanes, flat out</div><div class="bar"><i style="width:64%"></i>35 an hour</div></div>
-<p>At the comfortable pace, 9 in 10 dishes came out within 13 minutes with one lane and 11 minutes with two. In 16 simulated evenings with two lanes, all 1,212 dishes came out, none overcooked, undercooked or burnt.</p>
-<p>I then simulated 150 bad nights with 3,406 stuck motors, dead sensors, emergency stops and empty tanks. All 4,593 orders came out, with no spill, no overheating and no bad dish served without a warning.</p><p>Testing turned up 26 problems, and each led to a change. One example: after an emergency stop the motors no longer knew where they were. Now they find their start position again by themselves.</p>
+<div class="cap"><div>One lane, comfortable</div><div class="bar"><i class="m" style="width:27%"></i>15 an hour</div><div>One lane, flat out</div><div class="bar"><i style="width:31%"></i>17 an hour</div><div>Two lanes, comfortable</div><div class="bar"><i class="m" style="width:46%"></i>25 an hour</div><div>Two lanes, flat out</div><div class="bar"><i style="width:58%"></i>32 an hour</div></div>
+<p>At the comfortable pace, 9 in 10 dishes came out within 15 minutes, with one lane or two. In 16 simulated evenings with two lanes, all 1,231 dishes came out, none overcooked, undercooked or burnt.</p>
+<p>I then simulated 150 bad nights with 3,357 stuck motors, dead sensors, emergency stops and empty tanks. All 4,642 orders came out, with no spill, no overheating and no bad dish served without a warning.</p><p>Testing and a safety review turned up 31 problems, and each led to a change. One example: nothing refilled the pasta boiler, so its heating would have switched off after 35 minutes. Now a float and a valve top it up.</p>
 <p><strong>What only real food can answer:</strong> does wet mozzarella run through a spiral, does the drum rinse clean after cheese, does pasta stick in the basket, and does it taste like yours?</p></div></section>
+<section class="band"><div class="in"><h2>Dangers that are still open</h2><p>A safety review of the drawings and the program found these. The machine must not run near staff until an engineer has dealt with them.</p><ul class="do"><li><strong>Fire inside the machine.</strong> The closed top keeps your hood's fire suppression out, and the thermometer can read a very hot shiny drum far too low. It needs the maker's own cut-out and a suppression nozzle in each lane.</li><li><strong>Burns when you empty the boiler.</strong> You would reach 80 cm in, past a hot drum. It needs a drain tap outside, and an overflow.</li><li><strong>The bowl drawer moves by itself at waist height.</strong> It now waits for a green button and lets go when it meets something, but its push still has to be limited to 7.5 kg and measured.</li><li><strong>Falls.</strong> The pasta wheel is loaded at 1.78 m, about every 20 minutes at full pace. It needs a fixed step with a handrail.</li><li><strong>Food kept warm too long.</strong> Pasta waits in the wheel above the boiler, and sauce stands in the tubes. A food-safety adviser has to set the time limits.</li></ul></div></section>
 <section class="band sem"><div class="in"><h2>Two limits to know now</h2><div class="two" style="--red:currentColor"><div><h3>No allergen-free dishes</h3><p>All dishes share the drum, basket and cheese cup. Milk, eggs, wheat, chestnuts and the nuts in your pesto can get into any dish. Cook allergy orders by hand.</p></div><div><h3>You need approvals</h3><p>Ask your electrician, plumber, insurer, business-licence office and a machine safety engineer before staff work beside it. I have not checked the current Israeli rules.</p></div></div></div></section>
 <footer class="band"><div class="in">Shekel amounts use 3.32 per dollar and 3.56 per euro (Bank of Israel, 18 December 2026) and about 4.34 per pound. Where a note says "my estimate", the shop showed no price.</div></footer>
 <script type="application/json" id="data">{
@@ -697,6 +698,22 @@ footer{font-size:14.5px;color:var(--dim)}
   },
   {
    "id": 39,
+   "key": "float-switch-steel-for-hot-water-deeter-",
+   "group": "Sensors",
+   "name": "Float switch, steel, for hot water: Deeter 60 series",
+   "bench": 0,
+   "lane_a": 2,
+   "lane_b": 2,
+   "price": 120,
+   "currency": "USD",
+   "ils": 398,
+   "url": "https://www.deeterelectronics.com/us/?p=181",
+   "backup": "https://uk.rs-online.com/web/p/float-switches/8668128",
+   "opened": false,
+   "check": "Two per boiler, on a bracket over the rim so that nobody drills into it: one keeps the water level, one cuts the heating when it is low. Sizes cost 94 to 151 USD; 120 is my guess. Ask for one rated for boiling salt water."
+  },
+  {
+   "id": 40,
    "key": "e14b",
    "group": "Sensors",
    "name": "Light sensor M18: Lanbao PR18S-BC40DPO-E2",
@@ -712,7 +729,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Per lane: bowl there, bowl empty, pasta portion falling."
   },
   {
-   "id": 40,
+   "id": 41,
    "key": "e11a",
    "group": "Safety and power",
    "name": "Safety relay: Omron G9SE-401 DC24",
@@ -728,7 +745,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "One relay stops the whole machine."
   },
   {
-   "id": 41,
+   "id": 42,
    "key": "watchdog-relay-finder-83-01-0-240-0000",
    "group": "Safety and power",
    "name": "Watchdog relay: Finder 83.01.0.240.0000",
@@ -744,11 +761,27 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Set it to mode WD, 2 seconds. It is meant to cut motor and heating power if the computer freezes. Do not swap it for a normal delay timer: that one can stay on for ever."
   },
   {
-   "id": 42,
+   "id": 43,
+   "key": "small-safety-relay-for-the-wheel-lid-omr",
+   "group": "Safety and power",
+   "name": "Small safety relay for the wheel lid: Omron G9SE-201 DC24",
+   "bench": 0,
+   "lane_a": 1,
+   "lane_b": 1,
+   "price": 102.9,
+   "currency": "GBP",
+   "ils": 447,
+   "url": "https://uk.farnell.com/omron/g9se201/safety-relay-dpst-no-24vdc-5a/dp/2812046",
+   "backup": "https://www.digikey.co.uk/en/products/detail/omron-automation-and-safety/G9SE-201/7495167",
+   "opened": false,
+   "check": "One per lane. The lid switch only gives it a signal; the relay and a contactor cut the motor. Farnell showed a 20 week wait and prices differ a lot, so ask two sellers."
+  },
+  {
+   "id": 44,
    "key": "e11b",
    "group": "Safety and power",
    "name": "Emergency stop button: Schneider XB5AS8444",
-   "bench": 0,
+   "bench": 1,
    "lane_a": 1,
    "lane_b": 1,
    "price": 38.48,
@@ -757,42 +790,58 @@ footer{font-size:14.5px;color:var(--dim)}
    "url": "https://www.tme.com/us/en-us/details/xb5as8444/panel-mount-switches-standard-22mm/schneider-electric/",
    "backup": "https://otomatic.co.il/product/xb4bs8442/",
    "opened": false,
-   "check": ""
+   "check": "One for the bench test, which later goes on the pantry, and one on each lane."
   },
   {
-   "id": 43,
+   "id": 45,
+   "key": "lit-push-button-green-24-v-schneider-xb5",
+   "group": "Safety and power",
+   "name": "Lit push button, green, 24 V: Schneider XB5AW33B5",
+   "bench": 0,
+   "lane_a": 2,
+   "lane_b": 1,
+   "price": 25.35,
+   "currency": "EUR",
+   "ils": 90,
+   "url": "https://www.buerklin.com/en/p/schneider-electric/actuators-signal-elements-and-front-elements/xb5aw33b5/05P3347",
+   "backup": "https://uk.rs-online.com/web/p/push-button-switches/6096344",
+   "opened": false,
+   "check": "One beside each bowl drawer: it lights when the machine needs an empty bowl, and the drawer waits for the press. One as reset button for the safety relay."
+  },
+  {
+   "id": 46,
    "key": "e11c",
    "group": "Safety and power",
    "name": "Safety switch, steel, washable: IDEM LMC",
    "bench": 0,
-   "lane_a": 3,
-   "lane_b": 3,
+   "lane_a": 4,
+   "lane_b": 2,
    "price": 112.72,
    "currency": "GBP",
    "ils": 489,
    "url": "https://uk.rs-online.com/web/p/non-contact-safety-switches/1237521",
    "backup": "https://www.otomatic.co.il/product/xcsa701",
    "opened": false,
-   "check": "Per lane two for the doors, which are meant to stop everything, and one for the pasta wheel's lid, which is meant to cut only that motor."
+   "check": "First four: Lane A's door, both pantry doors, the wheel's lid. Then Lane B's door and lid. Its contacts are for signals only (one old catalogue says 0.2 A): wire them to a safety relay, never straight to a motor."
   },
   {
-   "id": 44,
+   "id": 47,
    "key": "e11d",
    "group": "Safety and power",
    "name": "Contactor 25 A, 24 V coil: Schneider LC1D25BD",
-   "bench": 0,
-   "lane_a": 2,
-   "lane_b": 2,
+   "bench": 1,
+   "lane_a": 3,
+   "lane_b": 4,
    "price": 488,
    "currency": "ILS",
    "ils": 488,
    "url": "https://otomatic.co.il/product/lc1d25bd/",
    "backup": "https://www.tme.eu/en/details/lc1d25bd/contactors-main-modules/schneider-electric/",
    "opened": false,
-   "check": ""
+   "check": "Four per lane: two in a row for motors and heating, one for the wheel's motor, one for the boiler's heating. The first one serves the bench test's stop button."
   },
   {
-   "id": 45,
+   "id": 48,
    "key": "e11e",
    "group": "Safety and power",
    "name": "Leakage breaker 30 mA, 4-pole 40 A: Schneider A9R21440",
@@ -808,7 +857,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "The electrician chooses the final type. Induction heaters may need type F or B."
   },
   {
-   "id": 46,
+   "id": 49,
    "key": "e12a",
    "group": "Safety and power",
    "name": "Power supply 24 V, 480 W: Mean Well NDR-480-24",
@@ -824,7 +873,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": ""
   },
   {
-   "id": 47,
+   "id": 50,
    "key": "steel-control-cabinet-800-x-600-x-250-mm",
    "group": "Safety and power",
    "name": "Steel control cabinet, 800 x 600 x 250 mm, IP66",
@@ -840,23 +889,23 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Ask Erco or Otomatic for this size locally. The 600 x 400 cabinet I first found is too small."
   },
   {
-   "id": 48,
+   "id": 51,
    "key": "k6a",
    "group": "Water and air",
    "name": "Water valve 24 V, hot water: Tameson ST-SA012S080E",
    "bench": 0,
-   "lane_a": 2,
-   "lane_b": 1,
+   "lane_a": 3,
+   "lane_b": 2,
    "price": 97.19,
    "currency": "USD",
    "ils": 323,
    "url": "https://tameson.com/products/st-sa012s080e-024dc-solenoid-valve-2way-012inch-stainless-steel-0p0-10bar-epdm",
    "backup": "https://tameson.com/products/246303-solenoid-valve-2-2-way-1-2-inch-stainless-steel-epdm-0-10bar-24vdc",
    "opened": false,
-   "check": "One per drum rinse, one main valve that is meant to close when the machine stops."
+   "check": "Two per lane, for the drum rinse and for topping up the boiler, and one main valve that is meant to close when the machine stops."
   },
   {
-   "id": 49,
+   "id": 52,
    "key": "k6b",
    "group": "Water and air",
    "name": "Rinse nozzle: Spraying Systems B1/4HH-SS6.5",
@@ -872,7 +921,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Price on request."
   },
   {
-   "id": 50,
+   "id": 53,
    "key": "k6c",
    "group": "Water and air",
    "name": "Mixing valve for rinse water: Caleffi 521",
@@ -888,7 +937,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "US thread. Buy the G 1/2 version from a local plumbing shop."
   },
   {
-   "id": 51,
+   "id": 54,
    "key": "k6d",
    "group": "Water and air",
    "name": "Backflow preventer: Caleffi 573",
@@ -904,7 +953,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Let the plumber choose and fit the type the water authority accepts."
   },
   {
-   "id": 52,
+   "id": 55,
    "key": "k8a",
    "group": "Water and air",
    "name": "Food tube 9.5 x 12.7 mm, 15 m reel: Tygon A-60-F",
@@ -920,7 +969,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": ""
   },
   {
-   "id": 53,
+   "id": 56,
    "key": "k7",
    "group": "Water and air",
    "name": "Steam fan 125 mm: Vortice CA 125 MD",
@@ -933,17 +982,25 @@ footer{font-size:14.5px;color:var(--dim)}
    "url": "https://www.zap.co.il/model.aspx?modelid=934716",
    "backup": "https://www.zap.co.il/model.aspx?modelid=951926",
    "opened": true,
-   "check": "For steam only. The kitchen hood stays above the machine."
+   "check": "For steam only, behind a washable grease filter. The kitchen hood stays above the machine."
   }
  ],
  "local": [
   [
    "Steel frame, panels, topping hoppers, pasta carousel, basket arm, bowl drawer",
-   "Stainless steel workshop, 304 food grade, from the cut lists in the 3D model. Ask for one price for the pantry with lane A and one for lane B."
+   "Stainless steel workshop, 304 food grade, from the cut lists in the 3D model. Ask for one price for the pantry, lane A and lane B's empty frame with its doors and covers, which holds the pantry up from the start, and one for the rest of lane B."
   ],
   [
    "Clear guard door panes, polycarbonate, sizes in the 3D model's Build it list",
-   "Any plastics cutter near you. Must be polycarbonate, not acrylic, which shatters."
+   "Any plastics cutter near you. 5 mm thick, and polycarbonate only: acrylic and glass can shatter."
+  ],
+  [
+   "Fixed step for loading the pasta wheel",
+   "The workshop, or a ready-made one. The wheel is loaded at 1.78 m, about every 20 minutes at full pace: 400 to 500 mm high, non-slip, with a handrail. No loose stool."
+  ],
+  [
+   "Washable grease filter in each steam duct",
+   "Kitchen ventilation shop. Ask the same person how the hood's fire suppression can reach inside the machine: its closed top keeps it out today."
   ],
   [
    "Wiring and mains supply",
@@ -959,7 +1016,7 @@ footer{font-size:14.5px;color:var(--dim)}
   ],
   [
    "Small parts",
-   "M12 cables, cable glands, terminals, fuses, 24 V fused outlets, food-grade silicone, tube fittings: about 1,500 to 2,500 ILS (my estimate)."
+   "M10 wall anchors that suit your wall, M12 cables, cable glands, terminals, fuses, 24 V fused outlets, food-grade silicone, tube fittings: about 1,500 to 2,500 ILS (my estimate)."
   ]
  ],
  "ready": [
@@ -983,9 +1040,9 @@ footer{font-size:14.5px;color:var(--dim)}
   ]
  ],
  "totals": {
-  "bench": 6179,
-  "lane_a": 39782,
-  "lane_b": 17407
+  "bench": 6795,
+  "lane_a": 42505,
+  "lane_b": 19550
  },
  "rate": {
   "ILS": 1.0,

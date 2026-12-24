@@ -36,6 +36,12 @@ class Guard:
         self.last[tag] = value
         self.hal.set(tag, value)
 
+    def halt(self, axis):
+        """Stopping a motor where it stands is always allowed."""
+        self.last.pop(f"{axis}.target", None)
+        self.hal.set(f"{axis}.stop", False)               # so that a second stop is sent as well
+        self.hal.set(f"{axis}.stop", True)
+
     def check(self, tag, value):
         g = self.get
         head, rest = tag.split(".", 1)
@@ -61,8 +67,6 @@ class Guard:
                     if not self.food_in[L] and inside > 5:
                         return "the drawer is in the way of the rinse water"
             elif rest == "drawer.target" and value > 0:
-                if not (g(f"{L}.bowl.present") and g(f"{L}.bowl.empty")):
-                    return "no empty bowl in the drawer"
                 if not self.food_in[L] or g(f"{L}.drum.tilt") > 60:
                     return "nothing to pour yet"
             elif rest == "rinse.on" and value:

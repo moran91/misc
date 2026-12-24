@@ -72,14 +72,18 @@ function ask(d, extras) {
 }
 function fix(key, text, s) {
   const lane = s.lanes.find(l => l.name === key || l.name + '.carousel' === key);
-  let more = '', b = null;
+  let more = '', b = null, b2 = null;
   if (key.endsWith('.carousel')) {
     more = Object.entries(lane.plan).map(([c, p]) => `cell ${c}: ${p}`).join(', ');
     b = ['Loaded', '/loaded', { lane:lane.name }];
   } else if (lane || key === 'shuttle') b = ['Reset', '/reset', { lane:key }];
-  else if (/^[PS]\d$/.test(key)) b = ['Refilled', '/refilled', { channel:key }];
+  else if (/^P\d$/.test(key)) b = ['Refilled', '/refilled', { channel:key }];
+  else if (key === 'toppings') b = ['Refill break', '/break', {}];
+  else if (key === 'start') b = ['Start', '/start', {}];
+  else if (key === 'refill') { b = ['All filled, start', '/start', { filled:true }]; b2 = ['Start without filling', '/start', {}]; }
+  else if (key.endsWith('.fill')) b = ['Checked', '/boiler', { lane:key[0] }];
   const row = el('div', { className:'alert' }, el('span', {}, text, el('small', { textContent:more })));
-  if (b) row.append(el('button', { textContent:b[0], onclick:() => send(b[1], b[2]) }));
+  for (const x of [b2, b]) if (x) row.append(el('button', { textContent:x[0], onclick:() => send(x[1], x[2]) }));
   return row;
 }
 let menuDone = false, lastAlerts = '';
