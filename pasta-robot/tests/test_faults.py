@@ -119,12 +119,33 @@ def test_no_bowl_then_bowl():
     good(sim)
 
 
-def test_bowl_that_never_comes_means_the_dish_is_not_served():
+def test_a_dish_that_waited_too_long_is_thrown_away_and_cooked_again():
+    from morano.sim import Food
     _, sim, ctl = build(("A",))
     sim.lanes["A"].bowl = None
     ctl.place("tomato")
-    run(sim, ctl, 700)
-    assert ctl.lanes["A"].fault and not sim.served and sim.violations == []
+    run(sim, ctl, 500)
+    assert not sim.served and not ctl.lanes["A"].fault and "A.bowl" in ctl.alerts
+    sim.lanes["A"].bowl = Food()
+    assert run(sim, ctl, 60, until=lambda: "A.waste" in ctl.alerts)
+    assert ctl.orders[0].state != "ready"
+    assert run(sim, ctl, 900, until=lambda: ctl.orders[0].state == "ready")
+    assert [fit for _, fit in ctl.poured["A"]] == [False, True]
+    assert "A.waste" not in ctl.alerts and sim.violations == []
+
+
+def test_slow_waiters_do_not_stop_the_lane():
+    from helpers import service
+    _, sim, ctl = service(hours=1.5, per_hour=10, lanes=("A",), seed=5, staff_delay=150.0)
+    assert all(o.state == "ready" for o in ctl.orders) and not ctl.lanes["A"].fault and sim.violations == []
+
+
+def test_soft_pasta_is_never_handed_over_without_a_warning():
+    cfg, sim, ctl = build(("A",))
+    ctl.m["cook"]["finish_s"] = 200                 # cheese step dragging on: the pasta sits in hot sauce
+    ctl.place("tomato")
+    assert run(sim, ctl, 1200, until=lambda: ctl.orders[0].state == "ready")
+    assert ctl.orders[0].soft and any("TASTE IT" in x for _, x in ctl.log)
 
 
 def test_warm_fridge_stops_orders_only_after_the_limit():

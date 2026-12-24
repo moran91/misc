@@ -69,9 +69,11 @@ finish_s = 15
 drain_s = 6
 rinse_s = 8
 rinses = 2
+softening = 0.35        # pasta in hot sauce cooks this fast compared with boiling water: CHECK BY TASTING
+soft_at = 1.12          # more cooked than this counts as too soft (1.0 = perfect)
 
 [limits]                # food safety
 fridge_max_c = 5.0
 fridge_alarm_s = 900    # above the limit this long: stop taking orders and call staff
 reheat_min_c = 75.0     # bolognese and cream sauces must reach this before serving
-wait_bowl_s = 180       # a finished dish waiting for a bowl longer than this is thrown away
+wait_bowl_s = 180       # a finished dish never waits longer than this for a bowl, whatever the pasta

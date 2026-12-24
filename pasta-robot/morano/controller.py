@@ -28,11 +28,12 @@ class Order:
     by_hand: list[str] = field(default_factory=list)
     dosed: dict = field(default_factory=dict)      # ingredient -> grams measured or metered
     peak_c: float = 0.0
-    boil_done: float = 0.0
+    boil_done: float = 0.0          # how cooked the pasta is, 1.0 = perfect (an estimate from temperatures)
     pasta_due: float = 0.0
     sauce_in: bool = False
     sauce_ready: bool = False
     pasta_in: bool = False
+    soft: bool = False              # staff were told to taste this one
     note: str = ""
 
 
@@ -58,9 +59,11 @@ class Lane:
         self.fault = ""
         self.drum_free_at = 0.0
         self.sauce_mean, self.sauce_dev = 65.0, 10.0      # learned: how long a sauce takes to be hot
+        self.last_ready = 0.0
         self.tail_s = 110.0                # learned: from pasta done to a clean, empty drum
         self.enabled = True
         self.drum_busy = False
+        self.soft_t: float | None = None   # last time the pasta in the drum was counted as cooking
 
     @property
     def sauce_s(self):
@@ -86,6 +89,7 @@ class Controller:
         self.stock = {k: float(p["tank_g"]) for k, p in self.m["pumps"].items()}
         self.stock |= {k: float(a["hopper_g"]) for k, a in self.m["augers"].items()}
         self.jammed: set[str] = set()
+        self.poured = {n: [] for n in lanes}         # (order, fit to serve), in the order they came out
         self.log: list[tuple[float, str]] = []
         self.alerts: dict[str, str] = {}
         self.warm_since: dict[str, float] = {}
@@ -132,12 +136,16 @@ class Controller:
     def reset_lane(self, lane):
         """Staff have emptied and checked the lane."""
         ln = self.lanes[lane]
+        if not ln.fault:
+            raise ValueError(f"lane {lane} is working; there is nothing to reset")
         ln.fault, ln.zone, ln.drum_free_at = "", None, self.clock()
         self.io.food_in[lane] = False
         self.clear(lane)
         self.start_lane(ln)
 
     def reset_shuttle(self):
+        if "shuttle" in self.tasks:
+            raise ValueError("the shuttle is working; there is nothing to reset")
         self.clear("shuttle")
         self.tasks["shuttle"] = self.shuttle_task()
 
@@ -165,6 +173,8 @@ class Controller:
     def tick(self):
         if self.watch():
             return
+        for ln in self.lanes.values():
+            self.soften(ln)
         for key in list(self.tasks):
             if key not in self.tasks:            # its lane was stopped earlier in this same tick
                 continue
@@ -174,6 +184,14 @@ class Controller:
                 del self.tasks[key]
             except (Fault, Interlock) as e:
                 self.on_fault(key, e)
+
+    def soften(self, ln):
+        """Pasta goes on cooking in the hot sauce. Keep count, so soft pasta is never served as good."""
+        o, now = ln.drum_order, self.clock()
+        if o and o.pasta_in and ln.soft_t is not None:
+            warm = max(0.0, (self.io.get(f"{ln.name}.drum.food_c") - 75) / 23)
+            o.boil_done += (now - ln.soft_t) * self.m["cook"]["softening"] * warm / self.m["pasta"][o.recipe.pasta]["boil_s"]
+        ln.soft_t = now if o and o.pasta_in else None
 
     def watch(self):
         """Safety chain and food temperatures. Returns True while the machine is stopped."""
@@ -212,6 +230,7 @@ class Controller:
 
     def on_fault(self, key, e):
         if key == "shuttle":
+            self.tasks.pop("shuttle", None)
             self.alert("shuttle", f"Shuttle: {e}")
             self.kits.clear()
             for ln in self.lanes.values():
@@ -226,16 +245,22 @@ class Controller:
         self.alert(ln.name, f"Lane {ln.name}: {text}. Empty it, check it, press reset.")
         self.io.set(f"{ln.name}.drum.power", 0.0)
         for o in {id(o): o for o in (ln.basket_order, ln.drum_order, *ln.drum_q) if o}.values():
-            if o.state not in ("ready", "served"):          # cook it again from the start
-                fresh = Order(o.id, o.recipe, o.placed, note="restarted")
-                self.orders[self.orders.index(o)] = fresh
-                self.queue.appendleft(fresh)
+            if o.state != "ready":
+                self.recook(o, text)
         ln.basket_order = ln.drum_order = None
         ln.drum_q.clear()
         ln.drum_busy = False
         self.kits = [k for k in self.kits if k.lane is not ln]
         self.tasks.pop(f"{ln.name}.basket", None)
         self.tasks.pop(f"{ln.name}.drum", None)
+
+    def recook(self, o, why):
+        """Start this order again from raw ingredients, ahead of everyone else."""
+        for i, x in enumerate(self.orders):
+            if x is o:
+                self.orders[i] = Order(o.id, o.recipe, o.placed, note="restarted")
+                self.queue.appendleft(self.orders[i])
+                self.say(f"Order {o.id} {o.recipe.name} will be cooked again: {why}")
 
     def wait(self, cond, timeout, what):
         t0 = self.clock()
@@ -285,6 +310,11 @@ class Controller:
             yield
             if not ln.enabled or g(f"{L}.boiler.temp_c") < self.m["cook"]["boil_c"] - 6:
                 continue
+            if self.clock() - ln.last_ready > 45 and not g(f"{L}.bowl.empty") and g(f"{L}.drawer.pos") < 5:
+                self.alert(f"{L}.bowl", f"Lane {L}: take the finished dish and put in an empty bowl")
+                continue                                     # nowhere to put another dish
+            if f"{L}.bowl" in self.alerts and not ln.drum_busy:
+                self.clear(f"{L}.bowl")
             o = self.next_order(ln)
             if o is None:
                 continue
@@ -431,11 +461,13 @@ class Controller:
 
     def pour(self, ln, o, tilt):
         L, g, s = ln.name, self.io.get, self.io.set
-        t0 = self.clock()
+        t0, stale = self.clock(), False
         while not (g(f"{L}.bowl.empty") and g(f"{L}.drawer.pos") < 5):
             self.alert(f"{L}.bowl", f"Lane {L}: take the finished dish and put in an empty bowl")
-            if self.clock() - t0 > self.m["limits"]["wait_bowl_s"]:
-                raise Fault("the dish waited too long for a bowl; throw it away")
+            if not stale and self.clock() - t0 > 20 and (o.boil_done > self.m["cook"]["soft_at"]
+                                                         or self.clock() - t0 > self.m["limits"]["wait_bowl_s"]):
+                stale = True                                 # cook it again; this one will be thrown away
+                self.recook(o, "waited too long for a bowl")
             yield
         self.clear(f"{L}.bowl")
         yield from self.move(f"{L}.drawer.target", f"{L}.drawer.pos", 400, 3, 6, "the drawer is stuck")
@@ -445,8 +477,17 @@ class Controller:
         yield from tilt(self.m["angles"]["cook"])
         self.io.food_in[L] = False
         yield from self.move(f"{L}.drawer.target", f"{L}.drawer.pos", 0, 3, 6, "the drawer is stuck")
+        self.poured[L].append((o, not stale))
+        ln.last_ready = self.clock()
+        if stale:
+            self.alert(f"{L}.waste", f"Lane {L}: throw this dish away, it waited too long. A new one is coming.")
+            return
+        self.clear(f"{L}.waste")
         o.state, o.ready_at = "ready", self.clock()
         extra = "; add by hand: " + ", ".join(o.by_hand) if o.by_hand else ""
+        if o.boil_done > self.m["cook"]["soft_at"]:
+            extra += "; TASTE IT: the pasta may be soft"
+            o.soft = True
         garnish = f"; garnish: {o.recipe.garnish}" if o.recipe.garnish else ""
         self.say(f"Order {o.id} {o.recipe.name} ready in lane {L}{garnish}{extra}")
 

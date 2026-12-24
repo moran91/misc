@@ -131,7 +131,7 @@ class Lane:
         q = DRUM_W * 0.85 * self.power / 100 if s.safety_ok else 0.0
         turning = self.rpm > 5
         area = min(1.0, d.mass / 350)
-        ua = (38.0 if turning else 9.0) * area
+        ua = (38.0 if turning else 9.0) * area * s.heat_scale
         to_food = ua * (self.wall_c - d.temp) if d.mass > 1 else 0.0
         cool = 1.2 * (self.wall_c - ROOM_C)
         if self.rinse:
@@ -210,6 +210,7 @@ class Sim:
         self.bridge_rate = 0.004                              # chance per second of running
         self.last_dir = {k: 1 for k in machine["augers"]}
         self.fridge_c, self.chill_c = 3.5, 3.8
+        self.heat_scale = 1.0                                 # how well heat passes from wall to food
         self.safety_ok = True
         self.frozen: dict[str, float] = {}                    # tag -> stuck sensor value
         self.violations: list[tuple[float, str]] = []

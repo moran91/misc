@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morano pasta robot</title>
+<style>
+:root { --ink:#1d2321; --dim:#5d6864; --line:#d5dbd8; --bg:#eef1ef; --card:#fff; --basil:#1f6b45; --tomato:#b3341f; --amber:#8a5a00; --amber-bg:#fff3d6 }
+* { box-sizing:border-box; margin:0 }
+body { font:17px/1.35 "Segoe UI", Roboto, "Noto Sans Hebrew", sans-serif; color:var(--ink); background:var(--bg); padding:14px }
+main { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:14px; max-width:1500px; margin:auto }
+section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px }
+h1 { font-size:22px } h2 { font-size:15px; color:var(--dim); font-weight:600; margin-bottom:10px }
+header { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center }
+#status { font-weight:600; padding:6px 14px; border-radius:8px; color:#fff; background:var(--basil) }
+#status.bad { background:var(--tomato) }
+button { font:inherit; color:inherit; min-height:52px; border-radius:8px; border:1px solid var(--line); background:#f8faf9; padding:8px 12px; cursor:pointer }
+button:active { background:#e2e9e5 } button:focus-visible { outline:3px solid var(--basil); outline-offset:2px }
+button.go { background:var(--basil); color:#fff; border:0; font-weight:600 }
+#menu { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px }
+#menu button { text-align:start; min-height:70px } #menu b { display:block } #menu [lang=he] { color:var(--dim) }
+#alerts { grid-column:1/-1; display:grid; gap:8px } #alerts:empty { display:none }
+.alert { display:flex; justify-content:space-between; align-items:center; gap:14px; background:var(--amber-bg); border:1px solid #e3c98a; border-radius:10px; padding:10px 14px; font-weight:600 }
+.alert small { display:block; font-weight:400; color:var(--ink) }
+.lane { border-top:1px solid var(--line); padding:10px 0; display:grid; grid-template-columns:70px 1fr; gap:4px 12px } .lane:first-of-type { border:0; padding-top:0 }
+.lane strong { grid-row:span 3 } .dim { color:var(--dim) } .bad { color:var(--tomato); font-weight:600 }
+.cells { display:flex; gap:4px; flex-wrap:wrap } .cells i { font-style:normal; font-size:13px; min-width:30px; text-align:center; border-radius:5px; padding:3px 5px; background:#e3ece7 } .cells i.none { background:none; border:1px dashed var(--line); color:var(--dim) }
+table { width:100%; border-collapse:collapse } td { padding:7px 6px 7px 0; border-top:1px solid var(--line); vertical-align:top } tr:first-child td { border:0 }
+td.n { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap }
+.ready { color:var(--basil); font-weight:600 }
+#stock { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px 16px }
+.bar { height:8px; border-radius:4px; background:var(--line); margin-top:4px; overflow:hidden } .bar i { display:block; height:100%; background:var(--basil) } .bar i.low { background:var(--tomato) }
+dialog { border:0; border-radius:12px; padding:20px; width:min(480px,92vw); margin:auto } dialog::backdrop { background:#1d232188 }
+dialog label { display:flex; gap:12px; align-items:center; min-height:48px } dialog input { width:24px; height:24px }
+dialog footer { display:flex; gap:10px; margin-top:14px } dialog footer button { flex:1 }
+@media (max-width:900px) { main { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+<main>
+<header><h1>Morano pasta robot</h1><span id="status">Connecting</span></header>
+<div id="alerts" role="alert"></div>
+<section><h2>New order</h2><div id="menu"></div></section>
+<section><h2>Lanes</h2><div id="lanes"></div></section>
+<section><h2>Orders</h2><table id="orders"></table></section>
+<section><h2>Ingredients left</h2><div id="stock"></div></section>
+</main>
+<dialog id="ask"><h1 id="askname"></h1><form method="dialog"><div id="options"></div>
+<footer><button value="no">Cancel</button><button class="go" value="yes">Cook it</button></footer></form></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const words = s => s.replaceAll('_', ' ');
+const steps = { queued:'Waiting', pasta:'Pasta boiling', sauce:'Sauce heating', toss:'Tossing', finish:'Cheese', ready:'Ready' };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const he = s => el('span', { lang:'he', dir:'rtl', textContent:s });
+async function send(path, body) {
+  const r = await fetch(path, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) });
+  if (!r.ok) alert((await r.json()).error);
+  refresh();
+}
+function ask(d, extras) {
+  $('askname').textContent = d.name;
+  const box = (kind, v, text) => el('label', {}, el('input', { type:'checkbox', name:kind, value:v }), text);
+  $('options').replaceChildren(...extras.map(e => box('extras', e, 'Add ' + words(e))), ...d.can_skip.map(w => box('without', w, 'No ' + words(w))));
+  $('ask').returnValue = '';
+  $('ask').onclose = () => {
+    if ($('ask').returnValue !== 'yes') return;
+    const picked = k => [...document.querySelectorAll(`#options input[name=${k}]:checked`)].map(i => i.value);
+    send('/order', { dish:d.key, extras:picked('extras'), without:picked('without') });
+  };
+  $('ask').showModal();
+}
+function fix(key, text, s) {
+  const lane = s.lanes.find(l => l.name === key || l.name + '.carousel' === key);
+  let more = '', b = null;
+  if (key.endsWith('.carousel')) {
+    more = Object.entries(lane.plan).map(([c, p]) => `cell ${c}: ${p}`).join(', ');
+    b = ['Loaded', '/loaded', { lane:lane.name }];
+  } else if (lane || key === 'shuttle') b = ['Reset', '/reset', { lane:key }];
+  else if (/^[PS]\d$/.test(key)) b = ['Refilled', '/refilled', { channel:key }];
+  const row = el('div', { className:'alert' }, el('span', {}, text, el('small', { textContent:more })));
+  if (b) row.append(el('button', { textContent:b[0], onclick:() => send(b[1], b[2]) }));
+  return row;
+}
+let menuDone = false, lastAlerts = '';
+async function refresh() {
+  let s;
+  try { s = await (await fetch('/state')).json(); }
+  catch { $('status').textContent = 'No connection'; $('status').className = 'bad'; return; }
+  $('status').textContent = s.stopped ? 'Stopped' : s.accepting ? 'Cooking' : 'Not taking orders';
+  $('status').className = s.stopped || !s.accepting ? 'bad' : '';
+  if (!menuDone) {
+    $('menu').replaceChildren(...s.menu.map(d => el('button', { onclick:() => ask(d, s.extras) }, el('b', { textContent:d.name }), he(d.name_he))));
+    menuDone = true;
+  }
+  const a = JSON.stringify([s.alerts, s.lanes.map(l => l.plan)]);
+  if (a !== lastAlerts) { $('alerts').replaceChildren(...Object.entries(s.alerts).map(([k, t]) => fix(k, t, s))); lastAlerts = a; }
+  $('lanes').replaceChildren(...s.lanes.map(l => el('div', { className:'lane' },
+    el('strong', { textContent:'Lane ' + l.name }),
+    l.fault ? el('span', { className:'bad', textContent:'Stopped: ' + l.fault }) : el('span', { textContent:'Drum: ' + (l.drum ? `${l.drum}, ${steps[l.step].toLowerCase()}` : 'empty and clean') }),
+    el('span', { className:'dim', textContent:'Boiler: ' + (l.pasta || 'free') }),
+    el('span', { className:'cells' }, ...l.cells.map((c, i) => el('i', { className:c ? '' : 'none', textContent:c ? c.slice(0, 4) : i + 1 }))))));
+  $('orders').replaceChildren(...s.orders.map(o => el('tr', {},
+    el('td', { textContent:'#' + o.id }),
+    el('td', {}, o.name + ' ', el('div', { className:'dim', textContent:[o.by_hand.length && 'Add by hand: ' + o.by_hand.join(', '), o.state === 'ready' && o.garnish && 'Garnish: ' + o.garnish, o.soft && 'TASTE IT: the pasta may be soft'].filter(Boolean).join('. ') })),
+    el('td', { className:o.state === 'ready' ? 'ready' : '', textContent:steps[o.state] + (o.lane ? ' ' + o.lane : '') }),
+    el('td', { className:'n', textContent:`${Math.floor(o.waited_s / 60)}:${String(o.waited_s % 60).padStart(2, '0')}` }))));
+  $('stock').replaceChildren(...s.stock.map(i => el('div', {}, words(i.name) + ' ' + i.pct + '%', el('div', { className:'bar' }, Object.assign(el('i', { className:i.pct < 20 ? 'low' : '' }), { style:`width:${i.pct}%` })))));
+}
+refresh(); setInterval(refresh, 1000);
+</script>
+</body>
+</html>

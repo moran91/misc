@@ -10,7 +10,8 @@ from helpers import service
 def grade(cfg, sim, ctl):
     done = [o for o in ctl.orders if o.ready_at]
     waits = sorted((o.ready_at - o.placed) / 60 for o in done)
-    foods = [f for _, _, f in sim.served]
+    served = {n: [f for _, lane, f in sim.served if lane == n] for n in ctl.lanes}
+    foods = [f for n in ctl.lanes for f, (_, fit) in zip(served[n], ctl.poured[n]) if fit]
     hours = max(o.ready_at for o in done) / 3600 if done else 1
     return {
         "orders": len(ctl.orders), "ready": len(done), "per_hour": round(len(done) / hours, 1),
@@ -20,7 +21,8 @@ def grade(cfg, sim, ctl):
         "peak_min_c": round(min(f.peak_c for f in foods)),
         "doneness": (round(min(f.doneness for f in foods), 2), round(max(f.doneness for f in foods), 2)),
         "overcooked": sum(f.doneness > 1.15 for f in foods), "undercooked": sum(f.doneness < 0.95 for f in foods),
-        "scorched": sum(f.scorch > 1 for f in foods), "by_hand": sum(bool(o.by_hand) for o in ctl.orders),
+        "scorched": sum(f.scorch > 1 for f in foods), "soft_warned": sum(o.soft for o in done), "by_hand": sum(bool(o.by_hand) for o in ctl.orders),
+        "thrown_away": sum(not fit for n in ctl.lanes for _, fit in ctl.poured[n]),
         "restarted": sum(o.note == "restarted" for o in ctl.orders),
         "crashes_spills": dict(Counter(v for _, v in sim.violations)),
         "cook_busy_pct": round(100 * sim.cook.busy_s / sim.t), "cook_trips": sim.cook.trips,

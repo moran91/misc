@@ -73,12 +73,14 @@ class Cook:
         return True
 
 
-def service(hours=3, per_hour=30, lanes=("A", "B"), seed=1, **kw):
+def service(hours=3, per_hour=30, lanes=("A", "B"), seed=1, tweak=None, react_s=60, **kw):
     cfg, sim, ctl = build(lanes, seed, **kw)
+    if tweak:
+        tweak(sim, ctl)
     rng = random.Random(seed + 1000)
     keys = list(cfg.recipes)
     next_order = [rng.expovariate(per_hour / 3600)]
-    stop, cook = hours * 3600, Cook(sim, ctl)
+    stop, cook = hours * 3600, Cook(sim, ctl, react_s)
 
     def every():
         if sim.t >= next_order[0] and sim.t < stop:
