@@ -55,6 +55,12 @@ unit = 32
 what = "DFRobot TC01 aimed at the food through the mouth"
 checked = false
 
+[device.A_inputs]
+bus = "motion"
+unit = 41
+what = "ICP DAS M-7051, 16 digital inputs that also count pulses"
+checked = false
+
 [device.B_basket]
 bus = "motion"
 unit = 5
@@ -91,6 +97,12 @@ unit = 33
 what = "DFRobot TC01 aimed at the food through the mouth"
 checked = false
 
+[device.B_inputs]
+bus = "motion"
+unit = 42
+what = "ICP DAS M-7051, 16 digital inputs that also count pulses"
+checked = false
+
 [device.rtd]
 bus = "sensors"
 unit = 1
@@ -113,12 +125,6 @@ checked = false
 bus = "motion"
 unit = 40
 what = "Waveshare Modbus relay 32CH"
-checked = false
-
-[device.inputs]
-bus = "motion"
-unit = 41
-what = "Waveshare Modbus IO 8CH, digital inputs"
 checked = false
 
 [device.P1]
@@ -275,24 +281,24 @@ read = { as = "bit", addr = 0, fn = 1 }
 write = { as = "bit", addr = 0 }
 
 [tag."A.lid.closed"]
-device = "inputs"
-read = { as = "bit", addr = 1 }
+device = "A_inputs"
+read = { as = "bit", addr = 0 }
 
 [tag."A.bowl.present"]
-device = "inputs"
-read = { as = "bit", addr = 2 }
+device = "A_inputs"
+read = { as = "bit", addr = 1 }
 
 [tag."A.bowl.empty"]
-device = "inputs"
-read = { as = "bit", addr = 3 }
+device = "A_inputs"
+read = { as = "bit", addr = 2 }
 
 [tag."A.boiler.level_ok"]
-device = "inputs"
-read = { as = "bit", addr = 4 }
+device = "A_inputs"
+read = { as = "bit", addr = 3 }
 
 [tag."A.portion.seen"]
-device = "inputs"
-read = { as = "uint16", addr = 0, fn = 4 }
+device = "A_inputs"
+read = { as = "uint16", addr = 4, fn = 4 }
 
 [tag."A.rinse.on"]
 device = "outputs"
@@ -360,24 +366,24 @@ read = { as = "bit", addr = 16, fn = 1 }
 write = { as = "bit", addr = 16 }
 
 [tag."B.lid.closed"]
-device = "inputs"
-read = { as = "bit", addr = 17 }
+device = "B_inputs"
+read = { as = "bit", addr = 0 }
 
 [tag."B.bowl.present"]
-device = "inputs"
-read = { as = "bit", addr = 18 }
+device = "B_inputs"
+read = { as = "bit", addr = 1 }
 
 [tag."B.bowl.empty"]
-device = "inputs"
-read = { as = "bit", addr = 19 }
+device = "B_inputs"
+read = { as = "bit", addr = 2 }
 
 [tag."B.boiler.level_ok"]
-device = "inputs"
-read = { as = "bit", addr = 20 }
+device = "B_inputs"
+read = { as = "bit", addr = 3 }
 
 [tag."B.portion.seen"]
-device = "inputs"
-read = { as = "uint16", addr = 1, fn = 4 }
+device = "B_inputs"
+read = { as = "uint16", addr = 4, fn = 4 }
 
 [tag."B.rinse.on"]
 device = "outputs"
@@ -396,8 +402,8 @@ device = "outputs"
 write = { as = "bit", addr = 9 }
 
 [tag."safety.ok"]
-device = "inputs"
-read = { as = "bit", addr = 40 }
+device = "A_inputs"
+read = { as = "bit", addr = 8 }
 
 [tag."fridge.temp_c"]
 device = "rtd"
@@ -416,8 +422,8 @@ device = "P1"
 read = { as = "uint32", addr = 4, per_unit = 100 }
 
 [tag."pump.P1.wet"]
-device = "inputs"
-read = { as = "bit", addr = 48 }
+device = "A_inputs"
+read = { as = "bit", addr = 9 }
 
 [tag."auger.S1"]
 device = "S1"
@@ -432,8 +438,8 @@ device = "P2"
 read = { as = "uint32", addr = 4, per_unit = 100 }
 
 [tag."pump.P2.wet"]
-device = "inputs"
-read = { as = "bit", addr = 49 }
+device = "A_inputs"
+read = { as = "bit", addr = 10 }
 
 [tag."auger.S2"]
 device = "S2"
@@ -448,8 +454,8 @@ device = "P3"
 read = { as = "uint32", addr = 4, per_unit = 100 }
 
 [tag."pump.P3.wet"]
-device = "inputs"
-read = { as = "bit", addr = 50 }
+device = "A_inputs"
+read = { as = "bit", addr = 11 }
 
 [tag."auger.S3"]
 device = "S3"
@@ -464,8 +470,8 @@ device = "P4"
 read = { as = "uint32", addr = 4, per_unit = 100 }
 
 [tag."pump.P4.wet"]
-device = "inputs"
-read = { as = "bit", addr = 51 }
+device = "A_inputs"
+read = { as = "bit", addr = 12 }
 
 [tag."auger.S4"]
 device = "S4"
@@ -480,8 +486,8 @@ device = "P5"
 read = { as = "uint32", addr = 4, per_unit = 100 }
 
 [tag."pump.P5.wet"]
-device = "inputs"
-read = { as = "bit", addr = 52 }
+device = "A_inputs"
+read = { as = "bit", addr = 13 }
 
 [tag."auger.S5"]
 device = "S5"
@@ -496,8 +502,8 @@ device = "P6"
 read = { as = "uint32", addr = 4, per_unit = 100 }
 
 [tag."pump.P6.wet"]
-device = "inputs"
-read = { as = "bit", addr = 53 }
+device = "A_inputs"
+read = { as = "bit", addr = 14 }
 
 [tag."auger.S6"]
 device = "S6"
@@ -512,8 +518,8 @@ device = "P7"
 read = { as = "uint32", addr = 4, per_unit = 100 }
 
 [tag."pump.P7.wet"]
-device = "inputs"
-read = { as = "bit", addr = 54 }
+device = "A_inputs"
+read = { as = "bit", addr = 15 }
 
 [tag."auger.S7"]
 device = "S7"

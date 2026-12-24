@@ -9,6 +9,7 @@ from __future__ import annotations
 import struct
 import time
 import tomllib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
@@ -86,18 +87,25 @@ class ModbusHal:
                              "wiring.toml: " + ", ".join(unchecked))
         self.bus = {name: Rtu(open_port(name, b)) for name, b in wiring["bus"].items()}
         self.values, self.down, self.beat = {}, "", False
+        self.sent = {}                                   # last command per tag, so nothing is sent twice
+        self.on_bus = {b: [(tag, t) for tag, t in self.tags.items()
+                           if "read" in t and self.devices[t["device"]]["bus"] == b] for b in self.bus}
+        self.pool = ThreadPoolExecutor(len(self.bus))
 
     def poll(self):
         """Reads every input once. Call it before each controller tick."""
         try:
-            for tag, t in self.tags.items():
-                if "read" in t:
-                    self.values[tag] = self._read(t)
+            for part in self.pool.map(self._read_bus, self.bus):       # the lines are read side by side
+                self.values.update(part)
             self.beat = not self.beat                    # keeps the watchdog relay from dropping out
             self.set("heartbeat", self.beat, force=True)
             self.down = ""
         except BusError as e:
             self.down = str(e)
+            self.sent.clear()                            # after a break, send every command afresh
+
+    def _read_bus(self, bus):
+        return {tag: self._read(t) for tag, t in self.on_bus[bus]}
 
     def _place(self, t):
         d = self.devices[t["device"]]
@@ -120,8 +128,9 @@ class ModbusHal:
 
     def set(self, tag, value, force=False):
         t = self.tags[tag]
-        if self.down and not force:
+        if not force and (self.down or self.sent.get(tag) == value):
             return
+        self.sent[tag] = value
         bus, unit = self._place(t)
         w = t["write"]
         try:
@@ -134,6 +143,7 @@ class ModbusHal:
             if "go" in w:                                # some drives need "start moving now" as well
                 bus.write_regs(unit, w["go"]["addr"], struct.pack(">H", w["go"]["value"]))
         except BusError as e:
+            self.sent.clear()
             if force:
                 raise
             self.down = str(e)

@@ -7,6 +7,21 @@ DT = 0.05            # single dishes
 SERVICE_DT = 0.1     # whole evenings
 
 
+class Laggy:
+    """The machine as seen over slow cables: every reading is the one from the start of the round."""
+
+    def __init__(self, sim):
+        self.sim, self.seen = sim, {}
+
+    def get(self, tag):
+        if tag not in self.seen:
+            self.seen[tag] = self.sim.get(tag)
+        return self.seen[tag]
+
+    def set(self, tag, value):
+        self.sim.set(tag, value)
+
+
 def build(lanes=("A", "B"), seed=1, **kw):
     cfg = config.load()
     sim = Sim(cfg.machine, lanes, seed, **kw)

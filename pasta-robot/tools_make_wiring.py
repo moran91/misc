@@ -54,29 +54,28 @@ for L, base in (("A", 0), ("B", 16)):
     tag(f"{L}.drum.food_c", f"{L}_ir_food", read='as = "int16", addr = 0, per_unit = 10')
     tag(f"{L}.boiler.temp_c", "rtd", read=f'as = "int16", addr = {2 + base // 16}, per_unit = 10')
     tag(f"{L}.boiler.setpoint", "analog", write=f'as = "uint16", addr = {base // 16}, per_unit = 100')
-    for i, (t, inv) in enumerate((("gate.open", 0), ("lid.closed", 0), ("bowl.present", 0), ("bowl.empty", 0),
-                                  ("boiler.level_ok", 0))):
-        w = f'as = "bit", addr = {base}' if t == "gate.open" else None
-        tag(f"{L}.{t}", "outputs" if w else "inputs", read=f'as = "bit", addr = {base + i}' + (", fn = 1" if w else ""),
-            write=w)
-    tag(f"{L}.portion.seen", "inputs", read=f'as = "uint16", addr = {base // 16}, fn = 4')
+    tag(f"{L}.gate.open", "outputs", read=f'as = "bit", addr = {base}, fn = 1', write=f'as = "bit", addr = {base}')
+    device(f"{L}_inputs", "motion", 41 + base // 16, "ICP DAS M-7051, 16 digital inputs that also count pulses")
+    for i, t in enumerate(("lid.closed", "bowl.present", "bowl.empty", "boiler.level_ok")):
+        tag(f"{L}.{t}", f"{L}_inputs", read=f'as = "bit", addr = {i}')
+    # A portion falls past its sensor in under 0.1 s, faster than we read, so the module must count it.
+    tag(f"{L}.portion.seen", f"{L}_inputs", read='as = "uint16", addr = 4, fn = 4')
     tag(f"{L}.rinse.on", "outputs", write=f'as = "bit", addr = {base + 1}')
 device("rtd", "sensors", 1, "Seneca Z-4RTD2-SI, PT100 inputs")
 device("scale", "dosing", 1, "Seneca Z-SG3 weighing converter with the 3 kg load cell")
 device("analog", "sensors", 2, "Waveshare analog output 8CH (B), boiler set point")
 device("outputs", "motion", 40, "Waveshare Modbus relay 32CH")
-device("inputs", "motion", 41, "Waveshare Modbus IO 8CH, digital inputs")
 tag("cup.mass_g", "scale", read='as = "float32", addr = 0')
 tag("cup.open", "outputs", write='as = "bit", addr = 8')
 tag("heartbeat", "outputs", write='as = "bit", addr = 9')
-tag("safety.ok", "inputs", read='as = "bit", addr = 40')
+tag("safety.ok", "A_inputs", read='as = "bit", addr = 8')
 tag("fridge.temp_c", "rtd", read='as = "int16", addr = 4, per_unit = 10')
 tag("chill.temp_c", "rtd", read='as = "int16", addr = 5, per_unit = 10')
 for i in range(1, 8):
     device(f"P{i}", "dosing", 10 + i, "Kamoer Modbus peristaltic pump")
     tag(f"pump.P{i}", f"P{i}", write='as = "int16", addr = 1, per_unit = 10')
     tag(f"pump.P{i}.ml", f"P{i}", read='as = "uint32", addr = 4, per_unit = 100')
-    tag(f"pump.P{i}.wet", "inputs", read=f'as = "bit", addr = {47 + i}')
+    tag(f"pump.P{i}.wet", "A_inputs", read=f'as = "bit", addr = {8 + i}')
     device(f"S{i}", "dosing", 20 + i, "auger motor, iCL42-RS08 + 5:1 gearbox")
     tag(f"auger.S{i}", f"S{i}", write='as = "int16", addr = 1, per_unit = 10')
 Path("morano/wiring.toml").write_text("\n".join(out + devices + tags), "utf8")

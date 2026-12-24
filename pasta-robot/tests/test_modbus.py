@@ -117,6 +117,22 @@ def test_a_cut_cable_stops_the_machine():
     assert hal.get("safety.ok") is False and "safety" in ctl.alerts
 
 
+def test_commands_are_sent_once_and_sent_again_after_a_break():
+    _, hal, _, buses = rig()
+    sent, real = [], buses["sensors"].write
+    buses["sensors"].write = lambda f: (sent.append(f), real(f))
+    for _ in range(5):
+        hal.set("A.drum.rpm", 18)
+    assert len(sent) == 1
+    buses["sensors"].cut = True
+    hal.poll()
+    buses["sensors"].cut = False
+    hal.poll()
+    sent.clear()
+    hal.set("A.drum.rpm", 18)
+    assert len(sent) == 1
+
+
 def test_refuses_to_start_with_unchecked_registers():
     with pytest.raises(SystemExit):
         ModbusHal(WIRING, lambda n, b: None)

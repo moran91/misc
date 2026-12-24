@@ -89,6 +89,7 @@ class Controller:
         self.stock = {k: float(p["tank_g"]) for k, p in self.m["pumps"].items()}
         self.stock |= {k: float(a["hopper_g"]) for k, a in self.m["augers"].items()}
         self.jammed: set[str] = set()
+        self.lag, self.last_tick = 0.1, clock()
         self.poured = {n: [] for n in lanes}         # (order, fit to serve), in the order they came out
         self.log: list[tuple[float, str]] = []
         self.alerts: dict[str, str] = {}
@@ -171,6 +172,9 @@ class Controller:
             self.start_lane(ln)
 
     def tick(self):
+        now = self.clock()
+        self.lag += 0.1 * (min(2.0, now - self.last_tick) - self.lag)     # how old a reading can be
+        self.last_tick = now
         if self.watch():
             return
         for ln in self.lanes.values():
@@ -551,10 +555,11 @@ class Controller:
         yield from self.pause(0.3)
         tare = g("cup.mass_g")
         last, last_t, tries, seen = 0.0, self.clock(), 0, set()
-        while (got := g("cup.mass_g") - tare) < d.grams:
+        late = 0.25 * a["g_s"] * self.lag / 2             # what still falls before a late reading shows it
+        while (got := g("cup.mass_g") - tare) < d.grams - late:
             left = d.grams - got
             seen.add(got)
-            s(f"auger.{d.channel}", 100 if left > max(3.0, a["g_s"]) else 25)
+            s(f"auger.{d.channel}", 100 if left > max(3.0, a["g_s"] * max(1.0, 2.5 * self.lag)) else 25)
             if got > last + 0.8:
                 last, last_t = got, self.clock()
             elif self.clock() - last_t > 2.5:                # nothing falling: back it off and retry
@@ -600,11 +605,17 @@ class Controller:
                     dry[ch] = True
                     self.alert(ch, f"Refill {self.m['pumps'][ch]['fluid']}: a dish is waiting for it")
                     continue
-                if g(f"pump.{ch}.ml") - start >= ml:
+                # Slow down near the end: at full speed one late reading would add a lot of truffle oil.
+                p = self.m["pumps"][ch]
+                left = ml - (g(f"pump.{ch}.ml") - start)
+                speed = max(4.0, min(100.0, 100 * left / (p["ml_s"] * max(0.25, 2.5 * self.lag))))
+                if left <= p["ml_s"] * speed / 100 * self.lag / 2:
                     s(f"pump.{ch}", 0)
-                    kit.order.dosed[d.ingredient] = round(d.grams, 1)
+                    kit.order.dosed[d.ingredient] = round((ml - left) * p["density"], 1)
                     self.stock[ch] -= d.grams
                     del todo[ch]
+                else:
+                    s(f"pump.{ch}", speed)
             if self.clock() - t0 > (180 if dry else 60):
                 raise Fault("a sauce tank stayed empty" if dry else "a pump did not finish")
             yield
