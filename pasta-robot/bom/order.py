@@ -21,7 +21,9 @@ ROWS = [
   "7 L is only about 97 mm of water in this tank, so check that a 220 g portion is covered. The deeper GGM 11 L model is the backup.", {}),
  (0, "Pasta basket, steel, 150 mm: Cooksmill 117174", "k3", (1, 1, 2), 12.99, "GBP", "The handle is cut off and the collar welded on by the metal shop. One is a spare.", {}),
  (0, "Under-counter fridge for sauces, 150 L: Dellware UR-24SS", "k4", (0, 1, 0), 3250, "ILS", "The tubes leave through a hole in the back or side: ask the seller where it is safe to drill.", {}),
- (0, "Narrow fridge for cheese and toppings, 82 L: Dellware UR-15SS", "k5", (0, 1, 0), 2800, "ILS", "Holds filled hoppers between services and cools the topping box. Must hold 2 to 5 C in a hot kitchen.", {}),
+ (0, "Narrow fridge for cheese and toppings, 82 L: Dellware UR-15SS", "k5", (0, 1, 0), 2800, "ILS", "Holds filled hoppers and spare toppings. It stands beside the machine: there is no room for it underneath. Must hold 2 to 5 C in a hot kitchen.", {}),
+ (0, "Cold plate GN 1/3, -3 C, for the topping box: Lineoplus EUP-1303-040", None, (0, 4, 0), 15.24, "EUR", "Two in the box, two in your freezer; swap them halfway through the evening. By my estimate two plates last about 4 hours. Price seen for the -21 C version; use only the -3 C one, colder plates freeze the toppings.",
+  dict(url="https://www.linum.eu/en/gastro/isothermal-containers/eutectic-plates-lineoplus/cold-eutectic-plates/lineoplus-eutectic-plate-gn1-3-3-c-green-325x176x30mm-eup-1303-040")),
  (0, "Steel food pans GN 1/3, 150 mm deep, with lids", "k8d", (1, 7, 0), 13.0, "GBP", "Standard size. Buy locally: any restaurant supply shop has them.", {}),
 
  (1, "Sauce pump, up to 1.5 L/min: Kamoer DIP1500, RS485 version", "e8a", (1, 3, 0), 277.45, "USD", "For cream, tomato, pesto and spice paste. Choose the RS485 version and ask for a food-contact certificate for the tube. The tube lasts about 200 h: order spares.", {}),

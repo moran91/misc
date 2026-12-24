@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pasta robot plan</title>
-<meta name="claude:search" content="Plan and shopping list for a pasta-cooking robot in a restaurant kitchen. Shows how the machine works in a cutaway drawing, what each building stage costs, and 49 parts with shop links to tick off as they are ordered. Tomato red and semolina yellow. Also known as a bill of materials, BOM or build plan.">
+<meta name="claude:search" content="Plan and shopping list for a pasta-cooking robot in a restaurant kitchen. Shows how the machine works in a cutaway drawing, what each building stage costs, and 50 parts with shop links to tick off as they are ordered. Tomato red and semolina yellow. Also known as a bill of materials, BOM or build plan.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1110);--ink:light-dark(#221512,#f7ece6);--dim:light-dark(#6a5650,#c3aca3);--red:light-dark(#c9281a,#b5231a);--link:light-dark(#b01f13,#ff9d8d);--sem:light-dark(#fbd65a,#6b4c0c);--semink:light-dark(#2b1d02,#fff1c4);--line:light-dark(#e6dad4,#402c27);--steel:light-dark(#d9dde0,#58595c);--steel2:light-dark(#a9b0b5,#808388);--water:light-dark(#8fd0ea,#27789a)}
@@ -60,7 +60,7 @@ footer{font-size:14.5px;color:var(--dim)}
 <p>Staff still fill the hoppers, load pasta, take the bowls and garnish. Basil, schnitzel, shrimp and chicken stay by hand.</p></div></section>
 <section class="band sem"><div class="in"><h2>Pay in three steps, and stop if one fails</h2>
 <div class="st"><div><h3>Bench test</h3><p>One feeder, two pumps, the scale and the computer on a table</p></div><div class="bar"><i id="b1"></i><span id="t1"></span></div></div>
-<div class="st"><div><h3>Pantry and lane A</h3><p>One complete cooking lane with both fridges</p></div><div class="bar"><i id="b2"></i><span id="t2"></span></div></div>
+<div class="st"><div><h3>Pantry and lane A</h3><p>One complete cooking lane, the feeders and both fridges</p></div><div class="bar"><i id="b2"></i><span id="t2"></span></div></div>
 <div class="st"><div><h3>Lane B</h3><p>A second lane, after a good month with the first</p></div><div class="bar"><i id="b3"></i><span id="t3"></span></div></div>
 <p>These are parts only. Shipping, import VAT, the stainless steel work, the electrician, the plumber and the safety check come on top, and I have no quotes for them. My guess is that the steel work alone could cost as much as the parts.</p></div></section>
 <section class="band"><div class="in"><h2>Before you spend anything</h2><ul class="do">
@@ -72,7 +72,7 @@ footer{font-size:14.5px;color:var(--dim)}
 <li><strong>Taste alfredo made with 25% salt water</strong> in place of salt, and paprika steeped in oil. Dry powders clump in steam, so the robot doses them as liquids.</li>
 <li><strong>Count your busiest hour.</strong> Up to about 15 pasta dishes an hour, one lane is enough.</li></ul></div></section>
 <section class="band" id="order" style="padding-top:0"><div class="in"><h2>Order list</h2>
-<p>I could open only one of these 49 product pages from here. The other links and prices come from search results on 24 December 2026, so check price, stock and shipping to Israel on the page before you pay.</p>
+<p>I could open only one of these 50 product pages from here. The other links and prices come from search results on 24 December 2026, so check price, stock and shipping to Israel on the page before you pay.</p>
 <div class="tools" role="group" aria-label="Stage"><button data-s="bench">Bench test</button><button data-s="lane_a">Pantry and lane A</button><button data-s="lane_b">Lane B</button><button data-s="all">Everything</button></div>
 <div class="tools"><input type="search" id="q" placeholder="Search parts" aria-label="Search parts"><button id="hide" aria-pressed="false">Hide ordered</button><button id="copy">Copy this list</button></div>
 <p class="sum" id="sum" aria-live="polite"></p><p id="note" style="font-size:14.5px;color:var(--dim)"></p><div id="list"></div></div></section>

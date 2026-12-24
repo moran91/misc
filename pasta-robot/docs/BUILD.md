@@ -27,7 +27,7 @@ One topping feeder, one sauce pump, one small pump, the scale and the computer, 
 
 Do not order stage 2 until this passes. Most robot kitchens fail at exactly this step.
 
-## Stage 2: pantry and lane A, about 38,000 ILS plus steel and trades
+## Stage 2: pantry and lane A, about 38,400 ILS plus steel and trades
 1. **Drum first.** Order one drum cooker once the four answers are in writing. Cook all ten dishes in it
    by hand: heat-up time, tossing, pouring at -30 degrees, rinsing after cheese.
 2. **Measure what arrived.** Boiler, drum and fridges are drawn from sellers' pages. Correct the 3D
@@ -73,8 +73,8 @@ Record every test with date, result and signature.
 ## Daily and weekly
 | When | What |
 |---|---|
-| Before opening | Fill hoppers and pans from the fridge, load the carousel, change the boiler water, check fridge temperatures on the screen |
-| During service | Do what the screen asks: refill, reload, take the bowl |
+| Before opening | Fill hoppers and pans from the fridge, load the carousel, put in two frozen cold plates, change the boiler water, check fridge temperatures on the screen |
+| During service | Do what the screen asks: refill, reload, take the bowl. Swap the cold plates after about 3 hours |
 | Closing | Empty and wash hoppers, spirals, cup and basket; flush all sauce tubes with hot water, then sanitiser, then rinse; clean the drum by hand |
 | Weekly | Press each emergency stop, open each door while running; clean steam channel and fan |
 | Every 200 hours | New pump tubes |
