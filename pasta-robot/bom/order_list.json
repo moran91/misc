@@ -2,6 +2,7 @@
  "rows": [
   {
    "id": 1,
+   "key": "k1a",
    "group": "Cooking",
    "name": "Induction drum cooker, 300 mm drum, 5 kW: Lestov LT-TGQ30J",
    "bench": 0,
@@ -17,6 +18,7 @@
   },
   {
    "id": 2,
+   "key": "k2",
    "group": "Cooking",
    "name": "Pasta boiler, 7 L, 3.4 kW, 230 V: Bartscher 132260",
    "bench": 0,
@@ -32,6 +34,7 @@
   },
   {
    "id": 3,
+   "key": "k3",
    "group": "Cooking",
    "name": "Pasta basket, steel, 150 mm: Cooksmill 117174",
    "bench": 1,
@@ -47,6 +50,7 @@
   },
   {
    "id": 4,
+   "key": "k4",
    "group": "Cooking",
    "name": "Under-counter fridge for sauces, 150 L: Dellware UR-24SS",
    "bench": 0,
@@ -62,6 +66,7 @@
   },
   {
    "id": 5,
+   "key": "k5",
    "group": "Cooking",
    "name": "Narrow fridge for cheese and toppings, 82 L: Dellware UR-15SS",
    "bench": 0,
@@ -77,6 +82,7 @@
   },
   {
    "id": 6,
+   "key": "k8d",
    "group": "Cooking",
    "name": "Steel food pans GN 1/3, 150 mm deep, with lids",
    "bench": 1,
@@ -92,6 +98,7 @@
   },
   {
    "id": 7,
+   "key": "e8a",
    "group": "Dosing",
    "name": "Sauce pump, up to 1.5 L/min: Kamoer DIP1500, RS485 version",
    "bench": 1,
@@ -107,6 +114,7 @@
   },
   {
    "id": 8,
+   "key": "e8c",
    "group": "Dosing",
    "name": "Small pump for brine and oils: Kamoer DIPump550, RS485 version",
    "bench": 1,
@@ -122,6 +130,7 @@
   },
   {
    "id": 9,
+   "key": "e15a",
    "group": "Dosing",
    "name": "Steel spiral 46 x 230 mm for toppings: Startec 64763205",
    "bench": 1,
@@ -137,6 +146,7 @@
   },
   {
    "id": 10,
+   "key": "e6a",
    "group": "Dosing",
    "name": "Topping motor: StepperOnline iCL42-RS08",
    "bench": 1,
@@ -152,6 +162,7 @@
   },
   {
    "id": 11,
+   "key": "e6b",
    "group": "Dosing",
    "name": "5:1 gearbox for the topping motor: MGL17-G5",
    "bench": 1,
@@ -167,6 +178,7 @@
   },
   {
    "id": 12,
+   "key": "e9a",
    "group": "Dosing",
    "name": "Weighing cell 3 kg: Kern CP 3-3P1",
    "bench": 1,
@@ -182,6 +194,7 @@
   },
   {
    "id": 13,
+   "key": "e9b",
    "group": "Dosing",
    "name": "Weighing converter: Seneca Z-SG3",
    "bench": 1,
@@ -197,6 +210,7 @@
   },
   {
    "id": 14,
+   "key": "e14c",
    "group": "Dosing",
    "name": "Opener for the topping cup and the pasta gate: PA-01, 24 V, 2 inch",
    "bench": 0,
@@ -212,6 +226,7 @@
   },
   {
    "id": 15,
+   "key": "tube-empty-sensor-xkc-y26a-pnp-24-v",
    "group": "Dosing",
    "name": "Tube-empty sensor: XKC-Y26A-PNP, 24 V",
    "bench": 1,
@@ -227,6 +242,7 @@
   },
   {
    "id": 16,
+   "key": "e5",
    "group": "Motion",
    "name": "Motor with built-in control: StepperOnline iCL57-RS23",
    "bench": 0,
@@ -242,6 +258,7 @@
   },
   {
    "id": 17,
+   "key": "e7a",
    "group": "Motion",
    "name": "Worm gearbox 30:1 for the basket arm: NMRVS30-G30-D11",
    "bench": 0,
@@ -257,6 +274,7 @@
   },
   {
    "id": 18,
+   "key": "e7b",
    "group": "Motion",
    "name": "Sleeve 11 to 8 mm for that gearbox: RV30-K11-D8",
    "bench": 0,
@@ -272,6 +290,7 @@
   },
   {
    "id": 19,
+   "key": "e7c",
    "group": "Motion",
    "name": "Output shaft 14 mm for that gearbox: RV30-AS",
    "bench": 0,
@@ -287,6 +306,7 @@
   },
   {
    "id": 20,
+   "key": "5-1-gearbox-for-the-carousel-stepperonli",
    "group": "Motion",
    "name": "5:1 gearbox for the carousel: StepperOnline EG23-G5-D8",
    "bench": 0,
@@ -302,6 +322,7 @@
   },
   {
    "id": 21,
+   "key": "e13a",
    "group": "Motion",
    "name": "Shuttle rail with belt, 1500 mm travel: FUYU FPB45",
    "bench": 0,
@@ -317,6 +338,7 @@
   },
   {
    "id": 22,
+   "key": "e13b",
    "group": "Motion",
    "name": "Bowl drawer rail, 500 mm travel: LA5-23LL483-500",
    "bench": 0,
@@ -332,6 +354,7 @@
   },
   {
    "id": 23,
+   "key": "e1a",
    "group": "Computer and cables",
    "name": "Control computer: Raspberry Pi 5, 8 GB",
    "bench": 1,
@@ -347,6 +370,7 @@
   },
   {
    "id": 24,
+   "key": "e1b",
    "group": "Computer and cables",
    "name": "Its power supply, 27 W",
    "bench": 1,
@@ -362,6 +386,7 @@
   },
   {
    "id": 25,
+   "key": "e1c",
    "group": "Computer and cables",
    "name": "Touch screen 15.6 inch: Waveshare",
    "bench": 1,
@@ -377,6 +402,7 @@
   },
   {
    "id": 26,
+   "key": "usb-to-4-isolated-rs485-lines-waveshare",
    "group": "Computer and cables",
    "name": "USB to 4 isolated RS485 lines: Waveshare",
    "bench": 1,
@@ -392,6 +418,7 @@
   },
   {
    "id": 27,
+   "key": "e3a",
    "group": "Computer and cables",
    "name": "32 switched outputs: Waveshare Modbus Relay 32CH",
    "bench": 0,
@@ -407,6 +434,7 @@
   },
   {
    "id": 28,
+   "key": "16-inputs-that-count-pulses-icp-das-m-70",
    "group": "Computer and cables",
    "name": "16 inputs that count pulses: ICP DAS M-7051D",
    "bench": 0,
@@ -422,6 +450,7 @@
   },
   {
    "id": 29,
+   "key": "e3c",
    "group": "Computer and cables",
    "name": "0-10 V outputs for the boilers: Waveshare Analog Output 8CH (B)",
    "bench": 0,
@@ -437,6 +466,7 @@
   },
   {
    "id": 30,
+   "key": "e4a",
    "group": "Computer and cables",
    "name": "Temperature input module, 4 channels: Seneca Z-4RTD2-SI",
    "bench": 0,
@@ -452,6 +482,7 @@
   },
   {
    "id": 31,
+   "key": "e4b",
    "group": "Computer and cables",
    "name": "Rail base for the Seneca modules",
    "bench": 1,
@@ -467,6 +498,7 @@
   },
   {
    "id": 32,
+   "key": "e4c",
    "group": "Sensors",
    "name": "Temperature probe PT100, steel",
    "bench": 0,
@@ -482,6 +514,7 @@
   },
   {
    "id": 33,
+   "key": "e10",
    "group": "Sensors",
    "name": "Infrared thermometer: DFRobot TC01, RS485",
    "bench": 0,
@@ -497,6 +530,7 @@
   },
   {
    "id": 34,
+   "key": "e14a",
    "group": "Sensors",
    "name": "Position sensor M12: Omron E2B-M12LS04-M1-B1",
    "bench": 0,
@@ -512,6 +546,7 @@
   },
   {
    "id": 35,
+   "key": "e14b",
    "group": "Sensors",
    "name": "Light sensor M18: Lanbao PR18S-BC40DPO-E2",
    "bench": 0,
@@ -527,6 +562,7 @@
   },
   {
    "id": 36,
+   "key": "e11a",
    "group": "Safety and power",
    "name": "Safety relay: Omron G9SE-401 DC24",
    "bench": 0,
@@ -542,6 +578,7 @@
   },
   {
    "id": 37,
+   "key": "watchdog-relay-finder-83-01-0-240-0000",
    "group": "Safety and power",
    "name": "Watchdog relay: Finder 83.01.0.240.0000",
    "bench": 0,
@@ -557,6 +594,7 @@
   },
   {
    "id": 38,
+   "key": "e11b",
    "group": "Safety and power",
    "name": "Emergency stop button: Schneider XB5AS8444",
    "bench": 0,
@@ -572,6 +610,7 @@
   },
   {
    "id": 39,
+   "key": "e11c",
    "group": "Safety and power",
    "name": "Door safety switch, steel, washable: IDEM LMC",
    "bench": 0,
@@ -587,6 +626,7 @@
   },
   {
    "id": 40,
+   "key": "e11d",
    "group": "Safety and power",
    "name": "Contactor 25 A, 24 V coil: Schneider LC1D25BD",
    "bench": 0,
@@ -602,6 +642,7 @@
   },
   {
    "id": 41,
+   "key": "e11e",
    "group": "Safety and power",
    "name": "Leakage breaker 30 mA, 4-pole 40 A: Schneider A9R21440",
    "bench": 0,
@@ -617,6 +658,7 @@
   },
   {
    "id": 42,
+   "key": "e12a",
    "group": "Safety and power",
    "name": "Power supply 24 V, 480 W: Mean Well NDR-480-24",
    "bench": 1,
@@ -632,6 +674,7 @@
   },
   {
    "id": 43,
+   "key": "steel-control-cabinet-800-x-600-x-250-mm",
    "group": "Safety and power",
    "name": "Steel control cabinet, 800 x 600 x 250 mm, IP66",
    "bench": 0,
@@ -647,6 +690,7 @@
   },
   {
    "id": 44,
+   "key": "k6a",
    "group": "Water and air",
    "name": "Water valve 24 V, hot water: Tameson ST-SA012S080E",
    "bench": 0,
@@ -662,6 +706,7 @@
   },
   {
    "id": 45,
+   "key": "k6b",
    "group": "Water and air",
    "name": "Rinse nozzle: Spraying Systems B1/4HH-SS6.5",
    "bench": 0,
@@ -677,6 +722,7 @@
   },
   {
    "id": 46,
+   "key": "k6c",
    "group": "Water and air",
    "name": "Mixing valve for rinse water: Caleffi 521",
    "bench": 0,
@@ -692,6 +738,7 @@
   },
   {
    "id": 47,
+   "key": "k6d",
    "group": "Water and air",
    "name": "Backflow preventer: Caleffi 573",
    "bench": 0,
@@ -707,6 +754,7 @@
   },
   {
    "id": 48,
+   "key": "k8a",
    "group": "Water and air",
    "name": "Food tube 9.5 x 12.7 mm, 15 m reel: Tygon A-60-F",
    "bench": 1,
@@ -722,6 +770,7 @@
   },
   {
    "id": 49,
+   "key": "k7",
    "group": "Water and air",
    "name": "Steam fan 125 mm: Vortice CA 125 MD",
    "bench": 0,

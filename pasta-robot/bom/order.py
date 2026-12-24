@@ -5,6 +5,7 @@ Prices are per piece, before shipping and import VAT, from pages seen on 24 Dec 
 """
 import csv
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -100,7 +101,7 @@ READY = [
 def rows():
     for i, (g, name, ref, qty, price, cur, check, over) in enumerate(ROWS):
         raw = RAW.get(ref, {}) if ref else {}
-        yield {"id": i + 1, "group": G[g], "name": name, "bench": qty[0], "lane_a": qty[1], "lane_b": qty[2],
+        yield {"id": i + 1, "key": ref or re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40], "group": G[g], "name": name, "bench": qty[0], "lane_a": qty[1], "lane_b": qty[2],
                "price": price, "currency": cur, "ils": None if price is None else round(price * RATE[cur]),
                "url": over.get("url") or raw["url"], "backup": over.get("fallback_url") or raw.get("fallback_url") or "",
                "opened": raw.get("status") == "OPENED", "check": check}
