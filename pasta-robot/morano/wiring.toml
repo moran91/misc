@@ -28,7 +28,7 @@ checked = false
 [device.A_carousel]
 bus = "motion"
 unit = 3
-what = "carousel, iCL57 + 5:1 belt, one unit = one cell"
+what = "carousel, iCL57 + 5:1 gearbox, one unit = one cell"
 checked = false
 
 [device.A_drawer]
@@ -70,7 +70,7 @@ checked = false
 [device.B_carousel]
 bus = "motion"
 unit = 6
-what = "carousel, iCL57 + 5:1 belt, one unit = one cell"
+what = "carousel, iCL57 + 5:1 gearbox, one unit = one cell"
 checked = false
 
 [device.B_drawer]
@@ -275,6 +275,10 @@ read = { as = "uint16", addr = 0x1003, mask = 0x40 }
 device = "A_drawer"
 write = { as = "uint16", addr = 0x6002, value = 0x20 }
 
+[tag."A.basket.speed"]
+device = "A_basket"
+write = { as = "uint16", addr = 0x6203, per_unit = 5 }
+
 [tag."A.drum.tilt"]
 device = "A_drum"
 read = { as = "int16", addr = 0, per_unit = 10 }
@@ -383,6 +387,10 @@ read = { as = "uint16", addr = 0x1003, mask = 0x40 }
 [tag."B.drawer.home"]
 device = "B_drawer"
 write = { as = "uint16", addr = 0x6002, value = 0x20 }
+
+[tag."B.basket.speed"]
+device = "B_basket"
+write = { as = "uint16", addr = 0x6203, per_unit = 5 }
 
 [tag."B.drum.tilt"]
 device = "B_drum"

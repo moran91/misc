@@ -16,6 +16,7 @@ def all_ready(ctl):
 
 def good(sim):
     for _, _, f in sim.served:
+        assert not f.short and not f.double
         assert f.peak_c >= 75 and f.temp >= 75 and f.scorch < 1 and 0.9 <= f.doneness <= 1.25
 
 
@@ -229,7 +230,7 @@ def test_power_up_with_every_motor_somewhere_unknown(seed):
     rng = random.Random(seed)
     sim.shuttle.pos = sim.shuttle.target = rng.uniform(-390, 390)
     for ln in sim.lanes.values():
-        ln.basket.pos = ln.basket.target = rng.uniform(0, 180)
+        ln.basket.pos = ln.basket.target = rng.uniform(0, 170)
         ln.tilt.pos = ln.tilt.target = 80.0
         ln.drawer.pos = ln.drawer.target = rng.uniform(0, 400)
         ln.carousel.pos = ln.carousel.target = rng.uniform(0, 12)
@@ -322,3 +323,23 @@ def test_one_dirty_bowl_sensor_never_makes_a_spill(sensor):
     sim.staff_bring_bowl = False
     run(sim, ctl, 1500, dt=0.1)
     assert sim.violations == []
+
+
+def test_a_slow_basket_stops_the_lane_because_pasta_fell_beside_the_drum():
+    _, sim, ctl = build(("A",))
+    real = sim.set
+    sim.set = lambda tag, v: real(tag, 40 if tag == "A.basket.speed" else v)
+    ctl.place("tomato")
+    run(sim, ctl, 500)
+    assert "too slowly" in ctl.lanes["A"].fault and not sim.served
+
+
+def test_big_toppings_come_in_two_cups_and_nothing_heaps_over_the_rim():
+    _, sim, ctl = build(("A",))
+    trips = []
+    real = sim.set
+    sim.set = lambda tag, v: (trips.append(sum(sim.cup.values())) if tag == "cup.open" and v and sim.cup else None, real(tag, v))
+    o = ctl.place("mac_cheese", extras=("chestnuts", "extra_mozzarella"))
+    assert run(sim, ctl, 900, until=lambda: sim.served) and sim.violations == []
+    assert len(trips) == 3 and abs(o.dosed["cheddar"] - 180) < 6
+    good(sim)

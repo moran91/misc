@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pasta robot plan</title>
-<meta name="claude:search" content="Plan and shopping list for a pasta-cooking robot in a restaurant kitchen. Shows how the machine works in a cutaway drawing, what each building stage costs, and 50 parts with shop links to tick off as they are ordered. Tomato red and semolina yellow. Also known as a bill of materials, BOM or build plan.">
+<meta name="claude:search" content="Plan and shopping list for a pasta-cooking robot in a restaurant kitchen. Shows how the machine works in a cutaway drawing, what each building stage costs, and 53 parts with shop links to tick off as they are ordered. Tomato red and semolina yellow. Also known as a bill of materials, BOM or build plan.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1110);--ink:light-dark(#221512,#f7ece6);--dim:light-dark(#6a5650,#c3aca3);--red:light-dark(#c9281a,#b5231a);--link:light-dark(#b01f13,#ff9d8d);--sem:light-dark(#fbd65a,#6b4c0c);--semink:light-dark(#2b1d02,#fff1c4);--line:light-dark(#e6dad4,#402c27);--steel:light-dark(#d9dde0,#58595c);--steel2:light-dark(#a9b0b5,#808388);--water:light-dark(#8fd0ea,#27789a)}
@@ -72,7 +72,7 @@ footer{font-size:14.5px;color:var(--dim)}
 <li><strong>Taste alfredo made with 25% salt water</strong> in place of salt, and paprika steeped in oil. Dry powders clump in steam, so the robot doses them as liquids.</li>
 <li><strong>Count your busiest hour.</strong> Up to about 15 pasta dishes an hour, one lane is enough.</li></ul></div></section>
 <section class="band" id="order" style="padding-top:0"><div class="in"><h2>Order list</h2>
-<p>I could open only one of these 50 product pages from here. The other links and prices come from search results on 24 December 2026, so check price, stock and shipping to Israel on the page before you pay.</p>
+<p>I could open only one of these 53 product pages from here. The other links and prices come from search results on 24 December 2026, so check price, stock and shipping to Israel on the page before you pay.</p>
 <div class="tools" role="group" aria-label="Stage"><button data-s="bench">Bench test</button><button data-s="lane_a">Pantry and lane A</button><button data-s="lane_b">Lane B</button><button data-s="all">Everything</button></div>
 <div class="tools"><input type="search" id="q" placeholder="Search parts" aria-label="Search parts"><button id="hide" aria-pressed="false">Hide ordered</button><button id="copy">Copy this list</button></div>
 <p class="sum" id="sum" aria-live="polite"></p><p id="note" style="font-size:14.5px;color:var(--dim)"></p><div id="list"></div></div></section>
@@ -81,7 +81,7 @@ footer{font-size:14.5px;color:var(--dim)}
 <section class="band"><div class="in"><h2>What the simulated kitchen shows</h2>
 <div class="cap"><div>One lane, comfortable</div><div class="bar"><i class="m" style="width:27%"></i>15 an hour</div><div>One lane, flat out</div><div class="bar"><i style="width:33%"></i>18 an hour</div><div>Two lanes, comfortable</div><div class="bar"><i class="m" style="width:46%"></i>25 an hour</div><div>Two lanes, flat out</div><div class="bar"><i style="width:64%"></i>35 an hour</div></div>
 <p>At the comfortable pace, 9 in 10 dishes came out within 13 minutes with one lane and 11 minutes with two. In 16 simulated evenings with two lanes, all 1,212 dishes came out, none overcooked, undercooked or burnt.</p>
-<p>I then simulated 150 bad nights with 3,402 stuck motors, dead sensors, emergency stops and empty tanks. All 4,576 orders came out, with no spill, no overheating and no bad dish served without a warning.</p><p>Testing turned up 22 problems, and each led to a change. One example: after an emergency stop the motors no longer knew where they were. Now they find their start position again by themselves.</p>
+<p>I then simulated 150 bad nights with 3,406 stuck motors, dead sensors, emergency stops and empty tanks. All 4,593 orders came out, with no spill, no overheating and no bad dish served without a warning.</p><p>Testing turned up 26 problems, and each led to a change. One example: after an emergency stop the motors no longer knew where they were. Now they find their start position again by themselves.</p>
 <p><strong>What only real food can answer:</strong> does wet mozzarella run through a spiral, does the drum rinse clean after cheese, does pasta stick in the basket, and does it taste like yours?</p></div></section>
 <section class="band sem"><div class="in"><h2>Two limits to know now</h2><div class="two" style="--red:currentColor"><div><h3>No allergen-free dishes</h3><p>All dishes share the drum, basket and cheese cup. Milk, eggs, wheat, chestnuts and the nuts in your pesto can get into any dish. Cook allergy orders by hand.</p></div><div><h3>You need approvals</h3><p>Ask your electrician, plumber, insurer, business-licence office and a machine safety engineer before staff work beside it. I have not checked the current Israeli rules.</p></div></div></div></section>
 <footer class="band"><div class="in">Shekel amounts use 3.32 per dollar and 3.56 per euro (Bank of Israel, 18 December 2026) and about 4.34 per pound. Where a note says "my estimate", the shop showed no price.</div></footer>
@@ -101,7 +101,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "url": "https://leadstov.com/countertop-commercial-automatic-stir-fryer-tgq30j/",
    "backup": "https://chefmaxequipment.com/product/freestanding-automatic-stir-fryer-cm-tgq30j-cp-touch-screen-cooking-machine-9l/",
    "opened": false,
-   "check": "Do not pay yet. Get four answers in writing: remote control over RS485/Modbus with the register list, motor tilt from +80 to -30 degrees by remote, CE certificate, 230 V 50 Hz. Price is a guess from a similar ChefMax machine; Lestov shows none."
+   "check": "Do not pay yet. Get four answers in writing: remote control over RS485/Modbus with the register list, motor tilt from +90 (at least +80) to -30 degrees by remote, turning while it pours, CE certificate, 230 V 50 Hz. Price is a guess from a similar ChefMax machine; Lestov shows none."
   },
   {
    "id": 2,
@@ -409,6 +409,54 @@ footer{font-size:14.5px;color:var(--dim)}
   },
   {
    "id": 21,
+   "key": "chain-wheel-20-teeth-06b-1-stainless",
+   "group": "Motion",
+   "name": "Chain wheel 20 teeth, 06B-1, stainless",
+   "bench": 0,
+   "lane_a": 2,
+   "lane_b": 2,
+   "price": 33.4,
+   "currency": "GBP",
+   "ils": 145,
+   "url": "https://www.bearingrevolution.co.uk/06b_1-20-s~s-pilot_bore-sprocket-_-stainless-steel-9212",
+   "backup": "https://www.ebay.com/itm/123171865803",
+   "opened": false,
+   "check": "Two per lane, between the gearbox and the basket axle. Comes with a small hole: the metal shop bores it to 14 and 20 mm."
+  },
+  {
+   "id": 22,
+   "key": "stainless-chain-06b-1-5-m-box-renold",
+   "group": "Motion",
+   "name": "Stainless chain 06B-1, 5 m box: Renold",
+   "bench": 0,
+   "lane_a": 1,
+   "lane_b": 0,
+   "price": 139.1,
+   "currency": "GBP",
+   "ils": 604,
+   "url": "https://uk.rs-online.com/web/p/roller-chains/0643628",
+   "backup": "https://norelem.co.uk/en/Machine-and-plant-construction/22000/Chains-sprockets/Roller-Chain-1x-stainless-steel/p/22212-0380732525",
+   "opened": false,
+   "check": "Each lane needs only 48 links (46 cm), so a local shop that sells it by the metre is cheaper. Add one 06B-1 connecting link per lane."
+  },
+  {
+   "id": 23,
+   "key": "sealed-stainless-bearing-20-x-32-x-7-mm-",
+   "group": "Motion",
+   "name": "Sealed stainless bearing 20 x 32 x 7 mm: S6804-2RS",
+   "bench": 0,
+   "lane_a": 2,
+   "lane_b": 2,
+   "price": 11.7,
+   "currency": "USD",
+   "ils": 39,
+   "url": "https://www.lily-bearing.com/products/s6804-2rs/",
+   "backup": "https://uk.rs-online.com/web/p/ball-bearings/8937458",
+   "opened": false,
+   "check": "Two for each basket axle."
+  },
+  {
+   "id": 24,
    "key": "5-1-gearbox-for-the-carousel-stepperonli",
    "group": "Motion",
    "name": "5:1 gearbox for the carousel: StepperOnline EG23-G5-D8",
@@ -424,7 +472,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Made for 8 mm shafts, like the iCL57."
   },
   {
-   "id": 22,
+   "id": 25,
    "key": "e13a",
    "group": "Motion",
    "name": "Shuttle rail with belt, 1500 mm travel: FUYU FPB45",
@@ -440,7 +488,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Shown from 263 USD; long travel costs more, so 450 is my estimate. Ask for a version without motor that takes an 8 mm shaft."
   },
   {
-   "id": 23,
+   "id": 26,
    "key": "e13b",
    "group": "Motion",
    "name": "Bowl drawer rail, 500 mm travel: LA5-23LL483-500",
@@ -456,7 +504,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Not splash-proof: it sits behind a cover."
   },
   {
-   "id": 24,
+   "id": 27,
    "key": "e1a",
    "group": "Computer and cables",
    "name": "Control computer: Raspberry Pi 5, 8 GB",
@@ -472,7 +520,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": ""
   },
   {
-   "id": 25,
+   "id": 28,
    "key": "e1b",
    "group": "Computer and cables",
    "name": "Its power supply, 27 W",
@@ -488,7 +536,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": ""
   },
   {
-   "id": 26,
+   "id": 29,
    "key": "e1c",
    "group": "Computer and cables",
    "name": "Touch screen 15.6 inch: Waveshare",
@@ -504,7 +552,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Not waterproof: it needs a sealed frame."
   },
   {
-   "id": 27,
+   "id": 30,
    "key": "usb-to-4-isolated-rs485-lines-waveshare",
    "group": "Computer and cables",
    "name": "USB to 4 isolated RS485 lines: Waveshare",
@@ -520,7 +568,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": ""
   },
   {
-   "id": 28,
+   "id": 31,
    "key": "e3a",
    "group": "Computer and cables",
    "name": "32 switched outputs: Waveshare Modbus Relay 32CH",
@@ -536,7 +584,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": ""
   },
   {
-   "id": 29,
+   "id": 32,
    "key": "16-inputs-that-count-pulses-icp-das-m-70",
    "group": "Computer and cables",
    "name": "16 inputs that count pulses: ICP DAS M-7051D",
@@ -552,7 +600,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Must be the M model (Modbus), not the I model. The counting is needed to see each pasta portion fall."
   },
   {
-   "id": 30,
+   "id": 33,
    "key": "e3c",
    "group": "Computer and cables",
    "name": "0-10 V outputs for the boilers: Waveshare Analog Output 8CH (B)",
@@ -568,7 +616,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Order the (B) version. If the boiler keeps its own thermostat dial, this is not needed."
   },
   {
-   "id": 31,
+   "id": 34,
    "key": "e4a",
    "group": "Computer and cables",
    "name": "Temperature input module, 4 channels: Seneca Z-4RTD2-SI",
@@ -584,7 +632,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": ""
   },
   {
-   "id": 32,
+   "id": 35,
    "key": "e4b",
    "group": "Computer and cables",
    "name": "Rail base for the Seneca modules",
@@ -600,7 +648,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Carries the weighing and the temperature module."
   },
   {
-   "id": 33,
+   "id": 36,
    "key": "e4c",
    "group": "Sensors",
    "name": "Temperature probe PT100, steel",
@@ -616,7 +664,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Two fridges and one per boiler."
   },
   {
-   "id": 34,
+   "id": 37,
    "key": "e10",
    "group": "Sensors",
    "name": "Infrared thermometer: DFRobot TC01, RS485",
@@ -632,7 +680,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Per lane: one looks at the drum wall, one at the food. Reads shiny steel too low, so the wall needs a matt patch."
   },
   {
-   "id": 35,
+   "id": 38,
    "key": "e14a",
    "group": "Sensors",
    "name": "Position sensor M12: Omron E2B-M12LS04-M1-B1",
@@ -648,7 +696,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Each motor's start position, so it can find itself again after a stop. Add an M12 cable for each."
   },
   {
-   "id": 36,
+   "id": 39,
    "key": "e14b",
    "group": "Sensors",
    "name": "Light sensor M18: Lanbao PR18S-BC40DPO-E2",
@@ -664,7 +712,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Per lane: bowl there, bowl empty, pasta portion falling."
   },
   {
-   "id": 37,
+   "id": 40,
    "key": "e11a",
    "group": "Safety and power",
    "name": "Safety relay: Omron G9SE-401 DC24",
@@ -680,7 +728,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "One relay stops the whole machine."
   },
   {
-   "id": 38,
+   "id": 41,
    "key": "watchdog-relay-finder-83-01-0-240-0000",
    "group": "Safety and power",
    "name": "Watchdog relay: Finder 83.01.0.240.0000",
@@ -696,7 +744,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Set it to mode WD, 2 seconds. It is meant to cut motor and heating power if the computer freezes. Do not swap it for a normal delay timer: that one can stay on for ever."
   },
   {
-   "id": 39,
+   "id": 42,
    "key": "e11b",
    "group": "Safety and power",
    "name": "Emergency stop button: Schneider XB5AS8444",
@@ -712,7 +760,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": ""
   },
   {
-   "id": 40,
+   "id": 43,
    "key": "e11c",
    "group": "Safety and power",
    "name": "Safety switch, steel, washable: IDEM LMC",
@@ -728,7 +776,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Per lane two for the doors, which are meant to stop everything, and one for the pasta wheel's lid, which is meant to cut only that motor."
   },
   {
-   "id": 41,
+   "id": 44,
    "key": "e11d",
    "group": "Safety and power",
    "name": "Contactor 25 A, 24 V coil: Schneider LC1D25BD",
@@ -744,7 +792,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": ""
   },
   {
-   "id": 42,
+   "id": 45,
    "key": "e11e",
    "group": "Safety and power",
    "name": "Leakage breaker 30 mA, 4-pole 40 A: Schneider A9R21440",
@@ -760,7 +808,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "The electrician chooses the final type. Induction heaters may need type F or B."
   },
   {
-   "id": 43,
+   "id": 46,
    "key": "e12a",
    "group": "Safety and power",
    "name": "Power supply 24 V, 480 W: Mean Well NDR-480-24",
@@ -776,7 +824,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": ""
   },
   {
-   "id": 44,
+   "id": 47,
    "key": "steel-control-cabinet-800-x-600-x-250-mm",
    "group": "Safety and power",
    "name": "Steel control cabinet, 800 x 600 x 250 mm, IP66",
@@ -792,7 +840,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Ask Erco or Otomatic for this size locally. The 600 x 400 cabinet I first found is too small."
   },
   {
-   "id": 45,
+   "id": 48,
    "key": "k6a",
    "group": "Water and air",
    "name": "Water valve 24 V, hot water: Tameson ST-SA012S080E",
@@ -808,7 +856,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "One per drum rinse, one main valve that is meant to close when the machine stops."
   },
   {
-   "id": 46,
+   "id": 49,
    "key": "k6b",
    "group": "Water and air",
    "name": "Rinse nozzle: Spraying Systems B1/4HH-SS6.5",
@@ -824,7 +872,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Price on request."
   },
   {
-   "id": 47,
+   "id": 50,
    "key": "k6c",
    "group": "Water and air",
    "name": "Mixing valve for rinse water: Caleffi 521",
@@ -840,7 +888,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "US thread. Buy the G 1/2 version from a local plumbing shop."
   },
   {
-   "id": 48,
+   "id": 51,
    "key": "k6d",
    "group": "Water and air",
    "name": "Backflow preventer: Caleffi 573",
@@ -856,7 +904,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": "Let the plumber choose and fit the type the water authority accepts."
   },
   {
-   "id": 49,
+   "id": 52,
    "key": "k8a",
    "group": "Water and air",
    "name": "Food tube 9.5 x 12.7 mm, 15 m reel: Tygon A-60-F",
@@ -872,7 +920,7 @@ footer{font-size:14.5px;color:var(--dim)}
    "check": ""
   },
   {
-   "id": 50,
+   "id": 53,
    "key": "k7",
    "group": "Water and air",
    "name": "Steam fan 125 mm: Vortice CA 125 MD",
@@ -892,6 +940,10 @@ footer{font-size:14.5px;color:var(--dim)}
   [
    "Steel frame, panels, topping hoppers, pasta carousel, basket arm, bowl drawer",
    "Stainless steel workshop, 304 food grade, from the cut lists in the 3D model. Ask for one price for the pantry with lane A and one for lane B."
+  ],
+  [
+   "Clear guard door panes, polycarbonate, sizes in the 3D model's Build it list",
+   "Any plastics cutter near you. Must be polycarbonate, not acrylic, which shatters."
   ],
   [
    "Wiring and mains supply",
@@ -932,8 +984,8 @@ footer{font-size:14.5px;color:var(--dim)}
  ],
  "totals": {
   "bench": 6179,
-  "lane_a": 38810,
-  "lane_b": 17039
+  "lane_a": 39782,
+  "lane_b": 17407
  },
  "rate": {
   "ILS": 1.0,

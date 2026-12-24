@@ -29,30 +29,39 @@ P7 = { fluid = "paprika_oil",  ml_s = 1.5,  density = 0.92, tank_g = 500 }
 brine = { of = "salt", strength = 0.25 }
 paprika_oil = { of = "paprika", strength = 0.25 }
 
-[augers]                # g/s at full speed, hopper size in grams, x position under the bank in mm
-S1 = { solid = "parmesan",   g_s = 4.0,  hopper_g = 1000, x = -255 }
-S2 = { solid = "mozzarella", g_s = 8.0,  hopper_g = 900,  x = -170 }
-S3 = { solid = "mushrooms",  g_s = 8.0,  hopper_g = 700,  x = -85 }
-S4 = { solid = "tomatoes",   g_s = 8.0,  hopper_g = 1500, x = 0 }
-S5 = { solid = "chestnuts",  g_s = 8.0,  hopper_g = 1200, x = 85 }
-S6 = { solid = "meat",       g_s = 10.0, hopper_g = 1400, x = 170 }
-S7 = { solid = "cheddar",    g_s = 10.0, hopper_g = 1000, x = 255 }
+[augers]                # g/s at full speed, hopper size in grams, loose weight in g/ml, x position under the bank in mm
+S1 = { solid = "parmesan",   g_s = 4.0,  hopper_g = 1000, g_ml = 0.42, x = -255 }
+S2 = { solid = "mozzarella", g_s = 8.0,  hopper_g = 900,  g_ml = 0.45, x = -170 }
+S3 = { solid = "mushrooms",  g_s = 8.0,  hopper_g = 700,  g_ml = 0.30, x = -85 }
+S4 = { solid = "tomatoes",   g_s = 8.0,  hopper_g = 1500, g_ml = 0.76, x = 0 }
+S5 = { solid = "chestnuts",  g_s = 8.0,  hopper_g = 1200, g_ml = 0.59, x = 85 }
+S6 = { solid = "meat",       g_s = 10.0, hopper_g = 1400, g_ml = 0.55, x = 170 }
+S7 = { solid = "cheddar",    g_s = 10.0, hopper_g = 1000, g_ml = 0.45, x = 255 }
 
 [lanes]
 A = { x = -660 }
 B = { x = 660 }
 
+[cup]                   # the topping cup on the shuttle
+holds_ml = 550
+fill_ml = 380           # more than this goes in two trips, so that nothing heaps over the rim
+
 [shuttle]
 waste_x = -300          # tub for toppings that can no longer be used
 
 [angles]                # drum mouth above horizontal, degrees
-load = 80
+load = 90               # 80 also works, if the drum cooker cannot stand fully upright
 cook = 35
 pour = -30              # the drum cooker found tilts no lower than -30
 empty = -30
+pour_rpm = 20           # it must turn while pouring: standing still, half the pasta stayed inside
 
 [basket]
 hold = 35               # out of the water, still clear of the shuttle
+dump = 170              # upside down over the drum; the hard stop is just behind it
+slow = 45               # deg/s, in and out of the boiling water
+flip = 100              # deg/s: slower than about 60 and pasta falls beside the drum
+flip_max_s = 2.2
 
 [drawer]                # mm from the pickup position
 out = 0
@@ -64,6 +73,8 @@ sauce_ready_c = 78.0    # sauce hot enough to take pasta
 toss_c = 86.0           # held here while tossing, so the cheese does not go into a boiling pan
 serve_c = 80.0          # food temperature needed before the heat goes off
 wall_max_c = 140.0      # drum wall limit so cream and cheese do not scorch
+wall_over_c = 10.0      # close to toss_c the wall may be only this much hotter,
+wall_slope = 1.0        # plus this much for each degree the food is still below toss_c
 toss_s = 30
 finish_s = 15
 drain_s = 6
@@ -71,6 +82,7 @@ rinse_s = 8
 rinses = 2
 softening = 0.35        # pasta in hot sauce cooks this fast compared with boiling water: CHECK BY TASTING
 steaming = 0.25          # the same for pasta waiting in its basket above the water: CHECK BY TASTING
+finishes_s = 14         # so it leaves the water this many seconds early: CHECK BY TASTING
 soft_at = 1.12          # more cooked than this counts as too soft (1.0 = perfect)
 
 [limits]                # food safety

@@ -5,7 +5,8 @@
 > automatic pasta line. Before ordering 1 piece now and 1 later, please answer in writing:
 > 1. Can an external controller set tilt angle, rotation speed and heating power, and read the
 >    temperature, over RS485 Modbus RTU? Please send the register list for this exact model.
-> 2. Does the motor tilt the drum by remote command between +80 (mouth up) and -30 degrees (pouring)?
+> 2. Does the motor tilt the drum by remote command between +90 (mouth straight up; +80 is enough) and -30 degrees
+>    (pouring), and does the drum keep turning at 20 rpm while it is tilted down?
 > 3. Do you have a CE certificate and test report for this exact model, and food-contact proof for the drum?
 > 4. Is it built for 230 V, 50 Hz, one phase, 5 kW? Which type of leakage breaker does it need?
 > 5. Mouth diameter, drum depth, a 3D file (STEP) or dimensioned drawing.

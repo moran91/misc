@@ -125,7 +125,7 @@ def night(seed, hours=1.5, per_hour=20, every_s=240):
     for L in ctl.lanes:
         for o, fit in ctl.poured[L]:                        # the first bowl taken after "ready" is this dish
             t, f = next(((t, f) for t, lane, f in sim.served if lane == L and -LAG <= t - (o.ready_at or 1e9) < 60), (0, None))
-            if fit and f and not o.warn and not (not f.double and f.temp >= 75 and f.peak_c >= 75 and 0.9 <= f.doneness <= 1.2 and f.scorch < 1
+            if fit and f and not o.warn and not (not f.double and not f.short and f.temp >= 75 and f.peak_c >= 75 and 0.9 <= f.doneness <= 1.2 and f.scorch < 1
                                            and f.pasta == o.recipe.pasta):
                 bad.append((round(t), L, o.recipe.key, f.pasta, round(f.temp), round(f.doneness, 2), round(f.scorch, 1)))
     return dict(seed=seed, orders=len(ctl.orders), ready=sum(o.state == "ready" for o in ctl.orders), faults=trouble.did,

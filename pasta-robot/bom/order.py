@@ -16,7 +16,7 @@ G = ["Cooking", "Dosing", "Motion", "Computer and cables", "Sensors", "Safety an
 # group, name, ref, qty, price, currency, what to check before paying, {link overrides}
 ROWS = [
  (0, "Induction drum cooker, 300 mm drum, 5 kW: Lestov LT-TGQ30J", "k1a", (0, 1, 1), 2146, "USD",
-  "Do not pay yet. Get four answers in writing: remote control over RS485/Modbus with the register list, motor tilt from +80 to -30 degrees by remote, CE certificate, 230 V 50 Hz. Price is a guess from a similar ChefMax machine; Lestov shows none.", {}),
+  "Do not pay yet. Get four answers in writing: remote control over RS485/Modbus with the register list, motor tilt from +90 (at least +80) to -30 degrees by remote, turning while it pours, CE certificate, 230 V 50 Hz. Price is a guess from a similar ChefMax machine; Lestov shows none.", {}),
  (0, "Pasta boiler, 7 L, 3.4 kW, 230 V: Bartscher 132260", "k2", (0, 1, 1), 333.53, "EUR",
   "7 L is only about 97 mm of water in this tank, so check that a 220 g portion is covered. The deeper GGM 11 L model is the backup.", {}),
  (0, "Pasta basket, steel, 150 mm: Cooksmill 117174", "k3", (1, 1, 2), 12.99, "GBP", "The handle is cut off and the collar welded on by the metal shop. One is a spare.", {}),
@@ -41,6 +41,12 @@ ROWS = [
  (2, "Worm gearbox 30:1 for the basket arm: NMRVS30-G30-D11", "e7a", (0, 1, 1), 34.02, "USD", "The motor is stronger than this gearbox: limit the motor current to 45% and fit the hard stops.", {}),
  (2, "Sleeve 11 to 8 mm for that gearbox: RV30-K11-D8", "e7b", (0, 1, 1), 3.45, "USD", "", {}),
  (2, "Output shaft 14 mm for that gearbox: RV30-AS", "e7c", (0, 1, 1), None, "USD", "No price seen.", {}),
+ (2, "Chain wheel 20 teeth, 06B-1, stainless", None, (0, 2, 2), 33.40, "GBP", "Two per lane, between the gearbox and the basket axle. Comes with a small hole: the metal shop bores it to 14 and 20 mm.",
+  dict(url="https://www.bearingrevolution.co.uk/06b_1-20-s~s-pilot_bore-sprocket-_-stainless-steel-9212", fallback_url="https://www.ebay.com/itm/123171865803")),
+ (2, "Stainless chain 06B-1, 5 m box: Renold", None, (0, 1, 0), 139.10, "GBP", "Each lane needs only 48 links (46 cm), so a local shop that sells it by the metre is cheaper. Add one 06B-1 connecting link per lane.",
+  dict(url="https://uk.rs-online.com/web/p/roller-chains/0643628", fallback_url="https://norelem.co.uk/en/Machine-and-plant-construction/22000/Chains-sprockets/Roller-Chain-1x-stainless-steel/p/22212-0380732525")),
+ (2, "Sealed stainless bearing 20 x 32 x 7 mm: S6804-2RS", None, (0, 2, 2), 11.70, "USD", "Two for each basket axle.",
+  dict(url="https://www.lily-bearing.com/products/s6804-2rs/", fallback_url="https://uk.rs-online.com/web/p/ball-bearings/8937458")),
  (2, "5:1 gearbox for the carousel: StepperOnline EG23-G5-D8", None, (0, 1, 1), 40.07, "USD", "Made for 8 mm shafts, like the iCL57.",
   dict(url="https://www.omc-stepperonline.com/ple-series-planetary-gearbox-gear-ratio-5-1-backlash-15-arc-min-for-8mm-shaft-nema-23-stepper-motor.html",
        fallback_url="https://oyostepper.com/goods-894-PLE-Series-Planetary-Gearbox-Gear-Ratio-5-1-Backlash-15-arc-min-for-8mm-Shaft-Nema-23-Stepper-Motor.html")),
@@ -87,6 +93,7 @@ ROWS = [
 # No link to order from: a person has to look at the kitchen or quote from drawings.
 LOCAL = [
  ("Steel frame, panels, topping hoppers, pasta carousel, basket arm, bowl drawer", "Stainless steel workshop, 304 food grade, from the cut lists in the 3D model. Ask for one price for the pantry with lane A and one for lane B."),
+ ("Clear guard door panes, polycarbonate, sizes in the 3D model's Build it list", "Any plastics cutter near you. Must be polycarbonate, not acrylic, which shatters."),
  ("Wiring and mains supply", "Licensed electrician. One lane needs about 8.4 kW, the full machine about 17 kW, so a three-phase supply."),
  ("Water, drain and backflow", "Licensed plumber."),
  ("Safety check before first use with staff", "Machine safety engineer: risk assessment, guards, stop times."),

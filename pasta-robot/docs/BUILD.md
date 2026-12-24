@@ -27,21 +27,22 @@ One topping feeder, one sauce pump, one small pump, the scale and the computer, 
 
 Do not order stage 2 until this passes. Most robot kitchens fail at exactly this step.
 
-## Stage 2: pantry and lane A, about 38,800 ILS plus steel and trades
-1. **Drum first.** Order one drum cooker once the four answers are in writing. Cook all ten dishes in it
+## Stage 2: pantry and lane A, about 39,800 ILS plus steel and trades
+1. **Drum and boiler first.** Order one drum cooker once the four answers are in writing. Cook all ten dishes in it
    by hand: heat-up time, tossing, pouring at -30 degrees, rinsing after cheese.
 2. **Measure what arrived.** Boiler, drum and fridges are drawn from sellers' pages. Correct the 3D
    model before the steel is cut. Their mounts are slotted for that reason.
 3. **Steel frame.** Level on its feet, check both diagonals (within 2 mm), bolt to the wall or floor.
 4. **Heavy parts, bottom up.** Fridge, boiler, drum, then the bowl drawer and the shuttle rail.
 5. **Basket arm.** Fit the two hard stops before the motor. Turn it by hand through the full swing:
-   at least 15 mm clear of boiler, drum and shuttle everywhere.
+   at least 8 mm clear of everything, and it must never touch. In the 3D model the closest places are the drum
+   mouth and the boiler rim (14 mm) and the boiler floor (15 mm). Leave 5 mm of slack in the chain.
 6. **Pasta carousel** and gate, then the seven feeders, the pumps and the tubes. No tube may dip below
    its own tank and rise again: it could not drain.
 7. **Electrician and plumber** connect power, water, drain, steam fan.
 8. **Wire the signals** as in the table below. Then commissioning.
 
-## Stage 3: lane B, about 17,000 ILS plus steel
+## Stage 3: lane B, about 17,400 ILS plus steel
 Only after lane A has cooked for at least a month. Same parts, same order.
 
 ## Wiring
@@ -66,7 +67,9 @@ Only after lane A has cooked for at least a month. Same parts, same order.
 3. **Motion at 10% speed, no food.** First set each drive's homing: a motor forgets where it is when its power
    is cut, so it must find its start switch again. The shuttle's switch sits on the pantry (x = +300) with a
    long flag, so that it knows which way to go. Press the emergency stop in ten different positions and check
-   that everything finds itself again without touching. Then full speed, 200 cycles of each axis.
+   that everything finds itself again without touching. Limit the basket motor's current to 45%: it is
+   stronger than its gearbox. Then full speed, 200 cycles of each axis. The basket must tip in under 2.2 seconds
+   but dip into the water slowly.
 4. **Water only.** Boiler, pumps, rinse, drawer. Look for leaks and for water near the cabinet.
 5. **Dosing.** Repeat the bench-test table with all channels.
 6. **Food nobody eats.** Each dish 5 times. Probe thermometer: 75 C or more in the middle.

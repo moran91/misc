@@ -41,11 +41,12 @@ axis("shuttle.pos", "shuttle.target", "shuttle", STEPS / 75)       # 75 mm of be
 unit = 2
 for L, base in (("A", 0), ("B", 16)):
     for name, per, what in (("basket", STEPS * 30 / 360, "flip arm, iCL57 + 30:1 worm"),
-                            ("carousel", STEPS * 5 / 12, "carousel, iCL57 + 5:1 belt, one unit = one cell"),
+                            ("carousel", STEPS * 5 / 12, "carousel, iCL57 + 5:1 gearbox, one unit = one cell"),
                             ("drawer", STEPS / 75, "bowl drawer, iCL57 on belt module")):
         device(f"{L}_{name}", "motion", unit, what)
         axis(f"{L}.{name}.pos", f"{L}.{name}.target", f"{L}_{name}", round(per, 4))
         unit += 1
+    tag(f"{L}.basket.speed", f"{L}_basket", write='as = "uint16", addr = 0x6203, per_unit = 5')   # deg/s to motor rpm at 30:1
     device(f"{L}_drum", "sensors", 20 + base // 16, "drum cooker: ask the maker for its register list")
     tag(f"{L}.drum.tilt", f"{L}_drum", read='as = "int16", addr = 0, per_unit = 10')
     tag(f"{L}.drum.tilt_target", f"{L}_drum", write='as = "int16", addr = 10, per_unit = 10')

@@ -29,17 +29,21 @@ whatever the controller believes.
 | 20 | "Reset" pressed while the emergency stop was being released left a lane silent for ever | Refused during a stop; a lane whose program has died now says so | |
 | 21 | Both drum thermometers stuck together: drum at over 230 C | A reading that never changes while heating stops the lane | No overheating since |
 | 22 | One stuck bowl sensor and a missing bowl: food on the drawer | Two sensors must agree before pouring, and must notice the food afterwards | No spill since |
+| 23 | The 3D model's pasta test: a slow flip threw half the pasta beside the drum | A guide plate; the basket tips in 1.4 s, and a slow tip stops the lane | 48 of 48 loose pieces land |
+| 24 | The 3D model's pouring test: with the drum standing still, up to half the pasta stayed inside | The drum turns at 20 rpm while it pours | 47 of 48 pieces come out |
+| 25 | The topping cup became smaller in the 3D model: 180 g of cheddar would heap over the rim | Big toppings now come in two trips | Nothing over the rim |
+| 26 | Sauce rose to 96 C, a full boil, just before the cheese went in | The drum wall cools down as the food gets close to 86 C; the pasta leaves the water by its own cooking time | Peaks at 87 to 90 C, all pasta within 8% of perfect in normal evenings |
 
 ## Latest results
 
-121 automatic checks, all passing: `./run_tests.sh`
+123 automatic checks, all passing: `./run_tests.sh`
 
 | Simulated evening of 3 hours | Dishes an hour | 9 in 10 wait under |
 |---|---|---|
-| One lane, 15 orders an hour | 14 to 16 | 10 to 13 min |
-| One lane, more orders than it can cook | **18 to 19** (its limit) | 22 to 30 min |
-| Two lanes, 25 orders an hour | 26 to 29 | 6 to 9 min |
-| Two lanes, more orders than they can cook | **35 to 36** (their limit) | 23 to 34 min |
+| One lane, 15 orders an hour | 14 to 16 | 11 to 13 min |
+| One lane, more orders than it can cook | **18 to 19** (its limit) | 25 to 33 min |
+| Two lanes, 25 orders an hour | 26 to 29 | 7 to 9 min |
+| Two lanes, more orders than they can cook | **35 to 36** (their limit) | 26 to 36 min |
 
 16 evenings with two lanes at 25 orders an hour: 1,212 dishes, all served, none overcooked,
 undercooked or scorched, no crash and no spill.
@@ -52,7 +56,7 @@ toppings, low water. One person repairs what breaks a minute after the screen sa
 
 | Faults | Orders | Came out | Spills, crashes, overheating | Bad dishes served without a warning | Pasta portions wasted |
 |---|---|---|---|---|---|
-| 3,402 | 4,576 | 4,576 | 0 | 0 | 33 |
+| 3,406 | 4,593 | 4,593 | 0 | 0 | 34 |
 
 The same test found numbers 16 to 22 in the list above.
 
@@ -62,16 +66,16 @@ One lane, 12 orders an hour, four evenings for each line (`python3 tests/what_if
 
 | What if | dishes served | bad dishes served | thrown away, cooked again | toppings added by hand | lane stops | spills or crashes | wait, 9 in 10 under |
 |---|---|---|---|---|---|---|---|
-| as designed | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 11.8 min |
-| heat reaches the food 40% slower | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 12.6 min |
-| heat reaches the food 60% slower | 138 of 138 | 1 | 0 | 0 | 0 | 0 | 13.7 min |
-| toppings jam 10x more often | 138 of 138 | 0 | 0 | 6 | 0 | 0 | 11.8 min |
-| toppings jam 50x more often | 138 of 138 | 0 | 0 | 58 | 0 | 0 | 12.1 min |
-| augers feed at half speed | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 12.3 min |
-| augers feed at a quarter speed | 138 of 138 | 0 | 0 | 52 | 0 | 0 | 17.7 min |
-| pumps give 10% too little | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 11.8 min |
-| staff take 2 min to collect a dish | 138 of 138 | 0 | 14 | 0 | 0 | 0 | 24.6 min |
-| staff take 5 min to refill anything | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 11.7 min |
+| as designed | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 12.2 min |
+| heat reaches the food 40% slower | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 13.5 min |
+| heat reaches the food 60% slower | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 15.9 min |
+| toppings jam 10x more often | 138 of 138 | 0 | 0 | 2 | 0 | 0 | 12.4 min |
+| toppings jam 50x more often | 138 of 138 | 0 | 0 | 50 | 0 | 0 | 12.7 min |
+| augers feed at half speed | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 13.0 min |
+| augers feed at a quarter speed | 138 of 138 | 0 | 0 | 52 | 0 | 0 | 20.9 min |
+| pumps give 10% too little | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 12.1 min |
+| staff take 2 min to collect a dish | 138 of 138 | 0 | 8 | 0 | 0 | 0 | 23.5 min |
+| staff take 5 min to refill anything | 138 of 138 | 0 | 0 | 0 | 0 | 0 | 12.2 min |
 
 "Bad" means overcooked, undercooked or scorched. When a topping jams, the dish still comes out and the
 screen tells staff what to add by hand.

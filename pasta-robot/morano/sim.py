@@ -26,6 +26,7 @@ class Food:
     scorch: float = 0.0
     peak_c: float = 0.0
     double: bool = False         # two portions of pasta went in
+    short: bool = False          # part of the pasta fell beside the drum
 
     @property
     def mass(self):
@@ -89,7 +90,7 @@ class Lane:
         self.seen = 0
         self.drum, self.wall_c, self.residue, self.rinse_water = Food(), 30.0, 0.0, 0.0
         self.bowl: Food | None = Food()
-        self.jam_portion, self.double = 0, False
+        self.jam_portion, self.double, self.tipping = 0, False, 0.0
         self.pouring = False
         self.lid_closed = True
         self.staff_at: float | None = None
@@ -101,6 +102,10 @@ class Lane:
             self.carousel.lose_power()
         wheel_moved = [a.step(dt) for a in (self.carousel, self.basket, self.tilt, self.drawer)][0]
         ang, tilt = self.basket.pos, self.tilt.pos
+        dip_speed = self.basket.speed * (0.4 if self.basket.homing else 1.0)
+        if self.basket.target != ang and ang < 30 and dip_speed > 60 and not self.basket.stalled:
+            v(f"{self.name}: boiling water splashed")
+        self.tipping = self.tipping + dt if ang > 40 else 0.0
         if wheel_moved and not self.lid_closed:
             v(f"{self.name}: carousel turned with the lid open")
 
@@ -141,10 +146,12 @@ class Lane:
         # basket tips into the drum
         if self.in_basket and ang > 150:
             p = s.cfg["pasta"][self.in_basket]
-            if abs(tilt - 80) > 5:
+            if not 75 <= tilt <= 95:
                 v(f"{self.name}: pasta tipped out with the drum at {tilt:.0f} deg")
             else:
-                self.drum.add("pasta", p["cooked_g"], 88.0)
+                # Tried with loose pieces in the 3D model: a slow flip throws part of the pasta off early.
+                self.drum.short = self.tipping > 110 / 60
+                self.drum.add("pasta", p["cooked_g"] * (0.5 if self.drum.short else 1.0), 88.0)
                 self.drum.add("water", self.basket_water, 88.0)
                 self.drum.pasta, self.drum.doneness = self.in_basket, self.doneness
                 self.drum.double, self.double = self.double, False
@@ -188,14 +195,15 @@ class Lane:
             if self.drawer.pos < 390 or not clean:
                 v(f"{self.name}: poured food with no empty bowl underneath")
                 self.drum = Food(temp=ROOM_C)
-            elif tilt < -20 and turning:
+            elif tilt < -20 and self.rpm > 15:
                 flow = min(1.0, dt * 0.9)
                 for k in list(d.parts):
                     g = d.parts[k] * flow
                     d.parts[k] -= g
                     self.bowl.parts[k] = self.bowl.parts.get(k, 0.0) + g
                 b, self.pouring = self.bowl, True
-                b.temp, b.pasta, b.doneness, b.scorch, b.peak_c, b.double = d.temp, d.pasta, d.doneness, d.scorch, d.peak_c, d.double
+                b.temp, b.pasta, b.doneness, b.scorch, b.peak_c = d.temp, d.pasta, d.doneness, d.scorch, d.peak_c
+                b.double, b.short = d.double, d.short
                 if d.mass < 8:
                     self.drum = Food()
         if tilt > 5:
@@ -297,6 +305,9 @@ class Sim:
                 self.violation(f"{a['solid']} dropped on the floor")
             else:
                 self.cup[a["solid"]] = self.cup.get(a["solid"], 0.0) + g
+                density = {b["solid"]: b["g_ml"] for b in self.cfg["augers"].values()}
+                if sum(m / density[what] for what, m in self.cup.items()) > self.cfg["cup"]["holds_ml"]:
+                    self.violation("toppings fell over the rim of the cup")
 
         for k, p in self.cfg["pumps"].items():
             w = self.pump[k]
@@ -368,6 +379,8 @@ class Sim:
                     "drum.tilt_target": ln.tilt, "drawer.target": ln.drawer}.get(rest)
             if axis:
                 axis.command(value)
+            elif rest == "basket.speed":
+                ln.basket.speed = float(value)
             else:
                 attr = {"gate.open": "gate", "drum.rpm": "rpm", "drum.power": "power",
                         "rinse.on": "rinse", "boiler.setpoint": "boil_set"}[rest]

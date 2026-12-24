@@ -6,8 +6,9 @@ same code drives the simulator (virtual clock) and the real machine (wall clock)
 from __future__ import annotations
 
 import itertools
+import math
 from collections import Counter, deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from .config import Config, Recipe
 from .guard import Guard, Interlock
@@ -39,7 +40,7 @@ class Order:
 
 @dataclass
 class Kit:
-    """One shuttle trip: weigh the solids, then add them and the liquids to a drum."""
+    """One delivery to a drum: weigh the solids, then add them and the liquids. Usually one trip."""
     lane: "Lane"
     order: Order
     doses: tuple
@@ -179,6 +180,7 @@ class Controller:
             self.io.set(f"{axis}.home", False)
 
     def home_lane(self, ln):
+        self.io.set(f"{ln.name}.basket.speed", self.m["basket"]["slow"])
         yield from self.home(f"{ln.name}.basket", 20)        # first, down into the water: away from drum and shuttle
         yield from self.home(f"{ln.name}.drawer", 10)
         self.tasks[f"{ln.name}.basket"] = self.basket_task(ln)
@@ -332,6 +334,7 @@ class Controller:
     # -- lane: pasta -----------------------------------------------------------------------------
     def basket_task(self, ln):
         L, g, s = ln.name, self.io.get, self.io.set
+        self.io.set(f"{L}.basket.speed", self.m["basket"]["slow"])     # no splashing in boiling water
         yield from self.move(f"{L}.basket.target", f"{L}.basket.pos", 0, 1, 10, "the basket did not return")
         while True:
             yield
@@ -355,7 +358,7 @@ class Controller:
             o.pasta_due = self.clock() + p["boil_s"]
             ln.drum_q.append(o)
             t = self.clock()
-            while o.boil_done < 0.88:                        # it finishes cooking in the sauce
+            while o.boil_done < 1 - self.m["cook"]["finishes_s"] / p["boil_s"]:       # the rest happens in the sauce
                 yield
                 o.boil_done += (self.clock() - t) * max(0.0, (g(f"{L}.boiler.temp_c") - 75) / 23) / p["boil_s"]
                 t = self.clock()
@@ -369,10 +372,15 @@ class Controller:
             yield from self.wait(lambda: o.sauce_in, 300, "the sauce never arrived")
             yield from self.take_zone(ln, "basket")
             yield from self.wait(lambda: o.sauce_ready, 240, "the sauce never got hot")
-            yield from self.wait(lambda: g(f"{L}.drum.tilt") > 77, 10, "the drum did not stand up")
-            yield from self.move(f"{L}.basket.target", f"{L}.basket.pos", 180, 1, 8, "the basket is stuck")
-            for a in (165, 180, 165, 180):
+            yield from self.wait(lambda: g(f"{L}.drum.tilt") > self.m["angles"]["load"] - 3, 10, "the drum did not stand up")
+            b, t = self.m["basket"], self.clock()
+            self.io.set(f"{L}.basket.speed", b["flip"])
+            yield from self.move(f"{L}.basket.target", f"{L}.basket.pos", b["dump"], 1, 8, "the basket is stuck")
+            if self.clock() - t > b["flip_max_s"] + 2 * self.lag:
+                raise Fault("the basket tipped too slowly, so pasta may lie beside the drum")
+            for a in (b["dump"] - 15, b["dump"]) * 2:
                 yield from self.move(f"{L}.basket.target", f"{L}.basket.pos", a, 1, 3, "the basket is stuck")
+            self.io.set(f"{L}.basket.speed", b["slow"])
             self.io.set(f"{L}.basket.target", 0)
             yield from self.wait(lambda: g(f"{L}.basket.pos") < 55, 8, "the basket is stuck")
             o.pasta_in = True
@@ -437,7 +445,8 @@ class Controller:
 
     # -- lane: sauce, toss, pour, rinse ------------------------------------------------------------
     def heat(self, ln, hold_c=None):
-        """One control step: as much heat as the wall temperature limit allows."""
+        """One control step: as much heat as the wall allows. The hot wall goes on heating the food after
+        the power is off, so its limit comes down as the food gets close to the toss temperature."""
         L, g, now = ln.name, self.io.get, self.clock()
         # A living thermometer never shows exactly the same tenth of a degree for long while we heat.
         if now - ln.heated_at > 2:
@@ -449,7 +458,9 @@ class Controller:
                 ln.still[tag] = (v, now)
             elif now - ln.still[tag][1] > limit:
                 raise Fault(f"the drum's {name} thermometer is stuck")
-        room = self.m["cook"]["wall_max_c"] - g(f"{L}.drum.wall_c")
+        c = self.m["cook"]
+        room = min(c["wall_max_c"], c["toss_c"] + c["wall_over_c"] + c["wall_slope"] * (c["toss_c"] - g(f"{L}.drum.food_c"))
+                   ) - g(f"{L}.drum.wall_c")
         power = max(0.0, min(100.0, room * 5))
         if hold_c is not None:
             power = min(power, max(0.0, (hold_c - g(f"{L}.drum.food_c")) * 12))
@@ -537,8 +548,8 @@ class Controller:
             yield
         self.clear(f"{L}.bowl")
         yield from self.move(f"{L}.drawer.target", f"{L}.drawer.pos", 400, 3, 6, "the drawer is stuck")
+        s(f"{L}.drum.rpm", self.m["angles"]["pour_rpm"])
         yield from tilt(self.m["angles"]["pour"])
-        s(f"{L}.drum.rpm", 25)
         yield from self.pause(6)
         yield from tilt(self.m["angles"]["cook"])
         self.io.food_in[L] = False
@@ -592,25 +603,43 @@ class Controller:
             kit = min(self.kits, key=lambda k: (not k.urgent, k.posted))
             self.kits.remove(kit)
             ln, L = kit.lane, kit.lane.name
-            for d in (d for d in kit.doses if d.channel.startswith("S")):
-                yield from go(self.m["augers"][d.channel]["x"])
-                yield from self.weigh(kit.order, d)
             live = lambda: not ln.fault and (kit.order is ln.drum_order or kit.order in ln.drum_q)
-            yield from self.wait(lambda: not live() or (kit.open and ln.zone is None), 200,
-                                 "the shuttle could not get over the drum")
-            if not live():
-                yield from discard()
-                continue
-            ln.zone = "shuttle"
-            yield from go(self.m["lanes"][L]["x"])
-            self.io.food_in[L] = True
-            s("cup.open", True)
-            yield from self.pump(kit)
-            yield from self.wait(lambda: g("cup.mass_g") < 3, 5, "the topping cup did not empty")
-            s("cup.open", False)
-            yield from go(0)
-            ln.zone = None
-            kit.done = True
+            for trip, load in enumerate(self.loads(kit)):
+                for d in load:
+                    yield from go(self.m["augers"][d.channel]["x"])
+                    yield from self.weigh(kit.order, d)
+                yield from self.wait(lambda: not live() or (kit.open and ln.zone is None), 200,
+                                     "the shuttle could not get over the drum")
+                if not live():
+                    yield from discard()
+                    break
+                ln.zone = "shuttle"
+                yield from go(self.m["lanes"][L]["x"])
+                self.io.food_in[L] = True
+                s("cup.open", True)
+                if trip == 0:
+                    yield from self.pump(kit)
+                yield from self.wait(lambda: g("cup.mass_g") < 3, 5, "the topping cup did not empty")
+                s("cup.open", False)
+                yield from go(0)
+                ln.zone = None
+            else:
+                kit.done = True
+
+    def loads(self, kit):
+        """Splits the toppings into cups that do not heap over the rim: a list of lists of doses."""
+        limit, cups = self.m["cup"]["fill_ml"], [[0.0, []]]
+        for d in kit.doses:
+            if d.channel.startswith("S"):
+                ml = d.grams / self.m["augers"][d.channel]["g_ml"]
+                n = math.ceil(ml / limit)
+                for _ in range(n):
+                    cup = next((c for c in cups if c[0] + ml / n <= limit), None)
+                    if cup is None:
+                        cups.append(cup := [0.0, []])
+                    cup[0] += ml / n
+                    cup[1].append(replace(d, grams=d.grams / n))
+        return [c[1] for c in cups]
 
     def weigh(self, o, d):
         g, s, a = self.io.get, self.io.set, self.m["augers"][d.channel]
@@ -645,7 +674,7 @@ class Controller:
         s(f"auger.{d.channel}", 0)
         yield from self.pause(0.3)
         got = g("cup.mass_g") - tare
-        o.dosed[d.ingredient] = round(got, 1)
+        o.dosed[d.ingredient] = round(o.dosed.get(d.ingredient, 0) + got, 1)     # it may come in two cups
         self.stock[d.channel] = max(0.0, self.stock[d.channel] - got)
 
     def pump(self, kit):

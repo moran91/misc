@@ -15,7 +15,7 @@ def test_each_dish(key):
     assert run(sim, ctl, 600, until=lambda: sim.served), ctl.log[-3:]
     food, o = sim.served[0][2], ctl.orders[0]
     assert sim.violations == []
-    assert 78 <= food.temp <= 94                 # hot, but the cheese did not go into a boiling pan
+    assert 78 <= food.temp and food.peak_c <= 92  # hot, but the cheese did not go into a boiling pan
     assert food.peak_c >= 80
     assert 0.93 <= food.doneness <= 1.12
     assert food.scorch < 1
