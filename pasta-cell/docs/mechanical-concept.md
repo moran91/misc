@@ -12,7 +12,7 @@ under it, control column. Behind all of them the loader on two horizontal rails.
 It stands under the kitchen's hood, next to hot tap water, a floor drain and its own circuits.
 The waterproof plug box of the bath hangs outside on the back panel and sticks out about 105 mm: leave at least 150 mm to the wall.
 
-177 made pieces (139 kinds, 234 kg), 57.5 m of slot profile in 65 pieces, about 800 bought pieces including every screw. The files are in `cad/`.
+183 made pieces (146 kinds, 237 kg), 57.5 m of slot profile in 65 pieces, about 800 bought pieces including every screw. The files are in `cad/`.
 
 Food touches only stainless steel 1.4301, the cooker's drum, food-grade silicone hose, paper bowls, POM and PE-HD.
 
@@ -44,6 +44,8 @@ Two half lids turn on 12 mm shafts at the left and right edge. Each has its own 
 * **Overflow pipe:** stainless, 42.4 mm, held by two clips on its own plate at the frame. The hose from the drain tap is 125 mm long and pushed on 27 mm at each end.
   The drawing shows one worm clamp at each end; use two, there is room. The bath's shelf reaches under pipe and hose, so that a leak falls on the shelf.
 * **Rest for used baskets:** up to 8 hot, wet baskets nest into each other here and drip back into the bath. Staff take the stack out through the wet door.
+* **Basket handle:** a stainless hand tool, 630 mm from basket to grip end, hooks under both sides of a basket rim: one side first, then roll about 7 degrees. Lift until the rim is about 40 cm above the shelf (Z 1280),
+  move towards the middle of the door (X 1062), then pull straight out. The basket passes above the hoses and drips there. It is drawn for a rim 5.5 mm high and does not fit one of 6.5 mm: measure a real basket first.
   They lift it 20 mm and pull it out to the front: use gloves. (The first layout needed about 30 cm, over the sauce hoses; those now run on the right of the stack.)
 * **Sauce jug** on its own scale at the front. The four nozzles stand on a bracket at the post, not on the scale.
 * **Drip shield** between bath and drum, sloping back into the bay.
@@ -99,6 +101,8 @@ Tipping over: 250 N at 1.5 m height is about 7 times too little to tip the machi
 | Open left arm to the counter's edge, back row | 4.9 mm |
 | Pour tube to cleaning door, to window | 5 mm |
 | Right arm to drip shield | 5.8 mm |
+| Release cable of the cleaning door to the drip shield | about 2 mm |
+| Magnet to the switch at the pump door | 5 mm, set by gluing the magnet with the door shut |
 
 The window flap and the wet door cannot both be fully open: close one before opening the other.
 
@@ -114,11 +118,18 @@ The aim was 15 mm for everything that moves in air. These places need a slow fir
 6. Tomato pump head: size, bolt pattern and shaft are assumed (130 x 130 x 110 mm, 10 mm shaft). Measure it before the pump tray is cut.
 7. Legs of the counter (38 mm assumed) before the two forks at the counter are cut.
 8. Cable entries: one hole for M32 (the cooker's cable) and 17 for M25 are drawn, for inserts with one, three or four cables. Let the electrician choose the inserts before the holes are cut.
-9. Cooker: how much cooling air it needs and where it draws it in. The sheets under the cook head leave slots 8 mm wide, about 1100 cm2 in total.
+9. Door locks with cable release (Schmersal AZM 150): the drawing keeps 40 x 48 x 204 mm free, taken from search extracts. Check outline, fixing holes, cable adapter and whether the cable may be cut to 35 cm on the maker's drawing.
+10. Bath: only 10 mm lie between the overflow rim and the edge of the tank. The upper level switch sits in this gap, waves may trip it.
+11. Rim of the pasta baskets, before the basket handle is made.
+12. Drill the 12 mm holes for the release cables into the two front posts before the frame is assembled.
+13. Cooker: how much cooling air it needs and where it draws it in. The sheets under the cook head leave slots 8 mm wide, about 1100 cm2 in total.
 
 ## 8. Dangers that remain and need the safety engineer
 
 * The bowl window has a flap that is locked while the wheel or the trough moves. Before that a light grid was planned; the drives would have had to stop within 0.074 s, so it was dropped.
 * The lift brake must hold the arm with a full cup when the power is cut. Test it loaded.
 * The drum is hot and steam comes out when the cleaning door is opened right after cooking.
-* Hot, wet baskets are taken out by hand.
+* Hot, wet baskets are taken out by hand, with the long handle and gloves. They drip on the way.
+* A dry drum gets dangerously hot within 2 to 3 minutes. The two cut-outs, the air for their lens and its pressure switch are calculated and drawn, not tested.
+* How far the loader rolls after a stop is estimated. Measure it (test S15) before the unlocking time of the doors is fixed.
+* A fire inside the enclosure: the nozzle, its pipe and the link to the hood system have to be planned by the fire contractor. Only a covered opening is drawn.

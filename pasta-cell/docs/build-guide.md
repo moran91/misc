@@ -125,7 +125,8 @@ This is an overview for planning. The licensed electrician draws the final circu
   So the right counter door gets a coded magnetic switch, glued on (no holes in the counter), with two relays in series that cut the pumps' 24 V whenever this door is open.
 * **Two overheat cut-outs at the drum**, both wired into the coil circuit of K1 and K2, both reset by hand only:
   (a) a second infrared sensor that looks at the inner wall of the pot, with its own limit relay set to 230 C; a broken wire must also cut. Steam and grease on the lens would make it read too cold,
-  so a small oil-free pump blows clean, dry air through collars at both infrared lenses the whole time, and a flow switch at the end of that air line sits in the same coil circuit;
+  so a small oil-free pump blows clean, dry air through collars at both infrared lenses the whole time, and a pressure switch near the lenses sits in the same coil circuit. Each collar has a small fixed restrictor (hole about 1.5 mm), so the switch can have a lower and an upper limit:
+  pump stopped, hose kinked or a hose off its collar all leave this window. Set both limits on the real machine, with each of these faults made on purpose (S16);
   (b) a thermostat bulb on the fixed housing, set to about 234 C.
   Why two: the pot turns, so the bulb can only sit on the housing behind an air gap. Estimated, not measured: an empty pot at full power reaches 260 C after 2 to 2.5 minutes, when non-stick coatings start to break down,
   and could stand at 340 to 440 C before the bulb reacts. That is hot enough to light cooking oil. The software also stops at 190 C, but that is a wall temperature it calculates, not one it measures, and software is not a protection. Test S4 proves both on the real pot.
@@ -138,7 +139,7 @@ This is an overview for planning. The licensed electrician draws the final circu
 * **Flap at the bowl window** with a switch that locks it (locked by a spring, unlocked by power): its own safety relay cuts 48 V of the wheel drive and 24 V of the trough drive as long as the flap is not closed and locked.
   The software unlocks it only when both stand still. (The first design had a light grid instead. From the grid to the pour tube are only 148 mm: the drives would have had to stop within 0.074 s, which ordinary parts do not manage.)
 * **Door switches with lock:** they unlock only when everything stands still: the software waits for all drives, and a hardware timer lets the lock magnets have current no earlier than 2 s after K3 and K4 have dropped.
-* **Emergency release:** the locks are held by springs, so without power they stay shut. Beside each door, outside and behind a break seal, sits a red pull handle with a cable to its lock. It opens that door without any power. Test all three with the main switch off (S14).
+* **Emergency release:** the locks are held by springs, so without power they stay shut. Beside each door, outside and behind a break seal, sits a red pull handle with a cable to its lock. It opens that door without any power, and it also opens the lock's safety contacts, so a running machine stops at the pull. Two of the handles sit on the same post: give each a sign with an arrow to its door. Test all three with the main switch off (S14).
 
 * **No movement with an open door, not even slowly.** An earlier version had a teach mode with an enabling switch. Its 10 % speed was only a software limit, so it was dropped.
 
@@ -246,9 +247,9 @@ Meat never goes into the water bath, only into the drum.
 | S11 | lift the bath's level switch out of the water, then press stop with the bath heating | heater off both times, K6 open |
 | S12 | open the pump door while a pump turns; order a dose with the door open; press "refilled" with the door open | pumps stop at once and stay off until the door is closed |
 | S13 | turn the main switch off | cooker, water bath and cabinet are dead (electrician measures) |
-| S14 | main switch off, all doors shut: pull the emergency release of each door | the door opens by hand within a few seconds |
+| S14 | main switch off, all doors shut: pull the emergency release of each door. Then again with the machine running empty | the door opens by hand within a few seconds; the running machine stops at the pull, before the door is open |
 | S15 | stop at full loader speed with 0.9 kg in the tool, several places | loader stands within 0.5 s; no door can be opened earlier than that; film it or measure it, do not judge by eye |
-| S16 | pull the air hose off the lens collars; switch the air pump off | heat off, stays off until reset by hand |
+| S16 | one at a time: pull the hose off the first collar, off the second collar, kink each short hose, kink the long hose, switch the air pump off | heat off every time, and it stays off until reset by hand |
 | S17 | block the overflow and add water by hand | the high-water switch reports before water reaches the rim of the tank; no fresh water flows |
 
 ## 7. A day with the machine
