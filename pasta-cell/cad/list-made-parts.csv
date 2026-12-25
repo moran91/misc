@@ -55,7 +55,7 @@ Cooker tray,304 stainless,6,laser cut + bend + weld,1,656 x 128 x 107,6.245,stan
 Cover over the bowl wheel,304 stainless,2,laser cut + bend + weld,1,574 x 526 x 165,7.469,bowl_roof,cook.roof
 Cup rack half,304 stainless,2,laser cut + bend + weld,1,526 x 410 x 40,2.395,rack_half,counter_.rack_left
 "Cup rack, right half",304 stainless,2,laser cut + bend + weld,1,526 x 410 x 40,2.351,rack_hose,counter_.rack_right
-Deck for the three smaller pumps,304 stainless,2,laser cut + bend + weld,1,261 x 254 x 158,1.252,pump_deck,pumps.deck
+Deck for the three smaller pumps,304 stainless,2,laser cut + bend + weld,1,261 x 254 x 158,1.233,pump_deck,pumps.deck
 Drain gutter,304 stainless,1.5,laser cut + bend + weld,1,494 x 94 x 41,0.827,gutter,cook.gutter
 Drip shield,304 stainless,1,laser cut + bend + weld,1,450 x 337 x 220,1.93,drip_shield,wet.drip_shield
 Drip slide under the pour tube,304 stainless,1,laser cut + bend + weld,1,160 x 109 x 40,0.214,drip_slide,cook.drip_slide
@@ -71,7 +71,7 @@ Operator panel housing,304 stainless,1.5,laser cut + bend + weld,1,600 x 250 x 8
 Perforated cup tray,304 stainless,1.5,laser cut + bend + weld,1,820 x 511 x 74,6.401,cup_tray,counter_.tray
 Plate for the water valves,304 stainless,3,laser cut + bend + weld,1,390 x 270 x 72,3.157,valve_plate,wet.valve_plate
 Pour funnel,304 stainless,1.5,laser cut + bend + weld,1,395 x 309 x 236,2.466,funnel,cook.funnel
-Pump tray,304 stainless,2,laser cut + bend + weld,1,538 x 362 x 148,4.57,pump_tray,pumps.tray
+Pump tray,304 stainless,2,laser cut + bend + weld,1,538 x 362 x 148,4.533,pump_tray,pumps.tray
 Rest for empty baskets,304 stainless,1.5,laser cut + bend + weld,1,202 x 87 x 43,0.45,basket_rest,wet.basket_rest
 Shelf under the bath,304 stainless,4,laser cut + bend + weld,1,508 x 314 x 40,5.826,bath_shelf,wet.shelf
 Wash trough,304 stainless,1.5,laser cut + bend + weld,1,380 x 284 x 97,1.957,trough,cook.trough
