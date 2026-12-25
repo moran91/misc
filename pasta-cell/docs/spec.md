@@ -178,9 +178,12 @@ little fresh hot water after every basket, so starch leaves through the overflow
   The software unlocks it only when both stand still. In a power cut it stays locked. (This replaces a light grid: a hand would have reached the pour tube 0.074 s after passing it, sooner than ordinary drives stop.)
 * **Nobody is inside while a drive has power.** Positions are taught with all doors and the flap closed, looking through the panes, at 10 % speed at most; to measure inside, the main switch is off and padlocked.
   (An earlier version allowed an open door with an enabling switch. Its low speed was only a software limit, so it was dropped.)
-* **Unlocking the doors:** the lock magnets get current only through a hardware timer that starts when K3 and K4 have dropped and closes 2 s later, or while the software reports standstill of all drives.
+* **Unlocking the doors:** the lock magnets get current only through a hardware timer that starts when K3 and K4 have dropped and closes 2 s later, **and only while** the software reports standstill of all drives. Both are needed, one after the other in the same wire.
   Each lock also opens from outside without any power, by a red pull handle beside its door with a cable to the lock.
-* **Pump door:** the right door of the chilled counter has a coded switch that cuts the 24 V of the four pump drives through two relays in series. The rest of the machine goes on.
+* **Lens check every morning:** 300 g of water boil in the drum; the food thermometer and the display of the limit relay must both show 93 to 104 C. The limit relay sits in its own small box with a clear door outside the control cabinet, 24 V only,
+  so that staff read and reset it without opening the cabinet. A spring-return button beside it cuts the lens air for the daily test.
+* **Overheat test S4(a):** a service function of its own, because the normal program refuses to heat an empty drum: two confirmations, 240 s at most, ends as soon as input 21.6 drops.
+* **Pump doors:** both doors of the chilled counter have a coded switch, in series, that cut the 24 V of the four pump drives through two relays in series. The rest of the machine goes on.
 * A second level switch in the bath reports water above the overflow rim (blocked drain): no more fresh water, no new basket.
 * The Z brake closes when motor power is lost (see K3 and K4 above). The normal resting position of the trough is under the funnel.
 

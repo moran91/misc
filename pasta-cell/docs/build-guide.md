@@ -23,6 +23,7 @@ machine has to show on the real parts before the next stage is worth its money.
 2. **Hood.** Water bath and drum make steam and grease vapour. Both have to stand under an existing hood or get one (about 1.1 m wide area).
 3. **Room.** 2.5 m wide, 1.1 m deep, 1.9 m high, and at least 150 mm to the wall behind it (plug box, cables). The control cabinet is the last 0.27 m on the right; it can also hang on a wall close by, then about 2.2 m are enough.
    1 m free in front, 35 to 50 cm free behind the cooker itself (maker's manual; count the space inside the machine and ask the maker), a floor that carries about 800 kg on its feet, food and water included.
+   **Read the type plate of the chilled counter:** many small counters are filled with R290 or R600a, which burn. Never drill, pierce or glue near its pipes, keep its air openings free, and ask its maker before anything is fixed to it.
 4. **Water.** A hot-water tap (not above 65 C) and a floor drain or sink within 3 m.
 5. **Food rules.** See section 5. Ask about chilled and frozen cooked pasta before the first cup is filled.
 6. **Cooker.** Written answers from the maker to `cooker-enquiry.md`. No electric tilt, no order.
@@ -121,7 +122,7 @@ This is an overview for planning. The licensed electrician draws the final circu
   The bath's own thermostat and overheat cut-out stay in use.
 * 230 V and extra-low voltage never share a contactor.
 * The four sauce pumps lose their 24 V with every stop and every open door. Their rollers can crush a finger (about 200 N at the tomato pump, estimated), and staff reach past them to the sauce containers.
-  So the right counter door gets a coded magnetic switch, glued on (no holes in the counter), with two relays in series that cut the pumps' 24 V whenever this door is open.
+  So both counter doors get a coded magnetic switch, glued on (no holes in the counter), in series, with two relays that cut the pumps' 24 V whenever one of these doors is open.
 * **Two overheat cut-outs at the drum**, both wired into the coil circuit of K1 and K2, both reset by hand only:
   (a) a second infrared sensor that looks at the inner wall of the pot, with its own limit relay set to 230 C; a broken wire must also cut. Steam and grease on the lens would make it read too cold,
   so a small oil-free pump blows clean, dry air through collars at both infrared lenses the whole time, and a pressure switch near the lenses sits in the same coil circuit. Each collar has a small fixed restrictor (hole about 1.5 mm), so the switch can have a lower and an upper limit:
@@ -139,7 +140,7 @@ This is an overview for planning. The licensed electrician draws the final circu
 * **Flap at the bowl window** with a switch that locks it (locked by a spring, unlocked by power): its own safety relay cuts 48 V of the wheel drive and 24 V of the trough drive as long as the flap is not closed and locked.
   The software unlocks it only when both stand still. (The first design had a light grid instead. From the grid to the pour tube are only 148 mm: the drives would have had to stop within 0.074 s, which ordinary parts do not manage.)
 * **Door switches with lock:** they unlock only when everything stands still: the software waits for all drives, and a hardware timer lets the lock magnets have current no earlier than 2 s after K3 and K4 have dropped.
-* **Emergency release:** the locks are held by springs, so without power they stay shut. Beside each door, outside and behind a break seal, sits a red pull handle with a cable to its lock. It opens that door without any power, and it also opens the lock's safety contacts, so a running machine stops at the pull. Two of the handles sit on the same post: give each a sign with an arrow to its door. Test all three with the main switch off (S14).
+* **Emergency release:** the locks are held by springs, so without power they stay shut. Beside each door, outside and behind a break seal, sits a red pull handle with a cable to its lock. It opens that door without any power, and it also opens the lock's safety contacts, so a running machine stops at the pull. Two of the handles sit on the same post: give each a sign with an arrow to its door. Test all three with the main switch off (S14). Keep at least 50 seals: a handle without a seal soon becomes the quick way in, and it goes round the timer.
 
 * **No movement with an open door, not even slowly.** An earlier version had a teach mode with an enabling switch. Its 10 % speed was only a software limit, so it was dropped.
 
@@ -150,6 +151,8 @@ What the software may do on top of that: stop earlier, more gently, and tell peo
 The likeliest serious accident is a dry or oily drum that overheats inside the closed machine while nobody is looking. The two cut-outs above are meant to prevent it. In case they fail:
 
 * A **wet-chemical extinguisher (class F or K)** and a fire blanket hang within reach of the machine, not behind it. Staff know both, and know the red pull handles that open the doors.
+* **A sign with the order of actions**, agreed with the fire contractor before the first cooking. Our proposal: press the stop button, call the others, keep the doors shut so that the fire gets little air, let the nozzle in the enclosure work;
+  open a door only with the extinguisher ready. The contractor decides.
 * Ask the **contractor of the kitchen hood's extinguishing system** before the order: the steel grille above the drum keeps most of a hood nozzle's jet away, so the drum needs its own nozzle inside the enclosure
   (the grille has a covered opening for it), and the system must also switch off K1 and K2.
 * The clear panes near the drum are flame retardant (UL 94 V-0 **at 5 mm**: ask for the certificate at exactly this thickness, some types reach V-0 only when thicker).
@@ -221,7 +224,7 @@ Meat never goes into the water bath, only into the drum.
 | When | What |
 |---|---|
 | After every dish | machine rinses the drum with hot water by itself |
-| Every morning, before the heat goes on | wipe both infrared lenses with a soft cloth, check that air comes out of their collars. Switch the lens air off for a moment: the screen must report that the heat is blocked. After the first warm rinse the display of the limit relay and the food thermometer on the screen should agree within 10 C |
+| Every morning, before the heat goes on | wipe both infrared lenses with a soft cloth, check that air comes out of their collars. Hold the lens air button for 5 seconds: the machine must notice it. Then the program "lens check": 300 g of water boil in the drum, and both the food thermometer and the display of the limit relay (in the small box with the clear door) must show 93 to 104 C. Lower on the display means a dirty or broken lens: do not cook |
 | Every 4 hours of use | pump program "clean lines" |
 | Every 2 hours and before a longer pause | clean jug; look into the drum; if a film is left, start "extra wash"; skim the bath |
 | 4 used baskets are in the wet bay | take the stack out in its carrier with gloves; do not let it grow to 8 |
@@ -232,12 +235,15 @@ Meat never goes into the water bath, only into the drum.
 
 ## 6. Tests of the protections (repeat after every change, and every month)
 
+**S4 is the exception:** it heats a dry coated pot to about 230 C, so it is done before the first cooking, after every change to cooker, sensors or wiring, and then as often as the safety engineer says, not every month.
+Every month the electrician feeds the limit relay a simulated signal instead and sees K1 and K2 drop.
+
 | No. | Do | Pass if |
 |---|---|---|
 | S1 | press each stop button during fast movement, during heating, while a cup is tipped | everything still within 0.5 s, heat off, arm does not sink more than 3 mm, no cup falls |
 | S2 | open each door while the machine runs empty: pull its red release handle | as S1; closing the door does not restart anything |
 | S3 | hold K1 to K7 closed one at a time by hand (electrician, power off side) and try to reset | reset refused each time |
-| S4 | (a) electrician, fire extinguisher at hand, one person at the stop button, stop by hand at 260 C at the latest: empty dry drum, turning, full power, one contact probe on the pot and one beside the bulb on the housing. The program's own temperature limit is raised for this test only and set back at once, both written down; (b) bulb thermostat taken off the machine and warmed in a heat block with a reference thermometer; (c) pull the plug of the infrared sensor. **No protection is ever bridged for a test** | (a) heat off before the pot is above 250 C, stays off until reset by hand; (b) it switches at its set temperature. Compare with (a): if the place beside the bulb was still cooler than that when the pot reached 250 C, the bulb is too slow and does not count as a second protection: ask the safety engineer for another one; (c) heat off |
+| S4 | (a) electrician, fire extinguisher at hand, one person at the stop button, stop by hand at 260 C at the latest: empty dry drum, turning, full power, one contact probe on the pot and one beside the bulb on the housing. Only with the program's service function "overheat test": it asks for two confirmations, heats for 240 s at most and ends with the heat off; (b) bulb thermostat taken off the machine and warmed in a heat block with a reference thermometer; (c) pull the plug of the infrared sensor. **No protection is ever bridged for a test** | (a) heat off before the pot is above 250 C, stays off until reset by hand; (b) it switches at its set temperature. Compare with (a): if the place beside the bulb was still cooler than that when the pot reached 250 C, the bulb is too slow and does not count as a second protection: ask the safety engineer for another one; (c) heat off |
 | S5 | try to open the window flap while the wheel turns and while the trough moves; open it and order a movement; pull the plug of its switch | flap stays locked during movement; with an open flap or no plug nothing behind it moves |
 | S6 | switch the wash water valve on by software with the trough parked | no water |
 | S7 | pull the plug at ten different moments of a dish | nothing falls, restart asks a person whenever it cannot know what is in the drum, the bath or the jug |

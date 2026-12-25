@@ -30,7 +30,7 @@ Food touches only stainless steel 1.4301, the cooker's drum, food-grade silicone
 
 ## 1. Chilled counter and rack
 
-900 x 700 x 870 mm, bought, no holes drilled into it (hidden refrigerant lines). The rack lifts out in two halves and holds 12 baskets or pans and 12 small cups.
+900 x 700 x 870 mm, bought, no holes drilled into it (hidden refrigerant lines; the gas may be R290 or R600a, which burn: read the type plate). The rack lifts out in two halves and holds 12 baskets or pans and 12 small cups.
 Two 24 V fans hang under the cup tray in a duct that unhooks without tools. They blow cold air up along the back edge; it returns through slots at the front.
 The narrowest place in the air path is 50 cm2. Whether enough air passes is not tested: do it with a logger in the cups, core and top layer.
 
@@ -43,10 +43,9 @@ Two half lids turn on 12 mm shafts at the left and right edge. Each has its own 
 * **Grid plate** with two basket places. Overflow hose and drain go to the same line as the wash trough.
 * **Overflow pipe:** stainless, 42.4 mm, held by two clips on its own plate at the frame. The hose from the drain tap is 125 mm long and pushed on 27 mm at each end.
   The drawing shows one worm clamp at each end; use two, there is room. The bath's shelf reaches under pipe and hose, so that a leak falls on the shelf.
-* **Rest for used baskets:** up to 8 hot, wet baskets nest into each other here and drip back into the bath. Staff take the stack out through the wet door.
+* **Rest for used baskets:** up to 8 hot, wet baskets nest into each other here and drip back into the bath. Staff take the stack out through the wet door: lift it 20 mm, pull it to the front, with gloves. (The first layout needed about 30 cm, over the sauce hoses; those now run on the right of the stack.)
 * **Basket handle:** a stainless hand tool, 630 mm from basket to grip end, hooks under both sides of a basket rim: one side first, then roll about 7 degrees. Lift until the rim is about 40 cm above the shelf (Z 1280),
   move towards the middle of the door (X 1062), then pull straight out. The basket passes above the hoses and drips there. It is drawn for a rim 5.5 mm high and does not fit one of 6.5 mm: measure a real basket first.
-  They lift it 20 mm and pull it out to the front: use gloves. (The first layout needed about 30 cm, over the sauce hoses; those now run on the right of the stack.)
 * **Sauce jug** on its own scale at the front. The four nozzles stand on a bracket at the post, not on the scale.
 * **Drip shield** between bath and drum, sloping back into the bay.
 
