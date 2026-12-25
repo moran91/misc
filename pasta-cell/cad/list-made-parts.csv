@@ -42,7 +42,6 @@ Chain holder on the tool hanger,304 stainless,3,laser cut + bend,1,78 x 73 x 57,
 Grid plate for two baskets,304 stainless,2,laser cut + bend,1,270 x 268 x 26,0.739,bath_grid,wet.grid
 Grip motor bracket,304 stainless,3,laser cut + bend,1,62 x 50 x 43,0.098,grip_bracket,loader.grip_bracket
 Heat and splash shield,304 stainless,1.5,laser cut + bend,1,578 x 168 x 39,1.275,heat_shield,controls.heat_shield
-Holder of the basket tool,304 stainless,3,laser cut + bend,1,330 x 96 x 74,0.597,tool_holder,wet.tool_holder
 Holder of the pressure switch,304 stainless,2,laser cut + bend,1,97 x 46 x 32,0.111,air_switch_plate,controls.air_switch_plate
 Holder of the two trough switches,304 stainless,3,laser cut + bend,1,235 x 157 x 30,0.612,switch_holder,cook.trough_switch_holder
 Motor plate of the lid drive,304 stainless,3,laser cut + bend,1,85 x 82 x 26,0.147,lid_motor_plate,lids.motor_plate_left
@@ -68,7 +67,7 @@ Cooker tray,304 stainless,6,laser cut + bend + weld,1,656 x 128 x 107,6.245,stan
 Cover over the bowl wheel,304 stainless,2,laser cut + bend + weld,1,574 x 526 x 165,7.469,bowl_roof,cook.roof
 Cup rack half,304 stainless,2,laser cut + bend + weld,1,526 x 410 x 40,2.395,rack_half,counter_.rack_left
 "Cup rack, right half",304 stainless,2,laser cut + bend + weld,1,526 x 410 x 40,2.351,rack_hose,counter_.rack_right
-Deck for the three smaller pumps,304 stainless,2,laser cut + bend + weld,1,261 x 254 x 158,1.232,pump_deck,pumps.deck
+Deck for the three smaller pumps,304 stainless,2,laser cut + bend + weld,1,261 x 254 x 158,1.231,pump_deck,pumps.deck
 Drain gutter,304 stainless,1.5,laser cut + bend + weld,1,494 x 94 x 41,0.827,gutter,cook.gutter
 Drip shield,304 stainless,1,laser cut + bend + weld,1,450 x 337 x 220,1.93,drip_shield,wet.drip_shield
 Drip slide under the pour tube,304 stainless,1,laser cut + bend + weld,1,160 x 109 x 40,0.214,drip_slide,cook.drip_slide
@@ -78,10 +77,11 @@ Funnel rail,304 stainless,2,laser cut + bend + weld,1,277 x 93 x 20,0.467,funnel
 Hand tool for hot baskets,304 stainless,"3 (strip), tube 16 x 1.5",laser cut + bend + weld,1,647 x 346 x 125,0.654,basket_tool,wet.basket_tool
 Hand-off portal,304 stainless,1.5,laser cut + bend + weld,1,343 x 244 x 172,2.994,portal,doors.portal
 Holder for the water valve,304 stainless,3,laser cut + bend + weld,2,300 x 86 x 30,0.332,valve_strap,cook.valve_straps
+Holder of the basket tool,304 stainless,3,laser cut + bend + weld,1,369 x 144 x 109,1.143,tool_holder,wet.tool_holder
 Jug platform,304 stainless,2,laser cut + bend + weld,1,178 x 134 x 20,0.437,jug_platform,dosing.platform
 "Lid edge with hinge tube, left",304 stainless,1.5,laser cut + bend + weld,1,568 x 424 x 25,2.148,lid_frame_left,lids.frame_left
 "Lid edge with hinge tube, right",304 stainless,1.5,laser cut + bend + weld,1,568 x 445 x 25,2.072,lid_frame_right,lids.frame_right
-Operator panel housing,304 stainless,1.5,laser cut + bend + weld,1,600 x 250 x 80,2.765,column_front,controls.housing_
+Operator panel housing,304 stainless,1.5,laser cut + bend + weld,1,600 x 250 x 80,2.755,column_front,controls.housing_
 Perforated cup tray,304 stainless,1.5,laser cut + bend + weld,1,820 x 511 x 74,6.401,cup_tray,counter_.tray
 Plate for the water valves,304 stainless,3,laser cut + bend + weld,1,390 x 270 x 72,3.157,valve_plate,wet.valve_plate
 Pour funnel,304 stainless,1.5,laser cut + bend + weld,1,395 x 309 x 236,2.466,funnel,cook.funnel
@@ -92,6 +92,8 @@ Shelf under the bath,304 stainless,4,laser cut + bend + weld,1,593 x 314 x 40,6.
 Wash trough,304 stainless,1.5,laser cut + bend + weld,1,380 x 284 x 97,1.957,trough,cook.trough
 Finger guard of the fan,304 stainless,2,laser cut + thread,2,80 x 80 x 2,0.059,fan_guard,counter_.fan_guards
 Plate of the overflow pipe,304 stainless,5,laser cut + thread,1,233 x 80 x 5,0.73,standpipe_plate,wet.standpipe_plate
+Holder of the left pump door switch,304 stainless,3,laser cut + thread + bend,1,181 x 145 x 34,0.508,pump_door_plate_l,pumps.pump_door_plate_l
+Holder of the limit relay's box,304 stainless,3,laser cut + thread + bend,1,196 x 126 x 109,0.89,limit_holder,controls.limit_holder
 Holder of the pump door switch,304 stainless,3,laser cut + thread + bend,1,110 x 34 x 22,0.103,pump_door_plate,pumps.pump_door_plate
 Cap of a pipe clip,304 stainless,14 (solid),mill + drill,4,52 x 14 x 14,0.056,clip_cap,cook.strap_caps / wet.clip_caps
 Paddle with hook and tab,304 stainless,3 (blade),mill + drill,1,59 x 45 x 11,0.062,paddle,loader.paddle_right

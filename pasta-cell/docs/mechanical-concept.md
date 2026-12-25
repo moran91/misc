@@ -6,13 +6,13 @@ Everything here comes from drawings and calculations. No part has been built.
 
 ## Overall
 
-About 2.46 m wide with control box, handles and the second stop button, 1.06 m deep, 1.90 m high, about 665 kg.
+About 2.46 m wide with control box, handles and the second stop button, 1.06 m deep, 1.90 m high, about 675 kg.
 From left to right: chilled counter with the cups, wet bay with the hot water bath and the sauce scale, cook head with funnel and bowl wheel
 under it, control column. Behind all of them the loader on two horizontal rails. Around it a slot-profile frame with panes and three locked doors.
 It stands under the kitchen's hood, next to hot tap water, a floor drain and its own circuits.
 The waterproof plug box of the bath hangs outside on the back panel and sticks out about 105 mm: leave at least 150 mm to the wall.
 
-183 made pieces (146 kinds, 237 kg), 57.5 m of slot profile in 65 pieces, about 800 bought pieces including every screw. The files are in `cad/`.
+185 made pieces (148 kinds, 239 kg), 57.5 m of slot profile in 65 pieces, 1000 bought pieces including every screw. The files are in `cad/`.
 
 Food touches only stainless steel 1.4301, the cooker's drum, food-grade silicone hose, paper bowls, POM and PE-HD.
 
@@ -46,6 +46,7 @@ Two half lids turn on 12 mm shafts at the left and right edge. Each has its own 
 * **Rest for used baskets:** up to 8 hot, wet baskets nest into each other here and drip back into the bath. Staff take the stack out through the wet door: lift it 20 mm, pull it to the front, with gloves. (The first layout needed about 30 cm, over the sauce hoses; those now run on the right of the stack.)
 * **Basket handle:** a stainless hand tool, 630 mm from basket to grip end, hooks under both sides of a basket rim: one side first, then roll about 7 degrees. Lift until the rim is about 40 cm above the shelf (Z 1280),
   move towards the middle of the door (X 1062), then pull straight out. The basket passes above the hoses and drips there. It is drawn for a rim 5.5 mm high and does not fit one of 6.5 mm: measure a real basket first.
+  It hangs outside on the left end at the back, hooks in a sheet-metal sleeve 1.05 m above the floor. If people walk close along that end, hang it on the kitchen wall instead.
 * **Sauce jug** on its own scale at the front. The four nozzles stand on a bracket at the post, not on the scale.
 * **Drip shield** between bath and drum, sloping back into the bay.
 
@@ -101,7 +102,8 @@ Tipping over: 250 N at 1.5 m height is about 7 times too little to tip the machi
 | Pour tube to cleaning door, to window | 5 mm |
 | Right arm to drip shield | 5.8 mm |
 | Release cable of the cleaning door to the drip shield | about 2 mm |
-| Magnet to the switch at the pump door | 5 mm, set by gluing the magnet with the door shut |
+| Magnets to the switches at both counter doors | 5 mm, set by gluing the magnet with the door shut |
+| Small box for the limit relay, on top of the screen | drawn for a relay of at most 70 x 70 mm: choose the relay first, then the box |
 
 The window flap and the wet door cannot both be fully open: close one before opening the other.
 

@@ -111,7 +111,7 @@ This is an overview for planning. The licensed electrician draws the final circu
 
 ### 4.2 Stop circuit (hardware, no software in it)
 
-* Two red stop buttons (front right, rear left) and the switches of the three doors (loading, wet, cleaning), two contacts each, wired as two separate channels into one safety relay.
+* Two red stop buttons (front right, and on the left end near the front) and the switches of the three doors (loading, wet, cleaning), two contacts each, wired as two separate channels into one safety relay.
 * Blue reset button outside the guard, where the whole machine can be seen. Closing a door never restarts anything by itself.
 * **A stop has two steps.** At once: heat off, pumps off, and the drives of the loader and the wheel brake by their own quick-stop input. 0.5 s later a delayed safety contact cuts their 48 V.
   If the 48 V were simply cut, the loader (about 31 kg, up to 600 mm/s, brake only on the lift) would coast an estimated 1 to 2 s and 300 to 700 mm.
@@ -122,9 +122,9 @@ This is an overview for planning. The licensed electrician draws the final circu
   The bath's own thermostat and overheat cut-out stay in use.
 * 230 V and extra-low voltage never share a contactor.
 * The four sauce pumps lose their 24 V with every stop and every open door. Their rollers can crush a finger (about 200 N at the tomato pump, estimated), and staff reach past them to the sauce containers.
-  So both counter doors get a coded magnetic switch, glued on (no holes in the counter), in series, with two relays that cut the pumps' 24 V whenever one of these doors is open.
+  So both counter doors get a coded magnetic switch, glued on (no holes in the counter), in series, with two relays that cut the pumps' 24 V whenever one of these doors is open. Two switches in one line can hide a fault in one of them: the electrician decides whether each needs its own input.
 * **Two overheat cut-outs at the drum**, both wired into the coil circuit of K1 and K2, both reset by hand only:
-  (a) a second infrared sensor that looks at the inner wall of the pot, with its own limit relay set to 230 C; a broken wire must also cut. Steam and grease on the lens would make it read too cold,
+  (a) a second infrared sensor that looks at the inner wall of the pot, with its own limit relay set to 230 C; a broken wire must also cut. The relay has a display and a reset button and sits in its own 24 V box with a clear door above the screen, so staff never open the control cabinet. Steam and grease on the lens would make it read too cold,
   so a small oil-free pump blows clean, dry air through collars at both infrared lenses the whole time, and a pressure switch near the lenses sits in the same coil circuit. Each collar has a small fixed restrictor (hole about 1.5 mm), so the switch can have a lower and an upper limit:
   pump stopped, hose kinked or a hose off its collar all leave this window. Set both limits on the real machine, with each of these faults made on purpose (S16); a half kinked hose may stay unnoticed. The switch is an ordinary one: its output has to be on only inside the window,
   through a relay, and the electrician has to judge what happens if this output sticks. That is why staff test it every morning (section 5);
@@ -251,7 +251,7 @@ Every month the electrician feeds the limit relay a simulated signal instead and
 | S9 | lean on the machine with 25 kg at 1.5 m height, front and sides | feet stay on the floor, wall brackets firm |
 | S10 | try to reach moving or hot parts through every opening with a test finger and a 40 mm rod, also from below and from the back | not reachable (from below: more than 850 mm of rod before the first moving part) |
 | S11 | lift the bath's level switch out of the water, then press stop with the bath heating | heater off both times, K6 open |
-| S12 | open the pump door while a pump turns; order a dose with the door open; press "refilled" with the door open | pumps stop at once and stay off until the door is closed |
+| S12 | open each of the two counter doors in turn while a pump turns; order a dose with the door open; press "refilled" with the door open | pumps stop at once and stay off until the door is closed |
 | S13 | turn the main switch off | cooker, water bath and cabinet are dead (electrician measures) |
 | S14 | main switch off, all doors shut: pull the emergency release of each door. Then again with the machine running empty | the door opens by hand within a few seconds; the running machine stops at the pull, before the door is open |
 | S15 | stop at full loader speed with 0.9 kg in the tool, several places | loader stands within 0.5 s; no door can be opened earlier than that; film it or measure it, do not judge by eye |

@@ -62,7 +62,7 @@ line((1010, 520), (1060, 520)); box(1060, 497, 400, 46, ["Lift brake", "needs cu
 # 2. stop circuit
 y = 610
 head(y, "2. Stop circuit", "Hardware only. Two separate channels through every contact. The software can read it, never override it.")
-names = [["Stop button", "front right"], ["Stop button", "rear left"], ["Loading door", "switch with lock"], ["Wet door", "switch with lock"], ["Cleaning door", "switch with lock"]]
+names = [["Stop button", "front right"], ["Stop button", "left end"], ["Loading door", "switch with lock"], ["Wet door", "switch with lock"], ["Cleaning door", "switch with lock"]]
 x = 30
 for i, n in enumerate(names):
     box(x, y + 45, 150, 52, n)
@@ -79,7 +79,7 @@ text(30, y + 226, "These act on their own as well:", 16, 600)
 own = [("Infrared eye on the pot, 230 C, manual reset", "opens K1 and K2"), ("Overheat sensor on the drum housing, manual reset", "opens K1 and K2"), ("Level switch in the water bath", "opens K6: no water, no heat"),
        ("Switch: trough stands under the funnel", "lets the wash water valve open"), ("Flap of the bowl window with lock, own safety relay", "cuts power of bowl wheel and trough"),
        ("Air flow at the infrared lenses", "opens K1 and K2: no air, no heat"),
-       ("Door in front of the sauce pumps", "cuts the 24 V of the four pumps"),
+       ("Both counter doors in front of the sauce pumps", "cut the 24 V of the four pumps"),
        ("Software release for heat and for motion", "in series with those coils")]
 for i, (a, b) in enumerate(own):
     xx, yy = 30 + (i % 2) * 730, y + 240 + (i // 2) * 56

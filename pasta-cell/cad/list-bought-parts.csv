@@ -1,12 +1,13 @@
 ﻿part,what to buy,count,where,drawn
 Actuator rod,comes with the linear actuator,1,cook.rod,yes
-Adhesive for the coded magnet,"Two-part structural adhesive for stainless steel, usable at 0 C, small pack",1,counter_.door_magnet,no
+Adhesive for the two coded magnets,"Two-part structural adhesive for stainless steel, usable at 0 C, small pack",1,counter_.door_magnet and door_magnet_l,no
 Air hose to the first lens,"Air hose 6 x 4 mm for push-in fittings, for 80 C and a bend radius of 25 mm, about 0.12 m, T to the collar of the first infrared sensor",1,cook.air_hose_eye,yes
 Air hose to the second lens,"Air hose 6 x 4 mm for push-in fittings, for 80 C and a bend radius of 25 mm, about 0.07 m, T to the collar of the infrared sensor for the pot wall",1,cook.air_hose_wall,yes
 "Air hose, panel to pressure switch","Air hose 6 x 4 mm for push-in fittings, for 80 C and a bend radius of 25 mm, about 1.3 m, union in the panel to the T under the pressure switch",1,controls.air_hose,yes
 "Air hose, pressure switch to nozzle bar","Air hose 6 x 4 mm for push-in fittings, for 80 C and a bend radius of 25 mm, about 0.15 m, T under the pressure switch to the T on the nozzle bar; pulls out by hand before the bar is lifted out",1,controls.air_hose_bar,yes
 "Air hose, pump to panel","Air hose 6 x 4 mm for push-in fittings, for 80 C and a bend radius of 25 mm, about 0.3 m, air pump to the union in the panel",1,controls.air_hose_pump,yes
 Air pump for the lenses,"Oil-free diaphragm air pump 24 V DC, brushless, 30 to 40 l/min free flow, at least 20 l/min against 20 kPa, made for continuous running, IP54 or better, four rubber feet, push-in fitting for 6 mm hose; outer size assumed up to 180 x 100 x 120 mm, measure the bought one",1,controls.air_pump,yes
+Air test button,"Push button 22 mm, black, spring return, one break contact, IP65 or better, with a label AIR TEST; cuts the lens air while it is held, for the daily test",1,controls.air_button,yes
 Arm slide,comes with the forward arm module,1,loader.arm_slide,yes
 Ball bearing,"Ball bearing 8 x 16 x 5 mm, sealed, stainless",2,loader.screw_bearings,yes
 Ball bearing,"Ball bearing 10 x 15 x 4 mm, sealed, stainless",3,loader.bearings,yes
@@ -19,16 +20,18 @@ Belt wheel,"Timing belt wheel, 24 teeth, pitch 3 mm, bore 10 mm, two set screws"
 Belt wheel,"Timing belt wheel, 24 teeth, pitch 3 mm, bore 8 mm, two set screws",1,loader.tilt_wheel_b,yes
 Bends of the wet bay's drain,"Waste pipe DN 40, two bends with push-in socket, 90 C",1,wet.drain_bend,yes
 Box for the bath's plug,"Waterproof box IP66/67 with hinged lid, for one mains plug in its socket 16 A, about 120 x 100 x 190 mm, two cable glands M20 below",1,guards.plug_box,yes
+Box of the limit relay,"Small distribution box with clear hinged door, 4 to 6 modules on a DIN rail, IP65, door opens by hand; outer size about 130 x 200 x 110 mm; for 24 V only",1,controls.limit_box,yes
 Button head screw,"Button head screw ISO 7380-1, M5 x 6 mm, A2-70",12,guards.plug_box_screws / loader.chain_y_arm_screws / loader.chain_y_end_screws / pumps.deck_screws,yes
-Button head screw,"Button head screw ISO 7380-1, M4 x 8 mm, A2-70",8,cook.air_tee_screws / lids.end_screws_left / lids.end_screws_right / pumps.pump_door_plate_screws,yes
+Button head screw,"Button head screw ISO 7380-1, M4 x 8 mm, A2-70",14,controls.limit_box_screws / cook.air_tee_screws / lids.end_screws_left / lids.end_screws_right / pumps.pump_door_plate_screws / pumps.pump_door_plate_screws_l,yes
 Button head screw,"Button head screw ISO 7380-1, M5 x 8 mm, A2-70",10,controls.housing_screws / doors.flap_switch_screws / guards.nozzle_cover_screws,yes
 Button head screw,"Button head screw ISO 7380-1, M4 x 6 mm, A2-70",2,doors.bay_side_screws,yes
 Button head screw,"Button head screw ISO 7380-1, M4 x 10 mm, A2-70",3,doors.flap_stop_screws,yes
 Button head screw,"Button head screw ISO 7380-1, M5 x 10 mm, A2-70",4,controls.angle_screws,yes
-Button head screw,"Button head screw ISO 7380-1, M4 x 14 mm, A2-70",2,pumps.pump_door_screws,yes
+Button head screw,"Button head screw ISO 7380-1, M4 x 14 mm, A2-70",4,pumps.pump_door_screws / pumps.pump_door_screws_l,yes
 Cable chain along the machine,"Cable chain igus E2.21.050.063.0, inside 21 x 50, outside 28 x 63.5, bend radius 63, about 1100 mm (33 links) with two end brackets",1,loader.cable_chain_x,yes
 Cable chain of the arm,"Cable chain igus E2.15.30.038.0, inside 14.4 x 30, outside 19.3 x 37.8, bend radius 38, about 380 mm with two end brackets",1,loader.cable_chain_y,yes
 Cable chain of the lift,"Cable chain igus E2.15.30.048.0, inside 14.4 x 30, outside 19.3 x 37.8, bend radius 48, about 600 mm with two end brackets",1,loader.cable_chain_z,yes
+Cable entry into the limit relay's box,"Cable bush M20 x 1.5 with two flat nuts, a 2 mm flat seal between box and foot and two more seals, bore about 15 mm with rubber seal insert for 2 to 4 thin cables, IP65; joins the box to the housing of the screen",1,controls.limit_entry,yes
 Cable gland M25,"Cable gland M25 with nut, IP66; insert with 1 hole for mains cables, with 4 holes of 7 mm for all others",17,guards.cable_glands,yes
 Cable gland M32,"Cable gland M32 with nut, IP66, for one cable of 13 to 21 mm: the cooker's cable",1,guards.cable_gland_big,yes
 Cable ties and earth straps,Stainless or food-blue cable ties; earth strap M6 for every metal part a person can touch,1,set,no
@@ -55,15 +58,17 @@ Cap screw,"Cap screw ISO 4762, M6 x 30 mm, A2-70, with spring washer",2,lids.blo
 Cap screw,"Cap screw ISO 4762, M5 x 25 mm, A2-70, with spring washer",2,lids.block_screws_right,yes
 Captive thumb screw,"Knurled thumb screw M5 x 16, stainless, captive with retaining ring",2,loader.thumb_left / loader.thumb_right,yes
 Chilled counter,"Two-door saladette S900, 900 x 700 x 870 mm, glass hood taken off",1,counter_.counter,yes
+Clear door of the limit relay's box,"belongs to the box of the limit relay: clear hinged door with seal, opens by hand to the right",1,controls.limit_box_door,yes
 Clinch nuts under the chain tray,Clinch nut M5 for 2 mm stainless sheet,2,guards.chain_tray,no
 Clip for the air hose,"P-clip for a 6 mm hose, stainless with rubber, 12 mm wide, with screw M5 x 10 and T-nut M5 for slot 8",2,controls.air_clips,yes
-Coded magnet,"Coded magnet 88 x 25 x 13 mm, supplied with the coded magnetic switch; glued on with two-part structural adhesive, no holes",1,counter_.door_magnet,yes
-Coded magnetic switch,"Coded magnetic safety switch, two contacts, stainless or plastic housing 88 x 25 x 13 mm, IP69K, supplied with its coded magnet, cable 5 m",1,pumps.pump_door_switch,yes
+Coded magnet,"Coded magnet 88 x 25 x 13 mm, supplied with the coded magnetic switch; glued on with two-part structural adhesive, no holes",2,counter_.door_magnet / counter_.door_magnet_l,yes
+Coded magnetic switch,"Coded magnetic safety switch, two contacts, stainless or plastic housing 88 x 25 x 13 mm, IP69K, supplied with its coded magnet, cable 5 m",2,pumps.pump_door_switch / pumps.pump_door_switch_l,yes
 Control cabinet,"Wall cabinet 600 x 600 x 250 mm, IP66, mounting plate, door hinged at the back, filled",1,controls.cabinet,yes
 Corner bracket 40,"Die-cast corner bracket 40x40x35 for slot 8, with two M8x16 T-slot screws",82,frame_.brackets,yes
 Corner screw M8,"Button head screw ISO 7380 M8 x 25, into the threaded core of a slot profile",14,doors.cleaning_corner_screws / doors.loading_corner_screws / doors.wet_corner_screws,yes
 Counter door,comes with the counter,2,counter_.door_left / counter_.door_right,yes
 Countersunk screw M4,"Countersunk screw M4 x 10 mm, hexagon socket, stainless",3,loader.lid_screws,yes
+Countersunk screw M4,"Countersunk screw M4 x 12 mm, hexagon socket, stainless",2,controls.limit_holder_screws,yes
 Deck screws,"Countersunk screw M6 x 14, stainless",8,cook.deck to the frame beams,no
 Door handle,"Bow handle, 180 mm hole distance, 20 mm grip, M6 from behind",3,doors.handle_l / doors.handle_r / doors.handle_w,yes
 Door seal,"Hollow silicone seal for slot 8, 3.4 mm high over the slot, grey, food grade, cut to 964 mm",2,doors.loading_seals,yes
@@ -85,9 +90,9 @@ Fan 80 x 80 x 25,"Axial fan 80 x 80 x 25 mm, 24 V DC, IP67 or better, about 50 m
 Fixing screws of the door locks,After the maker's drawing of the lock,3,"doors.switches, sets",no
 Forward arm module,"Belt module StepperOnline LA5-23LL483-500, stroke 500 mm, 48 mm per turn, NEMA 23, closed cover",1,loader.arm_body,yes
 Grip of the basket tool,"Heat-insulating grip, silicone, for tube 16 mm, about 28 mm thick and 180 mm long for both hands, closed at the end",1,wet.tool_grip,yes
-Guard screw,"Button head screw M6 x 16 mm, stainless, with captive washer 1.2 mm, and T-nut M6 for slot 8",103,controls.air_shelf_screws / doors.release_screws / dosing.arm_screws / dosing.bracket_screws / frame_.corner_screws_a / frame_.corner_screws_b / frame_.link_screws_0 / frame_.link_screws_1 / frame_.li,yes
+Guard screw,"Button head screw M6 x 16 mm, stainless, with captive washer 1.2 mm, and T-nut M6 for slot 8",101,controls.air_shelf_screws / doors.release_screws / dosing.arm_screws / dosing.bracket_screws / frame_.corner_screws_a / frame_.corner_screws_b / frame_.link_screws_0 / frame_.link_screws_1 / frame_.li,yes
 Guard screw,"Button head screw M6 x 12 mm, stainless, with captive washer 1.2 mm, and T-nut M6 for slot 8",136,controls.air_switch_foot / controls.heat_shield_screws / controls.shield_tab_screws / doors.door_sheet_screws / guards.bottom_screws / guards.cable_tray_screws / guards.chain_tray_screws / guards.guar,yes
-Guard screw,"Button head screw M6 x 20 mm, stainless, with captive washer 1.2 mm, and T-nut M6 for slot 8",33,guards.stop_box_screws / guards.strip_1_screws / guards.strip_3_screws / guards.strip_6_screws / guards.strip_7_screws / guards.strip_8_screws,yes
+Guard screw,"Button head screw M6 x 20 mm, stainless, with captive washer 1.2 mm, and T-nut M6 for slot 8",35,guards.stop_box_screws / guards.strip_1_screws / guards.strip_3_screws / guards.strip_6_screws / guards.strip_7_screws / guards.strip_8_screws / wet.tool_holder_screws,yes
 Guide rail 20,"Profile guide rail HGR20, 1860 mm, M5 bolts every 60 mm",2,loader.rails,yes
 Handle of the window flap,"Bow handle, round bar 10 mm, hole distance 100 mm, 38 mm deep, M5 from behind with flat heads",1,doors.flap_handle,yes
 Hinge half on the door,"The other half of the door hinge 80 x 60, supplied together with the half on the post",7,doors.hinges_l_door / doors.hinges_r_door / doors.hinges_w_door,yes
@@ -126,7 +131,7 @@ Lid drive,"24 V worm gear motor type 5882-50ZY, 10 mm shaft, self-locking",2,lid
 Lift module,"Ball-screw module FSL80, stroke 750 mm, length 984 mm, closed cover, for NEMA 23",1,loader.lift_body,yes
 Lift slide,comes with the lift module,1,loader.lift_slide,yes
 Light tower,"Signal tower 50 mm, red, amber, green, buzzer, 24 V, IP65",1,controls.tower,yes
-Limit relay for the pot wall's sensor,"Limit relay for 4..20 mA, one normally open contact, trips on a broken wire, manual reset; in the control cabinet",1,goes with cook.wall_eye,no
+Limit relay for the pot wall's sensor,"Limit relay for 4..20 mA, with display and reset button at the front, one normally open contact, trips on a broken wire, manual reset, 24 V DC; for DIN rail, at most 70 mm wide and 70 mm deep",1,controls.limit_relay,yes
 Linear actuator,"Linear actuator 24 V, stroke 203 mm (8 inch), 308 mm from pin to pin when closed, end switches built in",1,cook.actuator,yes
 Lock tongue,"Coded tongue for the door switch, 26 mm wide (26 mm = standard, 12 mm = for a small swing radius), two one-way screws M5",3,doors.flap_tongue / doors.tongue_l / doors.tongue_r,yes
 Lock tongue,"Coded tongue for the door switch, 12 mm wide (26 mm = standard, 12 mm = for a small swing radius), two one-way screws M5",1,doors.tongue_w,yes
@@ -153,6 +158,8 @@ Ready light,"LED signal strip 200 mm, green, red and white, 24 V, IP65",1,doors.
 "Release cable, wet door","Pull cable with sheath for the auxiliary release of the door lock, wet door, about 350 mm long; no bend tighter than 100 mm radius",1,doors.release_cable_w,yes
 Reset button,"Push button 22 mm, blue, lit",1,controls.reset_button,yes
 Restrictor in a lens collar,"Fixed restrictor, hole 1.5 mm, screwed into the air inlet of the lens collar and locked with thread sealant; it belongs to the collar and stays there when the hose or the elbow comes off; threads to suit collar and elbow (often M5 or G1/8)",2,cook.air_restrictors,yes
+Rivet nuts for the left pump door switch,"Rivet nut M4, stainless, for 2 mm sheet",2,"pumps.deck, leg",no
+Rivet nuts for the limit relay's box,"Rivet nut M4, stainless, for 1.5 mm sheet",2,controls.housing_,no
 Rivet nuts of the air fitting,"Rivet nut M4, stainless, for 1.5 mm sheet",2,cook.nozzle_bar,no
 Rivet nuts of the window flap's stop,"Rivet nut M4, stainless, for 2 mm sheet",3,doors.portal,no
 Rivet nuts under the opening for a fire nozzle,"Rivet nut M5, stainless, for 1.5 mm sheet",4,guards.roof_steam,no
@@ -178,7 +185,7 @@ Small guide rail 12,"Miniature guide rail MGN12, stainless, 155 mm",1,loader.sma
 Small rail carriage 12,"Miniature carriage MGN12C, stainless, 27 x 34.7 mm",2,loader.small_carriages,yes
 "Soft lip, left lid","Silicone lip 25 mm, food grade, clipped on the lid's edge",1,lids.lip_left,yes
 "Soft lip, right lid","Silicone lip 25 mm, food grade, clipped on the lid's edge",1,lids.lip_right,yes
-Spare break seals,Break seal to suit the red grips,10,"doors.key_release, _w and _r",no
+Spare break seals,Break seal to suit the red grips,50,"doors.key_release, _w and _r",no
 Split cable entry,"Split cable entry frame, IP54 or better, for an opening 86 x 36 mm, with split rubber inserts for one cable 13 mm and one cable 10 mm",1,guards.cable_entry,yes
 Stepper motor 42,"Stepper motor 42 x 42 x 75 mm (NEMA 17), 24 V, built-in drive",2,loader.grip_motor / loader.tilt_motor,yes
 Stepper motor 57,"Closed-loop stepper motor 57 x 57 x 100 mm (NEMA 23), 48 V, built-in drive",1,loader.x_motor,yes
