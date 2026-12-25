@@ -147,9 +147,9 @@ Relay module 21: 1 drum tilt up, 2 drum tilt down, 3 drum run, 4 drum reverse, 5
 7 motion permit (in series with the coils of K3/K4/K5/K7), 8 window flap unlock.
 Relay module 24: 1 left lid open, 2 left lid close, 3 right lid open, 4 right lid close, 5 bath heater, 6 bath water valve, 7..8 spare.
 Inputs 21: 1 safety chain OK, 2 doors closed, 3 trough at wash, 4 trough at park, 5 wheel home, 6 drum over-temperature OK,
-7 spare, 8 window flap closed and locked. Inputs 22: 1 cream low, 2 tomato low, 3 reset button, 4 stop-after-dish button, 5 drain high level,
-6 drum turning (4 marks), 7..8 spare.
-Inputs 24: 1 left lid is open, 2 left lid is closed, 3 right lid is open, 4 right lid is closed, 5 bath water above minimum, 6..8 spare.
+7 key switch "set up", 8 window flap closed and locked. Inputs 22: 1 cream low, 2 tomato low, 3 reset button, 4 stop-after-dish button, 5 drain high level,
+6 drum turning (4 marks), 7 cooker takes heating current (current sensor around its supply, set to about 2 A), 8 spare.
+Inputs 24: 1 left lid is open, 2 left lid is closed, 3 right lid is open, 4 right lid is closed, 5 bath water above minimum, 6 window flap closed, 7..8 spare.
 Analog 23: 1 heat power 0-10 V, 2 drum speed 0-10 V.
 
 Supplies: X, Y, Z and wheel motors 48 V. Tilt and grip motors 24 V (their built-in drives take 36 V at most: never connect them to 48 V).

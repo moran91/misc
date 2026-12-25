@@ -22,7 +22,7 @@ machine has to show on the real parts before the next stage is worth its money.
    and single phase 16 A for the water bath (about 3 kW, 13 A), better on different phases.
 2. **Hood.** Water bath and drum make steam and grease vapour. Both have to stand under an existing hood or get one (about 1.1 m wide area).
 3. **Room.** 2.5 m wide, 1.1 m deep, 1.9 m high, and at least 150 mm to the wall behind it (plug box, cables). The control cabinet is the last 0.27 m on the right; it can also hang on a wall close by, then about 2.2 m are enough.
-   1 m free in front, 35 to 50 cm free behind the cooker itself (maker's manual; count the space inside the machine and ask the maker), a floor that carries about 750 kg on its feet, food and water included.
+   1 m free in front, 35 to 50 cm free behind the cooker itself (maker's manual; count the space inside the machine and ask the maker), a floor that carries about 800 kg on its feet, food and water included.
 4. **Water.** A hot-water tap (not above 65 C) and a floor drain or sink within 3 m.
 5. **Food rules.** See section 5. Ask about chilled and frozen cooked pasta before the first cup is filled.
 6. **Cooker.** Written answers from the maker to `cooker-enquiry.md`. No electric tilt, no order.
