@@ -48,25 +48,26 @@ By hand: chilled cooked pasta into boiling water in a basket, sauce into the dru
 
 If 0.1 to 0.5 fail, stop here. The cooker can still be used by hand or sold. Nothing else has been bought.
 
-### Stage 1: half automatic
+### Stage 1: the first half, a building stage and not for daily use
 Stand, funnel, wash trough, water bath, sauce pumps with the jug on its scale, control cabinet with stop button, both overheat cut-outs, and guards with a locked door
-around everything that moves by itself, also from below (bottom sheets under the bath and under the cook head). A person moves the cups; the machine doses the sauce, says when the pasta is done, heats, mixes, pours, rinses.
-**No daily use without these guards**, not even "for a few days".
+around everything that moves by itself, also from below (bottom sheets under the bath and under the cook head). The technician moves the baskets for the tests, with the basket handle and long gloves, and only after the machine has stopped and the door has unlocked. The machine doses the sauce, heats, mixes, pours, rinses.
+**Not for daily work in this state.** A person would have to lift dripping baskets from 96 C water over the drum mouth at chest height, and every opened door stops the machine.
+That invites people to bypass the door switches. A half automatic machine for every day would need its own loading place outside the guard; it has not been designed.
 
 | Test | Pass if |
 |---|---|
-| 1.1 Stop button, thermostat, bath level (section 6, S1 to S4 and S11) | all pass |
+| 1.1 Stop button, thermostat, bath level (section 6, S1 to S4, S11, S12 and S16) | all pass |
 | 1.2 Each pump, 20 doses into the jug, checked on a second scale | cream and tomato within 5 g, spice paste within 1.5 g, salt water within 1 g |
 | 1.3 Bath: 10 baskets one after the other, every 4 minutes | water never below 92 C, coldest piece of each basket 75 C or more after the set time |
 | 1.4 30 dishes in a row with water-based dummy food, then 30 real ones | no stop that needs a tool, every dish at 75 C or more, every bowl within 5 % of its target weight |
 | 1.5 Drips | trough in place: 0 g in the bowl below during a rinse |
 
-This stage already removes the standing-and-stirring work. If money or space is tight, it can stay like this.
+If money or space is tight, stop after stage 0: the cooker alone already does the stirring, and it is a finished product with its maker's own protections.
 
 ### Stage 2: the loader
 Frame, rails, mast, arm, cup tool, chilled counter with cup rack and the two half lids.
 **The panels, the three doors and their switches are mounted before the loader moves faster than 10 % of its speed.** The lift pushes with an estimated 850 to 1,700 N, far more than a hand can stand.
-Positions are taught with the key switch in "teach", the three-position switch held in the hand, at 10 % speed at most, one person alone inside the reach.
+Positions are taught with all doors and the flap closed, looking through the panes, at 10 % speed at most. To measure or adjust something inside: main switch off, padlock on, then open the door. Nobody is inside while a drive has power.
 
 | Test | Pass if |
 |---|---|
@@ -112,18 +113,22 @@ This is an overview for planning. The licensed electrician draws the final circu
 
 * Two red stop buttons (front right, rear left) and the switches of the three doors (loading, wet, cleaning), two contacts each, wired as two separate channels into one safety relay.
 * Blue reset button outside the guard, where the whole machine can be seen. Closing a door never restarts anything by itself.
+* **A stop has two steps.** At once: heat off, pumps off, and the drives of the loader and the wheel brake by their own quick-stop input. 0.5 s later a delayed safety contact cuts their 48 V.
+  If the 48 V were simply cut, the loader (about 31 kg, up to 600 mm/s, brake only on the lift) would coast an estimated 1 to 2 s and 300 to 700 mm.
 * The safety relay switches six contactors: **K1 and K2 in series** for the cooker's 230 V, **K3 and K4 in series** for the 48 V motor supply,
   **K5 and K7 in series** for the 24 V branch of sauce pumps, tilt, grip, trough, lids and water valves. Each contactor for direct current uses its three poles in series.
   One closed (feedback) contact of each, K6 of the water bath included, goes in series into the reset loop, so a stuck contactor prevents the next start.
 * **Water bath:** contactor K6 switches its 230 V. The coil of K6 is fed from the branch behind K5 and K7 and runs through the level switch in the bath: no water or stop pressed, no heat.
   The bath's own thermostat and overheat cut-out stay in use.
 * 230 V and extra-low voltage never share a contactor.
-* The four sauce pumps lose their 24 V with every stop and every open door. The pump heads open by hand and their rollers can crush a finger, so the counter door in front of them also gets a sign.
+* The four sauce pumps lose their 24 V with every stop and every open door. Their rollers can crush a finger (about 200 N at the tomato pump, estimated), and staff reach past them to the sauce containers.
+  So the right counter door gets a coded magnetic switch, glued on (no holes in the counter), with two relays in series that cut the pumps' 24 V whenever this door is open.
 * **Two overheat cut-outs at the drum**, both wired into the coil circuit of K1 and K2, both reset by hand only:
-  (a) a second infrared sensor that looks at the inner wall of the pot, with its own limit relay set to 230 C; a broken wire must also cut;
+  (a) a second infrared sensor that looks at the inner wall of the pot, with its own limit relay set to 230 C; a broken wire must also cut. Steam and grease on the lens would make it read too cold,
+  so a small oil-free pump blows clean, dry air through collars at both infrared lenses the whole time, and a flow switch at the end of that air line sits in the same coil circuit;
   (b) a thermostat bulb on the fixed housing, set to about 234 C.
   Why two: the pot turns, so the bulb can only sit on the housing behind an air gap. Estimated, not measured: an empty pot at full power reaches 260 C after 2 to 2.5 minutes, when non-stick coatings start to break down,
-  and could stand at 340 to 440 C before the bulb reacts. That is hot enough to light cooking oil. The software already stops at 190 C, but software is not a protection. Test S4 proves both on the real pot.
+  and could stand at 340 to 440 C before the bulb reacts. That is hot enough to light cooking oil. The software also stops at 190 C, but that is a wall temperature it calculates, not one it measures, and software is not a protection. Test S4 proves both on the real pot.
   Ask the cooker maker what protection against dry heating the cooker has itself.
 * **Software release for heat and for motion:** two extra relays in series with the coils of K1/K2 and of K3/K4/K5/K7. The software opens them when the cooker takes current although heat should be off,
   when the drum stands still while heating, and when the program itself stops.
@@ -132,11 +137,22 @@ This is an overview for planning. The licensed electrician draws the final circu
 * **Wash water valve** (closed without current): its coil current runs through the "trough at wash" switch and K5.
 * **Flap at the bowl window** with a switch that locks it (locked by a spring, unlocked by power): its own safety relay cuts 48 V of the wheel drive and 24 V of the trough drive as long as the flap is not closed and locked.
   The software unlocks it only when both stand still. (The first design had a light grid instead. From the grid to the pour tube are only 148 mm: the drives would have had to stop within 0.074 s, which ordinary parts do not manage.)
-* **Door switches with lock:** the software unlocks them only when everything stands still. They need an emergency release with a key.
+* **Door switches with lock:** they unlock only when everything stands still: the software waits for all drives, and a hardware timer lets the lock magnets have current no earlier than 2 s after K3 and K4 have dropped.
+* **Emergency release:** the locks are held by springs, so without power they stay shut. Beside each door, outside and behind a break seal, sits a red pull handle with a cable to its lock. It opens that door without any power. Test all three with the main switch off (S14).
 
-* **Teaching:** a key switch and a three-position switch held in the hand allow slow movement (10 % at most) with an open door. Letting go or gripping hard stops everything.
+* **No movement with an open door, not even slowly.** An earlier version had a teach mode with an enabling switch. Its 10 % speed was only a software limit, so it was dropped.
 
 What the software may do on top of that: stop earlier, more gently, and tell people why. What it can never do: override any of these.
+
+### 4.2b Fire
+
+The likeliest serious accident is a dry or oily drum that overheats inside the closed machine while nobody is looking. The two cut-outs above are meant to prevent it. In case they fail:
+
+* A **wet-chemical extinguisher (class F or K)** and a fire blanket hang within reach of the machine, not behind it. Staff know both, and know the red pull handles that open the doors.
+* Ask the **contractor of the kitchen hood's extinguishing system** before the order: the steel grille above the drum keeps most of a hood nozzle's jet away, so the drum needs its own nozzle inside the enclosure
+  (the grille has a covered opening for it), and the system must also switch off K1 and K2.
+* The clear panes near the drum are flame retardant (UL 94 V-0 **at 5 mm**: ask for the certificate at exactly this thickness, some types reach V-0 only when thicker).
+* Never leave the machine heating in an empty restaurant. "Without someone beside it" means a trained person in the kitchen.
 
 ### 4.3 Data lines
 
@@ -191,7 +207,8 @@ into the fridge. The hot water loosens it again, so clumps are no problem. Small
 
 **Pump liquids.** Cream, tomato sauce and spice paste have to run through a 1 mm sieve first. The spice paste is mixed 1:1 with cream, because stiff paste hardly flows; the recipe file already
 counts that. Cream and tomato stand in clear food-grade plastic containers, because the "nearly empty" sensor looks through the wall. Containers and pumps stand in the counter's cabinet at 5 C.
-Only the last 30 cm of the hoses are outside; the pumps draw them empty after every dose.
+About 70 to 75 cm of each hose are outside the cold cabinet (cream: about 34 ml). The pumps draw this part empty after every dose. A film stays behind, so the program "clean lines" has to run at least every 4 hours of use;
+after that the machine takes no new orders. Heating the sauce later does not destroy every toxin that bacteria can make in warm cream. Ask the food-safety adviser whether 4 hours are short enough.
 
 **Allergens.** One drum and one water bath cook everything. A hot rinse is not an allergen clean. Dishes from the machine can always contain traces of gluten, milk, egg and nuts; dishes for allergic guests are made elsewhere.
 Meat never goes into the water bath, only into the drum.
@@ -203,6 +220,8 @@ Meat never goes into the water bath, only into the drum.
 | When | What |
 |---|---|
 | After every dish | machine rinses the drum with hot water by itself |
+| Every morning, before the heat goes on | wipe both infrared lenses with a soft cloth, check that air comes out of their collars. After the first warm rinse the display of the limit relay and the food thermometer on the screen should agree within 10 C |
+| Every 4 hours of use | pump program "clean lines" |
 | Every 2 hours and before a longer pause | clean jug; look into the drum; if a film is left, start "extra wash"; skim the bath |
 | 4 used baskets are in the wet bay | take the stack out in its carrier with gloves; do not let it grow to 8 |
 | End of day | bath heater off, wait until the water is below 50 C, then empty the bath and wipe it. Take out: stirring blades, funnel, trough, sauce nozzles and platform, grid plate, cup rack and its tray, paddles, bowl wheel, drip tray: dishwasher. Wipe the lids and the drum (soft sponge, no metal), wipe the guards. Pump program "clean lines": warm water, cleaner, water, until clear |
@@ -225,8 +244,12 @@ Meat never goes into the water bath, only into the drum.
 | S9 | lean on the machine with 25 kg at 1.5 m height, front and sides | feet stay on the floor, wall brackets firm |
 | S10 | try to reach moving or hot parts through every opening with a test finger and a 40 mm rod, also from below and from the back | not reachable (from below: more than 850 mm of rod before the first moving part) |
 | S11 | lift the bath's level switch out of the water, then press stop with the bath heating | heater off both times, K6 open |
-| S12 | teach mode: let go of the hand switch, then grip it hard, both during a slow movement | stops both times; never faster than 10 % |
+| S12 | open the pump door while a pump turns; order a dose with the door open; press "refilled" with the door open | pumps stop at once and stay off until the door is closed |
 | S13 | turn the main switch off | cooker, water bath and cabinet are dead (electrician measures) |
+| S14 | main switch off, all doors shut: pull the emergency release of each door | the door opens by hand within a few seconds |
+| S15 | stop at full loader speed with 0.9 kg in the tool, several places | loader stands within 0.5 s; no door can be opened earlier than that; film it or measure it, do not judge by eye |
+| S16 | pull the air hose off the lens collars; switch the air pump off | heat off, stays off until reset by hand |
+| S17 | block the overflow and add water by hand | the high-water switch reports before water reaches the rim of the tank; no fresh water flows |
 
 ## 7. A day with the machine
 

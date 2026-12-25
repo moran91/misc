@@ -146,10 +146,10 @@ Relay module 21: 1 drum tilt up, 2 drum tilt down, 3 drum run, 4 drum reverse, 5
 7 trough to park, 8 trough to wash. Relay module 22: 1 ready light, 2 beeper, 3 alarm light, 4 door unlock, 5 brake release (Z), 6 heat permit (in series with the coils of K1/K2),
 7 motion permit (in series with the coils of K3/K4/K5/K7), 8 window flap unlock.
 Relay module 24: 1 left lid open, 2 left lid close, 3 right lid open, 4 right lid close, 5 bath heater, 6 bath water valve, 7..8 spare.
-Inputs 21: 1 safety chain OK, 2 doors closed, 3 trough at wash, 4 trough at park, 5 wheel home, 6 drum over-temperature OK,
-7 key switch "set up", 8 window flap closed and locked. Inputs 22: 1 cream low, 2 tomato low, 3 reset button, 4 stop-after-dish button, 5 drain high level,
+Inputs 21: 1 safety chain OK, 2 doors closed, 3 trough at wash, 4 trough at park, 5 wheel home, 6 both overheat cut-outs and the lens air OK,
+7 spare, 8 window flap closed and locked. Inputs 22: 1 cream low, 2 tomato low, 3 reset button, 4 stop-after-dish button, 5 drain high level,
 6 drum turning (4 marks), 7 cooker takes heating current (current sensor around its supply, set to about 2 A), 8 spare.
-Inputs 24: 1 left lid is open, 2 left lid is closed, 3 right lid is open, 4 right lid is closed, 5 bath water above minimum, 6 window flap closed, 7..8 spare.
+Inputs 24: 1 left lid is open, 2 left lid is closed, 3 right lid is open, 4 right lid is closed, 5 bath water above minimum, 6 window flap closed, 7 pump door closed, 8 bath water too high.
 Analog 23: 1 heat power 0-10 V, 2 drum speed 0-10 V.
 
 Supplies: X, Y, Z and wheel motors 48 V. Tilt and grip motors 24 V (their built-in drives take 36 V at most: never connect them to 48 V).
@@ -161,19 +161,27 @@ little fresh hot water after every basket, so starch leaves through the overflow
 
 ### Hard-wired protection that does NOT depend on software
 
-* Emergency stop and the door switches (loading door, wet door and cleaning door, all with lock) open the safety relay. It drops six contactors: K1 and K2 in series for the cook head's 230 V,
+* Emergency stop and the door switches (loading door, wet door and cleaning door, all with lock) open the safety relay. A stop has two steps: at once the heat goes off (K1, K2, K5, K7, K6)
+  and the drives of X, Y, Z and the wheel brake by their own quick-stop input; 0.5 s later a delayed safety contact cuts their 48 V (K3, K4). Without this the loader, about 31 kg at up to 600 mm/s, would coast 1 to 2 s.
+  The six contactors: K1 and K2 in series for the cook head's 230 V,
   K3 and K4 in series for the 48 V motor supply, K5 and K7 in series for the 24 V branch (sauce pumps, tilt motor, grip motor, trough, half lids, both water valves, coil of K6).
   The lift brake gets its current only through an extra closing contact of K3 AND of K4: no 48 V, no open brake, even if K5 sticks.
 * Bath heater: contactor K6. Its coil current runs through the bath's level switch (no water, no heat) and comes from the K5 branch.
 * **Two overheat cut-outs for the drum, both hard-wired in the coil circuit of K1 and K2, both with manual reset:** (a) a second infrared sensor that looks at the inner wall of the pot above the food,
-  with its own limit relay set to 230 C (a broken wire or no signal also cuts); (b) the thermostat bulb on the fixed housing. The bulb alone is too slow: it sits behind an air gap, because the pot turns.
+  with its own limit relay set to 230 C (a broken wire or no signal also cuts). A greasy lens would read too cold, so a small pump blows clean air past both infrared lenses,
+  and a flow switch at the end of that line sits in the same coil circuit: no air, no heat. The sensor sees the pot wall only while the drum axis is 25 degrees or more above horizontal, so the software heats only there; (b) the thermostat bulb on the fixed housing. The bulb alone is too slow: it sits behind an air gap, because the pot turns.
 * The heat permit and motion permit relays are not optional. The software opens the heat permit whenever the cooker takes current although heat should be off, or the drum stands still while heating.
 * The closed (feedback) contacts of K1 to K7, K6 included, are all in the reset loop: one stuck contactor and the machine cannot be reset.
 * One lockable main switch cuts cooker, water bath and control cabinet together. The chilled counter stays on.
 * The wash-water valve coil is wired through the "trough at wash" switch: no trough, no water.
 * **Window flap** with a guard-locking switch (locked by a spring, unlocked by power) and its own safety relay: the flap not closed and locked = no drive power for the wheel and the trough.
   The software unlocks it only when both stand still. In a power cut it stays locked. (This replaces a light grid: a hand would have reached the pour tube 0.074 s after passing it, sooner than ordinary drives stop.)
-* Teaching with an open door: only with a key switch AND a three-position enabling switch held in the hand, at 10 % speed at most.
+* **Nobody is inside while a drive has power.** Positions are taught with all doors and the flap closed, looking through the panes, at 10 % speed at most; to measure inside, the main switch is off and padlocked.
+  (An earlier version allowed an open door with an enabling switch. Its low speed was only a software limit, so it was dropped.)
+* **Unlocking the doors:** the lock magnets get current only through a hardware timer that starts when K3 and K4 have dropped and closes 2 s later, or while the software reports standstill of all drives.
+  Each lock also opens from outside without any power, by a red pull handle beside its door with a cable to the lock.
+* **Pump door:** the right door of the chilled counter has a coded switch that cuts the 24 V of the four pump drives through two relays in series. The rest of the machine goes on.
+* A second level switch in the bath reports water above the overflow rim (blocked drain): no more fresh water, no new basket.
 * The Z brake closes when motor power is lost (see K3 and K4 above). The normal resting position of the trough is under the funnel.
 
 ### Rules the software must keep (checked by an independent monitor in the simulation)
