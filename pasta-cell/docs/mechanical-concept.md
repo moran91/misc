@@ -6,12 +6,12 @@ Everything here comes from drawings and calculations. No part has been built.
 
 ## Overall
 
-About 2.46 m wide with control box, handles and the second stop button, 1.06 m deep, 1.90 m high, about 630 kg.
+About 2.46 m wide with control box, handles and the second stop button, 1.06 m deep, 1.90 m high, about 650 kg.
 From left to right: chilled counter with the cups, wet bay with the hot water bath and the sauce scale, cook head with funnel and bowl wheel
 under it, control column. Behind all of them the loader on two horizontal rails. Around it a slot-profile frame with panes and three locked doors.
 It stands under the kitchen's hood, next to hot tap water, a floor drain and its own circuits.
 
-146 made pieces (112 kinds, 208 kg), 57 m of slot profile in 65 pieces, about 630 bought pieces including every screw.
+166 made pieces (127 kinds, 218 kg), 57.5 m of slot profile in 65 pieces, about 800 bought pieces including every screw. The files are in `cad/`.
 
 Food touches only stainless steel 1.4301, the cooker's drum, food-grade silicone hose, paper bowls, POM and PE-HD.
 
@@ -19,7 +19,7 @@ Food touches only stainless steel 1.4301, the cooker's drum, food-grade silicone
 |---|---|---|
 | Counter with rack, tray, fans | 105 kg | bought counter; rack halves 2 mm, cup tray 1.5 mm, carriers for cheese cups 1 mm stainless |
 | Wet bay | 28 kg | shelf 4 mm, grid 2 mm, drip shield 1 mm, basket rest 1.5 mm on a 3 mm bracket |
-| Sauce scale and pumps | 15 kg | platform 2 mm, scale arm 6 mm, nozzle block POM |
+| Sauce scale and pumps | 15 kg and more | platform 2 mm, scale arm 6 mm, nozzle block POM. Tomato pump head at the front right with its gear motor beside it, the three other pumps on a deck above |
 | Half lids | 11 kg | 16 mm twin-wall polycarbonate, 12 mm stainless shafts, plastic bearings, 1.5 mm steel edges |
 | Loader | 41 kg | two beams 40 x 80, 20 mm rails, mast plates and arm bracket 12 mm aluminium 6061 |
 | Cup tool | 3.6 to 3.9 kg | 10 mm aluminium plates, paddles with 3 mm stainless blades |
@@ -53,6 +53,8 @@ Two half lids turn on 12 mm shafts at the left and right edge. Each has its own 
 * **Tool:** two side arms closed by a left/right-hand screw. Each arm ends in a paddle that turns; a hook below and a tab above the rim hold the cup upside down.
   The cup tips to the back. Rim play in the paddle about 0.4 mm.
 * About 30 kg ride on X, 10 kg on Z.
+* **Cable chains:** along X inside 21 x 50 mm, radius 63 mm, low at the back in its own tray; lift 14.4 x 30, radius 48; arm 14.4 x 30, radius 38.
+  Only cables made for chains, at most 6.5 mm thick in the lift chain and 5 mm where they also run through the arm chain. The arm chain hangs above the cups: wipe it every day.
 
 ## 4. Cook head, funnel, trough, wheel
 
@@ -102,11 +104,13 @@ The aim was 15 mm for everything that moves in air. These places need a slow fir
 3. GN 1/9 pans: rolled edge, and how much higher the stack gets with each nested basket (at least 12 mm).
 4. Counter: corners of the opening, inner ledge.
 5. Hole patterns of the lift and arm modules, load cells, fans, trough pusher.
-6. Two aluminium parts, the belt clamp and the left side arm, have inner corners too tight for normal cutters. Let the shop enlarge them.
+6. Tomato pump head: size, bolt pattern and shaft are assumed (130 x 130 x 110 mm, 10 mm shaft). Measure it before the pump tray is cut.
+7. Legs of the counter (38 mm assumed) before the two forks at the counter are cut.
+8. Cable entries: 18 holes for M25 are drawn, for inserts with one, three or four cables. Let the electrician choose the inserts before the holes are cut.
 
 ## 8. Dangers that remain and need the safety engineer
 
-* The hand sensor at the bowl window only protects if wheel and trough stand still within about 0.09 s. Measure it. If it takes longer, the window needs a longer tunnel or a flap.
+* The hand sensor at the bowl window only protects if wheel and trough stand still in time: trough and pour tube within 0.074 s, wheel within 0.097 s (calculated, hand speed 2 m/s, light grid type 4 with 14 mm resolution). Measure it. If it takes longer, the window needs a longer tunnel or a flap.
 * The lift brake must hold the arm with a full cup when the power is cut. Test it loaded.
 * The drum is hot and steam comes out when the cleaning door is opened right after cooking.
 * Hot, wet baskets are taken out by hand.

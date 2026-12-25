@@ -101,14 +101,14 @@ Everything on the cook side is rev B plus 360 mm in X.
 * Cook-head zone = TCP X above 1360. The loader may be inside it only while the drum stands at LOAD (the drum corner swings up to Z 1510).
 * Over the drum there is only the wash spray nozzle, X 1564, Y 130, Z 1465, leaning 20 deg to the back, and the infrared sensor, X 1796, Y 130, Z 1480, looking into the drum at COOK.
   While the loader travels in the cook-head zone, the TCP stays between Y 245 and Y 270 (wash nozzle in front, cook head behind).
-* Bowl deck at Z 620, bowl rim Z 690 (60 mm lower than first drawn: result of the pouring tests). A removable cover lies 5 to 10 mm above the rims of all bowls except the one at the window. Wheel centre X 1560, Y 365, pour point X 1680, Y 245.
+* Bowl deck at Z 620, bowl rim Z 690 (60 mm lower than first drawn: result of the pouring tests). A removable cover lies 8 mm above the rims of all bowls except the one at the window, with a 15 mm turned-up edge and a slot open to the front at X 1590..1780 for the moving pour tube. Wheel centre X 1560, Y 365, pour point X 1680, Y 245.
   Wheel stations every 72 deg; the next station after the pour point (one step clockwise seen from above) is X 1483, Y 213,
   right behind the hand-off window in the front guard (about X 1351..1592, Z 630..790, 160 mm high to match the light grid).
-  Above that station nothing may be lower than Z 840, so that the bowl can be lifted out over the wheel.
+  Above that station nothing may be lower than Z 780, so that the bowl can be lifted out over the wheel.
 * Funnel: side edges X 1510 and 1850; front edge Y 30, Z 1030; rear edge Y 295, Z 888, the rear wall leans forward over the outlet; outlet 150 round at X 1680, Y 245, Z 795.
   Pour tube 160 inside, Z 695..792, fixed to the front of the trough: trough parked = tube under the funnel, trough at wash = tube waits in front.
   Trough zone Z 705..795. Trough: wash position X 1680, Y 245, parked 203 mm further back.
-* Pouring: the drum stands still while it tips to POUR, waits 3 s, then turns 10 s at 20 rpm. If the bowl scale shows food missing, it turns 10 s more.
+* Pouring: the drum stands still while it tips to POUR, waits 3 s, then turns 10 s at 20 rpm. If the bowl is more than 2 % light it waits 3 s and turns 10 s more. If the bowl is still light, the dish is not served and staff are called.
 * Frame: 40 mm posts centred at X -25, 925, 1285 and 2000, Y -20 and 910, top at Z about 1890. Control column on the right, X 2040..2290.
 * Travel: X 1610 (world 100..1710), Y 450 (world 140..590), Z 750 (world 850..1600), tilt -5..165 deg.
 

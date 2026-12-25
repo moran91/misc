@@ -1,0 +1,22 @@
+﻿profile,length mm,count,where
+Aluminium slot profile 20x40,742.0,1,lid_rail
+Aluminium slot profile 40x40,1985.0,2,top_back / top_front
+Aluminium slot profile 40x40,1850.0,4,post_back_left / post_back_right / post_front_left / post_front_right
+Aluminium slot profile 40x40,1810.0,2,post_front_mid / post_front_wet
+Aluminium slot profile 40x40,1266.0,4,doors.cleaning_stiles[0] / doors.cleaning_stiles[1] / doors.wet_stiles[0] / doors.wet_stiles[1]
+Aluminium slot profile 40x40,968.0,2,doors.loading_stiles[0] / doors.loading_stiles[1]
+Aluminium slot profile 40x40,920.0,2,post_back_mid / post_back_wet
+Aluminium slot profile 40x40,910.0,1,low_back_a
+Aluminium slot profile 40x40,890.0,7,left_low / left_mid / right_up / top_left / top_mid / top_right / top_wet
+Aluminium slot profile 40x40,822.0,2,doors.loading_rails[0] / doors.loading_rails[1]
+Aluminium slot profile 40x40,800.0,1,bath_post
+Aluminium slot profile 40x40,702.0,1,bath_left
+Aluminium slot profile 40x40,675.0,9,deck_back / deck_front / deck_mid_a / deck_mid_b / low_back_b / low_front / low_stand / sill_front / valve_beam
+Aluminium slot profile 40x40,587.0,3,doors.cleaning_rails[0] / doors.cleaning_rails[1] / doors.cleaning_rails[2]
+Aluminium slot profile 40x40,540.0,2,beam_strut_a / beam_strut_b
+Aluminium slot profile 40x40,500.0,6,bath_right / mid_deck / mid_low / right_deck / right_low / right_mid_a
+Aluminium slot profile 40x40,320.0,5,bath_back / bath_front / low_back_wet / low_front_wet / sill_wet
+Aluminium slot profile 40x40,232.0,2,doors.wet_rails[0] / doors.wet_rails[1]
+Aluminium slot profile 40x40,230.0,3,mid_tie / right_mid_b / right_tie
+Aluminium slot profile 40x80,1985.0,2,loader_beam_low / loader_beam_up
+Aluminium slot profile 40x80,1000.0,4,stand_back_left / stand_back_right / stand_front_left / stand_front_right

@@ -202,7 +202,7 @@ Meat never goes into the water bath, only into the drum.
 | S2 | open each door during movement (use the service key if it is locked) | as S1; closing the door does not restart anything |
 | S3 | hold K1 to K5 closed one at a time by hand (electrician, power off side) and try to reset | reset refused each time |
 | S4 | warm the thermostat's sensor in oil | cuts at its set value, stays off until reset by hand |
-| S5 | hand into the window while the wheel turns, while the trough moves; measure the time from hand to standstill | stops before the hand can reach a moving part; the drawing needs about 0.09 s or less |
+| S5 | hand into the window while the wheel turns, while the trough moves; measure the time from hand to standstill | stops before the hand can reach a moving part. Calculated from the drawing with a hand speed of 2 m/s, for light grid, relay and motor together: trough and pour tube 0.074 s, wheel 0.097 s, rim of the bowl 0.105 s |
 | S6 | switch the wash water valve on by software with the trough parked | no water |
 | S7 | pull the plug at ten different moments of a dish | nothing falls, restart asks a person whenever it cannot know what is in the drum, the bath or the jug |
 | S8 | pull each data line and each sensor plug while cooking | heat off within 3 s, clear message |
