@@ -1,0 +1,168 @@
+{
+ "conduction_90C_bath_from_5C": [
+  {
+   "case": "ravioli slab 6 mm half",
+   "layers": 8,
+   "time_to_core_75_s": 224.2,
+   "exact_s": 223.8
+  },
+  {
+   "case": "ravioli slab 6 mm half",
+   "layers": 16,
+   "time_to_core_75_s": 223.9,
+   "exact_s": 223.8
+  },
+  {
+   "case": "ravioli slab 6 mm half",
+   "layers": 32,
+   "time_to_core_75_s": 223.9,
+   "exact_s": 223.8
+  },
+  {
+   "case": "gnocchi cylinder r 9.5 mm",
+   "layers": 8,
+   "time_to_core_75_s": 268.1,
+   "exact_s": 267.2
+  },
+  {
+   "case": "gnocchi cylinder r 9.5 mm",
+   "layers": 16,
+   "time_to_core_75_s": 267.4,
+   "exact_s": 267.2
+  },
+  {
+   "case": "gnocchi cylinder r 9.5 mm",
+   "layers": 32,
+   "time_to_core_75_s": 267.3,
+   "exact_s": 267.2
+  }
+ ],
+ "steps_layers_energy": [
+  {
+   "dish": "cream_mushroom",
+   "dt": 0.05,
+   "layers": 8,
+   "core_max_mean": 83.36,
+   "core_p1": 57.12,
+   "t_target": 163.4,
+   "water_g": 48.28,
+   "energy_gap_pct": [
+    -0.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "dish": "cream_mushroom",
+   "dt": 0.025,
+   "layers": 8,
+   "core_max_mean": 83.36,
+   "core_p1": 57.11,
+   "t_target": 163.4,
+   "water_g": 48.31,
+   "energy_gap_pct": [
+    -0.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "dish": "cream_mushroom",
+   "dt": 0.02,
+   "layers": 16,
+   "core_max_mean": 83.28,
+   "core_p1": 57.01,
+   "t_target": 163.2,
+   "water_g": 48.23,
+   "energy_gap_pct": [
+    -0.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "dish": "ravioli_cream",
+   "dt": 0.05,
+   "layers": 8,
+   "core_max_mean": 53.42,
+   "core_p1": 28.99,
+   "t_target": 167.5,
+   "water_g": 83.88,
+   "energy_gap_pct": [
+    -3.34,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "dish": "ravioli_cream",
+   "dt": 0.025,
+   "layers": 8,
+   "core_max_mean": 53.46,
+   "core_p1": 29.05,
+   "t_target": 167.7,
+   "water_g": 83.88,
+   "energy_gap_pct": [
+    -3.41,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "dish": "ravioli_cream",
+   "dt": 0.02,
+   "layers": 16,
+   "core_max_mean": 52.12,
+   "core_p1": 27.14,
+   "t_target": 162.9,
+   "water_g": 80.88,
+   "energy_gap_pct": [
+    -3.27,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "dish": "gnocchi_rose",
+   "dt": 0.05,
+   "layers": 8,
+   "core_max_mean": 49.26,
+   "core_p1": 22.86,
+   "t_target": 180.6,
+   "water_g": 86.45,
+   "energy_gap_pct": [
+    -2.64,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "dish": "gnocchi_rose",
+   "dt": 0.025,
+   "layers": 8,
+   "core_max_mean": 49.29,
+   "core_p1": 22.86,
+   "t_target": 180.8,
+   "water_g": 86.47,
+   "energy_gap_pct": [
+    -2.68,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "dish": "gnocchi_rose",
+   "dt": 0.02,
+   "layers": 16,
+   "core_max_mean": 47.52,
+   "core_p1": 22.42,
+   "t_target": 174.5,
+   "water_g": 82.99,
+   "energy_gap_pct": [
+    -2.48,
+    -0.0,
+    -0.0
+   ]
+  }
+ ]
+}

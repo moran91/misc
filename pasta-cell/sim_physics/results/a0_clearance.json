@@ -1,0 +1,352 @@
+{
+ "spec": {
+  "kit": {
+   "travel in X": {
+    "gap_mm": -10.4,
+    "between": "cup-wash nozzle",
+    "at": -160
+   },
+   "lowering": {
+    "gap_mm": 31.8,
+    "between": "tool-sauce nozzles",
+    "at": 1561
+   },
+   "tipping": {
+    "gap_mm": 31.8,
+    "between": "tool-sauce nozzles",
+    "at": 0.0
+   }
+  },
+  "finish": {
+   "travel in X": {
+    "gap_mm": 32.0,
+    "between": "cup-wash nozzle",
+    "at": -145
+   },
+   "lowering": {
+    "gap_mm": 31.8,
+    "between": "tool-sauce nozzles",
+    "at": 1561
+   },
+   "tipping": {
+    "gap_mm": 31.8,
+    "between": "tool-sauce nozzles",
+    "at": 0.0
+   }
+  }
+ },
+ "travel_grid": {
+  "Z1570": {
+   "Y200": [
+    -11.4,
+    "cup-wash nozzle"
+   ],
+   "Y220": [
+    -11.8,
+    "cup-wash nozzle"
+   ],
+   "Y240": [
+    -11.8,
+    "cup-wash nozzle"
+   ],
+   "Y250": [
+    -10.4,
+    "cup-wash nozzle"
+   ],
+   "Y260": [
+    -10.0,
+    "cup-wash nozzle"
+   ],
+   "Y280": [
+    7.6,
+    "cup-cook head"
+   ],
+   "Y300": [
+    -2.4,
+    "cup-cook head"
+   ],
+   "Y330": [
+    -17.4,
+    "cup-cook head"
+   ],
+   "Y360": [
+    -22.5,
+    "cup-cook head"
+   ],
+   "Y400": [
+    -22.5,
+    "cup-cook head"
+   ]
+  },
+  "Z1585": {
+   "Y200": [
+    -11.5,
+    "cup-wash nozzle"
+   ],
+   "Y220": [
+    -11.8,
+    "cup-wash nozzle"
+   ],
+   "Y240": [
+    -11.8,
+    "cup-wash nozzle"
+   ],
+   "Y250": [
+    -10.4,
+    "cup-wash nozzle"
+   ],
+   "Y260": [
+    -10.0,
+    "cup-wash nozzle"
+   ],
+   "Y280": [
+    10.0,
+    "cup-wash nozzle"
+   ],
+   "Y300": [
+    10.6,
+    "cup-cook head"
+   ],
+   "Y330": [
+    -4.4,
+    "cup-cook head"
+   ],
+   "Y360": [
+    -13.4,
+    "cup-cook head"
+   ],
+   "Y400": [
+    -13.8,
+    "cup-cook head"
+   ]
+  },
+  "Z1600": {
+   "Y200": [
+    -11.5,
+    "cup-wash nozzle"
+   ],
+   "Y220": [
+    -11.3,
+    "cup-wash nozzle"
+   ],
+   "Y240": [
+    -11.9,
+    "cup-wash nozzle"
+   ],
+   "Y250": [
+    -8.0,
+    "cup-wash nozzle"
+   ],
+   "Y260": [
+    -2.0,
+    "cup-wash nozzle"
+   ],
+   "Y280": [
+    10.0,
+    "cup-wash nozzle"
+   ],
+   "Y300": [
+    23.6,
+    "cup-cook head"
+   ],
+   "Y330": [
+    8.6,
+    "cup-cook head"
+   ],
+   "Y360": [
+    -2.6,
+    "cup-cook head"
+   ],
+   "Y400": [
+    -3.1,
+    "cup-cook head"
+   ]
+  }
+ },
+ "final": {
+  "sauce block spec": {
+   "X": 1436,
+   "Y": 190,
+   "margins_mm": {
+    "20": [
+     20.4,
+     -12.5
+    ],
+    "25": [
+     29.3,
+     6.4
+    ],
+    "30": [
+     33.1,
+     14.4
+    ],
+    "45": [
+     30.7,
+     12.1
+    ],
+    "60": [
+     17.8,
+     -0.9
+    ]
+   }
+  },
+  "sauce block proposed": {
+   "X": 1422,
+   "Y": 193,
+   "margins_mm": {
+    "20": [
+     28.2,
+     -8.5
+    ],
+    "25": [
+     40.3,
+     14.8
+    ],
+    "30": [
+     46.0,
+     26.3
+    ],
+    "45": [
+     45.3,
+     26.7
+    ],
+    "60": [
+     31.6,
+     12.9
+    ]
+   }
+  },
+  "wash nozzle Y170 leaning 0 deg, travel Z1570": {
+   "travel_kit": [
+    -10.4,
+    "cup-wash nozzle"
+   ],
+   "travel_finish": [
+    22.9,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 58.1,
+    "60": 19.9
+   }
+  },
+  "wash nozzle Y170 leaning 0 deg, travel Z1585": {
+   "travel_kit": [
+    -10.4,
+    "cup-wash nozzle"
+   ],
+   "travel_finish": [
+    27.2,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 58.1,
+    "60": 19.9
+   }
+  },
+  "wash nozzle Y130 leaning 20 deg, travel Z1570": {
+   "travel_kit": [
+    20.0,
+    "cup-wash nozzle"
+   ],
+   "travel_finish": [
+    22.9,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 54.0,
+    "60": 26.2
+   }
+  },
+  "wash nozzle Y130 leaning 20 deg, travel Z1585": {
+   "travel_kit": [
+    20.0,
+    "cup-wash nozzle"
+   ],
+   "travel_finish": [
+    27.2,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 54.0,
+    "60": 26.2
+   }
+  },
+  "wash nozzle Y120 leaning 25 deg, travel Z1570": {
+   "travel_kit": [
+    22.6,
+    "cup-cook head"
+   ],
+   "travel_finish": [
+    22.9,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 52.4,
+    "60": 28.5
+   }
+  },
+  "wash nozzle Y120 leaning 25 deg, travel Z1585": {
+   "travel_kit": [
+    26.1,
+    "cup-sauce nozzles"
+   ],
+   "travel_finish": [
+    27.2,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 52.4,
+    "60": 28.5
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+# Closed-loop integrated stepper with "PR mode" over RS485: loader axes, cup grip, bowl wheel, pump drives.
+#
+# NOT VERIFIED. Written from memory, not checked against the manual of the part that will be bought.
+# Compare every line with the manual, try each one with `python -m pasta_cell probe`, then set verified: true.
+# Until then the program refuses to move a real machine.
+kind: stepper
+verified: false
+read_function: 3
+registers:
+  pulses_per_rev: {addr: 0x0001, type: u16}
+  enable:         {addr: 0x000F, type: u16}              # software enable, 1 = motor holds
+  status:         {addr: 0x1003, type: u16}
+  command:        {addr: 0x1801, type: u16}
+  alarm:          {addr: 0x2203, type: u16}
+  trigger:        {addr: 0x6002, type: u16}
+  home_mode:      {addr: 0x600A, type: u16}
+  home_fast:      {addr: 0x600F, type: u16}              # rpm
+  home_slow:      {addr: 0x6010, type: u16}              # rpm
+  path0_mode:     {addr: 0x6200, type: u16}              # start of the six-register block written for a move
+  position:       {addr: 0x602C, type: s32, order: hi_lo} # pulses, from the encoder
+  # Optional registers: leave a line out if the drive does not have it.
+  peak_current:   {addr: 0x0191, type: u16, scale: 0.1}  # A; lowered while the cup tool closes
+  inputs:         {addr: 0x0179, type: u16}              # digital inputs of the drive (tube sensor on pump drives)
+path0_layout: [mode, position_hi, position_lo, velocity_rpm, accel_ms, decel_ms]   # accel in ms per 1000 rpm
+status_bits: {fault: 0, enabled: 1, running: 2, command_done: 4, path_done: 5, homed: 6}
+values:
+  mode_absolute: 0x0001
+  run_path0: 0x0010
+  home: 0x0020
+  set_zero_here: 0x0021
+  quick_stop: 0x0040
+  reset_alarm: 0x1111
+  home_mode_negative: 0x0000
+  home_mode_positive: 0x0001
+limits: {max_rpm: 3000}

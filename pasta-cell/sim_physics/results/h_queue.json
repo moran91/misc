@@ -1,0 +1,224 @@
+{
+ "note": "wait = order to bowl in the window, min; menu mix {\"cream_mushroom\": 0.2, \"rose\": 0.2, \"tomato\": 0.2, \"ragu\": 0.1, \"ravioli_cream\": 0.15, \"gnocchi_rose\": 0.15}",
+ "demo recipes (cores stay cold, not allowed)": {
+  "drum_busy_s": 376,
+  "most_per_hour": 9.6,
+  "alone_ready_min": 4.8,
+  "parts_s": {
+   "fill": 25,
+   "heat": 219,
+   "finish": 30,
+   "pour": 17,
+   "wash": 82
+  },
+  "wait_min": {
+   "5": [
+    6.2,
+    18.0
+   ],
+   "10": [
+    20.8,
+    70.2
+   ],
+   "15": [
+    71.2,
+    173.0
+   ],
+   "20": [
+    132.2,
+    284.9
+   ]
+  },
+  "rate_ok_per_hour": 5.0
+ },
+ "safe times before any real test": {
+  "drum_busy_s": 647,
+  "most_per_hour": 5.6,
+  "alone_ready_min": 7.6,
+  "parts_s": {
+   "fill": 25,
+   "heat": 489,
+   "finish": 30,
+   "pour": 17,
+   "wash": 82
+  },
+  "wait_min": {
+   "5": [
+    22.4,
+    75.1
+   ],
+   "10": [
+    103.4,
+    251.7
+   ],
+   "15": [
+    210.5,
+    452.2
+   ],
+   "20": [
+    318.6,
+    649.9
+   ]
+  },
+  "rate_ok_per_hour": 1.0
+ },
+ "after probe tests": {
+  "drum_busy_s": 519,
+  "most_per_hour": 6.9,
+  "alone_ready_min": 5.8,
+  "parts_s": {
+   "fill": 25,
+   "heat": 361,
+   "finish": 30,
+   "pour": 17,
+   "wash": 82
+  },
+  "wait_min": {
+   "5": [
+    12.6,
+    42.5
+   ],
+   "10": [
+    62.2,
+    164.9
+   ],
+   "15": [
+    146.0,
+    323.0
+   ],
+   "20": [
+    232.0,
+    480.4
+   ]
+  },
+  "rate_ok_per_hour": 2.0
+ },
+ "after probe tests, thin ravioli and small gnocchi": {
+  "drum_busy_s": 458,
+  "most_per_hour": 7.9,
+  "alone_ready_min": 5.8,
+  "parts_s": {
+   "fill": 25,
+   "heat": 300,
+   "finish": 30,
+   "pour": 17,
+   "wash": 82
+  },
+  "wait_min": {
+   "5": [
+    9.4,
+    28.2
+   ],
+   "10": [
+    43.0,
+    120.9
+   ],
+   "15": [
+    114.6,
+    258.0
+   ],
+   "20": [
+    190.0,
+    396.5
+   ]
+  },
+  "rate_ok_per_hour": 4.0
+ },
+ "same, one wash cycle": {
+  "drum_busy_s": 421,
+  "most_per_hour": 8.6,
+  "alone_ready_min": 5.8,
+  "parts_s": {
+   "fill": 25,
+   "heat": 300,
+   "finish": 30,
+   "pour": 17,
+   "wash": 45
+  },
+  "wait_min": {
+   "5": [
+    8.0,
+    24.1
+   ],
+   "10": [
+    33.0,
+    98.0
+   ],
+   "15": [
+    96.4,
+    221.7
+   ],
+   "20": [
+    165.8,
+    348.0
+   ]
+  },
+  "rate_ok_per_hour": 4.0
+ },
+ "same, cup waits at the drum": {
+  "drum_busy_s": 409,
+  "most_per_hour": 8.8,
+  "alone_ready_min": 5.6,
+  "parts_s": {
+   "fill": 13,
+   "heat": 300,
+   "finish": 30,
+   "pour": 17,
+   "wash": 45
+  },
+  "wait_min": {
+   "5": [
+    7.6,
+    22.8
+   ],
+   "10": [
+    30.0,
+    91.0
+   ],
+   "15": [
+    90.4,
+    210.2
+   ],
+   "20": [
+    157.7,
+    332.5
+   ]
+  },
+  "rate_ok_per_hour": 4.0
+ },
+ "two drums, after probe tests, thin pieces": {
+  "drum_busy_s": 458,
+  "most_per_hour": 15.7,
+  "alone_ready_min": 5.8,
+  "parts_s": {
+   "fill": 25,
+   "heat": 300,
+   "finish": 30,
+   "pour": 17,
+   "wash": 82
+  },
+  "wait_min": {
+   "5": [
+    5.9,
+    10.4
+   ],
+   "10": [
+    7.4,
+    17.4
+   ],
+   "15": [
+    14.7,
+    46.6
+   ],
+   "20": [
+    40.1,
+    100.0
+   ]
+  },
+  "rate_ok_per_hour": 10.5
+ },
+ "check": {
+  "simulated_mean_wait_s": 226.9,
+  "formula_s": 225.0
+ }
+}

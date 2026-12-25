@@ -1,0 +1,51 @@
+# frozen copy of config/recipes.demo.yaml rev B (round textbook amounts); only the "before" tests use it
+version: 1
+liquids: [cream, tomato, spice, brine, truffle_oil]
+kits:
+  kit_pasta_mushroom: {label: "Pasta + mushrooms",        net_g: 300, tol_g: 15, contents_g: {pasta: 280, mushrooms: 20}}
+  kit_pasta_tomato:   {label: "Pasta + cherry tomatoes",  net_g: 322, tol_g: 15, contents_g: {pasta: 280, cherry_tomatoes: 40, basil: 2}}
+  kit_ravioli:        {label: "Ravioli + mushrooms",      net_g: 220, tol_g: 12, contents_g: {ravioli: 200, mushrooms: 20}}
+  kit_gnocchi:        {label: "Gnocchi",                  net_g: 250, tol_g: 12, contents_g: {gnocchi: 250}}
+  kit_ragu:           {label: "Pasta + meat sauce",       net_g: 500, tol_g: 20, contents_g: {pasta: 280, meat_sauce: 220}}
+finishes:
+  fin_standard: {label: "Parmesan 10 + mozzarella 20", net_g: 30, tol_g: 5, contents_g: {parmesan: 10, mozzarella: 20}}
+  fin_extra:    {label: "Parmesan 20 + mozzarella 20", net_g: 40, tol_g: 5, contents_g: {parmesan: 20, mozzarella: 20}}
+dishes:
+  cream_mushroom:
+    kit: kit_pasta_mushroom
+    finish: fin_extra
+    doses_g:      {cream: 280, spice: 15, brine: 18}
+    after_heat_g: {truffle_oil: 2}
+    cook: {target_c: 82, hold_s: 15, power: high}
+    mix_s: 15
+  rose:
+    kit: kit_pasta_mushroom
+    finish: fin_standard
+    doses_g:      {tomato: 250, cream: 50, spice: 5, brine: 6}
+    cook: {target_c: 82, hold_s: 20, power: high}
+    mix_s: 15
+  tomato:
+    kit: kit_pasta_tomato
+    finish: fin_standard
+    doses_g:      {tomato: 280, spice: 5, brine: 10}
+    cook: {target_c: 82, hold_s: 20, power: high}
+    mix_s: 15
+  ravioli_cream:
+    kit: kit_ravioli
+    finish: fin_extra
+    doses_g:      {cream: 200, spice: 10, brine: 6}
+    after_heat_g: {truffle_oil: 2}
+    cook: {target_c: 80, hold_s: 15, power: medium, gentle: true}
+    mix_s: 12
+  gnocchi_rose:
+    kit: kit_gnocchi
+    finish: fin_standard
+    doses_g:      {tomato: 200, cream: 30, spice: 5, brine: 3}
+    cook: {target_c: 80, hold_s: 15, power: medium, gentle: true}
+    mix_s: 12
+  ragu:
+    kit: kit_ragu
+    finish: fin_standard
+    doses_g:      {cream: 60, spice: 5, brine: 6}
+    cook: {target_c: 85, hold_s: 20, power: medium}
+    mix_s: 15

@@ -1,0 +1,4309 @@
+{
+ "formula_check_pa": [
+  30000.0,
+  29999.999992083347
+ ],
+ "largest_dose_g": {
+  "cream": 300,
+  "spice": 15,
+  "brine": 18,
+  "truffle_oil": 2,
+  "tomato": 300
+ },
+ "cream": {
+  "config_g_s": 11.5,
+  "config_tube_mm": 7.0,
+  "layouts": {
+   "spec: pump panel above the counter | soft tube, 1.6 mm wall": [
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 402,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      3.12,
+      7.62,
+      10.6
+     ],
+     "suction_kpa": [
+      13.1,
+      24.6,
+      40.6
+     ],
+     "discharge_kpa": [
+      4.8,
+      13.6,
+      25.9
+     ],
+     "starved_share": 0.902,
+     "dose_g": 300,
+     "dose_time_s": [
+      39.4,
+      96.1
+     ],
+     "dose_error_g_95": 81.56,
+     "dose_error_pct_95": 27.2,
+     "line_content_g": 42,
+     "re_max": 750,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 8.29
+     },
+     "hang": {
+      "stress_needed_pa": 11.9,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 244,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      6.76,
+      10.12,
+      11.11
+     ],
+     "suction_kpa": [
+      9.2,
+      14.9,
+      27.9
+     ],
+     "discharge_kpa": [
+      1.7,
+      6.2,
+      16.1
+     ],
+     "starved_share": 0.567,
+     "dose_g": 300,
+     "dose_time_s": [
+      29.7,
+      44.4
+     ],
+     "dose_error_g_95": 42.38,
+     "dose_error_pct_95": 14.1,
+     "line_content_g": 75,
+     "re_max": 506,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 4.35
+     },
+     "hang": {
+      "stress_needed_pa": 15.9,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 180,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      9.1,
+      10.76,
+      11.23
+     ],
+     "suction_kpa": [
+      8.0,
+      10.8,
+      18.9
+     ],
+     "discharge_kpa": [
+      0.8,
+      3.0,
+      9.2
+     ],
+     "starved_share": 0.282,
+     "dose_g": 300,
+     "dose_time_s": [
+      27.9,
+      33.0
+     ],
+     "dose_error_g_95": 19.55,
+     "dose_error_pct_95": 6.5,
+     "line_content_g": 114,
+     "re_max": 377,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 2.41
+     },
+     "hang": {
+      "stress_needed_pa": 19.6,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 124,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      10.16,
+      10.99,
+      11.28
+     ],
+     "suction_kpa": [
+      7.5,
+      8.9,
+      13.4
+     ],
+     "discharge_kpa": [
+      0.4,
+      1.5,
+      5.0
+     ],
+     "starved_share": 0.08,
+     "dose_g": 300,
+     "dose_time_s": [
+      27.3,
+      29.5
+     ],
+     "dose_error_g_95": 11.34,
+     "dose_error_pct_95": 3.8,
+     "line_content_g": 165,
+     "re_max": 291,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 2.49
+     },
+     "hang": {
+      "stress_needed_pa": 23.5,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 68,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      10.77,
+      11.15,
+      11.31
+     ],
+     "suction_kpa": [
+      7.1,
+      7.6,
+      9.2
+     ],
+     "discharge_kpa": [
+      0.1,
+      0.5,
+      1.7
+     ],
+     "starved_share": 0.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.9,
+      27.8
+     ],
+     "dose_error_g_95": 9.69,
+     "dose_error_pct_95": 3.2,
+     "line_content_g": 294,
+     "re_max": 193,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 4.08
+     },
+     "hang": {
+      "stress_needed_pa": 31.5,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    }
+   ],
+   "spec: pump panel above the counter | stiff tube, 2.4 mm wall or more": [
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 402,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      4.95,
+      9.4,
+      11.08
+     ],
+     "suction_kpa": [
+      13.5,
+      29.2,
+      53.3
+     ],
+     "discharge_kpa": [
+      5.1,
+      17.1,
+      35.6
+     ],
+     "starved_share": 0.668,
+     "dose_g": 300,
+     "dose_time_s": [
+      31.9,
+      60.6
+     ],
+     "dose_error_g_95": 63.39,
+     "dose_error_pct_95": 21.1,
+     "line_content_g": 42,
+     "re_max": 779,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 6.36
+     },
+     "hang": {
+      "stress_needed_pa": 11.9,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 244,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      8.89,
+      10.91,
+      11.32
+     ],
+     "suction_kpa": [
+      9.3,
+      15.7,
+      32.9
+     ],
+     "discharge_kpa": [
+      1.8,
+      6.7,
+      20.0
+     ],
+     "starved_share": 0.275,
+     "dose_g": 300,
+     "dose_time_s": [
+      27.5,
+      33.8
+     ],
+     "dose_error_g_95": 25.5,
+     "dose_error_pct_95": 8.5,
+     "line_content_g": 75,
+     "re_max": 524,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 2.65
+     },
+     "hang": {
+      "stress_needed_pa": 15.9,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 180,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      10.47,
+      11.21,
+      11.37
+     ],
+     "suction_kpa": [
+      8.0,
+      10.9,
+      20.3
+     ],
+     "discharge_kpa": [
+      0.8,
+      3.1,
+      10.3
+     ],
+     "starved_share": 0.035,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.8,
+      28.6
+     ],
+     "dose_error_g_95": 11.65,
+     "dose_error_pct_95": 3.9,
+     "line_content_g": 114,
+     "re_max": 389,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 1.93
+     },
+     "hang": {
+      "stress_needed_pa": 19.6,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 124,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      11.01,
+      11.3,
+      11.39
+     ],
+     "suction_kpa": [
+      7.5,
+      8.9,
+      13.8
+     ],
+     "discharge_kpa": [
+      0.4,
+      1.5,
+      5.3
+     ],
+     "starved_share": 0.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.6,
+      27.3
+     ],
+     "dose_error_g_95": 9.45,
+     "dose_error_pct_95": 3.1,
+     "line_content_g": 165,
+     "re_max": 299,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 2.41
+     },
+     "hang": {
+      "stress_needed_pa": 23.5,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 68,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      11.25,
+      11.36,
+      11.41
+     ],
+     "suction_kpa": [
+      7.1,
+      7.6,
+      9.2
+     ],
+     "discharge_kpa": [
+      0.1,
+      0.5,
+      1.8
+     ],
+     "starved_share": 0.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.4,
+      26.7
+     ],
+     "dose_error_g_95": 9.5,
+     "dose_error_pct_95": 3.2,
+     "line_content_g": 294,
+     "re_max": 197,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 4.06
+     },
+     "hang": {
+      "stress_needed_pa": 31.5,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    }
+   ],
+   "pump low, beside the containers | soft tube, 1.6 mm wall": [
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 402,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      7.52,
+      10.8,
+      11.4
+     ],
+     "suction_kpa": [
+      4.3,
+      10.8,
+      25.6
+     ],
+     "discharge_kpa": [
+      15.8,
+      46.0,
+      115.1
+     ],
+     "starved_share": 0.378,
+     "dose_g": 300,
+     "dose_time_s": [
+      27.8,
+      39.9
+     ],
+     "dose_error_g_95": 39.79,
+     "dose_error_pct_95": 13.3,
+     "line_content_g": 47,
+     "re_max": 802,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 4.0
+     },
+     "hang": {
+      "stress_needed_pa": 11.9,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 244,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      10.49,
+      11.34,
+      11.46
+     ],
+     "suction_kpa": [
+      2.8,
+      5.1,
+      12.5
+     ],
+     "discharge_kpa": [
+      8.8,
+      19.5,
+      53.9
+     ],
+     "starved_share": 0.035,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.5,
+      28.6
+     ],
+     "dose_error_g_95": 12.45,
+     "dose_error_pct_95": 4.1,
+     "line_content_g": 83,
+     "re_max": 533,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 1.62
+     },
+     "hang": {
+      "stress_needed_pa": 15.9,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 180,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      11.18,
+      11.43,
+      11.48
+     ],
+     "suction_kpa": [
+      2.4,
+      3.4,
+      6.9
+     ],
+     "discharge_kpa": [
+      6.7,
+      11.5,
+      27.9
+     ],
+     "starved_share": 0.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.3,
+      26.8
+     ],
+     "dose_error_g_95": 9.14,
+     "dose_error_pct_95": 3.0,
+     "line_content_g": 126,
+     "re_max": 394,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 1.78
+     },
+     "hang": {
+      "stress_needed_pa": 19.6,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 124,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      11.36,
+      11.45,
+      11.48
+     ],
+     "suction_kpa": [
+      2.2,
+      2.7,
+      4.4
+     ],
+     "discharge_kpa": [
+      5.8,
+      8.2,
+      16.4
+     ],
+     "starved_share": 0.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.2,
+      26.4
+     ],
+     "dose_error_g_95": 8.94,
+     "dose_error_pct_95": 3.0,
+     "line_content_g": 183,
+     "re_max": 303,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 2.41
+     },
+     "hang": {
+      "stress_needed_pa": 23.5,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 68,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      11.43,
+      11.47,
+      11.48
+     ],
+     "suction_kpa": [
+      2.0,
+      2.2,
+      2.8
+     ],
+     "discharge_kpa": [
+      5.3,
+      6.0,
+      8.7
+     ],
+     "starved_share": 0.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.2,
+      26.2
+     ],
+     "dose_error_g_95": 9.48,
+     "dose_error_pct_95": 3.2,
+     "line_content_g": 326,
+     "re_max": 199,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 4.06
+     },
+     "hang": {
+      "stress_needed_pa": 31.5,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    }
+   ],
+   "pump low, beside the containers | stiff tube, 2.4 mm wall or more": [
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 402,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      9.27,
+      11.2,
+      11.46
+     ],
+     "suction_kpa": [
+      4.3,
+      11.1,
+      30.3
+     ],
+     "discharge_kpa": [
+      15.9,
+      47.7,
+      137.0
+     ],
+     "starved_share": 0.18,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.8,
+      32.4
+     ],
+     "dose_error_g_95": 23.78,
+     "dose_error_pct_95": 7.9,
+     "line_content_g": 47,
+     "re_max": 808,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 2.41
+     },
+     "hang": {
+      "stress_needed_pa": 11.9,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 244,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      11.09,
+      11.44,
+      11.48
+     ],
+     "suction_kpa": [
+      2.8,
+      5.1,
+      13.0
+     ],
+     "discharge_kpa": [
+      8.8,
+      19.7,
+      56.2
+     ],
+     "starved_share": 0.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.2,
+      27.1
+     ],
+     "dose_error_g_95": 9.57,
+     "dose_error_pct_95": 3.2,
+     "line_content_g": 83,
+     "re_max": 535,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 1.4
+     },
+     "hang": {
+      "stress_needed_pa": 15.9,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 180,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      11.38,
+      11.47,
+      11.49
+     ],
+     "suction_kpa": [
+      2.4,
+      3.4,
+      7.0
+     ],
+     "discharge_kpa": [
+      6.7,
+      11.6,
+      28.2
+     ],
+     "starved_share": 0.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.2,
+      26.4
+     ],
+     "dose_error_g_95": 8.89,
+     "dose_error_pct_95": 3.0,
+     "line_content_g": 126,
+     "re_max": 396,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 1.76
+     },
+     "hang": {
+      "stress_needed_pa": 19.6,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 124,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      11.45,
+      11.48,
+      11.49
+     ],
+     "suction_kpa": [
+      2.2,
+      2.7,
+      4.5
+     ],
+     "discharge_kpa": [
+      5.8,
+      8.2,
+      16.5
+     ],
+     "starved_share": 0.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.1,
+      26.2
+     ],
+     "dose_error_g_95": 8.95,
+     "dose_error_pct_95": 3.0,
+     "line_content_g": 183,
+     "re_max": 304,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 2.41
+     },
+     "hang": {
+      "stress_needed_pa": 23.5,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 68,
+     "wanted_g_s": 11.5,
+     "flow_g_s": [
+      11.48,
+      11.49,
+      11.49
+     ],
+     "suction_kpa": [
+      2.0,
+      2.2,
+      2.8
+     ],
+     "discharge_kpa": [
+      5.3,
+      6.0,
+      8.7
+     ],
+     "starved_share": 0.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      26.1,
+      26.1
+     ],
+     "dose_error_g_95": 9.48,
+     "dose_error_pct_95": 3.2,
+     "line_content_g": 326,
+     "re_max": 200,
+     "small_dose": {
+      "dose_g": 30,
+      "dose_error_g_95": 4.06
+     },
+     "hang": {
+      "stress_needed_pa": 31.5,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.9
+     }
+    }
+   ]
+  }
+ },
+ "tomato": {
+  "config_g_s": 10.73,
+  "config_tube_mm": 8.3,
+  "layouts": {
+   "spec: pump panel above the counter | soft tube, 1.6 mm wall": [
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 364,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      0.02,
+      0.21,
+      2.56
+     ],
+     "suction_kpa": [
+      31.3,
+      43.2,
+      56.8
+     ],
+     "discharge_kpa": [
+      18.6,
+      27.7,
+      38.2
+     ],
+     "starved_share": 1.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      1402.0,
+      18781.3
+     ],
+     "dose_error_g_95": 596.32,
+     "dose_error_pct_95": 198.8,
+     "line_content_g": 43,
+     "re_max": 30,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 397.69
+     },
+     "hang": {
+      "stress_needed_pa": 12.2,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 221,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      0.09,
+      1.05,
+      5.75
+     ],
+     "suction_kpa": [
+      29.8,
+      39.3,
+      54.5
+     ],
+     "discharge_kpa": [
+      17.4,
+      24.8,
+      36.4
+     ],
+     "starved_share": 1.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      286.4,
+      3332.1
+     ],
+     "dose_error_g_95": 437.73,
+     "dose_error_pct_95": 145.9,
+     "line_content_g": 77,
+     "re_max": 21,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 291.79
+     },
+     "hang": {
+      "stress_needed_pa": 16.3,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 163,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      0.31,
+      2.67,
+      7.66
+     ],
+     "suction_kpa": [
+      24.9,
+      35.2,
+      50.6
+     ],
+     "discharge_kpa": [
+      13.6,
+      21.6,
+      33.5
+     ],
+     "starved_share": 1.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      112.3,
+      968.3
+     ],
+     "dose_error_g_95": 322.0,
+     "dose_error_pct_95": 107.3,
+     "line_content_g": 117,
+     "re_max": 12,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 214.81
+     },
+     "hang": {
+      "stress_needed_pa": 20.1,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 113,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      0.84,
+      4.67,
+      8.77
+     ],
+     "suction_kpa": [
+      20.4,
+      31.2,
+      46.2
+     ],
+     "discharge_kpa": [
+      10.2,
+      18.5,
+      30.0
+     ],
+     "starved_share": 0.999,
+     "dose_g": 300,
+     "dose_time_s": [
+      64.3,
+      356.9
+     ],
+     "dose_error_g_95": 231.75,
+     "dose_error_pct_95": 77.2,
+     "line_content_g": 170,
+     "re_max": 7,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 154.35
+     },
+     "hang": {
+      "stress_needed_pa": 24.2,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 62,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      2.98,
+      7.46,
+      9.71
+     ],
+     "suction_kpa": [
+      15.2,
+      23.7,
+      36.6
+     ],
+     "discharge_kpa": [
+      6.2,
+      12.7,
+      22.7
+     ],
+     "starved_share": 0.94,
+     "dose_g": 300,
+     "dose_time_s": [
+      40.2,
+      100.6
+     ],
+     "dose_error_g_95": 130.58,
+     "dose_error_pct_95": 43.5,
+     "line_content_g": 303,
+     "re_max": 3,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 86.97
+     },
+     "hang": {
+      "stress_needed_pa": 32.4,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    }
+   ],
+   "spec: pump panel above the counter | stiff tube, 2.4 mm wall or more": [
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 364,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      0.1,
+      0.94,
+      5.5
+     ],
+     "suction_kpa": [
+      48.1,
+      62.7,
+      79.7
+     ],
+     "discharge_kpa": [
+      31.5,
+      42.7,
+      55.8
+     ],
+     "starved_share": 1.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      320.7,
+      2895.6
+     ],
+     "dose_error_g_95": 444.82,
+     "dose_error_pct_95": 148.3,
+     "line_content_g": 43,
+     "re_max": 50,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 296.54
+     },
+     "hang": {
+      "stress_needed_pa": 12.2,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 221,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      0.53,
+      3.3,
+      8.09
+     ],
+     "suction_kpa": [
+      34.7,
+      55.3,
+      73.6
+     ],
+     "discharge_kpa": [
+      21.2,
+      37.1,
+      51.1
+     ],
+     "starved_share": 1.0,
+     "dose_g": 300,
+     "dose_time_s": [
+      91.0,
+      564.5
+     ],
+     "dose_error_g_95": 282.36,
+     "dose_error_pct_95": 94.1,
+     "line_content_g": 77,
+     "re_max": 26,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 188.19
+     },
+     "hang": {
+      "stress_needed_pa": 16.3,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 163,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      1.53,
+      5.78,
+      9.22
+     ],
+     "suction_kpa": [
+      26.6,
+      46.4,
+      66.8
+     ],
+     "discharge_kpa": [
+      15.0,
+      30.2,
+      45.9
+     ],
+     "starved_share": 0.99,
+     "dose_g": 300,
+     "dose_time_s": [
+      51.9,
+      196.5
+     ],
+     "dose_error_g_95": 192.66,
+     "dose_error_pct_95": 64.2,
+     "line_content_g": 117,
+     "re_max": 14,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 128.4
+     },
+     "hang": {
+      "stress_needed_pa": 20.1,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 113,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      3.24,
+      7.61,
+      9.79
+     ],
+     "suction_kpa": [
+      21.2,
+      37.0,
+      58.0
+     ],
+     "discharge_kpa": [
+      10.8,
+      23.0,
+      39.1
+     ],
+     "starved_share": 0.917,
+     "dose_g": 300,
+     "dose_time_s": [
+      39.4,
+      92.5
+     ],
+     "dose_error_g_95": 133.2,
+     "dose_error_pct_95": 44.4,
+     "line_content_g": 170,
+     "re_max": 8,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 88.7
+     },
+     "hang": {
+      "stress_needed_pa": 24.2,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 62,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      6.57,
+      9.3,
+      10.25
+     ],
+     "suction_kpa": [
+      15.4,
+      25.3,
+      42.1
+     ],
+     "discharge_kpa": [
+      6.4,
+      14.0,
+      26.9
+     ],
+     "starved_share": 0.627,
+     "dose_g": 300,
+     "dose_time_s": [
+      32.3,
+      45.6
+     ],
+     "dose_error_g_95": 61.25,
+     "dose_error_pct_95": 20.4,
+     "line_content_g": 303,
+     "re_max": 3,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 41.14
+     },
+     "hang": {
+      "stress_needed_pa": 32.4,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    }
+   ],
+   "pump low, beside the containers | soft tube, 1.6 mm wall": [
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 364,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      0.59,
+      4.07,
+      8.98
+     ],
+     "suction_kpa": [
+      18.6,
+      32.4,
+      48.7
+     ],
+     "discharge_kpa": [
+      82.4,
+      147.0,
+      223.0
+     ],
+     "starved_share": 0.991,
+     "dose_g": 300,
+     "dose_time_s": [
+      73.7,
+      505.6
+     ],
+     "dose_error_g_95": 262.79,
+     "dose_error_pct_95": 87.6,
+     "line_content_g": 48,
+     "re_max": 73,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 174.94
+     },
+     "hang": {
+      "stress_needed_pa": 12.2,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 221,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      2.37,
+      7.42,
+      10.0
+     ],
+     "suction_kpa": [
+      12.2,
+      24.4,
+      39.8
+     ],
+     "discharge_kpa": [
+      52.3,
+      109.5,
+      181.2
+     ],
+     "starved_share": 0.871,
+     "dose_g": 300,
+     "dose_time_s": [
+      40.4,
+      126.6
+     ],
+     "dose_error_g_95": 157.26,
+     "dose_error_pct_95": 52.4,
+     "line_content_g": 85,
+     "re_max": 30,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 104.93
+     },
+     "hang": {
+      "stress_needed_pa": 16.3,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 163,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      4.8,
+      8.97,
+      10.35
+     ],
+     "suction_kpa": [
+      9.0,
+      17.9,
+      31.8
+     ],
+     "discharge_kpa": [
+      37.6,
+      79.1,
+      143.9
+     ],
+     "starved_share": 0.676,
+     "dose_g": 300,
+     "dose_time_s": [
+      33.4,
+      62.5
+     ],
+     "dose_error_g_95": 95.49,
+     "dose_error_pct_95": 31.8,
+     "line_content_g": 130,
+     "re_max": 16,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 63.63
+     },
+     "hang": {
+      "stress_needed_pa": 20.1,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 113,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      6.97,
+      9.75,
+      10.5
+     ],
+     "suction_kpa": [
+      7.0,
+      13.3,
+      24.6
+     ],
+     "discharge_kpa": [
+      28.3,
+      57.8,
+      110.6
+     ],
+     "starved_share": 0.471,
+     "dose_g": 300,
+     "dose_time_s": [
+      30.8,
+      43.0
+     ],
+     "dose_error_g_95": 55.58,
+     "dose_error_pct_95": 18.5,
+     "line_content_g": 188,
+     "re_max": 9,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 37.42
+     },
+     "hang": {
+      "stress_needed_pa": 24.2,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 62,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      9.17,
+      10.32,
+      10.62
+     ],
+     "suction_kpa": [
+      4.9,
+      8.6,
+      15.6
+     ],
+     "discharge_kpa": [
+      18.7,
+      35.5,
+      68.6
+     ],
+     "starved_share": 0.136,
+     "dose_g": 300,
+     "dose_time_s": [
+      29.1,
+      32.7
+     ],
+     "dose_error_g_95": 22.28,
+     "dose_error_pct_95": 7.4,
+     "line_content_g": 336,
+     "re_max": 3,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 15.12
+     },
+     "hang": {
+      "stress_needed_pa": 32.4,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    }
+   ],
+   "pump low, beside the containers | stiff tube, 2.4 mm wall or more": [
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 364,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      2.01,
+      6.92,
+      9.94
+     ],
+     "suction_kpa": [
+      19.2,
+      41.2,
+      63.9
+     ],
+     "discharge_kpa": [
+      85.0,
+      187.7,
+      293.6
+     ],
+     "starved_share": 0.895,
+     "dose_g": 300,
+     "dose_time_s": [
+      43.4,
+      149.3
+     ],
+     "dose_error_g_95": 171.0,
+     "dose_error_pct_95": 57.0,
+     "line_content_g": 48,
+     "re_max": 77,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 113.98
+     },
+     "hang": {
+      "stress_needed_pa": 12.2,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 221,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      5.32,
+      9.17,
+      10.4
+     ],
+     "suction_kpa": [
+      12.3,
+      26.4,
+      48.4
+     ],
+     "discharge_kpa": [
+      52.9,
+      118.9,
+      221.5
+     ],
+     "starved_share": 0.623,
+     "dose_g": 300,
+     "dose_time_s": [
+      32.7,
+      56.3
+     ],
+     "dose_error_g_95": 87.47,
+     "dose_error_pct_95": 29.2,
+     "line_content_g": 85,
+     "re_max": 31,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 58.26
+     },
+     "hang": {
+      "stress_needed_pa": 16.3,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 163,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      7.7,
+      9.96,
+      10.56
+     ],
+     "suction_kpa": [
+      9.1,
+      18.5,
+      36.2
+     ],
+     "discharge_kpa": [
+      37.8,
+      82.1,
+      164.5
+     ],
+     "starved_share": 0.378,
+     "dose_g": 300,
+     "dose_time_s": [
+      30.1,
+      38.9
+     ],
+     "dose_error_g_95": 44.91,
+     "dose_error_pct_95": 15.0,
+     "line_content_g": 130,
+     "re_max": 16,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 29.9
+     },
+     "hang": {
+      "stress_needed_pa": 20.1,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 113,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      9.07,
+      10.32,
+      10.63
+     ],
+     "suction_kpa": [
+      7.0,
+      13.6,
+      26.7
+     ],
+     "discharge_kpa": [
+      28.4,
+      58.8,
+      120.1
+     ],
+     "starved_share": 0.158,
+     "dose_g": 300,
+     "dose_time_s": [
+      29.1,
+      33.1
+     ],
+     "dose_error_g_95": 24.09,
+     "dose_error_pct_95": 8.0,
+     "line_content_g": 188,
+     "re_max": 9,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 16.17
+     },
+     "hang": {
+      "stress_needed_pa": 24.2,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 62,
+     "wanted_g_s": 10.733333333333333,
+     "flow_g_s": [
+      10.13,
+      10.57,
+      10.68
+     ],
+     "suction_kpa": [
+      5.0,
+      8.6,
+      16.0
+     ],
+     "discharge_kpa": [
+      18.7,
+      35.7,
+      70.4
+     ],
+     "starved_share": 0.001,
+     "dose_g": 300,
+     "dose_time_s": [
+      28.4,
+      29.6
+     ],
+     "dose_error_g_95": 12.31,
+     "dose_error_pct_95": 4.1,
+     "line_content_g": 336,
+     "re_max": 3,
+     "small_dose": {
+      "dose_g": 200,
+      "dose_error_g_95": 8.81
+     },
+     "hang": {
+      "stress_needed_pa": 32.4,
+      "stress_available_pa": [
+       2.0,
+       14.1
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.8
+     }
+    }
+   ]
+  }
+ },
+ "spice": {
+  "config_g_s": 2.0,
+  "config_tube_mm": 3.6,
+  "layouts": {
+   "spec: pump panel above the counter | soft tube, 1.6 mm wall": [
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 142,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.0,
+      0.01,
+      0.04
+     ],
+     "suction_kpa": [
+      31.6,
+      44.9,
+      58.3
+     ],
+     "discharge_kpa": [
+      18.7,
+      29.0,
+      39.2
+     ],
+     "starved_share": 1.0,
+     "dose_g": 15,
+     "dose_time_s": [
+      2990.4,
+      24050.0
+     ],
+     "dose_error_g_95": 37.74,
+     "dose_error_pct_95": 251.6,
+     "line_content_g": 20,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 12.53
+     },
+     "hang": {
+      "stress_needed_pa": 8.3,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 67,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.01,
+      0.06,
+      0.36
+     ],
+     "suction_kpa": [
+      31.3,
+      43.7,
+      56.3
+     ],
+     "discharge_kpa": [
+      18.5,
+      28.0,
+      37.7
+     ],
+     "starved_share": 1.0,
+     "dose_g": 15,
+     "dose_time_s": [
+      265.7,
+      2051.6
+     ],
+     "dose_error_g_95": 29.28,
+     "dose_error_pct_95": 195.2,
+     "line_content_g": 44,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 9.79
+     },
+     "hang": {
+      "stress_needed_pa": 12.5,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 40,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.04,
+      0.26,
+      0.94
+     ],
+     "suction_kpa": [
+      30.4,
+      39.6,
+      52.6
+     ],
+     "discharge_kpa": [
+      17.8,
+      24.9,
+      34.9
+     ],
+     "starved_share": 1.0,
+     "dose_g": 15,
+     "dose_time_s": [
+      56.6,
+      367.6
+     ],
+     "dose_error_g_95": 19.87,
+     "dose_error_pct_95": 132.5,
+     "line_content_g": 78,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 6.75
+     },
+     "hang": {
+      "stress_needed_pa": 16.6,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 30,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.13,
+      0.62,
+      1.33
+     ],
+     "suction_kpa": [
+      27.1,
+      34.6,
+      47.2
+     ],
+     "discharge_kpa": [
+      15.3,
+      21.1,
+      30.7
+     ],
+     "starved_share": 1.0,
+     "dose_g": 15,
+     "dose_time_s": [
+      24.3,
+      115.4
+     ],
+     "dose_error_g_95": 13.28,
+     "dose_error_pct_95": 88.5,
+     "line_content_g": 120,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 4.62
+     },
+     "hang": {
+      "stress_needed_pa": 20.5,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 21,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.32,
+      1.0,
+      1.57
+     ],
+     "suction_kpa": [
+      22.5,
+      30.0,
+      41.1
+     ],
+     "discharge_kpa": [
+      11.7,
+      17.5,
+      26.0
+     ],
+     "starved_share": 1.0,
+     "dose_g": 15,
+     "dose_time_s": [
+      15.0,
+      46.7
+     ],
+     "dose_error_g_95": 9.33,
+     "dose_error_pct_95": 62.2,
+     "line_content_g": 173,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 3.7
+     },
+     "hang": {
+      "stress_needed_pa": 24.7,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 11,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.86,
+      1.47,
+      1.78
+     ],
+     "suction_kpa": [
+      16.7,
+      22.3,
+      30.4
+     ],
+     "discharge_kpa": [
+      7.2,
+      11.5,
+      17.8
+     ],
+     "starved_share": 0.968,
+     "dose_g": 15,
+     "dose_time_s": [
+      10.2,
+      17.5
+     ],
+     "dose_error_g_95": 5.97,
+     "dose_error_pct_95": 39.8,
+     "line_content_g": 309,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 4.37
+     },
+     "hang": {
+      "stress_needed_pa": 33.0,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    }
+   ],
+   "spec: pump panel above the counter | stiff tube, 2.4 mm wall or more": [
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 142,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.0,
+      0.02,
+      0.16
+     ],
+     "suction_kpa": [
+      56.3,
+      69.1,
+      82.2
+     ],
+     "discharge_kpa": [
+      37.7,
+      47.5,
+      57.7
+     ],
+     "starved_share": 1.0,
+     "dose_g": 15,
+     "dose_time_s": [
+      611.3,
+      3352.0
+     ],
+     "dose_error_g_95": 33.15,
+     "dose_error_pct_95": 221.0,
+     "line_content_g": 20,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 11.02
+     },
+     "hang": {
+      "stress_needed_pa": 8.3,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 67,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.05,
+      0.24,
+      0.85
+     ],
+     "suction_kpa": [
+      51.8,
+      62.6,
+      77.9
+     ],
+     "discharge_kpa": [
+      34.2,
+      42.6,
+      54.3
+     ],
+     "starved_share": 1.0,
+     "dose_g": 15,
+     "dose_time_s": [
+      63.2,
+      298.0
+     ],
+     "dose_error_g_95": 20.29,
+     "dose_error_pct_95": 135.3,
+     "line_content_g": 44,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 6.77
+     },
+     "hang": {
+      "stress_needed_pa": 12.5,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 40,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.24,
+      0.75,
+      1.41
+     ],
+     "suction_kpa": [
+      38.7,
+      53.4,
+      69.0
+     ],
+     "discharge_kpa": [
+      24.2,
+      35.4,
+      47.4
+     ],
+     "starved_share": 1.0,
+     "dose_g": 15,
+     "dose_time_s": [
+      20.0,
+      62.6
+     ],
+     "dose_error_g_95": 11.69,
+     "dose_error_pct_95": 77.9,
+     "line_content_g": 78,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 4.02
+     },
+     "hang": {
+      "stress_needed_pa": 16.6,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 30,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.58,
+      1.2,
+      1.66
+     ],
+     "suction_kpa": [
+      29.8,
+      43.5,
+      58.7
+     ],
+     "discharge_kpa": [
+      17.3,
+      27.9,
+      39.6
+     ],
+     "starved_share": 0.999,
+     "dose_g": 15,
+     "dose_time_s": [
+      12.5,
+      25.8
+     ],
+     "dose_error_g_95": 7.62,
+     "dose_error_pct_95": 50.8,
+     "line_content_g": 120,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 2.85
+     },
+     "hang": {
+      "stress_needed_pa": 20.5,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 21,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.98,
+      1.5,
+      1.79
+     ],
+     "suction_kpa": [
+      23.6,
+      34.4,
+      48.3
+     ],
+     "discharge_kpa": [
+      12.6,
+      20.9,
+      31.5
+     ],
+     "starved_share": 0.96,
+     "dose_g": 15,
+     "dose_time_s": [
+      10.0,
+      15.3
+     ],
+     "dose_error_g_95": 5.14,
+     "dose_error_pct_95": 34.2,
+     "line_content_g": 173,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 2.7
+     },
+     "hang": {
+      "stress_needed_pa": 24.7,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 11,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      1.49,
+      1.77,
+      1.9
+     ],
+     "suction_kpa": [
+      16.9,
+      23.4,
+      33.1
+     ],
+     "discharge_kpa": [
+      7.4,
+      12.4,
+      19.9
+     ],
+     "starved_share": 0.59,
+     "dose_g": 15,
+     "dose_time_s": [
+      8.5,
+      10.0
+     ],
+     "dose_error_g_95": 4.52,
+     "dose_error_pct_95": 30.1,
+     "line_content_g": 309,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 4.22
+     },
+     "hang": {
+      "stress_needed_pa": 33.0,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    }
+   ],
+   "pump low, beside the containers | soft tube, 1.6 mm wall": [
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 142,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.03,
+      0.17,
+      0.84
+     ],
+     "suction_kpa": [
+      30.6,
+      40.8,
+      54.4
+     ],
+     "discharge_kpa": [
+      138.1,
+      185.8,
+      249.3
+     ],
+     "starved_share": 1.0,
+     "dose_g": 15,
+     "dose_time_s": [
+      87.2,
+      561.5
+     ],
+     "dose_error_g_95": 22.93,
+     "dose_error_pct_95": 152.8,
+     "line_content_g": 22,
+     "re_max": 4,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 7.58
+     },
+     "hang": {
+      "stress_needed_pa": 8.3,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 67,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.25,
+      0.89,
+      1.59
+     ],
+     "suction_kpa": [
+      21.0,
+      31.2,
+      44.3
+     ],
+     "discharge_kpa": [
+      93.6,
+      141.3,
+      202.3
+     ],
+     "starved_share": 0.999,
+     "dose_g": 15,
+     "dose_time_s": [
+      16.8,
+      59.3
+     ],
+     "dose_error_g_95": 10.94,
+     "dose_error_pct_95": 73.0,
+     "line_content_g": 49,
+     "re_max": 2,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 3.67
+     },
+     "hang": {
+      "stress_needed_pa": 12.5,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 40,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.78,
+      1.48,
+      1.83
+     ],
+     "suction_kpa": [
+      13.9,
+      22.4,
+      33.2
+     ],
+     "discharge_kpa": [
+      60.2,
+      100.2,
+      150.4
+     ],
+     "starved_share": 0.911,
+     "dose_g": 15,
+     "dose_time_s": [
+      10.2,
+      19.2
+     ],
+     "dose_error_g_95": 5.9,
+     "dose_error_pct_95": 39.4,
+     "line_content_g": 87,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 2.17
+     },
+     "hang": {
+      "stress_needed_pa": 16.6,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 30,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      1.25,
+      1.73,
+      1.91
+     ],
+     "suction_kpa": [
+      10.2,
+      16.3,
+      24.8
+     ],
+     "discharge_kpa": [
+      43.2,
+      71.6,
+      111.2
+     ],
+     "starved_share": 0.656,
+     "dose_g": 15,
+     "dose_time_s": [
+      8.7,
+      12.0
+     ],
+     "dose_error_g_95": 3.45,
+     "dose_error_pct_95": 23.0,
+     "line_content_g": 132,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 1.88
+     },
+     "hang": {
+      "stress_needed_pa": 20.5,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 21,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      1.56,
+      1.85,
+      1.95
+     ],
+     "suction_kpa": [
+      7.9,
+      12.2,
+      18.7
+     ],
+     "discharge_kpa": [
+      32.3,
+      52.3,
+      82.6
+     ],
+     "starved_share": 0.36,
+     "dose_g": 15,
+     "dose_time_s": [
+      8.1,
+      9.6
+     ],
+     "dose_error_g_95": 2.84,
+     "dose_error_pct_95": 18.9,
+     "line_content_g": 192,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 2.39
+     },
+     "hang": {
+      "stress_needed_pa": 24.7,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 11,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      1.82,
+      1.94,
+      1.98
+     ],
+     "suction_kpa": [
+      5.5,
+      7.8,
+      11.6
+     ],
+     "discharge_kpa": [
+      21.0,
+      32.1,
+      49.6
+     ],
+     "starved_share": 0.031,
+     "dose_g": 15,
+     "dose_time_s": [
+      7.7,
+      8.2
+     ],
+     "dose_error_g_95": 4.21,
+     "dose_error_pct_95": 28.1,
+     "line_content_g": 342,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 4.19
+     },
+     "hang": {
+      "stress_needed_pa": 33.0,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    }
+   ],
+   "pump low, beside the containers | stiff tube, 2.4 mm wall or more": [
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 142,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.12,
+      0.52,
+      1.34
+     ],
+     "suction_kpa": [
+      40.3,
+      57.3,
+      73.5
+     ],
+     "discharge_kpa": [
+      183.5,
+      262.8,
+      338.7
+     ],
+     "starved_share": 1.0,
+     "dose_g": 15,
+     "dose_time_s": [
+      28.6,
+      122.9
+     ],
+     "dose_error_g_95": 15.0,
+     "dose_error_pct_95": 100.0,
+     "line_content_g": 22,
+     "re_max": 6,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 4.99
+     },
+     "hang": {
+      "stress_needed_pa": 8.3,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 67,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      0.73,
+      1.41,
+      1.81
+     ],
+     "suction_kpa": [
+      22.1,
+      37.8,
+      54.9
+     ],
+     "discharge_kpa": [
+      98.6,
+      171.7,
+      251.6
+     ],
+     "starved_share": 0.941,
+     "dose_g": 15,
+     "dose_time_s": [
+      10.7,
+      20.5
+     ],
+     "dose_error_g_95": 6.48,
+     "dose_error_pct_95": 43.2,
+     "line_content_g": 49,
+     "re_max": 2,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 2.2
+     },
+     "hang": {
+      "stress_needed_pa": 12.5,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 40,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      1.37,
+      1.77,
+      1.92
+     ],
+     "suction_kpa": [
+      14.1,
+      24.0,
+      37.8
+     ],
+     "discharge_kpa": [
+      61.1,
+      107.3,
+      171.8
+     ],
+     "starved_share": 0.584,
+     "dose_g": 15,
+     "dose_time_s": [
+      8.5,
+      11.0
+     ],
+     "dose_error_g_95": 2.94,
+     "dose_error_pct_95": 19.6,
+     "line_content_g": 87,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 1.37
+     },
+     "hang": {
+      "stress_needed_pa": 16.6,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 7.9,
+     "pump_rpm": 30,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      1.68,
+      1.88,
+      1.96
+     ],
+     "suction_kpa": [
+      10.3,
+      16.8,
+      26.7
+     ],
+     "discharge_kpa": [
+      43.5,
+      73.8,
+      120.3
+     ],
+     "starved_share": 0.219,
+     "dose_g": 15,
+     "dose_time_s": [
+      8.0,
+      8.9
+     ],
+     "dose_error_g_95": 2.07,
+     "dose_error_pct_95": 13.8,
+     "line_content_g": 132,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 1.67
+     },
+     "hang": {
+      "stress_needed_pa": 20.5,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 9.5,
+     "pump_rpm": 21,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      1.83,
+      1.94,
+      1.98
+     ],
+     "suction_kpa": [
+      7.9,
+      12.3,
+      19.4
+     ],
+     "discharge_kpa": [
+      32.5,
+      53.1,
+      86.1
+     ],
+     "starved_share": 0.024,
+     "dose_g": 15,
+     "dose_time_s": [
+      7.7,
+      8.2
+     ],
+     "dose_error_g_95": 2.47,
+     "dose_error_pct_95": 16.5,
+     "line_content_g": 192,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 2.35
+     },
+     "hang": {
+      "stress_needed_pa": 24.7,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    },
+    {
+     "tube_id_mm": 12.7,
+     "pump_rpm": 11,
+     "wanted_g_s": 2.0,
+     "flow_g_s": [
+      1.94,
+      1.97,
+      1.99
+     ],
+     "suction_kpa": [
+      5.5,
+      7.9,
+      11.8
+     ],
+     "discharge_kpa": [
+      21.1,
+      32.3,
+      50.4
+     ],
+     "starved_share": 0.0,
+     "dose_g": 15,
+     "dose_time_s": [
+      7.6,
+      7.7
+     ],
+     "dose_error_g_95": 4.19,
+     "dose_error_pct_95": 28.0,
+     "line_content_g": 342,
+     "re_max": 0,
+     "small_dose": {
+      "dose_g": 5,
+      "dose_error_g_95": 4.18
+     },
+     "hang": {
+      "stress_needed_pa": 33.0,
+      "stress_available_pa": [
+       4.0,
+       16.9
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.7
+     }
+    }
+   ]
+  }
+ },
+ "brine": {
+  "config_g_s": 1.12,
+  "config_tube_mm": 1.9,
+  "layouts": {
+   "spec: pump panel above the counter | soft tube, 1.6 mm wall": [
+    {
+     "tube_id_mm": 1.6,
+     "pump_rpm": 257,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      0.7,
+      0.87,
+      0.97
+     ],
+     "suction_kpa": [
+      18.6,
+      21.1,
+      24.3
+     ],
+     "discharge_kpa": [
+      8.0,
+      9.9,
+      12.4
+     ],
+     "starved_share": 1.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      20.7,
+      25.5
+     ],
+     "dose_error_g_95": 2.7,
+     "dose_error_pct_95": 15.0,
+     "line_content_g": 6,
+     "re_max": 439,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.45
+     },
+     "hang": {
+      "stress_needed_pa": 4.7,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 71,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.03,
+      1.08,
+      1.1
+     ],
+     "suction_kpa": [
+      9.0,
+      9.2,
+      9.4
+     ],
+     "discharge_kpa": [
+      0.6,
+      0.8,
+      1.0
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.7,
+      17.5
+     ],
+     "dose_error_g_95": 0.61,
+     "dose_error_pct_95": 3.4,
+     "line_content_g": 22,
+     "re_max": 242,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.33
+     },
+     "hang": {
+      "stress_needed_pa": 9.4,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 33,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.05,
+      1.09,
+      1.1
+     ],
+     "suction_kpa": [
+      8.4,
+      8.4,
+      8.5
+     ],
+     "discharge_kpa": [
+      0.1,
+      0.2,
+      0.2
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.6,
+      17.2
+     ],
+     "dose_error_g_95": 0.87,
+     "dose_error_pct_95": 4.8,
+     "line_content_g": 50,
+     "re_max": 162,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.7
+     },
+     "hang": {
+      "stress_needed_pa": 14.1,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 20,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.05,
+      1.09,
+      1.1
+     ],
+     "suction_kpa": [
+      8.3,
+      8.3,
+      8.3
+     ],
+     "discharge_kpa": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.6,
+      17.2
+     ],
+     "dose_error_g_95": 1.34,
+     "dose_error_pct_95": 7.4,
+     "line_content_g": 88,
+     "re_max": 122,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 1.22
+     },
+     "hang": {
+      "stress_needed_pa": 18.8,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    }
+   ],
+   "spec: pump panel above the counter | stiff tube, 2.4 mm wall or more": [
+    {
+     "tube_id_mm": 1.6,
+     "pump_rpm": 257,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      0.93,
+      1.0,
+      1.04
+     ],
+     "suction_kpa": [
+      20.9,
+      23.2,
+      26.3
+     ],
+     "discharge_kpa": [
+      9.8,
+      11.6,
+      13.9
+     ],
+     "starved_share": 0.662,
+     "dose_g": 18,
+     "dose_time_s": [
+      18.0,
+      19.3
+     ],
+     "dose_error_g_95": 1.55,
+     "dose_error_pct_95": 8.6,
+     "line_content_g": 6,
+     "re_max": 466,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.26
+     },
+     "hang": {
+      "stress_needed_pa": 4.7,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 71,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.09,
+      1.11,
+      1.11
+     ],
+     "suction_kpa": [
+      9.1,
+      9.2,
+      9.5
+     ],
+     "discharge_kpa": [
+      0.7,
+      0.8,
+      1.0
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.3,
+      16.4
+     ],
+     "dose_error_g_95": 0.6,
+     "dose_error_pct_95": 3.3,
+     "line_content_g": 22,
+     "re_max": 246,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.33
+     },
+     "hang": {
+      "stress_needed_pa": 9.4,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 33,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.1,
+      1.11,
+      1.11
+     ],
+     "suction_kpa": [
+      8.4,
+      8.4,
+      8.5
+     ],
+     "discharge_kpa": [
+      0.1,
+      0.2,
+      0.2
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.2,
+      16.4
+     ],
+     "dose_error_g_95": 0.87,
+     "dose_error_pct_95": 4.8,
+     "line_content_g": 50,
+     "re_max": 164,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.7
+     },
+     "hang": {
+      "stress_needed_pa": 14.1,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 20,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.1,
+      1.11,
+      1.11
+     ],
+     "suction_kpa": [
+      8.3,
+      8.3,
+      8.3
+     ],
+     "discharge_kpa": [
+      0.0,
+      0.1,
+      0.1
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.2,
+      16.3
+     ],
+     "dose_error_g_95": 1.34,
+     "dose_error_pct_95": 7.4,
+     "line_content_g": 88,
+     "re_max": 123,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 1.22
+     },
+     "hang": {
+      "stress_needed_pa": 18.8,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    }
+   ],
+   "pump low, beside the containers | soft tube, 1.6 mm wall": [
+    {
+     "tube_id_mm": 1.6,
+     "pump_rpm": 257,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.05,
+      1.09,
+      1.11
+     ],
+     "suction_kpa": [
+      7.1,
+      8.0,
+      9.2
+     ],
+     "discharge_kpa": [
+      27.8,
+      32.3,
+      38.0
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.5,
+      17.1
+     ],
+     "dose_error_g_95": 0.8,
+     "dose_error_pct_95": 4.4,
+     "line_content_g": 6,
+     "re_max": 490,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.15
+     },
+     "hang": {
+      "stress_needed_pa": 4.7,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 71,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.12,
+      1.12,
+      1.12
+     ],
+     "suction_kpa": [
+      2.6,
+      2.7,
+      2.8
+     ],
+     "discharge_kpa": [
+      7.3,
+      7.6,
+      8.0
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.1,
+      16.1
+     ],
+     "dose_error_g_95": 0.6,
+     "dose_error_pct_95": 3.3,
+     "line_content_g": 25,
+     "re_max": 248,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.33
+     },
+     "hang": {
+      "stress_needed_pa": 9.4,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 33,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.12,
+      1.12,
+      1.12
+     ],
+     "suction_kpa": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "discharge_kpa": [
+      6.1,
+      6.2,
+      6.3
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.0,
+      16.1
+     ],
+     "dose_error_g_95": 0.87,
+     "dose_error_pct_95": 4.8,
+     "line_content_g": 55,
+     "re_max": 165,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.7
+     },
+     "hang": {
+      "stress_needed_pa": 14.1,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 20,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.12,
+      1.12,
+      1.12
+     ],
+     "suction_kpa": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "discharge_kpa": [
+      5.9,
+      6.0,
+      6.0
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.0,
+      16.1
+     ],
+     "dose_error_g_95": 1.33,
+     "dose_error_pct_95": 7.4,
+     "line_content_g": 98,
+     "re_max": 124,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 1.22
+     },
+     "hang": {
+      "stress_needed_pa": 18.8,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    }
+   ],
+   "pump low, beside the containers | stiff tube, 2.4 mm wall or more": [
+    {
+     "tube_id_mm": 1.6,
+     "pump_rpm": 257,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.1,
+      1.11,
+      1.12
+     ],
+     "suction_kpa": [
+      7.1,
+      8.2,
+      9.4
+     ],
+     "discharge_kpa": [
+      28.2,
+      33.0,
+      38.9
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.2,
+      16.4
+     ],
+     "dose_error_g_95": 0.62,
+     "dose_error_pct_95": 3.5,
+     "line_content_g": 6,
+     "re_max": 494,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.12
+     },
+     "hang": {
+      "stress_needed_pa": 4.7,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 71,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.12,
+      1.12,
+      1.12
+     ],
+     "suction_kpa": [
+      2.6,
+      2.7,
+      2.8
+     ],
+     "discharge_kpa": [
+      7.3,
+      7.6,
+      8.0
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.0,
+      16.0
+     ],
+     "dose_error_g_95": 0.6,
+     "dose_error_pct_95": 3.3,
+     "line_content_g": 25,
+     "re_max": 248,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.33
+     },
+     "hang": {
+      "stress_needed_pa": 9.4,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 33,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.12,
+      1.12,
+      1.12
+     ],
+     "suction_kpa": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "discharge_kpa": [
+      6.1,
+      6.2,
+      6.3
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.0,
+      16.0
+     ],
+     "dose_error_g_95": 0.87,
+     "dose_error_pct_95": 4.8,
+     "line_content_g": 55,
+     "re_max": 166,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 0.7
+     },
+     "hang": {
+      "stress_needed_pa": 14.1,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    },
+    {
+     "tube_id_mm": 6.4,
+     "pump_rpm": 20,
+     "wanted_g_s": 1.125,
+     "flow_g_s": [
+      1.12,
+      1.12,
+      1.12
+     ],
+     "suction_kpa": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "discharge_kpa": [
+      5.9,
+      6.0,
+      6.0
+     ],
+     "starved_share": 0.0,
+     "dose_g": 18,
+     "dose_time_s": [
+      16.0,
+      16.0
+     ],
+     "dose_error_g_95": 1.33,
+     "dose_error_pct_95": 7.4,
+     "line_content_g": 98,
+     "re_max": 124,
+     "small_dose": {
+      "dose_g": 3,
+      "dose_error_g_95": 1.22
+     },
+     "hang": {
+      "stress_needed_pa": 18.8,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 7.2
+     }
+    }
+   ]
+  }
+ },
+ "truffle_oil": {
+  "config_g_s": 0.16,
+  "config_tube_mm": 1.3,
+  "layouts": {
+   "spec: pump panel above the counter | soft tube, 1.6 mm wall": [
+    {
+     "tube_id_mm": 1.6,
+     "pump_rpm": 48,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.02,
+      0.04,
+      0.06
+     ],
+     "suction_kpa": [
+      28.8,
+      39.0,
+      49.5
+     ],
+     "discharge_kpa": [
+      17.4,
+      25.1,
+      33.3
+     ],
+     "starved_share": 1.0,
+     "dose_g": 2,
+     "dose_time_s": [
+      53.8,
+      93.9
+     ],
+     "dose_error_g_95": 0.82,
+     "dose_error_pct_95": 40.8,
+     "line_content_g": 4,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.81
+     },
+     "hang": {
+      "stress_needed_pa": 3.6,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    },
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 13,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.13,
+      0.14,
+      0.15
+     ],
+     "suction_kpa": [
+      11.4,
+      13.9,
+      17.8
+     ],
+     "discharge_kpa": [
+      4.0,
+      5.9,
+      8.8
+     ],
+     "starved_share": 0.514,
+     "dose_g": 2,
+     "dose_time_s": [
+      13.9,
+      15.9
+     ],
+     "dose_error_g_95": 0.28,
+     "dose_error_pct_95": 14.2,
+     "line_content_g": 17,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.28
+     },
+     "hang": {
+      "stress_needed_pa": 7.2,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 6,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.15,
+      0.15,
+      0.16
+     ],
+     "suction_kpa": [
+      7.3,
+      7.9,
+      8.8
+     ],
+     "discharge_kpa": [
+      0.8,
+      1.3,
+      2.0
+     ],
+     "starved_share": 0.0,
+     "dose_g": 2,
+     "dose_time_s": [
+      12.9,
+      13.4
+     ],
+     "dose_error_g_95": 0.54,
+     "dose_error_pct_95": 26.9,
+     "line_content_g": 38,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.54
+     },
+     "hang": {
+      "stress_needed_pa": 10.8,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    }
+   ],
+   "spec: pump panel above the counter | stiff tube, 2.4 mm wall or more": [
+    {
+     "tube_id_mm": 1.6,
+     "pump_rpm": 48,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.04,
+      0.06,
+      0.08
+     ],
+     "suction_kpa": [
+      45.9,
+      55.0,
+      66.6
+     ],
+     "discharge_kpa": [
+      30.4,
+      37.4,
+      46.4
+     ],
+     "starved_share": 1.0,
+     "dose_g": 2,
+     "dose_time_s": [
+      35.1,
+      53.7
+     ],
+     "dose_error_g_95": 0.73,
+     "dose_error_pct_95": 36.7,
+     "line_content_g": 4,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.74
+     },
+     "hang": {
+      "stress_needed_pa": 3.6,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    },
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 13,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.15,
+      0.15,
+      0.16
+     ],
+     "suction_kpa": [
+      11.7,
+      14.5,
+      18.7
+     ],
+     "discharge_kpa": [
+      4.1,
+      6.3,
+      9.6
+     ],
+     "starved_share": 0.01,
+     "dose_g": 2,
+     "dose_time_s": [
+      13.1,
+      13.7
+     ],
+     "dose_error_g_95": 0.26,
+     "dose_error_pct_95": 12.9,
+     "line_content_g": 17,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.26
+     },
+     "hang": {
+      "stress_needed_pa": 7.2,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 6,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.16,
+      0.16,
+      0.16
+     ],
+     "suction_kpa": [
+      7.4,
+      8.0,
+      8.9
+     ],
+     "discharge_kpa": [
+      0.8,
+      1.3,
+      2.0
+     ],
+     "starved_share": 0.0,
+     "dose_g": 2,
+     "dose_time_s": [
+      12.7,
+      12.8
+     ],
+     "dose_error_g_95": 0.54,
+     "dose_error_pct_95": 26.8,
+     "line_content_g": 38,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.54
+     },
+     "hang": {
+      "stress_needed_pa": 10.8,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    }
+   ],
+   "pump low, beside the containers | soft tube, 1.6 mm wall": [
+    {
+     "tube_id_mm": 1.6,
+     "pump_rpm": 48,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.06,
+      0.09,
+      0.12
+     ],
+     "suction_kpa": [
+      21.9,
+      28.1,
+      37.5
+     ],
+     "discharge_kpa": [
+      98.4,
+      127.3,
+      171.2
+     ],
+     "starved_share": 1.0,
+     "dose_g": 2,
+     "dose_time_s": [
+      22.1,
+      33.2
+     ],
+     "dose_error_g_95": 0.57,
+     "dose_error_pct_95": 28.7,
+     "line_content_g": 5,
+     "re_max": 2,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.57
+     },
+     "hang": {
+      "stress_needed_pa": 3.6,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    },
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 13,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.16,
+      0.16,
+      0.16
+     ],
+     "suction_kpa": [
+      3.7,
+      4.7,
+      6.3
+     ],
+     "discharge_kpa": [
+      13.4,
+      18.2,
+      25.7
+     ],
+     "starved_share": 0.0,
+     "dose_g": 2,
+     "dose_time_s": [
+      12.6,
+      12.9
+     ],
+     "dose_error_g_95": 0.25,
+     "dose_error_pct_95": 12.5,
+     "line_content_g": 19,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.25
+     },
+     "hang": {
+      "stress_needed_pa": 7.2,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 6,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.16,
+      0.16,
+      0.16
+     ],
+     "suction_kpa": [
+      2.2,
+      2.4,
+      2.7
+     ],
+     "discharge_kpa": [
+      6.3,
+      7.2,
+      8.8
+     ],
+     "starved_share": 0.0,
+     "dose_g": 2,
+     "dose_time_s": [
+      12.5,
+      12.6
+     ],
+     "dose_error_g_95": 0.54,
+     "dose_error_pct_95": 26.8,
+     "line_content_g": 42,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.54
+     },
+     "hang": {
+      "stress_needed_pa": 10.8,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    }
+   ],
+   "pump low, beside the containers | stiff tube, 2.4 mm wall or more": [
+    {
+     "tube_id_mm": 1.6,
+     "pump_rpm": 48,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.09,
+      0.12,
+      0.14
+     ],
+     "suction_kpa": [
+      27.5,
+      36.1,
+      46.9
+     ],
+     "discharge_kpa": [
+      124.6,
+      164.5,
+      214.8
+     ],
+     "starved_share": 1.0,
+     "dose_g": 2,
+     "dose_time_s": [
+      17.3,
+      22.5
+     ],
+     "dose_error_g_95": 0.43,
+     "dose_error_pct_95": 21.6,
+     "line_content_g": 5,
+     "re_max": 2,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.43
+     },
+     "hang": {
+      "stress_needed_pa": 3.6,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    },
+    {
+     "tube_id_mm": 3.2,
+     "pump_rpm": 13,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.16,
+      0.16,
+      0.16
+     ],
+     "suction_kpa": [
+      3.7,
+      4.7,
+      6.4
+     ],
+     "discharge_kpa": [
+      13.4,
+      18.3,
+      26.0
+     ],
+     "starved_share": 0.0,
+     "dose_g": 2,
+     "dose_time_s": [
+      12.6,
+      12.6
+     ],
+     "dose_error_g_95": 0.25,
+     "dose_error_pct_95": 12.5,
+     "line_content_g": 19,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.25
+     },
+     "hang": {
+      "stress_needed_pa": 7.2,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    },
+    {
+     "tube_id_mm": 4.8,
+     "pump_rpm": 6,
+     "wanted_g_s": 0.16,
+     "flow_g_s": [
+      0.16,
+      0.16,
+      0.16
+     ],
+     "suction_kpa": [
+      2.2,
+      2.4,
+      2.7
+     ],
+     "discharge_kpa": [
+      6.3,
+      7.2,
+      8.8
+     ],
+     "starved_share": 0.0,
+     "dose_g": 2,
+     "dose_time_s": [
+      12.5,
+      12.5
+     ],
+     "dose_error_g_95": 0.54,
+     "dose_error_pct_95": 26.8,
+     "line_content_g": 42,
+     "re_max": 1,
+     "small_dose": {
+      "dose_g": 2,
+      "dose_error_g_95": 0.54
+     },
+     "hang": {
+      "stress_needed_pa": 10.8,
+      "stress_available_pa": [
+       0.0,
+       0.0
+      ],
+      "largest_id_held_by_surface_tension_mm": 8.3
+     }
+    }
+   ]
+  }
+ },
+ "spice_extras": {
+  "spec: pump panel above the counter | paste as is, 12 cm suck-back | 6.4 mm": {
+   "starved_share": 1.0,
+   "dose_time_s": [
+    20.0,
+    62.6
+   ],
+   "dose_error_g_95": 11.69,
+   "dose_error_pct_95": 77.9,
+   "line_content_g": 78
+  },
+  "spec: pump panel above the counter | paste as is, 12 cm suck-back | 7.9 mm": {
+   "starved_share": 0.999,
+   "dose_time_s": [
+    12.5,
+    25.8
+   ],
+   "dose_error_g_95": 7.62,
+   "dose_error_pct_95": 50.8,
+   "line_content_g": 120
+  },
+  "spec: pump panel above the counter | paste as is, 12 cm suck-back | 9.5 mm": {
+   "starved_share": 0.96,
+   "dose_time_s": [
+    10.0,
+    15.3
+   ],
+   "dose_error_g_95": 5.14,
+   "dose_error_pct_95": 34.2,
+   "line_content_g": 173
+  },
+  "spec: pump panel above the counter | paste as is, 2 cm suck-back | 6.4 mm": {
+   "starved_share": 1.0,
+   "dose_time_s": [
+    20.0,
+    62.6
+   ],
+   "dose_error_g_95": 11.63,
+   "dose_error_pct_95": 77.6,
+   "line_content_g": 78
+  },
+  "spec: pump panel above the counter | paste as is, 2 cm suck-back | 7.9 mm": {
+   "starved_share": 0.999,
+   "dose_time_s": [
+    12.5,
+    25.8
+   ],
+   "dose_error_g_95": 7.45,
+   "dose_error_pct_95": 49.7,
+   "line_content_g": 120
+  },
+  "spec: pump panel above the counter | paste as is, 2 cm suck-back | 9.5 mm": {
+   "starved_share": 0.96,
+   "dose_time_s": [
+    10.0,
+    15.3
+   ],
+   "dose_error_g_95": 4.78,
+   "dose_error_pct_95": 31.8,
+   "line_content_g": 173
+  },
+  "spec: pump panel above the counter | paste as is, 2 cm suck-back, starts at a marked roller position | 6.4 mm": {
+   "starved_share": 1.0,
+   "dose_time_s": [
+    20.0,
+    62.6
+   ],
+   "dose_error_g_95": 11.71,
+   "dose_error_pct_95": 78.1,
+   "line_content_g": 78
+  },
+  "spec: pump panel above the counter | paste as is, 2 cm suck-back, starts at a marked roller position | 7.9 mm": {
+   "starved_share": 0.999,
+   "dose_time_s": [
+    12.5,
+    25.8
+   ],
+   "dose_error_g_95": 7.43,
+   "dose_error_pct_95": 49.6,
+   "line_content_g": 120
+  },
+  "spec: pump panel above the counter | paste as is, 2 cm suck-back, starts at a marked roller position | 9.5 mm": {
+   "starved_share": 0.96,
+   "dose_time_s": [
+    10.0,
+    15.3
+   ],
+   "dose_error_g_95": 4.81,
+   "dose_error_pct_95": 32.1,
+   "line_content_g": 173
+  },
+  "spec: pump panel above the counter | paste thinned 1:1 (double dose), 12 cm suck-back | 6.4 mm": {
+   "starved_share": 0.299,
+   "dose_time_s": [
+    16.1,
+    18.3
+   ],
+   "dose_error_g_95": 2.73,
+   "dose_error_pct_95": 9.1,
+   "line_content_g": 76
+  },
+  "spec: pump panel above the counter | paste thinned 1:1 (double dose), 12 cm suck-back | 7.9 mm": {
+   "starved_share": 0.045,
+   "dose_time_s": [
+    15.7,
+    16.6
+   ],
+   "dose_error_g_95": 2.09,
+   "dose_error_pct_95": 7.0,
+   "line_content_g": 116
+  },
+  "spec: pump panel above the counter | paste thinned 1:1 (double dose), 12 cm suck-back | 9.5 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.4,
+    16.0
+   ],
+   "dose_error_g_95": 2.5,
+   "dose_error_pct_95": 8.3,
+   "line_content_g": 168
+  },
+  "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back | 6.4 mm": {
+   "starved_share": 0.299,
+   "dose_time_s": [
+    16.1,
+    18.3
+   ],
+   "dose_error_g_95": 2.52,
+   "dose_error_pct_95": 8.4,
+   "line_content_g": 76
+  },
+  "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back | 7.9 mm": {
+   "starved_share": 0.045,
+   "dose_time_s": [
+    15.7,
+    16.6
+   ],
+   "dose_error_g_95": 1.53,
+   "dose_error_pct_95": 5.1,
+   "line_content_g": 116
+  },
+  "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back | 9.5 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.4,
+    16.0
+   ],
+   "dose_error_g_95": 1.44,
+   "dose_error_pct_95": 4.8,
+   "line_content_g": 168
+  },
+  "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 6.4 mm": {
+   "starved_share": 0.299,
+   "dose_time_s": [
+    16.1,
+    18.3
+   ],
+   "dose_error_g_95": 2.46,
+   "dose_error_pct_95": 8.2,
+   "line_content_g": 76
+  },
+  "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 7.9 mm": {
+   "starved_share": 0.045,
+   "dose_time_s": [
+    15.7,
+    16.6
+   ],
+   "dose_error_g_95": 1.41,
+   "dose_error_pct_95": 4.7,
+   "line_content_g": 116
+  },
+  "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 9.5 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.4,
+    16.0
+   ],
+   "dose_error_g_95": 1.1,
+   "dose_error_pct_95": 3.7,
+   "line_content_g": 168
+  },
+  "pump low, beside the containers | paste as is, 12 cm suck-back | 6.4 mm": {
+   "starved_share": 0.584,
+   "dose_time_s": [
+    8.5,
+    11.0
+   ],
+   "dose_error_g_95": 2.94,
+   "dose_error_pct_95": 19.6,
+   "line_content_g": 87
+  },
+  "pump low, beside the containers | paste as is, 12 cm suck-back | 7.9 mm": {
+   "starved_share": 0.219,
+   "dose_time_s": [
+    8.0,
+    8.9
+   ],
+   "dose_error_g_95": 2.07,
+   "dose_error_pct_95": 13.8,
+   "line_content_g": 132
+  },
+  "pump low, beside the containers | paste as is, 12 cm suck-back | 9.5 mm": {
+   "starved_share": 0.024,
+   "dose_time_s": [
+    7.7,
+    8.2
+   ],
+   "dose_error_g_95": 2.47,
+   "dose_error_pct_95": 16.5,
+   "line_content_g": 192
+  },
+  "pump low, beside the containers | paste as is, 2 cm suck-back | 6.4 mm": {
+   "starved_share": 0.584,
+   "dose_time_s": [
+    8.5,
+    11.0
+   ],
+   "dose_error_g_95": 2.79,
+   "dose_error_pct_95": 18.6,
+   "line_content_g": 87
+  },
+  "pump low, beside the containers | paste as is, 2 cm suck-back | 7.9 mm": {
+   "starved_share": 0.219,
+   "dose_time_s": [
+    8.0,
+    8.9
+   ],
+   "dose_error_g_95": 1.55,
+   "dose_error_pct_95": 10.3,
+   "line_content_g": 132
+  },
+  "pump low, beside the containers | paste as is, 2 cm suck-back | 9.5 mm": {
+   "starved_share": 0.024,
+   "dose_time_s": [
+    7.7,
+    8.2
+   ],
+   "dose_error_g_95": 1.28,
+   "dose_error_pct_95": 8.5,
+   "line_content_g": 192
+  },
+  "pump low, beside the containers | paste as is, 2 cm suck-back, starts at a marked roller position | 6.4 mm": {
+   "starved_share": 0.584,
+   "dose_time_s": [
+    8.5,
+    11.0
+   ],
+   "dose_error_g_95": 2.81,
+   "dose_error_pct_95": 18.7,
+   "line_content_g": 87
+  },
+  "pump low, beside the containers | paste as is, 2 cm suck-back, starts at a marked roller position | 7.9 mm": {
+   "starved_share": 0.219,
+   "dose_time_s": [
+    8.0,
+    8.9
+   ],
+   "dose_error_g_95": 1.4,
+   "dose_error_pct_95": 9.3,
+   "line_content_g": 132
+  },
+  "pump low, beside the containers | paste as is, 2 cm suck-back, starts at a marked roller position | 9.5 mm": {
+   "starved_share": 0.024,
+   "dose_time_s": [
+    7.7,
+    8.2
+   ],
+   "dose_error_g_95": 0.87,
+   "dose_error_pct_95": 5.8,
+   "line_content_g": 192
+  },
+  "pump low, beside the containers | paste thinned 1:1 (double dose), 12 cm suck-back | 6.4 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.1,
+    15.3
+   ],
+   "dose_error_g_95": 1.38,
+   "dose_error_pct_95": 4.6,
+   "line_content_g": 84
+  },
+  "pump low, beside the containers | paste thinned 1:1 (double dose), 12 cm suck-back | 7.9 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.1,
+    15.2
+   ],
+   "dose_error_g_95": 1.8,
+   "dose_error_pct_95": 6.0,
+   "line_content_g": 129
+  },
+  "pump low, beside the containers | paste thinned 1:1 (double dose), 12 cm suck-back | 9.5 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.0,
+    15.1
+   ],
+   "dose_error_g_95": 2.45,
+   "dose_error_pct_95": 8.2,
+   "line_content_g": 186
+  },
+  "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back | 6.4 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.1,
+    15.3
+   ],
+   "dose_error_g_95": 1.04,
+   "dose_error_pct_95": 3.5,
+   "line_content_g": 84
+  },
+  "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back | 7.9 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.1,
+    15.2
+   ],
+   "dose_error_g_95": 1.13,
+   "dose_error_pct_95": 3.8,
+   "line_content_g": 129
+  },
+  "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back | 9.5 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.0,
+    15.1
+   ],
+   "dose_error_g_95": 1.33,
+   "dose_error_pct_95": 4.4,
+   "line_content_g": 186
+  },
+  "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 6.4 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.1,
+    15.3
+   ],
+   "dose_error_g_95": 0.93,
+   "dose_error_pct_95": 3.1,
+   "line_content_g": 84
+  },
+  "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 7.9 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.1,
+    15.2
+   ],
+   "dose_error_g_95": 0.91,
+   "dose_error_pct_95": 3.0,
+   "line_content_g": 129
+  },
+  "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 9.5 mm": {
+   "starved_share": 0.0,
+   "dose_time_s": [
+    15.0,
+    15.1
+   ],
+   "dose_error_g_95": 0.93,
+   "dose_error_pct_95": 3.1,
+   "line_content_g": 186
+  }
+ }
+}

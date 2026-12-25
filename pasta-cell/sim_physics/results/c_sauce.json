@@ -1,0 +1,140 @@
+{
+ "running_sauce_lands_at_y_mm": {
+  "Z985": [
+   95,
+   118,
+   135
+  ],
+  "Z950": [
+   87,
+   110,
+   128
+  ],
+  "Z890": [
+   74,
+   99,
+   119
+  ],
+  "Z855": [
+   68,
+   94,
+   114
+  ],
+  "drum_angle_when_it_starts": [
+   3,
+   4,
+   5
+  ],
+  "speed_at_lip_m_s": [
+   0.24,
+   0.31,
+   0.4
+  ]
+ },
+ "sauce_left_in_drum_g": {
+  "thin cream, 3 s at the pour angle": [
+   16,
+   34,
+   68
+  ],
+  "thin cream, 8 s at the pour angle": [
+   10,
+   21,
+   41
+  ],
+  "thick cream sauce, 3 s at the pour angle": [
+   45,
+   100,
+   210
+  ],
+  "thick cream sauce, 8 s at the pour angle": [
+   28,
+   62,
+   129
+  ],
+  "tomato sauce, 3 s at the pour angle": [
+   81,
+   159,
+   280
+  ],
+  "tomato sauce, 8 s at the pour angle": [
+   52,
+   109,
+   211
+  ]
+ },
+ "splash": {
+  "thin cream, from the lip straight into the bowl": {
+   "speed_m_s": [
+    2.4,
+    2.7
+   ],
+   "share_that_splashes": 0.86,
+   "share_with_droplets_over_the_rim": 0.23
+  },
+  "thin cream, from the funnel outlet": {
+   "speed_m_s": [
+    1.6,
+    1.8
+   ],
+   "share_that_splashes": 0.49,
+   "share_with_droplets_over_the_rim": 0.01
+  },
+  "thin cream, deck 60 mm lower, from the lip": {
+   "speed_m_s": [
+    2.6,
+    2.9
+   ],
+   "share_that_splashes": 0.91,
+   "share_with_droplets_over_the_rim": 0.32
+  },
+  "thick cream sauce, from the lip straight into the bowl": {
+   "speed_m_s": [
+    2.4,
+    2.7
+   ],
+   "share_that_splashes": 0.45,
+   "share_with_droplets_over_the_rim": 0.12
+  },
+  "thick cream sauce, from the funnel outlet": {
+   "speed_m_s": [
+    1.6,
+    1.8
+   ],
+   "share_that_splashes": 0.11,
+   "share_with_droplets_over_the_rim": 0.0
+  },
+  "thick cream sauce, deck 60 mm lower, from the lip": {
+   "speed_m_s": [
+    2.6,
+    2.9
+   ],
+   "share_that_splashes": 0.53,
+   "share_with_droplets_over_the_rim": 0.18
+  },
+  "tomato sauce, from the lip straight into the bowl": {
+   "speed_m_s": [
+    2.4,
+    2.7
+   ],
+   "share_that_splashes": 0.22,
+   "share_with_droplets_over_the_rim": 0.06
+  },
+  "tomato sauce, from the funnel outlet": {
+   "speed_m_s": [
+    1.6,
+    1.8
+   ],
+   "share_that_splashes": 0.03,
+   "share_with_droplets_over_the_rim": 0.0
+  },
+  "tomato sauce, deck 60 mm lower, from the lip": {
+   "speed_m_s": [
+    2.6,
+    2.9
+   ],
+   "share_that_splashes": 0.3,
+   "share_with_droplets_over_the_rim": 0.1
+  }
+ }
+}

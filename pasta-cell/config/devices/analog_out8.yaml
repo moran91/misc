@@ -1,0 +1,6 @@
+# 8 channel analog output, 0-10 V, one holding register per channel in millivolt.
+#
+# NOT VERIFIED, written from memory. Check against the manual, then set verified: true.
+kind: analog
+verified: false
+outputs: {addr: 0x0000, count: 8, max_mv: 10000}

@@ -1,0 +1,105 @@
+{
+ "friction_angle": [
+  {
+   "mu": 0.15,
+   "slide_deg": 8.61,
+   "atan_mu_deg": 8.53
+  },
+  {
+   "mu": 0.3,
+   "slide_deg": 16.75,
+   "atan_mu_deg": 16.7
+  },
+  {
+   "mu": 0.5,
+   "slide_deg": 26.54,
+   "atan_mu_deg": 26.57
+  },
+  {
+   "mu": 0.7,
+   "slide_deg": 34.78,
+   "atan_mu_deg": 34.99
+  }
+ ],
+ "sticking": [
+  {
+   "reach_mm": 0.0,
+   "holds_at_x_weight": 5.0
+  },
+  {
+   "reach_mm": 0.5,
+   "holds_at_x_weight": 1.0
+  }
+ ],
+ "free_fall": {
+  "speed_m_s": 3.139,
+  "theory": 3.132
+ },
+ "energy": {
+  "start_mJ": -40.02,
+  "end_mJ": -302.32,
+  "biggest_step_up_mJ": 0.9714,
+  "sum_of_steps_up_pct_of_loss": 1.575
+ },
+ "tunnelling": [
+  {
+   "speed_m_s": 2.5,
+   "wall_mm": 10,
+   "through": 0,
+   "of": 20
+  },
+  {
+   "speed_m_s": 4.0,
+   "wall_mm": 10,
+   "through": 0,
+   "of": 20
+  },
+  {
+   "speed_m_s": 6.0,
+   "wall_mm": 10,
+   "through": 0,
+   "of": 20
+  },
+  {
+   "speed_m_s": 9.0,
+   "wall_mm": 10,
+   "through": 2,
+   "of": 20
+  },
+  {
+   "speed_m_s": 2.5,
+   "wall_mm": 20,
+   "through": 0,
+   "of": 20
+  },
+  {
+   "speed_m_s": 4.0,
+   "wall_mm": 20,
+   "through": 0,
+   "of": 20
+  },
+  {
+   "speed_m_s": 6.0,
+   "wall_mm": 20,
+   "through": 0,
+   "of": 20
+  },
+  {
+   "speed_m_s": 9.0,
+   "wall_mm": 20,
+   "through": 1,
+   "of": 20
+  }
+ ],
+ "packing": {
+  "bulk_density_kg_per_l": [
+   0.463,
+   0.458,
+   0.462,
+   0.457,
+   0.453,
+   0.458
+  ],
+  "expected": "0.45-0.55"
+ }
+}

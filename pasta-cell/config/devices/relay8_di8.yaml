@@ -1,0 +1,13 @@
+# 8 relays + 8 inputs ("Modbus RTU Relay (D)" style module).
+#
+# NOT VERIFIED, written from memory. Check against the manual, then set verified: true.
+kind: relay
+verified: false
+relays: {addr: 0x0000, count: 8}          # coils
+inputs: {addr: 0x0000, count: 8}          # discrete inputs
+# "Flash on": the relay closes for N x 0.1 s and then opens by itself, without any further command.
+# The program uses it as a dead man's switch for heat, water and motion: it repeats the command while
+# everything is fine, so the relay opens on its own when the program or the cable dies.
+# To check on the real module: a repeated command must extend the time without the contact opening in between.
+# Remove this line if the module cannot do it (see README, "Without timed relays").
+timed_on: {addr: 0x0200, unit_s: 0.1}

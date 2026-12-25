@@ -1,0 +1,62 @@
+# Demo recipes only: round textbook amounts, used by the automatic tests.
+# The restaurant's own recipe file has the same shape and stays private (not in this repository).
+version: 2                 # rev C: pasta basket + jug + (extras pan) + small cup
+
+liquids: [cream, tomato, spice, brine]   # one pump each; 'spice' is the paste thinned 1:1, so doses are double the paste
+
+loads:           # what staff put into one cup. cup: basket (goes into the water bath), pan (extras), small (cheese or a small amount of extras)
+  penne:        {cup: basket, label: "Penne",                  net_g: 280, tol_g: 15, contents_g: {pasta: 280},                  dip_s: 60,  dip_max_s: 180}
+  penne_mush:   {cup: basket, label: "Penne + mushrooms",      net_g: 300, tol_g: 15, contents_g: {pasta: 280, mushrooms: 20},   dip_s: 60,  dip_max_s: 180}
+  ravioli_mush: {cup: basket, label: "Ravioli + mushrooms",    net_g: 220, tol_g: 12, contents_g: {ravioli: 200, mushrooms: 20}, dip_s: 210, dip_max_s: 420}
+  gnocchi:      {cup: basket, label: "Gnocchi",                net_g: 250, tol_g: 12, contents_g: {gnocchi: 250},                dip_s: 200, dip_max_s: 360}
+  tomatoes:     {cup: small,  label: "Cherry tomatoes, basil", net_g: 42,  tol_g: 5,  contents_g: {cherry_tomatoes: 40, basil: 2}}
+  pan_ragu:     {cup: pan,    label: "Meat sauce",             net_g: 220, tol_g: 12, contents_g: {meat_sauce: 220}}
+  fin_standard: {cup: small,  label: "Parmesan 10 + mozzarella 20", net_g: 30, tol_g: 5, contents_g: {parmesan: 10, mozzarella: 20}}
+  fin_extra:    {cup: small,  label: "Parmesan 20 + mozzarella 20", net_g: 40, tol_g: 5, contents_g: {parmesan: 20, mozzarella: 20}}
+  fin_truffle:  {cup: small,  label: "Parmesan 20 + mozzarella 20 + truffle oil 2", net_g: 42, tol_g: 5, contents_g: {parmesan: 20, mozzarella: 20, truffle_oil: 2}}
+
+dishes:
+  cream_mushroom:
+    label: "Cream and mushroom pasta"
+    basket: penne_mush
+    finish: fin_truffle
+    jug_g: {cream: 280, spice: 30, brine: 18}
+    cook: {sauce_c: 90, sauce_hold_s: 5, power: high, mix_s: 35}
+    allergens: [gluten, milk]
+  rose:
+    label: "Rose pasta"
+    basket: penne_mush
+    finish: fin_standard
+    jug_g: {tomato: 250, cream: 50, spice: 10, brine: 6}
+    cook: {sauce_c: 90, sauce_hold_s: 5, power: high, mix_s: 35}
+    allergens: [gluten, milk]
+  tomato:
+    label: "Tomato pasta"
+    basket: penne
+    extras: tomatoes
+    finish: fin_standard
+    jug_g: {tomato: 280, spice: 10, brine: 10}
+    cook: {sauce_c: 90, sauce_hold_s: 10, power: high, mix_s: 35}
+    allergens: [gluten, milk]
+  ravioli_cream:
+    label: "Ravioli in cream"
+    basket: ravioli_mush
+    finish: fin_truffle
+    jug_g: {cream: 200, spice: 20, brine: 6}
+    cook: {sauce_c: 90, sauce_hold_s: 5, power: medium, mix_s: 30, gentle: true}   # gentle: slow drum so filled pasta does not tear
+    allergens: [gluten, milk, egg]
+  gnocchi_rose:
+    label: "Gnocchi rose"
+    basket: gnocchi
+    finish: fin_standard
+    jug_g: {tomato: 200, cream: 30, spice: 10, brine: 3}
+    cook: {sauce_c: 90, sauce_hold_s: 5, power: medium, mix_s: 30, gentle: true}
+    allergens: [gluten, milk]
+  ragu:
+    label: "Pasta with meat sauce"
+    basket: penne
+    extras: pan_ragu
+    finish: fin_extra
+    jug_g: {cream: 60, spice: 10, brine: 6}
+    cook: {sauce_c: 90, sauce_hold_s: 30, power: medium, mix_s: 35}
+    allergens: [gluten, milk]

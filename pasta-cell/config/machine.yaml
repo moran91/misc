@@ -1,0 +1,66 @@
+# Everything a technician may need to change after measuring the real machine lives in this file.
+version: 2                 # rev C
+
+axes:            # mm or deg; 'unit_per_rev' is travel per motor revolution after gearing
+  x:     {bus: motion, addr: 1, min: 0, max: 1610, unit_per_rev: 90.0,  v: 600, a: 1500, home_dir: neg, world_offset: 100}
+  y:     {bus: motion, addr: 2, min: 0, max: 450,  unit_per_rev: 48.0,  v: 400, a: 1500, home_dir: neg, world_offset: 140}
+  z:     {bus: motion, addr: 3, min: 0, max: 750,  unit_per_rev: 10.0,  v: 200, a: 600,  home_dir: pos, world_offset: 850, brake: true}
+  tilt:  {bus: motion, addr: 4, min: -5, max: 165, unit_per_rev: 18.0,  v: 120, a: 400,  home_dir: neg, world_offset: 0}
+  wheel: {bus: motion, addr: 5, modulo: 360,       unit_per_rev: 72.0,  v: 40,  a: 60,   home_input: wheel_home}
+
+rack:
+  columns_x: [125, 255, 385, 515, 645, 775]
+  rows_y:    {F1: 172, F2: 250, K1: 380, K2: 562}
+  slot_types: {F1: small, F2: small, K1: big, K2: big}     # big = basket or pan, small = small cup
+  pick_z: 865
+  hover_z: 1050
+  travel_z: 1570
+  max_age_min: 180          # a cup is never used after this many minutes in the counter with working lids
+  max_age_open_min: 40      # ... or this many minutes after a lid stayed open too long
+  max_product_c: 5.0        # Israeli rules for restaurants: chilled ready-to-eat food at 5 C or below
+
+lids:                       # two half lids over the rack
+  left:  {columns: [A, B, C], x: [0, 464]}
+  right: {columns: [D, E, F], x: [436, 905]}
+  safe_z: 1500              # TCP must be above this while a lid moves
+  move_timeout_s: 8
+  max_open_s: 60
+
+bath:                       # bought pasta cooker with a grid plate for two baskets
+  places:
+    B1: {x: 1033, y: 440}
+    B2: {x: 1163, y: 440}
+  pick_z: 900
+  free_z: 1110              # above this the tool or basket may move sideways again
+  set_c: 96
+  min_c: 92                 # colder than this does not count as dip time
+  drain: {lift_mm: 130, hold_s: 4, tilt_deg: 15, shakes: 2}
+  refill_ml_per_basket: 250
+
+jug:                        # dosing place with its own scale
+  x: 1098
+  y: 140
+  pick_z: 1040
+  leave: {lift_mm: 6, back_to_y: 240}
+  max_age_min: 120
+  tare_ok_g: [230, 330]     # empty jug with a film of sauce
+  slow_below_g: 15          # last part of a dose at slow speed
+  settle_s: 0.8
+
+cook_zone: {x_min: 1360, y: [200, 270]}   # the loader may be right of this only while the drum stands at LOAD (rule 11); while it travels there, Y stays in this band
+pour:     {x: 1680, y: 250, z: 1520, tilt_deg: 145, shake_deg: 12, shakes: 3, max_retries: 3, residue_ok_g: 8, residue_ok_jug_g: 20}
+drum:     {load_deg: 60, cook_deg: 25, pour_deg: -45, tol_deg: 2.0, tilt_timeout_s: 20,
+           rpm_cook: 18, rpm_gentle: 8, rpm_wash: 25}
+wheel:    {stations: 5, station_deg: 72, bowl_g: [14, 40], max_wait_taken_s: 900}
+trough:   {timeout_s: 25}   # 205 mm with a 24 V actuator; measure and set to 1.5 x the real time
+wash:     {cycles: 2, water_l: 0.7, spin_s: 8, drain_s: 6, max_water_c: 65}
+safety:   {serve_min_c: 78.0, wall_max_c: 190, empty_heat_max_s: 15, still_heat_max_s: 3}
+pumps:                      # doses are by weight; g_per_rev is only the starting value for the speed
+  cream:       {addr: 11, g_per_rev: 3.0,  rpm: 230, slow_rpm: 40, tol_g: 4, tank_g: 6000}
+  tomato:      {addr: 12, g_per_rev: 7.0,  rpm: 90,  slow_rpm: 20, tol_g: 5, tank_g: 6000}
+  spice:       {addr: 13, g_per_rev: 3.0,  rpm: 60,  slow_rpm: 15, tol_g: 1.5, tank_g: 1500}
+  brine:       {addr: 14, g_per_rev: 0.6,  rpm: 200, slow_rpm: 60, tol_g: 1.0, tank_g: 1000}
+buses:
+  motion:  {baud: 115200, timeout_ms: 60}
+  process: {baud: 115200, timeout_ms: 60}
+  sensors: {baud: 115200, timeout_ms: 60}

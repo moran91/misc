@@ -1,0 +1,3845 @@
+{
+ "read_me": "Final numbers of the physics tests. Units in the names (g, s, mm, C = degrees Celsius). Food friction, stickiness and heat transfer are guessed ranges, see test-log.md.",
+ "model_checks": {
+  "friction_angle": [
+   {
+    "mu": 0.15,
+    "slide_deg": 8.61,
+    "atan_mu_deg": 8.53
+   },
+   {
+    "mu": 0.3,
+    "slide_deg": 16.75,
+    "atan_mu_deg": 16.7
+   },
+   {
+    "mu": 0.5,
+    "slide_deg": 26.54,
+    "atan_mu_deg": 26.57
+   },
+   {
+    "mu": 0.7,
+    "slide_deg": 34.78,
+    "atan_mu_deg": 34.99
+   }
+  ],
+  "sticking": [
+   {
+    "reach_mm": 0.0,
+    "holds_at_x_weight": 5.0
+   },
+   {
+    "reach_mm": 0.5,
+    "holds_at_x_weight": 1.0
+   }
+  ],
+  "free_fall": {
+   "speed_m_s": 3.139,
+   "theory": 3.132
+  },
+  "energy": {
+   "start_mJ": -40.02,
+   "end_mJ": -302.32,
+   "biggest_step_up_mJ": 0.9714,
+   "sum_of_steps_up_pct_of_loss": 1.575
+  },
+  "tunnelling": [
+   {
+    "speed_m_s": 2.5,
+    "wall_mm": 10,
+    "through": 0,
+    "of": 20
+   },
+   {
+    "speed_m_s": 4.0,
+    "wall_mm": 10,
+    "through": 0,
+    "of": 20
+   },
+   {
+    "speed_m_s": 6.0,
+    "wall_mm": 10,
+    "through": 0,
+    "of": 20
+   },
+   {
+    "speed_m_s": 9.0,
+    "wall_mm": 10,
+    "through": 2,
+    "of": 20
+   },
+   {
+    "speed_m_s": 2.5,
+    "wall_mm": 20,
+    "through": 0,
+    "of": 20
+   },
+   {
+    "speed_m_s": 4.0,
+    "wall_mm": 20,
+    "through": 0,
+    "of": 20
+   },
+   {
+    "speed_m_s": 6.0,
+    "wall_mm": 20,
+    "through": 0,
+    "of": 20
+   },
+   {
+    "speed_m_s": 9.0,
+    "wall_mm": 20,
+    "through": 1,
+    "of": 20
+   }
+  ],
+  "packing": {
+   "bulk_density_kg_per_l": [
+    0.463,
+    0.458,
+    0.462,
+    0.457,
+    0.453,
+    0.458
+   ],
+   "expected": "0.45-0.55"
+  }
+ },
+ "heat_model_checks": {
+  "conduction_90C_bath_from_5C": [
+   {
+    "case": "ravioli slab 6 mm half",
+    "layers": 8,
+    "time_to_core_75_s": 224.2,
+    "exact_s": 223.8
+   },
+   {
+    "case": "ravioli slab 6 mm half",
+    "layers": 16,
+    "time_to_core_75_s": 223.9,
+    "exact_s": 223.8
+   },
+   {
+    "case": "ravioli slab 6 mm half",
+    "layers": 32,
+    "time_to_core_75_s": 223.9,
+    "exact_s": 223.8
+   },
+   {
+    "case": "gnocchi cylinder r 9.5 mm",
+    "layers": 8,
+    "time_to_core_75_s": 268.1,
+    "exact_s": 267.2
+   },
+   {
+    "case": "gnocchi cylinder r 9.5 mm",
+    "layers": 16,
+    "time_to_core_75_s": 267.4,
+    "exact_s": 267.2
+   },
+   {
+    "case": "gnocchi cylinder r 9.5 mm",
+    "layers": 32,
+    "time_to_core_75_s": 267.3,
+    "exact_s": 267.2
+   }
+  ],
+  "steps_layers_energy": [
+   {
+    "dish": "cream_mushroom",
+    "dt": 0.05,
+    "layers": 8,
+    "core_max_mean": 83.36,
+    "core_p1": 57.12,
+    "t_target": 163.4,
+    "water_g": 48.28,
+    "energy_gap_pct": [
+     -0.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   {
+    "dish": "cream_mushroom",
+    "dt": 0.025,
+    "layers": 8,
+    "core_max_mean": 83.36,
+    "core_p1": 57.11,
+    "t_target": 163.4,
+    "water_g": 48.31,
+    "energy_gap_pct": [
+     -0.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   {
+    "dish": "cream_mushroom",
+    "dt": 0.02,
+    "layers": 16,
+    "core_max_mean": 83.28,
+    "core_p1": 57.01,
+    "t_target": 163.2,
+    "water_g": 48.23,
+    "energy_gap_pct": [
+     -0.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   {
+    "dish": "ravioli_cream",
+    "dt": 0.05,
+    "layers": 8,
+    "core_max_mean": 53.42,
+    "core_p1": 28.99,
+    "t_target": 167.5,
+    "water_g": 83.88,
+    "energy_gap_pct": [
+     -3.34,
+     -0.0,
+     -0.0
+    ]
+   },
+   {
+    "dish": "ravioli_cream",
+    "dt": 0.025,
+    "layers": 8,
+    "core_max_mean": 53.46,
+    "core_p1": 29.05,
+    "t_target": 167.7,
+    "water_g": 83.88,
+    "energy_gap_pct": [
+     -3.41,
+     -0.0,
+     -0.0
+    ]
+   },
+   {
+    "dish": "ravioli_cream",
+    "dt": 0.02,
+    "layers": 16,
+    "core_max_mean": 52.12,
+    "core_p1": 27.14,
+    "t_target": 162.9,
+    "water_g": 80.88,
+    "energy_gap_pct": [
+     -3.27,
+     -0.0,
+     -0.0
+    ]
+   },
+   {
+    "dish": "gnocchi_rose",
+    "dt": 0.05,
+    "layers": 8,
+    "core_max_mean": 49.26,
+    "core_p1": 22.86,
+    "t_target": 180.6,
+    "water_g": 86.45,
+    "energy_gap_pct": [
+     -2.64,
+     -0.0,
+     -0.0
+    ]
+   },
+   {
+    "dish": "gnocchi_rose",
+    "dt": 0.025,
+    "layers": 8,
+    "core_max_mean": 49.29,
+    "core_p1": 22.86,
+    "t_target": 180.8,
+    "water_g": 86.47,
+    "energy_gap_pct": [
+     -2.68,
+     -0.0,
+     -0.0
+    ]
+   },
+   {
+    "dish": "gnocchi_rose",
+    "dt": 0.02,
+    "layers": 16,
+    "core_max_mean": 47.52,
+    "core_p1": 22.42,
+    "t_target": 174.5,
+    "water_g": 82.99,
+    "energy_gap_pct": [
+     -2.48,
+     -0.0,
+     -0.0
+    ]
+   }
+  ]
+ },
+ "A0_clearance": {
+  "sauce block spec": {
+   "X": 1436,
+   "Y": 190,
+   "margins_mm": {
+    "20": [
+     20.4,
+     -12.5
+    ],
+    "25": [
+     29.3,
+     6.4
+    ],
+    "30": [
+     33.1,
+     14.4
+    ],
+    "45": [
+     30.7,
+     12.1
+    ],
+    "60": [
+     17.8,
+     -0.9
+    ]
+   }
+  },
+  "sauce block proposed": {
+   "X": 1422,
+   "Y": 193,
+   "margins_mm": {
+    "20": [
+     28.2,
+     -8.5
+    ],
+    "25": [
+     40.3,
+     14.8
+    ],
+    "30": [
+     46.0,
+     26.3
+    ],
+    "45": [
+     45.3,
+     26.7
+    ],
+    "60": [
+     31.6,
+     12.9
+    ]
+   }
+  },
+  "wash nozzle Y170 leaning 0 deg, travel Z1570": {
+   "travel_kit": [
+    -10.4,
+    "cup-wash nozzle"
+   ],
+   "travel_finish": [
+    22.9,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 58.1,
+    "60": 19.9
+   }
+  },
+  "wash nozzle Y170 leaning 0 deg, travel Z1585": {
+   "travel_kit": [
+    -10.4,
+    "cup-wash nozzle"
+   ],
+   "travel_finish": [
+    27.2,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 58.1,
+    "60": 19.9
+   }
+  },
+  "wash nozzle Y130 leaning 20 deg, travel Z1570": {
+   "travel_kit": [
+    20.0,
+    "cup-wash nozzle"
+   ],
+   "travel_finish": [
+    22.9,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 54.0,
+    "60": 26.2
+   }
+  },
+  "wash nozzle Y130 leaning 20 deg, travel Z1585": {
+   "travel_kit": [
+    20.0,
+    "cup-wash nozzle"
+   ],
+   "travel_finish": [
+    27.2,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 54.0,
+    "60": 26.2
+   }
+  },
+  "wash nozzle Y120 leaning 25 deg, travel Z1570": {
+   "travel_kit": [
+    22.6,
+    "cup-cook head"
+   ],
+   "travel_finish": [
+    22.9,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 52.4,
+    "60": 28.5
+   }
+  },
+  "wash nozzle Y120 leaning 25 deg, travel Z1585": {
+   "travel_kit": [
+    26.1,
+    "cup-sauce nozzles"
+   ],
+   "travel_finish": [
+    27.2,
+    "tool-sauce nozzles"
+   ],
+   "lowering": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "tipping": [
+    22.4,
+    "tool-sauce nozzles"
+   ],
+   "spray_margin_mm": {
+    "25": 52.4,
+    "60": 28.5
+   }
+  }
+ },
+ "A_tipping": {
+  "revB_sticky": {
+   "note": "spec rev B, pasta neither rinsed nor oiled (30-150 mN per touching point)",
+   "cases": {
+    "penne": {
+     "passed": 23,
+     "trials": 60,
+     "in_drum_mean": 0.89,
+     "cup_g_mean": 31.87,
+     "cup_g_p95": 90.9,
+     "spilled_trials": 8,
+     "hit_arm_trials": 18,
+     "errors": 0
+    },
+    "penne_tomato": {
+     "passed": 25,
+     "trials": 60,
+     "in_drum_mean": 0.9198,
+     "cup_g_mean": 23.96,
+     "cup_g_p95": 71.6,
+     "spilled_trials": 12,
+     "hit_arm_trials": 17,
+     "errors": 0
+    },
+    "ravioli": {
+     "passed": 39,
+     "trials": 60,
+     "in_drum_mean": 0.9766,
+     "cup_g_mean": 4.95,
+     "cup_g_p95": 24.2,
+     "spilled_trials": 5,
+     "hit_arm_trials": 5,
+     "errors": 0
+    },
+    "gnocchi": {
+     "passed": 20,
+     "trials": 60,
+     "in_drum_mean": 0.7766,
+     "cup_g_mean": 56.1,
+     "cup_g_p95": 132.9,
+     "spilled_trials": 2,
+     "hit_arm_trials": 2,
+     "errors": 0
+    },
+    "ragu": {
+     "passed": 27,
+     "trials": 60,
+     "in_drum_mean": 0.9229,
+     "cup_g_mean": 35.56,
+     "cup_g_p95": 100.5,
+     "spilled_trials": 20,
+     "hit_arm_trials": 18,
+     "errors": 0
+    },
+    "big": {
+     "passed": 26,
+     "trials": 60,
+     "in_drum_mean": 0.9255,
+     "cup_g_mean": 44.6,
+     "cup_g_p95": 127.4,
+     "spilled_trials": 18,
+     "hit_arm_trials": 22,
+     "errors": 0
+    }
+   }
+  },
+  "remedy": {
+   "note": "sticky pasta, one change at a time",
+   "cases": {
+    "penne_tomato: spec (145 deg, 3 shakes of 12 deg)": {
+     "passed": 6,
+     "trials": 24,
+     "in_drum_mean": 0.8847,
+     "cup_g_mean": 33.72,
+     "cup_g_p95": 86.1,
+     "spilled_trials": 8,
+     "hit_arm_trials": 10,
+     "errors": 0
+    },
+    "penne_tomato: tilt 160": {
+     "passed": 7,
+     "trials": 24,
+     "in_drum_mean": 0.8972,
+     "cup_g_mean": 30.6,
+     "cup_g_p95": 91.5,
+     "spilled_trials": 7,
+     "hit_arm_trials": 11,
+     "errors": 0
+    },
+    "penne_tomato: 8 shakes": {
+     "passed": 6,
+     "trials": 24,
+     "in_drum_mean": 0.8799,
+     "cup_g_mean": 35.08,
+     "cup_g_p95": 123.6,
+     "spilled_trials": 8,
+     "hit_arm_trials": 10,
+     "errors": 0
+    },
+    "penne_tomato: 3 knocks at 60 deg/s": {
+     "passed": 7,
+     "trials": 24,
+     "in_drum_mean": 0.8911,
+     "cup_g_mean": 31.04,
+     "cup_g_p95": 70.3,
+     "spilled_trials": 8,
+     "hit_arm_trials": 11,
+     "errors": 0
+    },
+    "penne_tomato: 3 knocks at 120 deg/s": {
+     "passed": 7,
+     "trials": 24,
+     "in_drum_mean": 0.8958,
+     "cup_g_mean": 29.83,
+     "cup_g_p95": 76.6,
+     "spilled_trials": 8,
+     "hit_arm_trials": 10,
+     "errors": 0
+    },
+    "penne_tomato: tilt 160 + 3 knocks": {
+     "passed": 7,
+     "trials": 24,
+     "in_drum_mean": 0.8961,
+     "cup_g_mean": 30.79,
+     "cup_g_p95": 90.9,
+     "spilled_trials": 8,
+     "hit_arm_trials": 10,
+     "errors": 0
+    },
+    "penne_tomato: vibration 5 g, 1.5 s": {
+     "passed": 11,
+     "trials": 24,
+     "in_drum_mean": 0.9573,
+     "cup_g_mean": 12.88,
+     "cup_g_p95": 71.1,
+     "spilled_trials": 2,
+     "hit_arm_trials": 10,
+     "errors": 0
+    },
+    "ravioli: spec (145 deg, 3 shakes of 12 deg)": {
+     "passed": 12,
+     "trials": 24,
+     "in_drum_mean": 0.9629,
+     "cup_g_mean": 7.85,
+     "cup_g_p95": 28.4,
+     "spilled_trials": 3,
+     "hit_arm_trials": 3,
+     "errors": 0
+    },
+    "ravioli: tilt 160": {
+     "passed": 15,
+     "trials": 24,
+     "in_drum_mean": 0.968,
+     "cup_g_mean": 6.74,
+     "cup_g_p95": 30.9,
+     "spilled_trials": 3,
+     "hit_arm_trials": 1,
+     "errors": 0
+    },
+    "ravioli: 8 shakes": {
+     "passed": 14,
+     "trials": 24,
+     "in_drum_mean": 0.968,
+     "cup_g_mean": 6.74,
+     "cup_g_p95": 26.3,
+     "spilled_trials": 3,
+     "hit_arm_trials": 3,
+     "errors": 0
+    },
+    "ravioli: 3 knocks at 60 deg/s": {
+     "passed": 12,
+     "trials": 24,
+     "in_drum_mean": 0.9656,
+     "cup_g_mean": 7.26,
+     "cup_g_p95": 26.3,
+     "spilled_trials": 3,
+     "hit_arm_trials": 3,
+     "errors": 0
+    },
+    "ravioli: 3 knocks at 120 deg/s": {
+     "passed": 15,
+     "trials": 24,
+     "in_drum_mean": 0.9712,
+     "cup_g_mean": 5.94,
+     "cup_g_p95": 26.3,
+     "spilled_trials": 3,
+     "hit_arm_trials": 3,
+     "errors": 0
+    },
+    "ravioli: tilt 160 + 3 knocks": {
+     "passed": 16,
+     "trials": 24,
+     "in_drum_mean": 0.9726,
+     "cup_g_mean": 5.73,
+     "cup_g_p95": 24.6,
+     "spilled_trials": 2,
+     "hit_arm_trials": 1,
+     "errors": 0
+    },
+    "ravioli: vibration 5 g, 1.5 s": {
+     "passed": 13,
+     "trials": 24,
+     "in_drum_mean": 0.9789,
+     "cup_g_mean": 4.03,
+     "cup_g_p95": 12.1,
+     "spilled_trials": 4,
+     "hit_arm_trials": 2,
+     "errors": 0
+    }
+   }
+  },
+  "clump": {
+   "note": "lumps glued to the pan wall with the given total pull-off force; the portion weighs 2-3 N; the glue is brittle: after 1 mm of movement only the normal stickiness is left",
+   "cases": {
+    "penne, 1 lump(s), glued with 3 N, spec shakes": {
+     "passed": 3,
+     "trials": 12,
+     "in_drum_mean": 0.2732,
+     "cup_g_mean": 218.04,
+     "cup_g_p95": 300.0,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "penne, 1 lump(s), glued with 3 N, 3 knocks": {
+     "passed": 4,
+     "trials": 12,
+     "in_drum_mean": 0.3555,
+     "cup_g_mean": 193.36,
+     "cup_g_p95": 295.9,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "penne, 1 lump(s), glued with 3 N, vibration 5 g": {
+     "passed": 6,
+     "trials": 12,
+     "in_drum_mean": 0.5242,
+     "cup_g_mean": 142.74,
+     "cup_g_p95": 293.8,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "penne, 1 lump(s), glued with 6 N, spec shakes": {
+     "passed": 2,
+     "trials": 12,
+     "in_drum_mean": 0.2683,
+     "cup_g_mean": 219.29,
+     "cup_g_p95": 300.0,
+     "spilled_trials": 1,
+     "hit_arm_trials": 3,
+     "errors": 0
+    },
+    "penne, 1 lump(s), glued with 6 N, 3 knocks": {
+     "passed": 3,
+     "trials": 12,
+     "in_drum_mean": 0.3517,
+     "cup_g_mean": 194.5,
+     "cup_g_p95": 300.0,
+     "spilled_trials": 0,
+     "hit_arm_trials": 3,
+     "errors": 0
+    },
+    "penne, 1 lump(s), glued with 6 N, vibration 5 g": {
+     "passed": 8,
+     "trials": 12,
+     "in_drum_mean": 0.6777,
+     "cup_g_mean": 96.68,
+     "cup_g_p95": 295.9,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "penne, 1 lump(s), glued with 12 N, spec shakes": {
+     "passed": 1,
+     "trials": 12,
+     "in_drum_mean": 0.175,
+     "cup_g_mean": 246.99,
+     "cup_g_p95": 300.0,
+     "spilled_trials": 2,
+     "hit_arm_trials": 3,
+     "errors": 0
+    },
+    "penne, 1 lump(s), glued with 12 N, 3 knocks": {
+     "passed": 1,
+     "trials": 12,
+     "in_drum_mean": 0.176,
+     "cup_g_mean": 245.74,
+     "cup_g_p95": 300.0,
+     "spilled_trials": 5,
+     "hit_arm_trials": 3,
+     "errors": 0
+    },
+    "penne, 1 lump(s), glued with 12 N, vibration 5 g": {
+     "passed": 5,
+     "trials": 12,
+     "in_drum_mean": 0.5979,
+     "cup_g_mean": 120.33,
+     "cup_g_p95": 295.9,
+     "spilled_trials": 1,
+     "hit_arm_trials": 4,
+     "errors": 0
+    },
+    "penne, 1 lump(s), glued with 25 N, spec shakes": {
+     "passed": 0,
+     "trials": 12,
+     "in_drum_mean": 0.0062,
+     "cup_g_mean": 296.99,
+     "cup_g_p95": 300.0,
+     "spilled_trials": 3,
+     "hit_arm_trials": 2,
+     "errors": 0
+    },
+    "penne, 1 lump(s), glued with 25 N, 3 knocks": {
+     "passed": 0,
+     "trials": 12,
+     "in_drum_mean": 0.0062,
+     "cup_g_mean": 296.06,
+     "cup_g_p95": 300.0,
+     "spilled_trials": 5,
+     "hit_arm_trials": 1,
+     "errors": 0
+    },
+    "penne, 1 lump(s), glued with 25 N, vibration 5 g": {
+     "passed": 3,
+     "trials": 12,
+     "in_drum_mean": 0.4212,
+     "cup_g_mean": 172.51,
+     "cup_g_p95": 297.9,
+     "spilled_trials": 3,
+     "hit_arm_trials": 2,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 3 N, spec shakes": {
+     "passed": 3,
+     "trials": 12,
+     "in_drum_mean": 0.288,
+     "cup_g_mean": 213.59,
+     "cup_g_p95": 294.2,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 3 N, 3 knocks": {
+     "passed": 4,
+     "trials": 12,
+     "in_drum_mean": 0.3676,
+     "cup_g_mean": 189.73,
+     "cup_g_p95": 294.2,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 3 N, vibration 5 g": {
+     "passed": 7,
+     "trials": 12,
+     "in_drum_mean": 0.6103,
+     "cup_g_mean": 116.91,
+     "cup_g_p95": 283.1,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 6 N, spec shakes": {
+     "passed": 2,
+     "trials": 12,
+     "in_drum_mean": 0.2071,
+     "cup_g_mean": 237.24,
+     "cup_g_p95": 294.2,
+     "spilled_trials": 2,
+     "hit_arm_trials": 3,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 6 N, 3 knocks": {
+     "passed": 3,
+     "trials": 12,
+     "in_drum_mean": 0.3638,
+     "cup_g_mean": 189.52,
+     "cup_g_p95": 294.2,
+     "spilled_trials": 5,
+     "hit_arm_trials": 5,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 6 N, vibration 5 g": {
+     "passed": 6,
+     "trials": 12,
+     "in_drum_mean": 0.6103,
+     "cup_g_mean": 116.59,
+     "cup_g_p95": 283.1,
+     "spilled_trials": 1,
+     "hit_arm_trials": 1,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 12 N, spec shakes": {
+     "passed": 1,
+     "trials": 12,
+     "in_drum_mean": 0.1127,
+     "cup_g_mean": 263.49,
+     "cup_g_p95": 296.3,
+     "spilled_trials": 7,
+     "hit_arm_trials": 3,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 12 N, 3 knocks": {
+     "passed": 1,
+     "trials": 12,
+     "in_drum_mean": 0.1134,
+     "cup_g_mean": 262.55,
+     "cup_g_p95": 294.9,
+     "spilled_trials": 5,
+     "hit_arm_trials": 4,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 12 N, vibration 5 g": {
+     "passed": 5,
+     "trials": 12,
+     "in_drum_mean": 0.6044,
+     "cup_g_mean": 116.8,
+     "cup_g_p95": 283.1,
+     "spilled_trials": 5,
+     "hit_arm_trials": 2,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 25 N, spec shakes": {
+     "passed": 0,
+     "trials": 12,
+     "in_drum_mean": 0.0183,
+     "cup_g_mean": 290.04,
+     "cup_g_p95": 297.9,
+     "spilled_trials": 9,
+     "hit_arm_trials": 1,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 25 N, 3 knocks": {
+     "passed": 0,
+     "trials": 12,
+     "in_drum_mean": 0.0173,
+     "cup_g_mean": 290.04,
+     "cup_g_p95": 296.3,
+     "spilled_trials": 10,
+     "hit_arm_trials": 1,
+     "errors": 0
+    },
+    "penne, 3 lump(s), glued with 25 N, vibration 5 g": {
+     "passed": 3,
+     "trials": 12,
+     "in_drum_mean": 0.6006,
+     "cup_g_mean": 117.94,
+     "cup_g_p95": 287.7,
+     "spilled_trials": 6,
+     "hit_arm_trials": 2,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 3 N, spec shakes": {
+     "passed": 11,
+     "trials": 12,
+     "in_drum_mean": 0.9167,
+     "cup_g_mean": 18.37,
+     "cup_g_p95": 99.2,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 3 N, 3 knocks": {
+     "passed": 12,
+     "trials": 12,
+     "in_drum_mean": 1.0,
+     "cup_g_mean": 0.0,
+     "cup_g_p95": 0.0,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 3 N, vibration 5 g": {
+     "passed": 11,
+     "trials": 12,
+     "in_drum_mean": 0.9167,
+     "cup_g_mean": 18.37,
+     "cup_g_p95": 99.2,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 6 N, spec shakes": {
+     "passed": 12,
+     "trials": 12,
+     "in_drum_mean": 1.0,
+     "cup_g_mean": 0.0,
+     "cup_g_p95": 0.0,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 6 N, 3 knocks": {
+     "passed": 12,
+     "trials": 12,
+     "in_drum_mean": 1.0,
+     "cup_g_mean": 0.0,
+     "cup_g_p95": 0.0,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 6 N, vibration 5 g": {
+     "passed": 11,
+     "trials": 12,
+     "in_drum_mean": 0.9167,
+     "cup_g_mean": 18.37,
+     "cup_g_p95": 99.2,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 12 N, spec shakes": {
+     "passed": 0,
+     "trials": 12,
+     "in_drum_mean": 0.0136,
+     "cup_g_mean": 217.2,
+     "cup_g_p95": 220.4,
+     "spilled_trials": 1,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 12 N, 3 knocks": {
+     "passed": 0,
+     "trials": 12,
+     "in_drum_mean": 0.0136,
+     "cup_g_mean": 217.2,
+     "cup_g_p95": 220.4,
+     "spilled_trials": 1,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 12 N, vibration 5 g": {
+     "passed": 11,
+     "trials": 12,
+     "in_drum_mean": 0.9167,
+     "cup_g_mean": 18.37,
+     "cup_g_p95": 99.2,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 25 N, spec shakes": {
+     "passed": 0,
+     "trials": 12,
+     "in_drum_mean": 0.0009,
+     "cup_g_mean": 219.98,
+     "cup_g_p95": 220.4,
+     "spilled_trials": 1,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 25 N, 3 knocks": {
+     "passed": 0,
+     "trials": 12,
+     "in_drum_mean": 0.0073,
+     "cup_g_mean": 218.59,
+     "cup_g_p95": 220.4,
+     "spilled_trials": 1,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli, 1 lump(s), glued with 25 N, vibration 5 g": {
+     "passed": 7,
+     "trials": 12,
+     "in_drum_mean": 0.6667,
+     "cup_g_mean": 73.47,
+     "cup_g_p95": 220.4,
+     "spilled_trials": 0,
+     "hit_arm_trials": 1,
+     "errors": 0
+    }
+   }
+  },
+  "revA": {
+   "note": "old design: cup tips to the front at Y90 Z1400 over the lip of the drum at +45",
+   "cases": {
+    "penne": {
+     "passed": 0,
+     "trials": 40,
+     "in_drum_mean": 0.3327,
+     "cup_g_mean": 0.41,
+     "cup_g_p95": 3.7,
+     "spilled_trials": 40,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli": {
+     "passed": 0,
+     "trials": 40,
+     "in_drum_mean": 0.299,
+     "cup_g_mean": 0.38,
+     "cup_g_p95": 0.2,
+     "spilled_trials": 40,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "gnocchi": {
+     "passed": 0,
+     "trials": 40,
+     "in_drum_mean": 0.344,
+     "cup_g_mean": 0.0,
+     "cup_g_p95": 0.0,
+     "spilled_trials": 40,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ragu": {
+     "passed": 0,
+     "trials": 40,
+     "in_drum_mean": 0.3832,
+     "cup_g_mean": 0.3,
+     "cup_g_p95": 2.1,
+     "spilled_trials": 40,
+     "hit_arm_trials": 0,
+     "errors": 0
+    }
+   }
+  },
+  "revB_normal": {
+   "note": "spec rev B, pasta rinsed or lightly oiled (stick force 1-30 mN per touching point)",
+   "cases": {
+    "penne": {
+     "passed": 59,
+     "trials": 60,
+     "in_drum_mean": 0.9991,
+     "cup_g_mean": 0.27,
+     "cup_g_p95": 2.5,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "penne_tomato": {
+     "passed": 57,
+     "trials": 60,
+     "in_drum_mean": 0.9984,
+     "cup_g_mean": 0.5,
+     "cup_g_p95": 0.4,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ravioli": {
+     "passed": 60,
+     "trials": 60,
+     "in_drum_mean": 0.9996,
+     "cup_g_mean": 0.08,
+     "cup_g_p95": 0.0,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "gnocchi": {
+     "passed": 60,
+     "trials": 60,
+     "in_drum_mean": 1.0,
+     "cup_g_mean": 0.0,
+     "cup_g_p95": 0.0,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "ragu": {
+     "passed": 59,
+     "trials": 60,
+     "in_drum_mean": 0.9989,
+     "cup_g_mean": 0.53,
+     "cup_g_p95": 4.0,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    },
+    "big": {
+     "passed": 60,
+     "trials": 60,
+     "in_drum_mean": 0.9993,
+     "cup_g_mean": 0.43,
+     "cup_g_p95": 4.0,
+     "spilled_trials": 0,
+     "hit_arm_trials": 0,
+     "errors": 0
+    }
+   }
+  }
+ },
+ "B_tumbling": {},
+ "C_pouring": {
+  "design": {
+   "note": "which funnel catches the food",
+   "cases": {
+    "spec funnel": {
+     "passed": 0,
+     "trials": 16,
+     "solid_in_bowl_mean": 0.4637,
+     "lost_g_mean": 228.4,
+     "lost_g_max": 546.8,
+     "spilled_trials": 16,
+     "solid_left_in_drum_trials": 2,
+     "drum_g_max": 396.0,
+     "piece_stuck_in_funnel_trials": 0,
+     "clearance_to_swinging_drum": {
+      "gap_mm": -58.9,
+      "at_drum_deg": -33.0
+     },
+     "errors": 0
+    },
+    "spec funnel 80 mm further to the front": {
+     "passed": 0,
+     "trials": 16,
+     "solid_in_bowl_mean": 0.9082,
+     "lost_g_mean": 16.0,
+     "lost_g_max": 58.6,
+     "spilled_trials": 16,
+     "solid_left_in_drum_trials": 2,
+     "drum_g_max": 415.7,
+     "piece_stuck_in_funnel_trials": 0,
+     "clearance_to_swinging_drum": {
+      "gap_mm": -55.4,
+      "at_drum_deg": -14.0
+     },
+     "errors": 0
+    },
+    "long low funnel at Y165": {
+     "passed": 0,
+     "trials": 16,
+     "solid_in_bowl_mean": 0.9004,
+     "lost_g_mean": 24.5,
+     "lost_g_max": 47.2,
+     "spilled_trials": 16,
+     "solid_left_in_drum_trials": 2,
+     "drum_g_max": 306.4,
+     "piece_stuck_in_funnel_trials": 1,
+     "clearance_to_swinging_drum": {
+      "gap_mm": 11.8,
+      "at_drum_deg": -32.0
+     },
+     "errors": 0
+    },
+    "long low funnel at Y165, deck 60 mm lower": {
+     "passed": 1,
+     "trials": 16,
+     "solid_in_bowl_mean": 0.9191,
+     "lost_g_mean": 10.5,
+     "lost_g_max": 26.7,
+     "spilled_trials": 15,
+     "solid_left_in_drum_trials": 2,
+     "drum_g_max": 372.5,
+     "piece_stuck_in_funnel_trials": 1,
+     "clearance_to_swinging_drum": {
+      "gap_mm": 11.8,
+      "at_drum_deg": -32.0
+     },
+     "errors": 0
+    }
+   }
+  }
+ },
+ "C_where_the_food_falls": {
+  "note": "where the pieces cross each height when nothing is under the drum; share of mass; 5 dishes x 16 random pours",
+  "planes": [
+   {
+    "z_mm": 1010,
+    "y_mm": {
+     "0.2": 95,
+     "1": 106,
+     "5": 120,
+     "50": 158,
+     "95": 212,
+     "99": 274,
+     "99.8": 316
+    },
+    "abs_x_mm": {
+     "50": 18,
+     "95": 99,
+     "99": 113,
+     "99.8": 122
+    },
+    "drum_angle_deg": {
+     "1": -38,
+     "50": -19,
+     "99": -9
+    },
+    "speed_m_s": {
+     "5": 1.02,
+     "50": 1.25,
+     "95": 1.74
+    }
+   },
+   {
+    "z_mm": 985,
+    "y_mm": {
+     "0.2": 78,
+     "1": 89,
+     "5": 103,
+     "50": 139,
+     "95": 185,
+     "99": 244,
+     "99.8": 292
+    },
+    "abs_x_mm": {
+     "50": 17,
+     "95": 96,
+     "99": 111,
+     "99.8": 122
+    },
+    "drum_angle_deg": {
+     "1": -39,
+     "50": -19,
+     "99": -10
+    },
+    "speed_m_s": {
+     "5": 1.22,
+     "50": 1.44,
+     "95": 1.88
+    }
+   },
+   {
+    "z_mm": 950,
+    "y_mm": {
+     "0.2": 56,
+     "1": 67,
+     "5": 81,
+     "50": 117,
+     "95": 157,
+     "99": 211,
+     "99.8": 265
+    },
+    "abs_x_mm": {
+     "50": 17,
+     "95": 92,
+     "99": 108,
+     "99.8": 122
+    },
+    "drum_angle_deg": {
+     "1": -39,
+     "50": -20,
+     "99": -10
+    },
+    "speed_m_s": {
+     "5": 1.45,
+     "50": 1.66,
+     "95": 2.06
+    }
+   },
+   {
+    "z_mm": 920,
+    "y_mm": {
+     "0.2": 38,
+     "1": 50,
+     "5": 64,
+     "50": 101,
+     "95": 139,
+     "99": 188,
+     "99.8": 243
+    },
+    "abs_x_mm": {
+     "50": 16,
+     "95": 89,
+     "99": 106,
+     "99.8": 121
+    },
+    "drum_angle_deg": {
+     "1": -39,
+     "50": -20,
+     "99": -10
+    },
+    "speed_m_s": {
+     "5": 1.62,
+     "50": 1.83,
+     "95": 2.2
+    }
+   },
+   {
+    "z_mm": 890,
+    "y_mm": {
+     "0.2": 23,
+     "1": 35,
+     "5": 48,
+     "50": 86,
+     "95": 123,
+     "99": 168,
+     "99.8": 224
+    },
+    "abs_x_mm": {
+     "50": 16,
+     "95": 86,
+     "99": 104,
+     "99.8": 123
+    },
+    "drum_angle_deg": {
+     "1": -39,
+     "50": -20,
+     "99": -10
+    },
+    "speed_m_s": {
+     "5": 1.78,
+     "50": 1.99,
+     "95": 2.33
+    }
+   },
+   {
+    "z_mm": 855,
+    "y_mm": {
+     "0.2": 5,
+     "1": 18,
+     "5": 31,
+     "50": 71,
+     "95": 109,
+     "99": 146,
+     "99.8": 203
+    },
+    "abs_x_mm": {
+     "50": 16,
+     "95": 83,
+     "99": 103,
+     "99.8": 122
+    },
+    "drum_angle_deg": {
+     "1": -39,
+     "50": -21,
+     "99": -10
+    },
+    "speed_m_s": {
+     "5": 1.94,
+     "50": 2.15,
+     "95": 2.47
+    }
+   }
+  ]
+ },
+ "C_sauce_estimates": {
+  "running_sauce_lands_at_y_mm": {
+   "Z985": [
+    95,
+    118,
+    135
+   ],
+   "Z950": [
+    87,
+    110,
+    128
+   ],
+   "Z890": [
+    74,
+    99,
+    119
+   ],
+   "Z855": [
+    68,
+    94,
+    114
+   ],
+   "drum_angle_when_it_starts": [
+    3,
+    4,
+    5
+   ],
+   "speed_at_lip_m_s": [
+    0.24,
+    0.31,
+    0.4
+   ]
+  },
+  "sauce_left_in_drum_g": {
+   "thin cream, 3 s at the pour angle": [
+    16,
+    34,
+    68
+   ],
+   "thin cream, 8 s at the pour angle": [
+    10,
+    21,
+    41
+   ],
+   "thick cream sauce, 3 s at the pour angle": [
+    45,
+    100,
+    210
+   ],
+   "thick cream sauce, 8 s at the pour angle": [
+    28,
+    62,
+    129
+   ],
+   "tomato sauce, 3 s at the pour angle": [
+    81,
+    159,
+    280
+   ],
+   "tomato sauce, 8 s at the pour angle": [
+    52,
+    109,
+    211
+   ]
+  },
+  "splash": {
+   "thin cream, from the lip straight into the bowl": {
+    "speed_m_s": [
+     2.4,
+     2.7
+    ],
+    "share_that_splashes": 0.86,
+    "share_with_droplets_over_the_rim": 0.23
+   },
+   "thin cream, from the funnel outlet": {
+    "speed_m_s": [
+     1.6,
+     1.8
+    ],
+    "share_that_splashes": 0.49,
+    "share_with_droplets_over_the_rim": 0.01
+   },
+   "thin cream, deck 60 mm lower, from the lip": {
+    "speed_m_s": [
+     2.6,
+     2.9
+    ],
+    "share_that_splashes": 0.91,
+    "share_with_droplets_over_the_rim": 0.32
+   },
+   "thick cream sauce, from the lip straight into the bowl": {
+    "speed_m_s": [
+     2.4,
+     2.7
+    ],
+    "share_that_splashes": 0.45,
+    "share_with_droplets_over_the_rim": 0.12
+   },
+   "thick cream sauce, from the funnel outlet": {
+    "speed_m_s": [
+     1.6,
+     1.8
+    ],
+    "share_that_splashes": 0.11,
+    "share_with_droplets_over_the_rim": 0.0
+   },
+   "thick cream sauce, deck 60 mm lower, from the lip": {
+    "speed_m_s": [
+     2.6,
+     2.9
+    ],
+    "share_that_splashes": 0.53,
+    "share_with_droplets_over_the_rim": 0.18
+   },
+   "tomato sauce, from the lip straight into the bowl": {
+    "speed_m_s": [
+     2.4,
+     2.7
+    ],
+    "share_that_splashes": 0.22,
+    "share_with_droplets_over_the_rim": 0.06
+   },
+   "tomato sauce, from the funnel outlet": {
+    "speed_m_s": [
+     1.6,
+     1.8
+    ],
+    "share_that_splashes": 0.03,
+    "share_with_droplets_over_the_rim": 0.0
+   },
+   "tomato sauce, deck 60 mm lower, from the lip": {
+    "speed_m_s": [
+     2.6,
+     2.9
+    ],
+    "share_that_splashes": 0.3,
+    "share_with_droplets_over_the_rim": 0.1
+   }
+  }
+ },
+ "D_heating": {
+  "demo_recipes": {
+   "cream_mushroom": {
+    "core75_share": 0.2685,
+    "core_p1": 40.8,
+    "core_median": 69.0,
+    "time_total_s": [
+     173.8,
+     217.9
+    ],
+    "time_to_target_s": [
+     143.7,
+     187.8
+    ],
+    "ir_ahead_of_core_c": [
+     25.2,
+     44.2
+    ],
+    "water_lost_g": [
+     21.1,
+     46.5
+    ],
+    "wall_max_c": [
+     126.2,
+     140.3
+    ],
+    "scorch_index": [
+     0.3,
+     1.0
+    ],
+    "served_c": [
+     76.5,
+     80.7
+    ]
+   },
+   "rose": {
+    "core75_share": 0.332,
+    "core_p1": 42.9,
+    "core_median": 70.8,
+    "time_total_s": [
+     187.7,
+     233.5
+    ],
+    "time_to_target_s": [
+     152.7,
+     198.5
+    ],
+    "ir_ahead_of_core_c": [
+     24.6,
+     43.5
+    ],
+    "water_lost_g": [
+     26.3,
+     57.2
+    ],
+    "wall_max_c": [
+     127.5,
+     144.2
+    ],
+    "scorch_index": [
+     0.4,
+     1.4
+    ],
+    "served_c": [
+     77.3,
+     81.5
+    ]
+   },
+   "tomato": {
+    "core75_share": 0.328,
+    "core_p1": 42.8,
+    "core_median": 70.6,
+    "time_total_s": [
+     188.1,
+     233.7
+    ],
+    "time_to_target_s": [
+     153.1,
+     198.6
+    ],
+    "ir_ahead_of_core_c": [
+     24.7,
+     43.7
+    ],
+    "water_lost_g": [
+     26.3,
+     57.4
+    ],
+    "wall_max_c": [
+     127.5,
+     144.2
+    ],
+    "scorch_index": [
+     0.4,
+     1.4
+    ],
+    "served_c": [
+     77.1,
+     81.4
+    ]
+   },
+   "ravioli_cream": {
+    "core75_share": 0.0,
+    "core_p1": 20.2,
+    "core_median": 35.6,
+    "time_total_s": [
+     217.8,
+     288.5
+    ],
+    "time_to_target_s": [
+     190.8,
+     261.4
+    ],
+    "ir_ahead_of_core_c": [
+     50.8,
+     61.3
+    ],
+    "water_lost_g": [
+     19.8,
+     47.7
+    ],
+    "wall_max_c": [
+     126.1,
+     143.3
+    ],
+    "scorch_index": [
+     0.4,
+     1.5
+    ],
+    "served_c": [
+     58.4,
+     64.6
+    ]
+   },
+   "gnocchi_rose": {
+    "core75_share": 0.0,
+    "core_p1": 17.4,
+    "core_median": 31.8,
+    "time_total_s": [
+     238.6,
+     314.3
+    ],
+    "time_to_target_s": [
+     211.5,
+     287.2
+    ],
+    "ir_ahead_of_core_c": [
+     54.1,
+     64.1
+    ],
+    "water_lost_g": [
+     23.3,
+     55.7
+    ],
+    "wall_max_c": [
+     127.6,
+     148.3
+    ],
+    "scorch_index": [
+     0.5,
+     2.2
+    ],
+    "served_c": [
+     62.9,
+     68.6
+    ]
+   },
+   "ragu": {
+    "core75_share": 0.6015,
+    "core_p1": 52.1,
+    "core_median": 77.1,
+    "time_total_s": [
+     272.6,
+     349.2
+    ],
+    "time_to_target_s": [
+     237.3,
+     313.8
+    ],
+    "ir_ahead_of_core_c": [
+     16.1,
+     34.3
+    ],
+    "water_lost_g": [
+     29.6,
+     69.9
+    ],
+    "wall_max_c": [
+     123.3,
+     134.8
+    ],
+    "scorch_index": [
+     0.4,
+     1.3
+    ],
+    "served_c": [
+     79.0,
+     82.1
+    ]
+   }
+  },
+  "safe_recipes": {
+   "cream_mushroom": {
+    "power_w": 3500,
+    "target_c": 88.0,
+    "hold_w": 1500.0,
+    "hold_s": 210,
+    "t_target": 158,
+    "total": 364,
+    "core75_share": 0.992,
+    "core_p1": 75.9,
+    "time_total_s": [
+     382.1,
+     429.3
+    ],
+    "water_lost_g": [
+     62.4,
+     128.3
+    ],
+    "wall_max_c": [
+     128.6,
+     145.2
+    ]
+   },
+   "rose": {
+    "power_w": 3500,
+    "target_c": 88.0,
+    "hold_w": 1500.0,
+    "hold_s": 210,
+    "t_target": 168,
+    "total": 373,
+    "core75_share": 0.992,
+    "core_p1": 76.0,
+    "time_total_s": [
+     392.1,
+     442.1
+    ],
+    "water_lost_g": [
+     69.2,
+     142.5
+    ],
+    "wall_max_c": [
+     129.9,
+     149.6
+    ]
+   },
+   "tomato": {
+    "power_w": 3500,
+    "target_c": 88.0,
+    "hold_w": 1500.0,
+    "hold_s": 210,
+    "t_target": 168,
+    "total": 375,
+    "core75_share": 0.992,
+    "core_p1": 75.9,
+    "time_total_s": [
+     392.6,
+     442.8
+    ],
+    "water_lost_g": [
+     69.3,
+     143.5
+    ],
+    "wall_max_c": [
+     129.9,
+     149.7
+    ]
+   },
+   "ravioli_cream": {
+    "power_w": 3500,
+    "target_c": 91.0,
+    "hold_w": 1500.0,
+    "hold_s": 570,
+    "t_target": 190,
+    "total": 759,
+    "core75_share": 0.9942,
+    "core_p1": 76.6,
+    "time_total_s": [
+     773.4,
+     900.0
+    ],
+    "water_lost_g": [
+     221.7,
+     439.5
+    ],
+    "wall_max_c": [
+     148.5,
+     182.1
+    ]
+   },
+   "gnocchi_rose": {
+    "power_w": 3500,
+    "target_c": 88.0,
+    "hold_w": 1500.0,
+    "hold_s": 565,
+    "t_target": 179,
+    "total": 743,
+    "core75_share": 0.9908,
+    "core_p1": 75.4,
+    "time_total_s": [
+     756.2,
+     835.5
+    ],
+    "water_lost_g": [
+     174.4,
+     323.3
+    ],
+    "wall_max_c": [
+     147.0,
+     184.5
+    ]
+   },
+   "ragu": {
+    "power_w": 3500,
+    "target_c": 88.0,
+    "hold_w": 1500.0,
+    "hold_s": 210,
+    "t_target": 170,
+    "total": 380,
+    "core75_share": 0.9925,
+    "core_p1": 75.6,
+    "time_total_s": [
+     394.5,
+     448.1
+    ],
+    "water_lost_g": [
+     78.1,
+     157.9
+    ],
+    "wall_max_c": [
+     132.1,
+     157.1
+    ]
+   }
+  },
+  "seconds_until_coldest_core_75C_for_50_90_99_percent": {
+   "cream_mushroom, 3500 W": [
+    193,
+    262,
+    369
+   ],
+   "rose, 3500 W": [
+    203,
+    271,
+    377
+   ],
+   "tomato, 3500 W": [
+    203,
+    272,
+    379
+   ],
+   "ravioli_cream, 3500 W": [
+    431,
+    577,
+    762
+   ],
+   "gnocchi_rose, 3500 W": [
+    451,
+    576,
+    744
+   ],
+   "ragu, 3500 W": [
+    206,
+    276,
+    382
+   ],
+   "cream_mushroom, 5000 W": [
+    162,
+    235,
+    332
+   ],
+   "cream_mushroom, 2300 W": [
+    250,
+    320,
+    409
+   ],
+   "cream_mushroom, 400 g": [
+    175,
+    247,
+    351
+   ],
+   "cream_mushroom, 800 g": [
+    209,
+    275,
+    381
+   ],
+   "cream_mushroom, frozen pasta (-5 C)": [
+    225,
+    328,
+    450
+   ],
+   "ravioli_cream, frozen (-5 C)": [
+    556,
+    769,
+    987
+   ],
+   "cream_mushroom, 8 rpm": [
+    210,
+    275,
+    368
+   ],
+   "cream_mushroom, 25 rpm": [
+    187,
+    257,
+    362
+   ],
+   "ravioli_cream, 18 rpm": [
+    413,
+    549,
+    717
+   ],
+   "cream_mushroom, drum at 20 deg": [
+    191,
+    259,
+    366
+   ],
+   "cream_mushroom, drum at 35 deg": [
+    197,
+    266,
+    372
+   ],
+   "cream_mushroom, drum at 45 deg": [
+    200,
+    269,
+    375
+   ],
+   "ravioli only 10 mm thick": [
+    349,
+    476,
+    631
+   ],
+   "ravioli only 8 mm thick": [
+    282,
+    388,
+    518
+   ],
+   "ravioli only 6 mm thick": [
+    227,
+    303,
+    404
+   ],
+   "gnocchi only 15 mm thick": [
+    349,
+    450,
+    580
+   ],
+   "gnocchi only 12 mm thick": [
+    277,
+    357,
+    456
+   ]
+  },
+  "sensor_error_share_safe": {
+   "cream_mushroom, reads -5 C": 0.999,
+   "cream_mushroom, reads +5 C": 0.961,
+   "cream_mushroom, reads +10 C": 0.877,
+   "ravioli_cream, reads -5 C": 1.0,
+   "ravioli_cream, reads +5 C": 0.952,
+   "ravioli_cream, reads +10 C": 0.839
+  },
+  "wall_limit": {
+   "3500 W, limit 120 C": {
+    "core75_share": 0.9933,
+    "time_total_s": [
+     404.7,
+     900.0
+    ],
+    "wall_max_c": [
+     123.6,
+     127.9
+    ],
+    "scorch_index": [
+     0.8,
+     4.8
+    ]
+   },
+   "3500 W, limit 130 C": {
+    "core75_share": 0.9927,
+    "time_total_s": [
+     384.6,
+     441.6
+    ],
+    "wall_max_c": [
+     128.5,
+     134.1
+    ],
+    "scorch_index": [
+     0.9,
+     2.3
+    ]
+   },
+   "3500 W, limit 140 C": {
+    "core75_share": 0.9927,
+    "time_total_s": [
+     381.9,
+     431.0
+    ],
+    "wall_max_c": [
+     128.5,
+     142.8
+    ],
+    "scorch_index": [
+     0.9,
+     2.5
+    ]
+   },
+   "3500 W, limit 160 C": {
+    "core75_share": 0.9927,
+    "time_total_s": [
+     381.8,
+     429.0
+    ],
+    "wall_max_c": [
+     128.5,
+     146.4
+    ],
+    "scorch_index": [
+     0.9,
+     2.7
+    ]
+   },
+   "3500 W, limit 190 C": {
+    "core75_share": 0.9927,
+    "time_total_s": [
+     381.8,
+     429.0
+    ],
+    "wall_max_c": [
+     128.5,
+     146.4
+    ],
+    "scorch_index": [
+     0.9,
+     2.7
+    ]
+   },
+   "5000 W, limit 120 C": {
+    "core75_share": 0.9927,
+    "time_total_s": [
+     368.1,
+     900.0
+    ],
+    "wall_max_c": [
+     125.2,
+     128.4
+    ],
+    "scorch_index": [
+     0.9,
+     5.1
+    ]
+   },
+   "5000 W, limit 130 C": {
+    "core75_share": 0.9887,
+    "time_total_s": [
+     348.6,
+     396.3
+    ],
+    "wall_max_c": [
+     133.0,
+     135.8
+    ],
+    "scorch_index": [
+     1.0,
+     2.5
+    ]
+   },
+   "5000 W, limit 140 C": {
+    "core75_share": 0.988,
+    "time_total_s": [
+     343.4,
+     383.1
+    ],
+    "wall_max_c": [
+     137.1,
+     145.1
+    ],
+    "scorch_index": [
+     1.1,
+     3.1
+    ]
+   },
+   "5000 W, limit 160 C": {
+    "core75_share": 0.9873,
+    "time_total_s": [
+     341.5,
+     377.8
+    ],
+    "wall_max_c": [
+     137.1,
+     163.3
+    ],
+    "scorch_index": [
+     1.1,
+     5.5
+    ]
+   },
+   "5000 W, limit 190 C": {
+    "core75_share": 0.9873,
+    "time_total_s": [
+     341.1,
+     377.3
+    ],
+    "wall_max_c": [
+     137.1,
+     167.9
+    ],
+    "scorch_index": [
+     1.1,
+     6.3
+    ]
+   }
+  }
+ },
+ "E_cold_holding_minutes_below_5C_5_50_95_percent": {
+  "open, loose pasta 300 g": {
+   "core_min_below_5C": [
+    40,
+    54,
+    76
+   ],
+   "top10mm_min_below_5C": [
+    3,
+    5,
+    8
+   ],
+   "core_ok5_at_120min": 0.0
+  },
+  "open, ravioli 220 g": {
+   "core_min_below_5C": [
+    23,
+    31,
+    47
+   ],
+   "top10mm_min_below_5C": [
+    4,
+    6,
+    10
+   ],
+   "core_ok5_at_120min": 0.0
+  },
+  "open, gnocchi 250 g": {
+   "core_min_below_5C": [
+    25,
+    34,
+    52
+   ],
+   "top10mm_min_below_5C": [
+    4,
+    6,
+    12
+   ],
+   "core_ok5_at_120min": 0.0
+  },
+  "open, pasta + meat sauce 500 g": {
+   "core_min_below_5C": [
+    49,
+    68,
+    108
+   ],
+   "top10mm_min_below_5C": [
+    5,
+    9,
+    16
+   ],
+   "core_ok5_at_120min": 0.025
+  },
+  "open, cheese finish 40 g": {
+   "core_min_below_5C": [
+    13,
+    17,
+    24
+   ],
+   "top10mm_min_below_5C": [
+    3,
+    4,
+    7
+   ],
+   "core_ok5_at_120min": 0.0
+  },
+  "open, counter air -1 to 0 C": {
+   "core_min_below_5C": [
+    43,
+    63,
+    117
+   ],
+   "top10mm_min_below_5C": [
+    3,
+    5,
+    8
+   ],
+   "core_ok5_at_120min": 0.048
+  },
+  "open, cups go in at 1 C": {
+   "core_min_below_5C": [
+    62,
+    83,
+    118
+   ],
+   "top10mm_min_below_5C": [
+    6,
+    10,
+    18
+   ],
+   "core_ok5_at_120min": 0.033
+  },
+  "open, half load (150 g)": {
+   "core_min_below_5C": [
+    15,
+    21,
+    31
+   ],
+   "top10mm_min_below_5C": [
+    3,
+    5,
+    9
+   ],
+   "core_ok5_at_120min": 0.0
+  },
+  "open, cold air blown over the cups": {
+   "core_min_below_5C": [
+    51,
+    87,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    4,
+    6,
+    13
+   ],
+   "core_ok5_at_120min": 0.307
+  },
+  "clear cover, never opened": {
+   "core_min_below_5C": [
+    110,
+    157,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    14,
+    18,
+    25
+   ],
+   "core_ok5_at_120min": 0.877
+  },
+  "clear cover, opens at each pick": {
+   "core_min_below_5C": [
+    75,
+    106,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    8,
+    12,
+    17
+   ],
+   "core_ok5_at_120min": 0.295
+  },
+  "clear cover, flap over one column": {
+   "core_min_below_5C": [
+    103,
+    141,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    12,
+    16,
+    21
+   ],
+   "core_ok5_at_120min": 0.752
+  },
+  "clear cover, flap, counter air -1 to 0 C": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    14,
+    19,
+    32
+   ],
+   "core_ok5_at_120min": 0.998
+  },
+  "clear cover, flap, cold air led under the cover": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    25,
+    107,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "clear double cover, flap": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    23,
+    34,
+    57
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "clear double cover, flap, cold air under the cover": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "clear double cover, flap, cold air under it, air 0 to 1 C": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "steel cover, opens at each pick": {
+   "core_min_below_5C": [
+    119,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    14,
+    30,
+    95
+   ],
+   "core_ok5_at_120min": 0.945
+  },
+  "steel cover, flap": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    43,
+    107,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "steel cover, flap, cold air led under the cover": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "insulated steel cover, flap": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "insulated steel cover, flap, cold air under it": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "BEST steel cover, flap, cold air under it: loose pasta 300 g": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "BEST clear double cover, flap, cold air under it: loose pasta 300 g": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "simple clear cover, opens at each pick: loose pasta 300 g": {
+   "core_min_below_5C": [
+    75,
+    106,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    8,
+    12,
+    17
+   ],
+   "core_ok5_at_120min": 0.295
+  },
+  "BEST steel cover, flap, cold air under it: ravioli 220 g": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "BEST clear double cover, flap, cold air under it: ravioli 220 g": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "simple clear cover, opens at each pick: ravioli 220 g": {
+   "core_min_below_5C": [
+    47,
+    64,
+    95
+   ],
+   "top10mm_min_below_5C": [
+    10,
+    16,
+    24
+   ],
+   "core_ok5_at_120min": 0.01
+  },
+  "BEST steel cover, flap, cold air under it: gnocchi 250 g": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "BEST clear double cover, flap, cold air under it: gnocchi 250 g": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "simple clear cover, opens at each pick: gnocchi 250 g": {
+   "core_min_below_5C": [
+    51,
+    72,
+    107
+   ],
+   "top10mm_min_below_5C": [
+    12,
+    19,
+    30
+   ],
+   "core_ok5_at_120min": 0.02
+  },
+  "BEST steel cover, flap, cold air under it: pasta + meat sauce 500 g": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "BEST clear double cover, flap, cold air under it: pasta + meat sauce 500 g": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "simple clear cover, opens at each pick: pasta + meat sauce 500 g": {
+   "core_min_below_5C": [
+    111,
+    175,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    18,
+    30,
+    48
+   ],
+   "core_ok5_at_120min": 0.887
+  },
+  "BEST steel cover, flap, cold air under it: cheese finish 40 g": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "BEST clear double cover, flap, cold air under it: cheese finish 40 g": {
+   "core_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "top10mm_min_below_5C": [
+    180,
+    180,
+    180
+   ],
+   "core_ok5_at_120min": 1.0
+  },
+  "simple clear cover, opens at each pick: cheese finish 40 g": {
+   "core_min_below_5C": [
+    23,
+    31,
+    41
+   ],
+   "top10mm_min_below_5C": [
+    7,
+    10,
+    14
+   ],
+   "core_ok5_at_120min": 0.0
+  }
+ },
+ "F_pumps": {
+  "spice_extras": {
+   "spec: pump panel above the counter | paste as is, 12 cm suck-back | 6.4 mm": {
+    "starved_share": 1.0,
+    "dose_time_s": [
+     20.0,
+     62.6
+    ],
+    "dose_error_g_95": 11.69,
+    "dose_error_pct_95": 77.9,
+    "line_content_g": 78
+   },
+   "spec: pump panel above the counter | paste as is, 12 cm suck-back | 7.9 mm": {
+    "starved_share": 0.999,
+    "dose_time_s": [
+     12.5,
+     25.8
+    ],
+    "dose_error_g_95": 7.62,
+    "dose_error_pct_95": 50.8,
+    "line_content_g": 120
+   },
+   "spec: pump panel above the counter | paste as is, 12 cm suck-back | 9.5 mm": {
+    "starved_share": 0.96,
+    "dose_time_s": [
+     10.0,
+     15.3
+    ],
+    "dose_error_g_95": 5.14,
+    "dose_error_pct_95": 34.2,
+    "line_content_g": 173
+   },
+   "spec: pump panel above the counter | paste as is, 2 cm suck-back | 6.4 mm": {
+    "starved_share": 1.0,
+    "dose_time_s": [
+     20.0,
+     62.6
+    ],
+    "dose_error_g_95": 11.63,
+    "dose_error_pct_95": 77.6,
+    "line_content_g": 78
+   },
+   "spec: pump panel above the counter | paste as is, 2 cm suck-back | 7.9 mm": {
+    "starved_share": 0.999,
+    "dose_time_s": [
+     12.5,
+     25.8
+    ],
+    "dose_error_g_95": 7.45,
+    "dose_error_pct_95": 49.7,
+    "line_content_g": 120
+   },
+   "spec: pump panel above the counter | paste as is, 2 cm suck-back | 9.5 mm": {
+    "starved_share": 0.96,
+    "dose_time_s": [
+     10.0,
+     15.3
+    ],
+    "dose_error_g_95": 4.78,
+    "dose_error_pct_95": 31.8,
+    "line_content_g": 173
+   },
+   "spec: pump panel above the counter | paste as is, 2 cm suck-back, starts at a marked roller position | 6.4 mm": {
+    "starved_share": 1.0,
+    "dose_time_s": [
+     20.0,
+     62.6
+    ],
+    "dose_error_g_95": 11.71,
+    "dose_error_pct_95": 78.1,
+    "line_content_g": 78
+   },
+   "spec: pump panel above the counter | paste as is, 2 cm suck-back, starts at a marked roller position | 7.9 mm": {
+    "starved_share": 0.999,
+    "dose_time_s": [
+     12.5,
+     25.8
+    ],
+    "dose_error_g_95": 7.43,
+    "dose_error_pct_95": 49.6,
+    "line_content_g": 120
+   },
+   "spec: pump panel above the counter | paste as is, 2 cm suck-back, starts at a marked roller position | 9.5 mm": {
+    "starved_share": 0.96,
+    "dose_time_s": [
+     10.0,
+     15.3
+    ],
+    "dose_error_g_95": 4.81,
+    "dose_error_pct_95": 32.1,
+    "line_content_g": 173
+   },
+   "spec: pump panel above the counter | paste thinned 1:1 (double dose), 12 cm suck-back | 6.4 mm": {
+    "starved_share": 0.299,
+    "dose_time_s": [
+     16.1,
+     18.3
+    ],
+    "dose_error_g_95": 2.73,
+    "dose_error_pct_95": 9.1,
+    "line_content_g": 76
+   },
+   "spec: pump panel above the counter | paste thinned 1:1 (double dose), 12 cm suck-back | 7.9 mm": {
+    "starved_share": 0.045,
+    "dose_time_s": [
+     15.7,
+     16.6
+    ],
+    "dose_error_g_95": 2.09,
+    "dose_error_pct_95": 7.0,
+    "line_content_g": 116
+   },
+   "spec: pump panel above the counter | paste thinned 1:1 (double dose), 12 cm suck-back | 9.5 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.4,
+     16.0
+    ],
+    "dose_error_g_95": 2.5,
+    "dose_error_pct_95": 8.3,
+    "line_content_g": 168
+   },
+   "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back | 6.4 mm": {
+    "starved_share": 0.299,
+    "dose_time_s": [
+     16.1,
+     18.3
+    ],
+    "dose_error_g_95": 2.52,
+    "dose_error_pct_95": 8.4,
+    "line_content_g": 76
+   },
+   "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back | 7.9 mm": {
+    "starved_share": 0.045,
+    "dose_time_s": [
+     15.7,
+     16.6
+    ],
+    "dose_error_g_95": 1.53,
+    "dose_error_pct_95": 5.1,
+    "line_content_g": 116
+   },
+   "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back | 9.5 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.4,
+     16.0
+    ],
+    "dose_error_g_95": 1.44,
+    "dose_error_pct_95": 4.8,
+    "line_content_g": 168
+   },
+   "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 6.4 mm": {
+    "starved_share": 0.299,
+    "dose_time_s": [
+     16.1,
+     18.3
+    ],
+    "dose_error_g_95": 2.46,
+    "dose_error_pct_95": 8.2,
+    "line_content_g": 76
+   },
+   "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 7.9 mm": {
+    "starved_share": 0.045,
+    "dose_time_s": [
+     15.7,
+     16.6
+    ],
+    "dose_error_g_95": 1.41,
+    "dose_error_pct_95": 4.7,
+    "line_content_g": 116
+   },
+   "spec: pump panel above the counter | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 9.5 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.4,
+     16.0
+    ],
+    "dose_error_g_95": 1.1,
+    "dose_error_pct_95": 3.7,
+    "line_content_g": 168
+   },
+   "pump low, beside the containers | paste as is, 12 cm suck-back | 6.4 mm": {
+    "starved_share": 0.584,
+    "dose_time_s": [
+     8.5,
+     11.0
+    ],
+    "dose_error_g_95": 2.94,
+    "dose_error_pct_95": 19.6,
+    "line_content_g": 87
+   },
+   "pump low, beside the containers | paste as is, 12 cm suck-back | 7.9 mm": {
+    "starved_share": 0.219,
+    "dose_time_s": [
+     8.0,
+     8.9
+    ],
+    "dose_error_g_95": 2.07,
+    "dose_error_pct_95": 13.8,
+    "line_content_g": 132
+   },
+   "pump low, beside the containers | paste as is, 12 cm suck-back | 9.5 mm": {
+    "starved_share": 0.024,
+    "dose_time_s": [
+     7.7,
+     8.2
+    ],
+    "dose_error_g_95": 2.47,
+    "dose_error_pct_95": 16.5,
+    "line_content_g": 192
+   },
+   "pump low, beside the containers | paste as is, 2 cm suck-back | 6.4 mm": {
+    "starved_share": 0.584,
+    "dose_time_s": [
+     8.5,
+     11.0
+    ],
+    "dose_error_g_95": 2.79,
+    "dose_error_pct_95": 18.6,
+    "line_content_g": 87
+   },
+   "pump low, beside the containers | paste as is, 2 cm suck-back | 7.9 mm": {
+    "starved_share": 0.219,
+    "dose_time_s": [
+     8.0,
+     8.9
+    ],
+    "dose_error_g_95": 1.55,
+    "dose_error_pct_95": 10.3,
+    "line_content_g": 132
+   },
+   "pump low, beside the containers | paste as is, 2 cm suck-back | 9.5 mm": {
+    "starved_share": 0.024,
+    "dose_time_s": [
+     7.7,
+     8.2
+    ],
+    "dose_error_g_95": 1.28,
+    "dose_error_pct_95": 8.5,
+    "line_content_g": 192
+   },
+   "pump low, beside the containers | paste as is, 2 cm suck-back, starts at a marked roller position | 6.4 mm": {
+    "starved_share": 0.584,
+    "dose_time_s": [
+     8.5,
+     11.0
+    ],
+    "dose_error_g_95": 2.81,
+    "dose_error_pct_95": 18.7,
+    "line_content_g": 87
+   },
+   "pump low, beside the containers | paste as is, 2 cm suck-back, starts at a marked roller position | 7.9 mm": {
+    "starved_share": 0.219,
+    "dose_time_s": [
+     8.0,
+     8.9
+    ],
+    "dose_error_g_95": 1.4,
+    "dose_error_pct_95": 9.3,
+    "line_content_g": 132
+   },
+   "pump low, beside the containers | paste as is, 2 cm suck-back, starts at a marked roller position | 9.5 mm": {
+    "starved_share": 0.024,
+    "dose_time_s": [
+     7.7,
+     8.2
+    ],
+    "dose_error_g_95": 0.87,
+    "dose_error_pct_95": 5.8,
+    "line_content_g": 192
+   },
+   "pump low, beside the containers | paste thinned 1:1 (double dose), 12 cm suck-back | 6.4 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.1,
+     15.3
+    ],
+    "dose_error_g_95": 1.38,
+    "dose_error_pct_95": 4.6,
+    "line_content_g": 84
+   },
+   "pump low, beside the containers | paste thinned 1:1 (double dose), 12 cm suck-back | 7.9 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.1,
+     15.2
+    ],
+    "dose_error_g_95": 1.8,
+    "dose_error_pct_95": 6.0,
+    "line_content_g": 129
+   },
+   "pump low, beside the containers | paste thinned 1:1 (double dose), 12 cm suck-back | 9.5 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.0,
+     15.1
+    ],
+    "dose_error_g_95": 2.45,
+    "dose_error_pct_95": 8.2,
+    "line_content_g": 186
+   },
+   "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back | 6.4 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.1,
+     15.3
+    ],
+    "dose_error_g_95": 1.04,
+    "dose_error_pct_95": 3.5,
+    "line_content_g": 84
+   },
+   "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back | 7.9 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.1,
+     15.2
+    ],
+    "dose_error_g_95": 1.13,
+    "dose_error_pct_95": 3.8,
+    "line_content_g": 129
+   },
+   "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back | 9.5 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.0,
+     15.1
+    ],
+    "dose_error_g_95": 1.33,
+    "dose_error_pct_95": 4.4,
+    "line_content_g": 186
+   },
+   "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 6.4 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.1,
+     15.3
+    ],
+    "dose_error_g_95": 0.93,
+    "dose_error_pct_95": 3.1,
+    "line_content_g": 84
+   },
+   "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 7.9 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.1,
+     15.2
+    ],
+    "dose_error_g_95": 0.91,
+    "dose_error_pct_95": 3.0,
+    "line_content_g": 129
+   },
+   "pump low, beside the containers | paste thinned 1:1 (double dose), 2 cm suck-back, starts at a marked roller position | 9.5 mm": {
+    "starved_share": 0.0,
+    "dose_time_s": [
+     15.0,
+     15.1
+    ],
+    "dose_error_g_95": 0.93,
+    "dose_error_pct_95": 3.1,
+    "line_content_g": 186
+   }
+  },
+  "table": {
+   "cream": {
+    "spec: pump panel above the counter | stiff tube, 2.4 mm wall or more": [
+     {
+      "tube_id_mm": 4.8,
+      "pump_rpm": 402,
+      "starved_share": 0.668,
+      "dose_g": 300,
+      "dose_time_s": [
+       31.9,
+       60.6
+      ],
+      "dose_error_pct_95": 21.1,
+      "line_content_g": 42
+     },
+     {
+      "tube_id_mm": 6.4,
+      "pump_rpm": 244,
+      "starved_share": 0.275,
+      "dose_g": 300,
+      "dose_time_s": [
+       27.5,
+       33.8
+      ],
+      "dose_error_pct_95": 8.5,
+      "line_content_g": 75
+     },
+     {
+      "tube_id_mm": 7.9,
+      "pump_rpm": 180,
+      "starved_share": 0.035,
+      "dose_g": 300,
+      "dose_time_s": [
+       26.8,
+       28.6
+      ],
+      "dose_error_pct_95": 3.9,
+      "line_content_g": 114
+     },
+     {
+      "tube_id_mm": 9.5,
+      "pump_rpm": 124,
+      "starved_share": 0.0,
+      "dose_g": 300,
+      "dose_time_s": [
+       26.6,
+       27.3
+      ],
+      "dose_error_pct_95": 3.1,
+      "line_content_g": 165
+     },
+     {
+      "tube_id_mm": 12.7,
+      "pump_rpm": 68,
+      "starved_share": 0.0,
+      "dose_g": 300,
+      "dose_time_s": [
+       26.4,
+       26.7
+      ],
+      "dose_error_pct_95": 3.2,
+      "line_content_g": 294
+     }
+    ],
+    "pump low, beside the containers | stiff tube, 2.4 mm wall or more": [
+     {
+      "tube_id_mm": 4.8,
+      "pump_rpm": 402,
+      "starved_share": 0.18,
+      "dose_g": 300,
+      "dose_time_s": [
+       26.8,
+       32.4
+      ],
+      "dose_error_pct_95": 7.9,
+      "line_content_g": 47
+     },
+     {
+      "tube_id_mm": 6.4,
+      "pump_rpm": 244,
+      "starved_share": 0.0,
+      "dose_g": 300,
+      "dose_time_s": [
+       26.2,
+       27.1
+      ],
+      "dose_error_pct_95": 3.2,
+      "line_content_g": 83
+     },
+     {
+      "tube_id_mm": 7.9,
+      "pump_rpm": 180,
+      "starved_share": 0.0,
+      "dose_g": 300,
+      "dose_time_s": [
+       26.2,
+       26.4
+      ],
+      "dose_error_pct_95": 3.0,
+      "line_content_g": 126
+     },
+     {
+      "tube_id_mm": 9.5,
+      "pump_rpm": 124,
+      "starved_share": 0.0,
+      "dose_g": 300,
+      "dose_time_s": [
+       26.1,
+       26.2
+      ],
+      "dose_error_pct_95": 3.0,
+      "line_content_g": 183
+     },
+     {
+      "tube_id_mm": 12.7,
+      "pump_rpm": 68,
+      "starved_share": 0.0,
+      "dose_g": 300,
+      "dose_time_s": [
+       26.1,
+       26.1
+      ],
+      "dose_error_pct_95": 3.2,
+      "line_content_g": 326
+     }
+    ]
+   },
+   "tomato": {
+    "spec: pump panel above the counter | stiff tube, 2.4 mm wall or more": [
+     {
+      "tube_id_mm": 4.8,
+      "pump_rpm": 364,
+      "starved_share": 1.0,
+      "dose_g": 300,
+      "dose_time_s": [
+       320.7,
+       2895.6
+      ],
+      "dose_error_pct_95": 148.3,
+      "line_content_g": 43
+     },
+     {
+      "tube_id_mm": 6.4,
+      "pump_rpm": 221,
+      "starved_share": 1.0,
+      "dose_g": 300,
+      "dose_time_s": [
+       91.0,
+       564.5
+      ],
+      "dose_error_pct_95": 94.1,
+      "line_content_g": 77
+     },
+     {
+      "tube_id_mm": 7.9,
+      "pump_rpm": 163,
+      "starved_share": 0.99,
+      "dose_g": 300,
+      "dose_time_s": [
+       51.9,
+       196.5
+      ],
+      "dose_error_pct_95": 64.2,
+      "line_content_g": 117
+     },
+     {
+      "tube_id_mm": 9.5,
+      "pump_rpm": 113,
+      "starved_share": 0.917,
+      "dose_g": 300,
+      "dose_time_s": [
+       39.4,
+       92.5
+      ],
+      "dose_error_pct_95": 44.4,
+      "line_content_g": 170
+     },
+     {
+      "tube_id_mm": 12.7,
+      "pump_rpm": 62,
+      "starved_share": 0.627,
+      "dose_g": 300,
+      "dose_time_s": [
+       32.3,
+       45.6
+      ],
+      "dose_error_pct_95": 20.4,
+      "line_content_g": 303
+     }
+    ],
+    "pump low, beside the containers | stiff tube, 2.4 mm wall or more": [
+     {
+      "tube_id_mm": 4.8,
+      "pump_rpm": 364,
+      "starved_share": 0.895,
+      "dose_g": 300,
+      "dose_time_s": [
+       43.4,
+       149.3
+      ],
+      "dose_error_pct_95": 57.0,
+      "line_content_g": 48
+     },
+     {
+      "tube_id_mm": 6.4,
+      "pump_rpm": 221,
+      "starved_share": 0.623,
+      "dose_g": 300,
+      "dose_time_s": [
+       32.7,
+       56.3
+      ],
+      "dose_error_pct_95": 29.2,
+      "line_content_g": 85
+     },
+     {
+      "tube_id_mm": 7.9,
+      "pump_rpm": 163,
+      "starved_share": 0.378,
+      "dose_g": 300,
+      "dose_time_s": [
+       30.1,
+       38.9
+      ],
+      "dose_error_pct_95": 15.0,
+      "line_content_g": 130
+     },
+     {
+      "tube_id_mm": 9.5,
+      "pump_rpm": 113,
+      "starved_share": 0.158,
+      "dose_g": 300,
+      "dose_time_s": [
+       29.1,
+       33.1
+      ],
+      "dose_error_pct_95": 8.0,
+      "line_content_g": 188
+     },
+     {
+      "tube_id_mm": 12.7,
+      "pump_rpm": 62,
+      "starved_share": 0.001,
+      "dose_g": 300,
+      "dose_time_s": [
+       28.4,
+       29.6
+      ],
+      "dose_error_pct_95": 4.1,
+      "line_content_g": 336
+     }
+    ]
+   },
+   "spice": {
+    "spec: pump panel above the counter | stiff tube, 2.4 mm wall or more": [
+     {
+      "tube_id_mm": 3.2,
+      "pump_rpm": 142,
+      "starved_share": 1.0,
+      "dose_g": 15,
+      "dose_time_s": [
+       611.3,
+       3352.0
+      ],
+      "dose_error_pct_95": 221.0,
+      "line_content_g": 20
+     },
+     {
+      "tube_id_mm": 4.8,
+      "pump_rpm": 67,
+      "starved_share": 1.0,
+      "dose_g": 15,
+      "dose_time_s": [
+       63.2,
+       298.0
+      ],
+      "dose_error_pct_95": 135.3,
+      "line_content_g": 44
+     },
+     {
+      "tube_id_mm": 6.4,
+      "pump_rpm": 40,
+      "starved_share": 1.0,
+      "dose_g": 15,
+      "dose_time_s": [
+       20.0,
+       62.6
+      ],
+      "dose_error_pct_95": 77.9,
+      "line_content_g": 78
+     },
+     {
+      "tube_id_mm": 7.9,
+      "pump_rpm": 30,
+      "starved_share": 0.999,
+      "dose_g": 15,
+      "dose_time_s": [
+       12.5,
+       25.8
+      ],
+      "dose_error_pct_95": 50.8,
+      "line_content_g": 120
+     },
+     {
+      "tube_id_mm": 9.5,
+      "pump_rpm": 21,
+      "starved_share": 0.96,
+      "dose_g": 15,
+      "dose_time_s": [
+       10.0,
+       15.3
+      ],
+      "dose_error_pct_95": 34.2,
+      "line_content_g": 173
+     },
+     {
+      "tube_id_mm": 12.7,
+      "pump_rpm": 11,
+      "starved_share": 0.59,
+      "dose_g": 15,
+      "dose_time_s": [
+       8.5,
+       10.0
+      ],
+      "dose_error_pct_95": 30.1,
+      "line_content_g": 309
+     }
+    ],
+    "pump low, beside the containers | stiff tube, 2.4 mm wall or more": [
+     {
+      "tube_id_mm": 3.2,
+      "pump_rpm": 142,
+      "starved_share": 1.0,
+      "dose_g": 15,
+      "dose_time_s": [
+       28.6,
+       122.9
+      ],
+      "dose_error_pct_95": 100.0,
+      "line_content_g": 22
+     },
+     {
+      "tube_id_mm": 4.8,
+      "pump_rpm": 67,
+      "starved_share": 0.941,
+      "dose_g": 15,
+      "dose_time_s": [
+       10.7,
+       20.5
+      ],
+      "dose_error_pct_95": 43.2,
+      "line_content_g": 49
+     },
+     {
+      "tube_id_mm": 6.4,
+      "pump_rpm": 40,
+      "starved_share": 0.584,
+      "dose_g": 15,
+      "dose_time_s": [
+       8.5,
+       11.0
+      ],
+      "dose_error_pct_95": 19.6,
+      "line_content_g": 87
+     },
+     {
+      "tube_id_mm": 7.9,
+      "pump_rpm": 30,
+      "starved_share": 0.219,
+      "dose_g": 15,
+      "dose_time_s": [
+       8.0,
+       8.9
+      ],
+      "dose_error_pct_95": 13.8,
+      "line_content_g": 132
+     },
+     {
+      "tube_id_mm": 9.5,
+      "pump_rpm": 21,
+      "starved_share": 0.024,
+      "dose_g": 15,
+      "dose_time_s": [
+       7.7,
+       8.2
+      ],
+      "dose_error_pct_95": 16.5,
+      "line_content_g": 192
+     },
+     {
+      "tube_id_mm": 12.7,
+      "pump_rpm": 11,
+      "starved_share": 0.0,
+      "dose_g": 15,
+      "dose_time_s": [
+       7.6,
+       7.7
+      ],
+      "dose_error_pct_95": 28.0,
+      "line_content_g": 342
+     }
+    ]
+   },
+   "brine": {
+    "spec: pump panel above the counter | stiff tube, 2.4 mm wall or more": [
+     {
+      "tube_id_mm": 1.6,
+      "pump_rpm": 257,
+      "starved_share": 0.662,
+      "dose_g": 18,
+      "dose_time_s": [
+       18.0,
+       19.3
+      ],
+      "dose_error_pct_95": 8.6,
+      "line_content_g": 6
+     },
+     {
+      "tube_id_mm": 3.2,
+      "pump_rpm": 71,
+      "starved_share": 0.0,
+      "dose_g": 18,
+      "dose_time_s": [
+       16.3,
+       16.4
+      ],
+      "dose_error_pct_95": 3.3,
+      "line_content_g": 22
+     },
+     {
+      "tube_id_mm": 4.8,
+      "pump_rpm": 33,
+      "starved_share": 0.0,
+      "dose_g": 18,
+      "dose_time_s": [
+       16.2,
+       16.4
+      ],
+      "dose_error_pct_95": 4.8,
+      "line_content_g": 50
+     },
+     {
+      "tube_id_mm": 6.4,
+      "pump_rpm": 20,
+      "starved_share": 0.0,
+      "dose_g": 18,
+      "dose_time_s": [
+       16.2,
+       16.3
+      ],
+      "dose_error_pct_95": 7.4,
+      "line_content_g": 88
+     }
+    ],
+    "pump low, beside the containers | stiff tube, 2.4 mm wall or more": [
+     {
+      "tube_id_mm": 1.6,
+      "pump_rpm": 257,
+      "starved_share": 0.0,
+      "dose_g": 18,
+      "dose_time_s": [
+       16.2,
+       16.4
+      ],
+      "dose_error_pct_95": 3.5,
+      "line_content_g": 6
+     },
+     {
+      "tube_id_mm": 3.2,
+      "pump_rpm": 71,
+      "starved_share": 0.0,
+      "dose_g": 18,
+      "dose_time_s": [
+       16.0,
+       16.0
+      ],
+      "dose_error_pct_95": 3.3,
+      "line_content_g": 25
+     },
+     {
+      "tube_id_mm": 4.8,
+      "pump_rpm": 33,
+      "starved_share": 0.0,
+      "dose_g": 18,
+      "dose_time_s": [
+       16.0,
+       16.0
+      ],
+      "dose_error_pct_95": 4.8,
+      "line_content_g": 55
+     },
+     {
+      "tube_id_mm": 6.4,
+      "pump_rpm": 20,
+      "starved_share": 0.0,
+      "dose_g": 18,
+      "dose_time_s": [
+       16.0,
+       16.0
+      ],
+      "dose_error_pct_95": 7.4,
+      "line_content_g": 98
+     }
+    ]
+   },
+   "truffle_oil": {
+    "spec: pump panel above the counter | stiff tube, 2.4 mm wall or more": [
+     {
+      "tube_id_mm": 1.6,
+      "pump_rpm": 48,
+      "starved_share": 1.0,
+      "dose_g": 2,
+      "dose_time_s": [
+       35.1,
+       53.7
+      ],
+      "dose_error_pct_95": 36.7,
+      "line_content_g": 4
+     },
+     {
+      "tube_id_mm": 3.2,
+      "pump_rpm": 13,
+      "starved_share": 0.01,
+      "dose_g": 2,
+      "dose_time_s": [
+       13.1,
+       13.7
+      ],
+      "dose_error_pct_95": 12.9,
+      "line_content_g": 17
+     },
+     {
+      "tube_id_mm": 4.8,
+      "pump_rpm": 6,
+      "starved_share": 0.0,
+      "dose_g": 2,
+      "dose_time_s": [
+       12.7,
+       12.8
+      ],
+      "dose_error_pct_95": 26.8,
+      "line_content_g": 38
+     }
+    ],
+    "pump low, beside the containers | stiff tube, 2.4 mm wall or more": [
+     {
+      "tube_id_mm": 1.6,
+      "pump_rpm": 48,
+      "starved_share": 1.0,
+      "dose_g": 2,
+      "dose_time_s": [
+       17.3,
+       22.5
+      ],
+      "dose_error_pct_95": 21.6,
+      "line_content_g": 5
+     },
+     {
+      "tube_id_mm": 3.2,
+      "pump_rpm": 13,
+      "starved_share": 0.0,
+      "dose_g": 2,
+      "dose_time_s": [
+       12.6,
+       12.6
+      ],
+      "dose_error_pct_95": 12.5,
+      "line_content_g": 19
+     },
+     {
+      "tube_id_mm": 4.8,
+      "pump_rpm": 6,
+      "starved_share": 0.0,
+      "dose_g": 2,
+      "dose_time_s": [
+       12.5,
+       12.5
+      ],
+      "dose_error_pct_95": 26.8,
+      "line_content_g": 42
+     }
+    ]
+   }
+  }
+ },
+ "G_wheel": {
+  "slosh_hz": 2.02,
+  "config": {
+   "v": 40,
+   "a": 60,
+   "rise_mm": 4.2,
+   "step_s": 2.47,
+   "tip_margin": 8.2
+  },
+  "limits": {
+   "50 mm": {
+    "freeboard_mm": 18,
+    "fastest_with_factor_2": [
+     80,
+     150,
+     1.43,
+     7.7
+    ]
+   },
+   "55 mm": {
+    "freeboard_mm": 13,
+    "fastest_with_factor_2": [
+     80,
+     120,
+     1.57,
+     6.5
+    ]
+   },
+   "60 mm": {
+    "freeboard_mm": 8,
+    "fastest_with_factor_2": [
+     60,
+     60,
+     2.2,
+     3.3
+    ]
+   },
+   "63 mm": {
+    "freeboard_mm": 5,
+    "fastest_with_factor_2": null
+   }
+  }
+ },
+ "H_orders_per_hour": {
+  "note": "wait = order to bowl in the window, min; menu mix {\"cream_mushroom\": 0.2, \"rose\": 0.2, \"tomato\": 0.2, \"ragu\": 0.1, \"ravioli_cream\": 0.15, \"gnocchi_rose\": 0.15}",
+  "demo recipes (cores stay cold, not allowed)": {
+   "drum_busy_s": 376,
+   "most_per_hour": 9.6,
+   "alone_ready_min": 4.8,
+   "parts_s": {
+    "fill": 25,
+    "heat": 219,
+    "finish": 30,
+    "pour": 17,
+    "wash": 82
+   },
+   "wait_min": {
+    "5": [
+     6.2,
+     18.0
+    ],
+    "10": [
+     20.8,
+     70.2
+    ],
+    "15": [
+     71.2,
+     173.0
+    ],
+    "20": [
+     132.2,
+     284.9
+    ]
+   },
+   "rate_ok_per_hour": 5.0
+  },
+  "safe times before any real test": {
+   "drum_busy_s": 647,
+   "most_per_hour": 5.6,
+   "alone_ready_min": 7.6,
+   "parts_s": {
+    "fill": 25,
+    "heat": 489,
+    "finish": 30,
+    "pour": 17,
+    "wash": 82
+   },
+   "wait_min": {
+    "5": [
+     22.4,
+     75.1
+    ],
+    "10": [
+     103.4,
+     251.7
+    ],
+    "15": [
+     210.5,
+     452.2
+    ],
+    "20": [
+     318.6,
+     649.9
+    ]
+   },
+   "rate_ok_per_hour": 1.0
+  },
+  "after probe tests": {
+   "drum_busy_s": 519,
+   "most_per_hour": 6.9,
+   "alone_ready_min": 5.8,
+   "parts_s": {
+    "fill": 25,
+    "heat": 361,
+    "finish": 30,
+    "pour": 17,
+    "wash": 82
+   },
+   "wait_min": {
+    "5": [
+     12.6,
+     42.5
+    ],
+    "10": [
+     62.2,
+     164.9
+    ],
+    "15": [
+     146.0,
+     323.0
+    ],
+    "20": [
+     232.0,
+     480.4
+    ]
+   },
+   "rate_ok_per_hour": 2.0
+  },
+  "after probe tests, thin ravioli and small gnocchi": {
+   "drum_busy_s": 458,
+   "most_per_hour": 7.9,
+   "alone_ready_min": 5.8,
+   "parts_s": {
+    "fill": 25,
+    "heat": 300,
+    "finish": 30,
+    "pour": 17,
+    "wash": 82
+   },
+   "wait_min": {
+    "5": [
+     9.4,
+     28.2
+    ],
+    "10": [
+     43.0,
+     120.9
+    ],
+    "15": [
+     114.6,
+     258.0
+    ],
+    "20": [
+     190.0,
+     396.5
+    ]
+   },
+   "rate_ok_per_hour": 4.0
+  },
+  "same, one wash cycle": {
+   "drum_busy_s": 421,
+   "most_per_hour": 8.6,
+   "alone_ready_min": 5.8,
+   "parts_s": {
+    "fill": 25,
+    "heat": 300,
+    "finish": 30,
+    "pour": 17,
+    "wash": 45
+   },
+   "wait_min": {
+    "5": [
+     8.0,
+     24.1
+    ],
+    "10": [
+     33.0,
+     98.0
+    ],
+    "15": [
+     96.4,
+     221.7
+    ],
+    "20": [
+     165.8,
+     348.0
+    ]
+   },
+   "rate_ok_per_hour": 4.0
+  },
+  "same, cup waits at the drum": {
+   "drum_busy_s": 409,
+   "most_per_hour": 8.8,
+   "alone_ready_min": 5.6,
+   "parts_s": {
+    "fill": 13,
+    "heat": 300,
+    "finish": 30,
+    "pour": 17,
+    "wash": 45
+   },
+   "wait_min": {
+    "5": [
+     7.6,
+     22.8
+    ],
+    "10": [
+     30.0,
+     91.0
+    ],
+    "15": [
+     90.4,
+     210.2
+    ],
+    "20": [
+     157.7,
+     332.5
+    ]
+   },
+   "rate_ok_per_hour": 4.0
+  },
+  "two drums, after probe tests, thin pieces": {
+   "drum_busy_s": 458,
+   "most_per_hour": 15.7,
+   "alone_ready_min": 5.8,
+   "parts_s": {
+    "fill": 25,
+    "heat": 300,
+    "finish": 30,
+    "pour": 17,
+    "wash": 82
+   },
+   "wait_min": {
+    "5": [
+     5.9,
+     10.4
+    ],
+    "10": [
+     7.4,
+     17.4
+    ],
+    "15": [
+     14.7,
+     46.6
+    ],
+    "20": [
+     40.1,
+     100.0
+    ]
+   },
+   "rate_ok_per_hour": 10.5
+  },
+  "check": {
+   "simulated_mean_wait_s": 226.9,
+   "formula_s": 225.0
+  }
+ }
+}

@@ -1,0 +1,797 @@
+{
+ "case": "pasta in at 3-5 C; 8 l, set to 96 C, 3 kW, thermostat lets it drop up to 3 C; basket with 5 mm holes, 20 % open; seconds in the water until the coldest 1 % of the pieces has a core of 75 C",
+ "checks": {
+  "slab 12 mm, step 0.1 s": 196.4,
+  "slab 12 mm, step 0.05 s": 196.4,
+  "slab 12 mm, exact": 196.1,
+  "cylinder 19 mm, step 0.1 s": 237.7,
+  "cylinder 19 mm, step 0.05 s": 237.7,
+  "cylinder 19 mm, exact": 237.0,
+  "whole model, half the step: change of the 99 % time, s": 0.0
+ },
+ "solid_lump_s": {
+  "15 mm across": 96,
+  "20 mm across": 170,
+  "30 mm across": 383,
+  "40 mm across": 680,
+  "60 mm across": 1530
+ },
+ "until_coldest_1_percent_is_75C": {
+  "penne, loose, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    24,
+    29,
+    32
+   ],
+   "bath_lowest_c_5_50": [
+    92.1,
+    93.3
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 84.8
+  },
+  "penne, loose, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    86,
+    103,
+    119
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 77.6
+  },
+  "penne, clump, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    56,
+    70,
+    80
+   ],
+   "bath_lowest_c_5_50": [
+    92.4,
+    93.6
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 88.8
+  },
+  "penne, clump, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    106,
+    129,
+    150
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 80.2
+  },
+  "penne, clump, holes bottom + walls, moved up and down": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    32,
+    46,
+    54
+   ],
+   "bath_lowest_c_5_50": [
+    91.9,
+    93.2
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    8
+   ],
+   "mean_pasta_c_then": 89.2
+  },
+  "penne, clump, holes bottom only, moved up and down": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    38,
+    51,
+    62
+   ],
+   "bath_lowest_c_5_50": [
+    92.4,
+    93.7
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 86.8
+  },
+  "ravioli 12 mm, loose, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    298,
+    328,
+    348
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 86.4
+  },
+  "ravioli 12 mm, loose, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    360,
+    393,
+    424
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 84.2
+  },
+  "ravioli 12 mm, clump, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    371,
+    529,
+    606
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 88.0
+  },
+  "ravioli 12 mm, clump, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    417,
+    555,
+    624
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 85.5
+  },
+  "ravioli 12 mm, clump, holes bottom + walls, moved up and down": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    261,
+    297,
+    322
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 86.8
+  },
+  "ravioli 15 mm, loose, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    420,
+    466,
+    495
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 86.4
+  },
+  "ravioli 15 mm, loose, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    487,
+    535,
+    576
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 84.7
+  },
+  "ravioli 15 mm, clump, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    490,
+    639,
+    728
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 87.4
+  },
+  "ravioli 15 mm, clump, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    545,
+    674,
+    748
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 85.6
+  },
+  "ravioli 15 mm, clump, holes bottom + walls, moved up and down": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    365,
+    413,
+    449
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 86.7
+  },
+  "ravioli 8 mm, loose, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    151,
+    167,
+    177
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 86.2
+  },
+  "ravioli 8 mm, loose, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    207,
+    227,
+    243
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 83.0
+  },
+  "ravioli 8 mm, clump, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    232,
+    394,
+    454
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 89.8
+  },
+  "ravioli 8 mm, clump, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    262,
+    408,
+    465
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 85.4
+  },
+  "ravioli 8 mm, clump, holes bottom + walls, moved up and down": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    141,
+    168,
+    189
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 87.4
+  },
+  "gnocchi 12 mm, loose, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    144,
+    160,
+    170
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 88.3
+  },
+  "gnocchi 12 mm, loose, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    207,
+    229,
+    249
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 83.8
+  },
+  "gnocchi 12 mm, clump, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    201,
+    313,
+    361
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 90.2
+  },
+  "gnocchi 12 mm, clump, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    242,
+    339,
+    395
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 85.4
+  },
+  "gnocchi 12 mm, clump, holes bottom + walls, moved up and down": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    137,
+    157,
+    171
+   ],
+   "bath_lowest_c_5_50": [
+    92.8,
+    94.0
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 89.7
+  },
+  "gnocchi 15 mm, loose, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    211,
+    236,
+    252
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 88.5
+  },
+  "gnocchi 15 mm, loose, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    280,
+    309,
+    334
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 84.9
+  },
+  "gnocchi 15 mm, clump, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    268,
+    374,
+    427
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 89.6
+  },
+  "gnocchi 15 mm, clump, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    315,
+    403,
+    471
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 86.1
+  },
+  "gnocchi 15 mm, clump, holes bottom + walls, moved up and down": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    197,
+    221,
+    243
+   ],
+   "bath_lowest_c_5_50": [
+    92.8,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 89.5
+  },
+  "gnocchi 19 mm, loose, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    316,
+    354,
+    379
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 88.7
+  },
+  "gnocchi 19 mm, loose, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    391,
+    431,
+    465
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 85.9
+  },
+  "gnocchi 19 mm, clump, holes bottom + walls, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    371,
+    471,
+    532
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 89.3
+  },
+  "gnocchi 19 mm, clump, holes bottom only, hangs still": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    427,
+    510,
+    587
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 86.6
+  },
+  "gnocchi 19 mm, clump, holes bottom + walls, moved up and down": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    290,
+    328,
+    358
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 89.5
+  }
+ },
+ "worst_cases": {
+  "ravioli 12 mm that swim with the top dry": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    943,
+    1047,
+    1162
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 92.5
+  },
+  "ravioli 12 mm, glued pairs never come apart": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    null,
+    null,
+    null
+   ],
+   "bath_lowest_c_5_50": [
+    92.9,
+    94.1
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 85.6
+  },
+  "penne, glued pieces never come apart": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    60,
+    73,
+    82
+   ],
+   "bath_lowest_c_5_50": [
+    92.4,
+    93.6
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "mean_pasta_c_then": 88.7
+  },
+  "penne clump, two baskets at the same moment": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    59,
+    74,
+    85
+   ],
+   "bath_lowest_c_5_50": [
+    90.5,
+    91.8
+   ],
+   "seconds_below_92C_50_95": [
+    21,
+    54
+   ],
+   "mean_pasta_c_then": 87.2
+  },
+  "penne clump, water only 90 C at the start": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    63,
+    78,
+    89
+   ],
+   "bath_lowest_c_5_50": [
+    89.2,
+    89.4
+   ],
+   "seconds_below_92C_50_95": [
+    60,
+    70
+   ],
+   "mean_pasta_c_then": 86.2
+  },
+  "penne clump, water only 92 C at the start": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    59,
+    74,
+    84
+   ],
+   "bath_lowest_c_5_50": [
+    91.1,
+    91.4
+   ],
+   "seconds_below_92C_50_95": [
+    32,
+    39
+   ],
+   "mean_pasta_c_then": 87.5
+  },
+  "ravioli 12 mm loose, water only 90 C at the start": {
+   "seconds_50_90_99_percent_of_kitchens": [
+    299,
+    332,
+    357
+   ],
+   "bath_lowest_c_5_50": [
+    89.8,
+    89.8
+   ],
+   "seconds_below_92C_50_95": [
+    39,
+    45
+   ],
+   "mean_pasta_c_then": 86.3
+  }
+ },
+ "bath": {
+  "8 l, 3000 W, one penne portion": {
+   "lowest_c_5_50": [
+    92.1,
+    93.3
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "back_within_1C_after_s_50_95": [
+    5,
+    5
+   ]
+  },
+  "8 l, 2000 W, one penne portion": {
+   "lowest_c_5_50": [
+    91.6,
+    92.9
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    30
+   ],
+   "back_within_1C_after_s_50_95": [
+    5,
+    43
+   ]
+  },
+  "12 l, 3000 W, one penne portion": {
+   "lowest_c_5_50": [
+    92.4,
+    93.6
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    0
+   ],
+   "back_within_1C_after_s_50_95": [
+    5,
+    5
+   ]
+  },
+  "8 l, 3000 W, two penne portions at once": {
+   "lowest_c_5_50": [
+    89.9,
+    91.2
+   ],
+   "seconds_below_92C_50_95": [
+    34,
+    60
+   ],
+   "back_within_1C_after_s_50_95": [
+    64,
+    74
+   ]
+  },
+  "8 l, 2000 W, two penne portions at once": {
+   "lowest_c_5_50": [
+    89.3,
+    90.6
+   ],
+   "seconds_below_92C_50_95": [
+    67,
+    107
+   ],
+   "back_within_1C_after_s_50_95": [
+    108,
+    133
+   ]
+  },
+  "12 l, 3000 W, two penne portions at once": {
+   "lowest_c_5_50": [
+    90.9,
+    92.2
+   ],
+   "seconds_below_92C_50_95": [
+    0,
+    50
+   ],
+   "back_within_1C_after_s_50_95": [
+    58,
+    67
+   ]
+  }
+ }
+}

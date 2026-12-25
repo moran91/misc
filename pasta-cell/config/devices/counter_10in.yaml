@@ -1,0 +1,8 @@
+# Counter module for the water meter ("Seneca Z-10-D-IN" type): one 32-bit counter per input.
+#
+# NOT VERIFIED, register numbers are placeholders. Check against the manual, then set verified: true.
+# The counter may start at 0 again after a power cut; the program copes with that.
+kind: counter
+verified: false
+read_function: 3
+counters: {addr: 0x0010, count: 10, order: hi_lo}          # two registers per input

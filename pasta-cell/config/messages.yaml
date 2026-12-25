@@ -1,0 +1,343 @@
+# Everything the machine says to people. Plain words, short sentences, and always what to do next.
+# {blanks} are filled in by the program. `do` is shown as a numbered list.
+# Translate the texts freely; the names in capitals must stay.
+
+# --- the machine stands still and waits for a person ----------------------------------------------------
+
+POWER_UP:
+  title: "Good morning"
+  text: "The machine is switched on. Nothing moves until you press Start."
+  do: ["Look whether the machine is free: nobody reaches in, nothing lies in the way.", "Press Start."]
+RESTARTED:
+  title: "The machine was interrupted"
+  text: "There was a power cut or the program was restarted while the machine was working."
+  do: ["Look whether the machine is free.", "Press Start. The machine sorts itself out: it puts the cup back, checks the drum and washes it if necessary."]
+STOPPED_BY_PERSON:
+  title: "Stopped by you"
+  text: "Somebody pressed Stop on this screen."
+  do: ["Press Start when the machine may go on."]
+EMERGENCY_STOP:
+  title: "Emergency stop"
+  text: "A red button was pressed. The motors and the heat have no power."
+  do: ["Solve the problem.", "Turn the red button to release it.", "Press Start."]
+DOOR_OPEN:
+  title: "The loading door is open"
+  text: "The motors and the heat have no power while the door is open."
+  do: ["Close the loading door.", "Press Start."]
+CHAIN_OPEN:
+  title: "The motors get no power"
+  text: "The safety circuit does not close."
+  do: ["Check that the loading door is shut and all red buttons are released.", "Press Start.", "If it happens again, call the technician."]
+THERMOSTAT:
+  title: "The cooker became too hot"
+  text: "The overheating protection of the cooker has switched off the heat."
+  do: ["Wait 10 minutes.", "Press the small reset button on the cooker.", "Press Start.", "If it happens again, do not use the machine and call the technician."]
+DEVICE_LOST:
+  title: "No contact with: {device}"
+  text: "A part of the machine does not answer any more."
+  do: ["Switch the machine off and on again.", "Press Start.", "If the message comes back, call the technician and say: {device}."]
+DRIVE_SILENT:
+  title: "A motor does not start: {axis}"
+  text: "The motor did not answer after its power was switched on."
+  do: ["Press Start to try again.", "If the message comes back, call the technician and say: {axis}."]
+AXIS_BLOCKED:
+  title: "The loader is blocked ({axis})"
+  text: "The loader could not finish its movement. Something may be in its way."
+  do: ["Open the loading door and look along the way of the loader.", "Remove what is in the way.", "Close the door and press Start."]
+AXIS_NOT_THERE:
+  title: "The loader did not arrive ({axis})"
+  text: "The loader stands {off} mm beside its place."
+  do: ["Look whether something is in the way.", "Press Start."]
+HOMING_FAILED:
+  title: "The loader does not find its starting position ({axis})"
+  text: ""
+  do: ["Look whether something is in the way.", "Press Start.", "If it happens again, call the technician."]
+POSITION_UNKNOWN:
+  title: "A motor lost its position ({axis})"
+  text: "Its power was probably interrupted for a moment."
+  do: ["Press Start. The machine finds its position again."]
+BAD_TARGET:
+  title: "Wrong position in the settings ({axis})"
+  text: "The program wanted to go to {value}, which is outside the range."
+  do: ["Call the technician. The file machine.yaml has to be checked."]
+INTERLOCK:
+  title: "The machine stopped itself"
+  text: "An action was not allowed at this moment: {why}."
+  do: ["Press Start.", "Tell the technician about it."]
+NO_PROGRESS:
+  title: "The machine does not get any further ({what})"
+  text: "Something takes much too long, and the machine does not know why."
+  do: ["Look for something that is stuck.", "Press Start.", "If this message comes back, call the technician."]
+PROGRAM_ERROR:
+  title: "A mistake in the program"
+  text: "The machine has stopped safely. ({why})"
+  do: ["Press Start.", "Tell the technician about it."]
+STORAGE:
+  title: "The machine cannot write to its memory"
+  text: "Without its memory it must not cook. ({why})"
+  do: ["Switch the machine off and on again.", "If the message comes back, call the technician."]
+UNKNOWN_CUP:
+  title: "A cup hangs in the tool, and the machine does not know which one"
+  text: ""
+  do: ["Open the loading door.", "Hold the cup and turn the knob of the cup tool until the cup is free. Take it out.", "Throw its contents away.", "Close the door and press Start."]
+CUP_LOST:
+  title: "A cup has fallen out of the tool"
+  text: "It was lost {where}."
+  do: ["Open the loading door.", "Take the cup out and wipe up what was spilled. Look into the drum as well.", "Close the door and press Start."]
+CUP_STUCK_IN_TOOL:
+  title: "The cup does not come off the tool"
+  text: "Place {slot}."
+  do: ["Open the loading door.", "Hold the cup and turn the knob of the cup tool until the cup is free. Take it out.", "Close the door and press Start."]
+CUPS_NOT_FOUND:
+  title: "Three cups in a row were not found"
+  text: "Either the cups are missing, or the loader does not stand exactly where it should."
+  do: ["Open the loading door and compare the cups with the picture on the screen.", "Correct the picture under \"Load cups\".", "Close the door and press Start."]
+WRIST_ZERO:
+  title: "The loader scale shows weight without a cup"
+  text: "It is off by {off} g."
+  do: ["Open the loading door and look whether something hangs on the cup tool.", "Close the door and press Start.", "If it happens again, call the technician: the loader scale has to be checked."]
+SCALE_RESTLESS:
+  title: "The {scale} does not come to rest"
+  text: ""
+  do: ["Look whether something touches the scale or the cup tool.", "Press Start.", "If it happens again, call the technician."]
+SCALE_BROKEN:
+  title: "The {scale} reports an error"
+  text: ""
+  do: ["Press Start to try again.", "If it happens again, call the technician."]
+DRUM_OFF_LOAD:
+  title: "The drum moved while the loader was above it"
+  text: "The drum stands at {angle} degrees."
+  do: ["Do not press Start before you have looked: does the cup tool touch the drum?", "If it does: open the door and push the loader to the left by hand.", "Close the door and press Start.", "Call the technician: the tilting of the cooker does not hold."]
+DRUM_DRIFTS:
+  title: "The drum does not hold its position"
+  text: "It stands at {angle} degrees and keeps moving."
+  do: ["Press Start to try again.", "If it happens again, call the technician: the tilting of the cooker does not hold."]
+LOADER_OVER_DRUM:
+  title: "The loader stands above the cooker"
+  text: "The drum has moved, so the loader cannot get out by itself."
+  do: ["Open the loading door.", "Push the loader by hand to the left until it is above the cups. It moves easily.", "Close the door and press Start."]
+ANGLE_UNKNOWN:
+  title: "The angle of the drum is unknown"
+  text: "The angle sensor on the cooker gives no usable value."
+  do: ["Look whether the cable of the angle sensor on the cooker is plugged in.", "Press Start.", "If it happens again, call the technician."]
+TILT_STUCK:
+  title: "The drum does not tilt"
+  text: "It stands at {angle} degrees and should be at {wanted}."
+  do: ["Look whether something blocks the drum.", "Press Start.", "If it happens again, call the technician: tilting motor or angle sensor of the cooker."]
+TILT_WRONG_WAY:
+  locked: true
+  title: "The drum tilts the wrong way"
+  text: "Up and down seem to be swapped."
+  do: ["Call the technician. The wires of the tilting motor have to be checked.", "After the repair the technician presses \"Repaired\"."]
+DRUM_NOT_TURNING:
+  title: "The drum does not turn"
+  text: "The heat was switched off at once."
+  do: ["Look whether something blocks the drum.", "Press Start.", "If it happens again, call the technician: drum motor of the cooker, or the sensor that watches it."]
+HEATER_STUCK:
+  locked: true
+  title: "The cooker keeps heating although it is switched off"
+  text: "The machine has cut the power of the cooker."
+  do: ["Press a red emergency stop button now.", "Do not use the machine. Call the technician.", "After the repair the technician presses \"Repaired\"."]
+CONTACTOR_STUCK:
+  locked: true
+  title: "A power switch in the control cabinet sticks"
+  text: "The 24 V supply of some motors stays on although it should be off. The emergency stop would not stop everything."
+  do: ["Switch the machine off at the main switch.", "Do not use the machine. Call the technician: contactor K5.", "After the repair the technician presses \"Repaired\"."]
+HEATER_DEAD:
+  title: "The cooker does not heat"
+  text: "The food stayed cold although the heat was on."
+  do: ["Look whether the cooker shows an error and whether its fuse is on.", "Press Start.", "If it happens again, call the technician."]
+HEATER_WEAK:
+  title: "The cooker heats too slowly"
+  text: ""
+  do: ["Look whether the cooker shows an error.", "Press Start.", "If it happens again, call the technician."]
+IR_BROKEN:
+  title: "The food thermometer cannot be trusted"
+  text: "It {why}."
+  do: ["Wipe the lens of the food thermometer above the drum with a soft cloth.", "Press Start.", "If it happens again, call the technician."]
+IR_DOUBT:
+  title: "The food thermometer shows wrong values"
+  text: "In the wash water of known temperature it is {off} C off."
+  do: ["Wipe the lens of the food thermometer above the drum with a soft cloth.", "Press Start. The machine washes the drum once more and checks again.", "If it happens again, call the technician. Do not cook before it is solved."]
+TROUGH_STUCK:
+  title: "The wash trough does not move"
+  text: "It should be {to}."
+  do: ["Look whether something blocks the trough below the drum.", "Press Start.", "If it happens again, call the technician."]
+TROUGH_SWITCHES:
+  title: "The position switches of the wash trough contradict each other"
+  text: ""
+  do: ["Look whether a switch at the trough is stuck or dirty.", "Press Start.", "If it happens again, call the technician."]
+TROUGH_LOST:
+  title: "The wash trough is not under the funnel any more"
+  text: "The water was switched off."
+  do: ["Look whether the trough is in its place.", "Press Start."]
+WHEEL_BLOCKED:
+  title: "The bowl wheel is blocked"
+  text: ""
+  do: ["Look through the window whether a bowl is jammed.", "Take it out and throw it away.", "Press Start."]
+WHEEL_HOME:
+  title: "The bowl wheel does not find its position"
+  text: ""
+  do: ["Look whether a bowl is jammed.", "Press Start.", "If it happens again, call the technician: position switch of the bowl wheel."]
+BOWL_FULL:
+  title: "Too much food in the bowl"
+  text: "Pouring was stopped."
+  do: ["Take the full bowl out and throw it away.", "Press Start.", "Call the technician if it happens again: the pumps have to be calibrated."]
+NO_WATER:
+  title: "No wash water"
+  text: "The drum could not be washed."
+  do: ["Open the hot water tap of the machine.", "Press Start. The machine washes the drum before anything else.", "If it happens again although the water runs, call the technician: water valve or water meter."]
+WATER_RUNS:
+  title: "The wash water does not stop"
+  text: "The valve is closed but water keeps flowing."
+  do: ["Close the hot water tap of the machine by hand now.", "Call the technician: the water valve is broken.", "Press Start when it is repaired."]
+WATER_TOO_HOT:
+  title: "The wash water is too hot"
+  text: "{temp} C."
+  do: ["Turn the water heater down.", "Press Start."]
+DRAIN_BLOCKED:
+  title: "The drain is blocked"
+  text: "The wash trough does not empty."
+  do: ["Clean the strainer of the wash trough.", "Press Start. The machine washes the drum before anything else."]
+
+DRUM_UNKNOWN:
+  level: question
+  title: "What is in the drum?"
+  text: "The machine cannot know it this time. Please look into the drum. The motors are off, the door is unlocked."
+  do: ["If a cup or anything else that is not food lies in it: take it out.", "If there is food in it: spoon it out, or let the machine throw it away.", "Close the door, then press one of the buttons. The machine starts to move."]
+
+# --- why a dish or a cup was refused ---------------------------------------------------------------------
+
+TOO_COLD: {level: dish, title: "Not hot enough", text: "Only {temp} C.", do: []}
+WEIGHT_OFF: {level: dish, title: "Wrong weight", text: "", do: []}
+FOOD_STUCK_IN_CUP: {level: dish, title: "Food stuck in the cup", text: "{rest} g stayed in the cup.", do: []}
+NOBODY_TAKES: {level: dish, title: "Waited too long for a free window", text: "", do: []}
+INTERRUPTED: {level: dish, title: "Cooking was interrupted", text: "", do: []}
+STOOD_TOO_LONG: {level: dish, title: "Stood too long", text: "", do: []}
+FOUND_ON_WHEEL: {level: dish, title: "Unknown bowl on the wheel", text: "", do: []}
+NO_FINISH: {level: dish, title: "Cheese cup missing", text: "{label}", do: []}
+NO_CUP: {level: dish, title: "No cup left", text: "{label}", do: []}
+SAUCE_EMPTY: {level: dish, title: "Container empty", text: "{label}", do: []}
+PUMP_BLOCKED: {level: dish, title: "Pump or tube blocked", text: "{label}", do: []}
+TUBE_SENSOR: {level: dish, title: "Tube sensor broken", text: "{label}", do: []}
+LINE_RINSED: {level: dish, title: "Tube was rinsed", text: "{label}", do: []}
+CUP_INTERRUPTED: {level: dish, title: "Was being emptied when the machine stopped", text: "", do: []}
+MEMORY_LOST: {level: dish, title: "Loading time unknown", text: "", do: []}
+
+# --- to do while the machine goes on ---------------------------------------------------------------------
+
+TAKE_BOWL:
+  level: ready
+  title: "Take the bowl: {label}"
+  text: "Order {order}."
+  do: ["Take the bowl out of the window.", "Put an empty bowl in its place."]
+DO_NOT_SERVE:
+  level: bad
+  title: "DO NOT SERVE: {label}"
+  text: "{why}."
+  do: ["Take the bowl out of the window and throw the food away.", "Put an empty bowl in its place."]
+BOWLS_LOW:
+  level: note
+  title: "Only {left} empty bowls left"
+  text: ""
+  do: ["Put one empty bowl through the window. When you have taken your hand out, the wheel brings the next free place."]
+BOWL_ODD:
+  level: note
+  title: "Something is wrong with the bowl in place {places}"
+  text: "It is too heavy or too light. Two bowls may stick together."
+  do: ["When the place comes to the window: put in exactly one empty bowl."]
+LOAD_CUPS:
+  level: note
+  title: "Orders are waiting, but something is missing"
+  text: "{need}"
+  do: ["Press \"Load cups\", or refill the sauce."]
+HAND_LONG:
+  level: note
+  title: "Please free the bowl window"
+  text: "The machine waits until nobody reaches in."
+  do: ["Take your hand and everything else out of the window.", "If nothing is there: wipe the sensors at the sides of the window."]
+SAUCE_LOW:
+  level: note
+  title: "Refill: {label}"
+  text: "About {left} g left."
+  do: ["Fill the container with fresh, cold sauce.", "Press \"{label} refilled\"."]
+SAUCE_OLD:
+  level: note
+  title: "Replace: {label}"
+  text: "The contents are too old, or nobody has said when they were filled in."
+  do: ["Empty and clean the container.", "Fill it with fresh, cold sauce.", "Press \"{label} refilled\"."]
+SAUCE_BLOCKED:
+  level: note
+  title: "{label}: not used at the moment"
+  text: "{reason}."
+  do: ["Check the container, the tube and the pump of {label}.", "Refill the container.", "Press \"{label} refilled\"."]
+CUP_NOT_FOUND:
+  level: note
+  title: "No cup in place {slot}"
+  text: "The machine takes the next one."
+  do: ["Correct the picture when you load cups."]
+CUP_EMPTY:
+  level: note
+  title: "The cup in place {slot} was empty"
+  text: "The machine takes the next one."
+  do: ["Take the cup out when you load cups."]
+WRONG_CUP:
+  level: note
+  title: "Wrong cup in place {slot}"
+  text: "It should be {label}, but it weighs like {looks_like}. The machine takes the next one."
+  do: ["Take the cup out when you load cups and check what is in it."]
+CUP_PARTLY_FULL:
+  level: note
+  title: "The cup in place {slot} is not full"
+  text: "{label}: only {grams} g. The machine takes the next one."
+  do: ["Take the cup out when you load cups."]
+CUP_TOO_FULL:
+  level: note
+  title: "The cup in place {slot} is too heavy"
+  text: "{label}: {grams} g. The machine takes the next one."
+  do: ["Take the cup out when you load cups and check what is in it."]
+CUP_GONE:
+  level: note
+  title: "The cup of place {slot} is missing"
+  text: "It was in the tool when the machine stopped."
+  do: ["Look for it, also in the drum.", "Correct the picture when you load cups."]
+CUP_TOO_OLD:
+  level: note
+  title: "Time is over for cups: {slots}"
+  text: "They have stood in the open counter for too long. The machine does not use them."
+  do: ["Press \"Load cups\".", "Take these cups out and throw their contents away."]
+OUT_TOO_LONG:
+  level: note
+  title: "The cup of place {slot} was out of the cold for too long"
+  text: "The machine does not use it any more."
+  do: ["Press \"Load cups\".", "Take the cup out and throw its contents away."]
+TOO_WARM:
+  level: bad
+  title: "The counter is too warm: {temp} C"
+  text: "Allowed are {max} C. The machine does not use any of the cups."
+  do: ["Throw away the contents of all cups.", "Check the counter: is it switched on, is a door open?", "Load new cups only when it is cold again."]
+GETTING_WARM:
+  level: note
+  title: "The counter gets warm: {temp} C"
+  text: ""
+  do: ["Check the counter: is it switched on, is a door open?"]
+COLD_SENSOR:
+  level: note
+  title: "No temperature from the counter"
+  text: "The counter thermometer does not answer. After 30 minutes the cups cannot be used any more."
+  do: ["Check the temperature with a hand thermometer.", "Call the technician."]
+COLD_UNKNOWN:
+  level: bad
+  title: "The temperature of the counter was unknown for {minutes} minutes"
+  text: "The machine does not use any of the cups."
+  do: ["Throw away the contents of all cups.", "Load new cups."]
+CLOCK_WRONG:
+  level: bad
+  title: "The clock of the machine was wrong"
+  text: "The age of the cups is not known. The machine does not use any of them."
+  do: ["Check date and time on this screen.", "Throw away the contents of all cups.", "Load new cups."]
+WEIGHT_TREND:
+  level: note
+  title: "The dishes come out {pct} % off their weight"
+  text: "They are still within the limits, but something is drifting."
+  do: ["Calibrate the pumps (Service page) at the next occasion."]

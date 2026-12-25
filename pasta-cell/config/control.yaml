@@ -1,0 +1,181 @@
+# What the control program needs beyond machine.yaml: wiring, device types, timing, cook head data.
+# Positions, speeds and food limits are NOT here but in machine.yaml.
+version: 1
+
+ports:                       # serial adapters on the real controller (baud rates: machine.yaml, buses)
+  motion:  /dev/ttyUSB0
+  process: /dev/ttyUSB1
+  sensors: /dev/ttyUSB2
+
+devices:                     # `map` is a file in config/devices. Axes and pumps take bus and address from machine.yaml
+  axes:        {map: stepper_pr, per_axis: {}}      # per_axis: {z: other_map} when one axis has another make of drive
+  pumps:       {map: stepper_pr, bus: process}
+  grip:        {map: stepper_pr, bus: motion, addr: 9}
+  relay_a:     {map: relay8_di8, bus: process, addr: 21}
+  relay_b:     {map: relay8_di8, bus: process, addr: 22}
+  analog:      {map: analog_out8, bus: process, addr: 23}
+  wrist_scale: {map: weight_transmitter, bus: sensors, addr: 31}
+  bowl_scale:  {map: weight_transmitter, bus: sensors, addr: 32}
+  food_ir:     {map: ir_thermometer, bus: sensors, addr: 33}
+  drum_angle:  {map: inclinometer, bus: sensors, addr: 34}
+  temps:       {map: temperature_4ch, bus: sensors, addr: 35}
+  counter:     {map: counter_10in, bus: sensors, addr: 36}
+
+relays:                      # name: [module, number]
+  drum_up:       [relay_a, 1]
+  drum_down:     [relay_a, 2]
+  drum_run:      [relay_a, 3]
+  drum_reverse:  [relay_a, 4]
+  heat:          [relay_a, 5]
+  water:         [relay_a, 6]
+  to_park:       [relay_a, 7]
+  to_wash:       [relay_a, 8]
+  ready_light:   [relay_b, 1]
+  beeper:        [relay_b, 2]
+  alarm_light:   [relay_b, 3]
+  door_unlock:   [relay_b, 4]
+  brake_release: [relay_b, 5]
+  # Optional, on spare relays: contacts in series with the contactor coils, see README "Recommended wiring".
+  # heat_permit: K1/K2 = the supply of the whole cook head; motion_permit: K3/K4 and K5. Write null if not wired.
+  heat_permit:   [relay_b, 6]
+  motion_permit: [relay_b, 7]
+
+# These relays are switched on for `hold_s` only and refreshed every `refresh_s`: if the program or the cable
+# dies they open by themselves (needs timed_on in the relay module's map).
+hold_to_run:
+  relays: [drum_up, drum_down, drum_run, drum_reverse, heat, water, to_park, to_wash, ready_light, beeper,
+           brake_release, heat_permit, motion_permit]
+  hold_s: 2.0
+  refresh_s: 0.7
+
+inputs:
+  safety_ok:      [relay_a, 1]
+  door_closed:    [relay_a, 2]
+  trough_at_wash: [relay_a, 3]
+  trough_at_park: [relay_a, 4]
+  wheel_home:     [relay_a, 5]
+  thermostat_ok:  [relay_a, 6]
+  water_pulse:    [relay_a, 7]
+  hand:           [relay_a, 8]
+  cream_low:      [relay_b, 1]
+  tomato_low:     [relay_b, 2]
+  reset_button:   [relay_b, 3]
+  stop_button:    [relay_b, 4]
+  drain_high:     [relay_b, 5]
+  # Not in spec rev B, on a spare input: switch that sees 4 marks on the turning drum. Without it nobody can
+  # notice within 3 s that the drum stands still (rule 4). Write null if it is not fitted.
+  drum_turning:   [relay_b, 6]
+
+analog: {heat: 1, drum_speed: 2}
+
+# Not in spec rev B: a "liquid present" sensor near the end of every sauce tube, on this digital input of the pump's
+# own drive. Without it an empty container is only noticed through the weight of the finished dish, which cannot see
+# a missing 5 g dose (rule 3). null = not fitted.
+tube_sensor: {input: 1, depth_factor: 1.6}     # the sensor sits 1.6 x suck_back_g before the end of the tube
+
+# counter: pulses are counted by the counter module (needed for a fast meter: 660 pulses per litre are 66 per second)
+# input:   pulses on the digital input "water_pulse"; only for slow meters, at most 25 pulses per litre
+water_meter: {source: counter, input: 1, pulses_per_l: 660}
+
+low_level_g: {cream: 600, tomato: 600}         # amount left when the low-level switch reports
+
+# shared:   the hand sensor cuts the wheel drive's only supply, so the drive forgets its position with every hand
+# separate: the drive's electronics keep their supply (better: the wheel then need not look for its mark every time)
+wheel_supply: shared
+drive_logic_supply: shared    # same question for all other drives: do they go dark when the contactors open?
+
+timing:
+  scan_s: 0.1
+  idle_scan_s: 0.2            # while nothing moves
+  stale_s: 0.6                # an input older than this counts as "unsafe"
+  lost_s: 1.2                 # a device that has not answered for this long is reported as lost
+  drive_boot_s: 4.0           # how long drives may take to wake up after motor power returns
+
+loader:
+  open_mm: 12.0               # cup tool, per side
+  shut_mm: 0.0
+  cup_mm: [0.4, 2.2]          # the tool stops here when a cup is between the paddles (assumed, measure!)
+  grip_unit_per_rev: 2.0      # mm per side and motor revolution
+  grip_v: 16
+  grip_a: 150
+  close_current_a: 1.5
+  normal_current_a: 4.0
+  cup_min_g: 60               # more than this on the wrist scale = there is a cup in the tool
+  tare_tol_g: {kit: 5, finish: 2}   # empty cups differ by about this much
+  gate_mm: 20                 # waiting place, this far in front of the cook-head zone
+  rack_x_max: 790             # to the right of this the loader must be at travel height (cook head housing)
+  home_speed: 0.35            # share of the normal speed
+  parked: {x: 700, y: 560}    # out of the way while people load cups
+  out_of_cold_max_s: 300      # a cup may be out of the counter this long in total
+  finish_residue_ok_g: 3
+
+cup_tare_g: {kit: 260, finish: 90}
+
+cook_head:
+  boot_s: 3                   # its electronics need this long after the supply has come back
+  power_min_w: 700            # what the head does at 0 V while heat is enabled
+  power_max_w: 3500
+  rpm_min: 5                  # assumed, measure
+  rpm_max: 30                 # assumed, measure
+  turn_marks: 4
+  tilt_deg_s: 8.5             # assumed, measure
+  wash_deg: 25
+
+thermal:                      # start values for the heat model, to be tuned on the real cooker with a probe thermometer
+  efficiency: 0.90
+  wall_j_per_k: 2300
+  wall_to_food_w_per_k: 36
+  loss_w_per_k: 2.5
+  overshoot_c: 8              # heat stored in the wall that may still flow into the food after heat off
+  serve_margin_c: 5.0         # the last reading before pouring must be this much above serve_min_c (sensor error, cooling on the way)
+  model_margin_c: 1.0         # ... and the energy put in must explain at least serve_min_c + this
+  keep_power_w: 1200          # at most this much heat once the cheese is in
+  reheat_share: 0.5           # share of the full power to warm up a dish that got too cold while it waited
+  max_c: 96
+  slowest: 2.0                # heating may take this many times the calculated time, then it is a fault
+  frozen_s: 8                 # food temperature without the slightest change for this long = dead sensor
+  jump_c: 7                   # change within half a second that no food can make
+  wash_check_c: 9             # reading of the drum full of wash water may differ this much from what is usual
+  power_share: {high: 1.0, medium: 0.7, low: 0.45}
+
+dose:
+  tol_pct: 5
+  prime_slow: 0.3
+  return_to_cold_min: 15      # idle time after which the sauces go back into the cold containers; 0 = never
+  reserve_g: {cream: 150, tomato: 200, spice: 40, brine: 25, truffle_oil: 8}   # never plan to go below this
+  max_sauce_h: 72             # how long a filled container may be used
+
+bowl:
+  nominal_g: 24
+  double_factor: 1.6          # heavier than this times nominal = two bowls stuck together
+  clean_within_g: 2.5         # a bowl in a place where food was: only this close to the usual weight is it a new one
+  max_fill_g: 1100
+  tol_pct: 5                  # finished weight against what went in
+
+evaporation: {g_per_s: 0.22, from_c: 75}
+drum_film_g: 9                # stays in the drum when a dish is poured out
+
+waits:
+  hold_max_s: 480             # a finished dish may wait in the turning drum this long for a free window
+  resume_max_s: 180           # an interrupted dish may be finished if the break was shorter than this
+  temp_gap_max_min: 30        # counter temperature unknown for longer than this = cups are not used any more
+  hand_clear_s: 1.0           # the window must have been free for this long before the wheel or the trough moves
+  hand_settle_s: 2.0          # ... and this long before the wheel looks what the person did
+  hand_long_s: 45             # after this time the person is told that the machine waits for the window
+  window_grace_s: 60          # the next dish is not started while a bowl has been standing in the window for longer
+  cup_in_tool_s: 90           # a cup waits in the tool this long at most, then it goes back into the cold
+  # Net below all other limits: a piece of work that takes longer than this stops the machine (0 = waits for a person)
+  step_max_s: {other: 420, heat: 1500, keep warm: 900, throw away: 0, bowl wheel: 420, starting up: 900}
+
+wash: {min_litres: 0.5, max_fill_s: 25, no_flow_s: 5, leak_l: 0.1, min_water_c: 45}
+
+counter:
+  margin_c: 0.1               # cups are refused when the product temperature comes this close to max_product_c
+  warn_below_max_c: 0.7       # first warning this far below the limit
+  age_margin_s: 120           # a cup is refused this long before its time is over, because the way to the drum counts
+
+order: {max_queue: 40, max_remakes: 1}
+
+web:
+  screen: {host: 127.0.0.1, port: 8080}       # touch screen: only from the machine itself
+  till:   {host: 0.0.0.0, port: 8081, enabled: false}   # orders only, for the till system in the local network

@@ -1,0 +1,453 @@
+{
+ "landing": {
+  "note": "mass percentiles (0.2, 5, 50, 95, 99.8) of all pieces and sauce balls, 8 pours each (penne, ravioli, gnocchi), nothing under the drum",
+  "cases": {
+   "drum turns at 0 rpm": {
+    "Z1010": {
+     "Y_mm": [
+      99,
+      124,
+      155,
+      201,
+      318
+     ],
+     "X_abs_mm": [
+      0,
+      2,
+      18,
+      93,
+      122
+     ],
+     "fell_through_share": 0.999
+    },
+    "Z985": {
+     "Y_mm": [
+      82,
+      107,
+      139,
+      179,
+      294
+     ],
+     "X_abs_mm": [
+      0,
+      2,
+      17,
+      88,
+      120
+     ],
+     "fell_through_share": 0.999
+    },
+    "Z950": {
+     "Y_mm": [
+      62,
+      84,
+      121,
+      163,
+      265
+     ],
+     "X_abs_mm": [
+      0,
+      1,
+      16,
+      83,
+      118
+     ],
+     "fell_through_share": 0.999
+    },
+    "Z920": {
+     "Y_mm": [
+      42,
+      66,
+      106,
+      156,
+      242
+     ],
+     "X_abs_mm": [
+      0,
+      2,
+      16,
+      79,
+      116
+     ],
+     "fell_through_share": 0.999
+    },
+    "Z890": {
+     "Y_mm": [
+      25,
+      49,
+      94,
+      148,
+      221
+     ],
+     "X_abs_mm": [
+      0,
+      2,
+      15,
+      75,
+      115
+     ],
+     "fell_through_share": 0.999
+    },
+    "Z855": {
+     "Y_mm": [
+      9,
+      30,
+      82,
+      139,
+      199
+     ],
+     "X_abs_mm": [
+      0,
+      1,
+      15,
+      71,
+      114
+     ],
+     "fell_through_share": 0.999
+    },
+    "drum_angle_when_food_leaves": [
+     -45,
+     -30,
+     -18,
+     -12,
+     -9
+    ]
+   },
+   "drum turns at 8 rpm": {
+    "Z1010": {
+     "Y_mm": [
+      -33,
+      108,
+      147,
+      191,
+      317
+     ],
+     "X_abs_mm": [
+      0,
+      2,
+      27,
+      122,
+      164
+     ],
+     "fell_through_share": 1.0
+    },
+    "Z985": {
+     "Y_mm": [
+      -42,
+      98,
+      134,
+      171,
+      293
+     ],
+     "X_abs_mm": [
+      0,
+      2,
+      26,
+      121,
+      167
+     ],
+     "fell_through_share": 1.0
+    },
+    "Z950": {
+     "Y_mm": [
+      -53,
+      83,
+      120,
+      153,
+      264
+     ],
+     "X_abs_mm": [
+      0,
+      2,
+      25,
+      120,
+      171
+     ],
+     "fell_through_share": 1.0
+    },
+    "Z920": {
+     "Y_mm": [
+      -63,
+      70,
+      109,
+      143,
+      242
+     ],
+     "X_abs_mm": [
+      0,
+      2,
+      25,
+      119,
+      171
+     ],
+     "fell_through_share": 1.0
+    },
+    "Z890": {
+     "Y_mm": [
+      -71,
+      58,
+      98,
+      135,
+      223
+     ],
+     "X_abs_mm": [
+      0,
+      2,
+      25,
+      117,
+      174
+     ],
+     "fell_through_share": 1.0
+    },
+    "Z855": {
+     "Y_mm": [
+      -82,
+      44,
+      86,
+      129,
+      199
+     ],
+     "X_abs_mm": [
+      0,
+      2,
+      25,
+      117,
+      182
+     ],
+     "fell_through_share": 1.0
+    },
+    "drum_angle_when_food_leaves": [
+     -45,
+     -25,
+     -17,
+     -9,
+     -6
+    ]
+   },
+   "drum turns at 18 rpm": {
+    "Z1010": {
+     "Y_mm": [
+      2,
+      68,
+      136,
+      179,
+      317
+     ],
+     "X_abs_mm": [
+      1,
+      5,
+      48,
+      128,
+      168
+     ],
+     "fell_through_share": 0.999
+    },
+    "Z985": {
+     "Y_mm": [
+      -7,
+      58,
+      125,
+      167,
+      292
+     ],
+     "X_abs_mm": [
+      0,
+      4,
+      46,
+      128,
+      170
+     ],
+     "fell_through_share": 0.999
+    },
+    "Z950": {
+     "Y_mm": [
+      -19,
+      45,
+      111,
+      157,
+      263
+     ],
+     "X_abs_mm": [
+      0,
+      3,
+      44,
+      128,
+      174
+     ],
+     "fell_through_share": 0.999
+    },
+    "Z920": {
+     "Y_mm": [
+      -29,
+      35,
+      100,
+      150,
+      242
+     ],
+     "X_abs_mm": [
+      0,
+      4,
+      43,
+      128,
+      177
+     ],
+     "fell_through_share": 0.999
+    },
+    "Z890": {
+     "Y_mm": [
+      -38,
+      26,
+      90,
+      145,
+      220
+     ],
+     "X_abs_mm": [
+      0,
+      4,
+      43,
+      127,
+      184
+     ],
+     "fell_through_share": 0.999
+    },
+    "Z855": {
+     "Y_mm": [
+      -52,
+      15,
+      80,
+      140,
+      198
+     ],
+     "X_abs_mm": [
+      0,
+      5,
+      43,
+      126,
+      187
+     ],
+     "fell_through_share": 0.999
+    },
+    "drum_angle_when_food_leaves": [
+     -45,
+     -33,
+     -15,
+     -7,
+     -1
+    ]
+   }
+  }
+ },
+ "base": {
+  "note": "rev C funnel: inlet X +-150, Y 60..345, Z 985 in front, 890 at the back, outlet at Y 245 Z 855; bowl rim Z 750; 16 random pours of penne each",
+  "cases": {
+   "spec funnel, drum keeps turning at 18 rpm while it tips": {
+    "trials": 16,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.194
+    ],
+    "in_bowl_mean": 0.9329,
+    "solid_in_bowl_mean": 0.9564,
+    "solid_in_bowl_p5": 0.889,
+    "spilled_trials": 16,
+    "lost_g_mean": 35.9,
+    "lost_g_max": 119.8,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 12.5,
+    "lost_missed_bowl_g": 22.3,
+    "lost_bounced_out_g": 1.0,
+    "solid_left_in_drum_trials": 2,
+    "drum_g_mean": 3.1,
+    "drum_g_max": 37.7,
+    "heap_mm_p95": -6.0,
+    "funnel_peak_g": 147.0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "spec funnel, drum stands still while it tips, then 20 rpm for 8 s": {
+    "trials": 16,
+    "passed": 3,
+    "pass_rate": 0.188,
+    "ci95": [
+     0.066,
+     0.43
+    ],
+    "in_bowl_mean": 0.984,
+    "solid_in_bowl_mean": 0.987,
+    "solid_in_bowl_p5": 0.9564,
+    "spilled_trials": 13,
+    "lost_g_mean": 5.2,
+    "lost_g_max": 24.7,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 5.0,
+    "lost_bounced_out_g": 0.2,
+    "solid_left_in_drum_trials": 1,
+    "drum_g_mean": 4.0,
+    "drum_g_max": 58.4,
+    "heap_mm_p95": -6.0,
+    "funnel_peak_g": 232.0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "spec funnel, still, then 20 rpm, curved plate behind the bowl (half tube 160 mm on the trough slide)": {
+    "trials": 16,
+    "passed": 9,
+    "pass_rate": 0.562,
+    "ci95": [
+     0.332,
+     0.769
+    ],
+    "in_bowl_mean": 0.9876,
+    "solid_in_bowl_mean": 0.9914,
+    "solid_in_bowl_p5": 0.9627,
+    "spilled_trials": 7,
+    "lost_g_mean": 4.7,
+    "lost_g_max": 44.4,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 1.1,
+    "lost_missed_bowl_g": 3.6,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 1,
+    "drum_g_mean": 2.4,
+    "drum_g_max": 37.2,
+    "heap_mm_p95": -5.0,
+    "funnel_peak_g": 233.0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "round outlet 150 mm, still, then 20 rpm, full tube 160 mm on the trough slide": {
+    "trials": 16,
+    "passed": 8,
+    "pass_rate": 0.5,
+    "ci95": [
+     0.28,
+     0.72
+    ],
+    "in_bowl_mean": 0.9892,
+    "solid_in_bowl_mean": 0.9953,
+    "solid_in_bowl_p5": 0.972,
+    "spilled_trials": 8,
+    "lost_g_mean": 3.7,
+    "lost_g_max": 20.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.2,
+    "lost_missed_bowl_g": 3.5,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 1,
+    "drum_g_mean": 2.6,
+    "drum_g_max": 39.2,
+    "heap_mm_p95": 3.0,
+    "funnel_peak_g": 240.0,
+    "tunnel": 0,
+    "errors": 0
+   }
+  }
+ }
+}

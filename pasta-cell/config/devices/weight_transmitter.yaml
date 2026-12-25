@@ -1,0 +1,12 @@
+# Load cell transmitter (wrist scale, bowl scale). Generic map, to be replaced by the one of the part bought.
+#
+# NOT VERIFIED. Check against the manual, then set verified: true.
+# The whole block is read in one request so that weight and status always belong together.
+kind: weight
+verified: false
+read_function: 3
+block: {addr: 0x0000, count: 3}
+registers:
+  weight: {addr: 0x0000, type: s32, order: hi_lo, scale: 0.1}     # g
+  status: {addr: 0x0002, type: u16}
+status_bits: {stable: 0, overload: 1, error: 2}

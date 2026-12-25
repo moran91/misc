@@ -1,0 +1,29 @@
+# frozen copy of config/machine.yaml rev B; only the "before" tests use it
+version: 1
+axes:
+  x:     {bus: motion, addr: 1, min: 0, max: 1250, unit_per_rev: 90.0,  v: 600, a: 1500, home_dir: neg, world_offset: 100}
+  y:     {bus: motion, addr: 2, min: 0, max: 450,  unit_per_rev: 48.0,  v: 400, a: 1500, home_dir: neg, world_offset: 140}
+  z:     {bus: motion, addr: 3, min: 0, max: 750,  unit_per_rev: 10.0,  v: 200, a: 600,  home_dir: pos, world_offset: 850, brake: true}
+  tilt:  {bus: motion, addr: 4, min: -5, max: 165, unit_per_rev: 18.0,  v: 120, a: 400,  home_dir: neg, world_offset: 0}
+  wheel: {bus: motion, addr: 5, modulo: 360,       unit_per_rev: 72.0,  v: 40,  a: 60,   home_input: wheel_home}
+rack:
+  columns_x: [125, 255, 385, 515, 645, 775]
+  rows_y:    {F1: 172, F2: 250, K1: 380, K2: 562}
+  pick_z: 865
+  hover_z: 1050
+  travel_z: 1570
+  max_age_min: 120
+  max_product_c: 5.0
+cook_zone: {x_min: 1000}
+pour:     {x: 1320, y: 250, z: 1520, tilt_deg: 145, shake_deg: 12, shakes: 3, max_retries: 3, residue_ok_g: 8}
+drum:     {load_deg: 60, cook_deg: 25, pour_deg: -45, tol_deg: 2.0, tilt_timeout_s: 20, rpm_cook: 18, rpm_gentle: 8, rpm_wash: 25}
+wheel:    {stations: 5, station_deg: 72, bowl_g: [14, 40], max_wait_taken_s: 900}
+trough:   {timeout_s: 25}
+wash:     {cycles: 2, water_l: 0.7, spin_s: 8, drain_s: 6, max_water_c: 65}
+safety:   {serve_min_c: 75.0, wall_max_c: 190, empty_heat_max_s: 15, still_heat_max_s: 3}
+pumps:
+  cream:       {addr: 11, g_per_rev: 3.0,  rpm: 230, suck_back_g: 6,  line_g: 90, tank_g: 6000}
+  tomato:      {addr: 12, g_per_rev: 4.6,  rpm: 140, suck_back_g: 8,  line_g: 130, tank_g: 6000}
+  spice:       {addr: 13, g_per_rev: 1.0,  rpm: 120, suck_back_g: 3,  line_g: 25, tank_g: 1000}
+  brine:       {addr: 14, g_per_rev: 0.45, rpm: 150, suck_back_g: 1,  line_g: 8,  tank_g: 1000}
+  truffle_oil: {addr: 15, g_per_rev: 0.08, rpm: 120, suck_back_g: 0.3, line_g: 3, tank_g: 230}

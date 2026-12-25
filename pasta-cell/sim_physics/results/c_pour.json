@@ -1,0 +1,259 @@
+{
+ "design": {
+  "note": "which funnel catches the food",
+  "cases": {
+   "spec funnel": {
+    "trials": 16,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.194
+    ],
+    "in_bowl_mean": 0.5386,
+    "solid_in_bowl_mean": 0.4637,
+    "solid_in_bowl_p5": 0.0311,
+    "spilled_trials": 16,
+    "lost_g_mean": 228.4,
+    "lost_g_max": 546.8,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "solid_left_in_drum_trials": 2,
+    "drum_g_mean": 39.3,
+    "drum_g_max": 396.0,
+    "heap_mm_p95": -4.0,
+    "funnel_peak_g": 142.0,
+    "tunnel": 0,
+    "errors": 0,
+    "clearance_to_swinging_drum": {
+     "gap_mm": -58.9,
+     "at_drum_deg": -33.0
+    }
+   },
+   "spec funnel 80 mm further to the front": {
+    "trials": 16,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.194
+    ],
+    "in_bowl_mean": 0.9002,
+    "solid_in_bowl_mean": 0.9082,
+    "solid_in_bowl_p5": 0.4545,
+    "spilled_trials": 16,
+    "lost_g_mean": 16.0,
+    "lost_g_max": 58.6,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "solid_left_in_drum_trials": 2,
+    "drum_g_mean": 41.9,
+    "drum_g_max": 415.7,
+    "heap_mm_p95": -14.0,
+    "funnel_peak_g": 163.0,
+    "tunnel": 0,
+    "errors": 0,
+    "clearance_to_swinging_drum": {
+     "gap_mm": -55.4,
+     "at_drum_deg": -14.0
+    }
+   },
+   "long low funnel at Y165": {
+    "trials": 16,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.194
+    ],
+    "in_bowl_mean": 0.892,
+    "solid_in_bowl_mean": 0.9004,
+    "solid_in_bowl_p5": 0.5156,
+    "spilled_trials": 16,
+    "lost_g_mean": 24.5,
+    "lost_g_max": 47.2,
+    "piece_stuck_in_funnel_trials": 1,
+    "funnel_g_max": 28.9,
+    "solid_left_in_drum_trials": 2,
+    "drum_g_mean": 36.3,
+    "drum_g_max": 306.4,
+    "heap_mm_p95": 7.0,
+    "funnel_peak_g": 173.0,
+    "tunnel": 0,
+    "errors": 0,
+    "clearance_to_swinging_drum": {
+     "gap_mm": 11.8,
+     "at_drum_deg": -32.0
+    }
+   },
+   "long low funnel at Y165, deck 60 mm lower": {
+    "trials": 16,
+    "passed": 1,
+    "pass_rate": 0.062,
+    "ci95": [
+     0.011,
+     0.283
+    ],
+    "in_bowl_mean": 0.9058,
+    "solid_in_bowl_mean": 0.9191,
+    "solid_in_bowl_p5": 0.5344,
+    "spilled_trials": 15,
+    "lost_g_mean": 10.5,
+    "lost_g_max": 26.7,
+    "piece_stuck_in_funnel_trials": 1,
+    "funnel_g_max": 25.2,
+    "solid_left_in_drum_trials": 2,
+    "drum_g_mean": 42.6,
+    "drum_g_max": 372.5,
+    "heap_mm_p95": 10.0,
+    "funnel_peak_g": 196.0,
+    "tunnel": 0,
+    "errors": 0,
+    "clearance_to_swinging_drum": {
+     "gap_mm": 11.8,
+     "at_drum_deg": -32.0
+    }
+   }
+  }
+ },
+ "stuck": {
+  "note": "pasta that sticks to the drum wall (a penne weighs 37 mN and touches with 2 points; the random draws use 2-30 mN). New funnel, sleeve, deck 60 mm lower. The three cases with 20 rpm used the faster contact model without spinning friction",
+  "cases": {
+   "wall holds 20 mN per point, -45 deg, 12 rpm for 4 s": {
+    "trials": 10,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.278
+    ],
+    "in_bowl_mean": 0.6895,
+    "solid_in_bowl_mean": 0.781,
+    "solid_in_bowl_p5": 0.5259,
+    "spilled_trials": 5,
+    "lost_g_mean": 2.1,
+    "lost_g_max": 9.5,
+    "piece_stuck_in_funnel_trials": 4,
+    "funnel_g_max": 19.2,
+    "lost_missed_funnel_g": 0.7,
+    "lost_missed_bowl_g": 1.0,
+    "lost_bounced_out_g": 0.4,
+    "solid_left_in_drum_trials": 9,
+    "drum_g_mean": 173.4,
+    "drum_g_max": 385.9,
+    "heap_mm_p95": 25.0,
+    "funnel_peak_g": 112.0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "wall holds 20 mN per point, -60 deg, 12 rpm for 4 s": {
+    "trials": 10,
+    "passed": 3,
+    "pass_rate": 0.3,
+    "ci95": [
+     0.108,
+     0.603
+    ],
+    "in_bowl_mean": 0.8076,
+    "solid_in_bowl_mean": 0.8693,
+    "solid_in_bowl_p5": 0.5794,
+    "spilled_trials": 4,
+    "lost_g_mean": 1.4,
+    "lost_g_max": 6.0,
+    "piece_stuck_in_funnel_trials": 1,
+    "funnel_g_max": 15.5,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.4,
+    "lost_bounced_out_g": 1.0,
+    "solid_left_in_drum_trials": 8,
+    "drum_g_mean": 108.7,
+    "drum_g_max": 345.1,
+    "heap_mm_p95": -2.0,
+    "funnel_peak_g": 121.0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "wall holds 20 mN per point, -45 deg, 20 rpm for 8 s": {
+    "trials": 10,
+    "passed": 2,
+    "pass_rate": 0.2,
+    "ci95": [
+     0.057,
+     0.51
+    ],
+    "in_bowl_mean": 0.9454,
+    "solid_in_bowl_mean": 0.9851,
+    "solid_in_bowl_p5": 0.9627,
+    "spilled_trials": 4,
+    "lost_g_mean": 1.6,
+    "lost_g_max": 6.0,
+    "piece_stuck_in_funnel_trials": 1,
+    "funnel_g_max": 3.7,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 1.2,
+    "lost_bounced_out_g": 0.4,
+    "solid_left_in_drum_trials": 5,
+    "drum_g_mean": 29.7,
+    "drum_g_max": 62.0,
+    "heap_mm_p95": -8.0,
+    "funnel_peak_g": 155.0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "wall holds 20 mN per point, -60 deg, 20 rpm for 8 s": {
+    "trials": 10,
+    "passed": 4,
+    "pass_rate": 0.4,
+    "ci95": [
+     0.168,
+     0.687
+    ],
+    "in_bowl_mean": 0.9523,
+    "solid_in_bowl_mean": 0.9838,
+    "solid_in_bowl_p5": 0.9502,
+    "spilled_trials": 6,
+    "lost_g_mean": 2.6,
+    "lost_g_max": 10.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.2,
+    "lost_missed_bowl_g": 1.0,
+    "lost_bounced_out_g": 1.4,
+    "solid_left_in_drum_trials": 6,
+    "drum_g_mean": 25.1,
+    "drum_g_max": 65.7,
+    "heap_mm_p95": -4.0,
+    "funnel_peak_g": 150.0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "wall holds 20 mN per point, -75 deg, 20 rpm for 8 s": {
+    "trials": 10,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.278
+    ],
+    "in_bowl_mean": 0.8773,
+    "solid_in_bowl_mean": 0.9054,
+    "solid_in_bowl_p5": 0.7306,
+    "spilled_trials": 10,
+    "lost_g_mean": 57.7,
+    "lost_g_max": 225.9,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 47.9,
+    "lost_missed_bowl_g": 8.3,
+    "lost_bounced_out_g": 1.6,
+    "solid_left_in_drum_trials": 5,
+    "drum_g_mean": 13.5,
+    "drum_g_max": 46.7,
+    "heap_mm_p95": -9.0,
+    "funnel_peak_g": 149.0,
+    "tunnel": 0,
+    "errors": 0
+   }
+  }
+ }
+}

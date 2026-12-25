@@ -1,0 +1,11 @@
+# Infrared thermometer looking into the drum. Generic map, to be replaced by the one of the part bought.
+#
+# NOT VERIFIED. Check against the manual, then set verified: true.
+kind: reading
+verified: false
+read_function: 3
+block: {addr: 0x0000, count: 2}
+registers:
+  value:  {addr: 0x0000, type: s16, scale: 0.1}      # deg C
+  status: {addr: 0x0001, type: u16}
+status_bits: {error: 0}

@@ -1,0 +1,1327 @@
+{
+ "note": "time_total = heat on to end of the final mix; scorch_index 1 = as bad as 60 s at 140 C wall temperature (my assumption)",
+ "demo_recipes": {
+  "cream_mushroom": {
+   "core75_share": 0.2685,
+   "core_p1": 40.8,
+   "core_median": 69.0,
+   "time_total_s": [
+    173.8,
+    217.9
+   ],
+   "time_to_target_s": [
+    143.7,
+    187.8
+   ],
+   "ir_ahead_of_core_c": [
+    25.2,
+    44.2
+   ],
+   "water_lost_g": [
+    21.1,
+    46.5
+   ],
+   "wall_max_c": [
+    126.2,
+    140.3
+   ],
+   "scorch_index": [
+    0.3,
+    1.0
+   ],
+   "served_c": [
+    76.5,
+    80.7
+   ]
+  },
+  "rose": {
+   "core75_share": 0.332,
+   "core_p1": 42.9,
+   "core_median": 70.8,
+   "time_total_s": [
+    187.7,
+    233.5
+   ],
+   "time_to_target_s": [
+    152.7,
+    198.5
+   ],
+   "ir_ahead_of_core_c": [
+    24.6,
+    43.5
+   ],
+   "water_lost_g": [
+    26.3,
+    57.2
+   ],
+   "wall_max_c": [
+    127.5,
+    144.2
+   ],
+   "scorch_index": [
+    0.4,
+    1.4
+   ],
+   "served_c": [
+    77.3,
+    81.5
+   ]
+  },
+  "tomato": {
+   "core75_share": 0.328,
+   "core_p1": 42.8,
+   "core_median": 70.6,
+   "time_total_s": [
+    188.1,
+    233.7
+   ],
+   "time_to_target_s": [
+    153.1,
+    198.6
+   ],
+   "ir_ahead_of_core_c": [
+    24.7,
+    43.7
+   ],
+   "water_lost_g": [
+    26.3,
+    57.4
+   ],
+   "wall_max_c": [
+    127.5,
+    144.2
+   ],
+   "scorch_index": [
+    0.4,
+    1.4
+   ],
+   "served_c": [
+    77.1,
+    81.4
+   ]
+  },
+  "ravioli_cream": {
+   "core75_share": 0.0,
+   "core_p1": 20.2,
+   "core_median": 35.6,
+   "time_total_s": [
+    217.8,
+    288.5
+   ],
+   "time_to_target_s": [
+    190.8,
+    261.4
+   ],
+   "ir_ahead_of_core_c": [
+    50.8,
+    61.3
+   ],
+   "water_lost_g": [
+    19.8,
+    47.7
+   ],
+   "wall_max_c": [
+    126.1,
+    143.3
+   ],
+   "scorch_index": [
+    0.4,
+    1.5
+   ],
+   "served_c": [
+    58.4,
+    64.6
+   ]
+  },
+  "gnocchi_rose": {
+   "core75_share": 0.0,
+   "core_p1": 17.4,
+   "core_median": 31.8,
+   "time_total_s": [
+    238.6,
+    314.3
+   ],
+   "time_to_target_s": [
+    211.5,
+    287.2
+   ],
+   "ir_ahead_of_core_c": [
+    54.1,
+    64.1
+   ],
+   "water_lost_g": [
+    23.3,
+    55.7
+   ],
+   "wall_max_c": [
+    127.6,
+    148.3
+   ],
+   "scorch_index": [
+    0.5,
+    2.2
+   ],
+   "served_c": [
+    62.9,
+    68.6
+   ]
+  },
+  "ragu": {
+   "core75_share": 0.6015,
+   "core_p1": 52.1,
+   "core_median": 77.1,
+   "time_total_s": [
+    272.6,
+    349.2
+   ],
+   "time_to_target_s": [
+    237.3,
+    313.8
+   ],
+   "ir_ahead_of_core_c": [
+    16.1,
+    34.3
+   ],
+   "water_lost_g": [
+    29.6,
+    69.9
+   ],
+   "wall_max_c": [
+    123.3,
+    134.8
+   ],
+   "scorch_index": [
+    0.4,
+    1.3
+   ],
+   "served_c": [
+    79.0,
+    82.1
+   ]
+  }
+ },
+ "search": {
+  "cream_mushroom": [
+   {
+    "target_c": 85.0,
+    "hold_w": 900.0,
+    "hold_s": 260,
+    "t_target": 150,
+    "total": 409
+   },
+   {
+    "target_c": 85.0,
+    "hold_w": 1500.0,
+    "hold_s": 250,
+    "t_target": 150,
+    "total": 396
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 900.0,
+    "hold_s": 220,
+    "t_target": 158,
+    "total": 377
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 1500.0,
+    "hold_s": 210,
+    "t_target": 158,
+    "total": 364
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 900.0,
+    "hold_s": 10000,
+    "t_target": 172,
+    "total": 10172
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 1500.0,
+    "hold_s": 10000,
+    "t_target": 172,
+    "total": 10172
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 900.0,
+    "hold_s": 10000,
+    "t_target": 189,
+    "total": 10189
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 1500.0,
+    "hold_s": 10000,
+    "t_target": 189,
+    "total": 10189
+   }
+  ],
+  "rose": [
+   {
+    "target_c": 85.0,
+    "hold_w": 900.0,
+    "hold_s": 265,
+    "t_target": 159,
+    "total": 422
+   },
+   {
+    "target_c": 85.0,
+    "hold_w": 1500.0,
+    "hold_s": 250,
+    "t_target": 159,
+    "total": 404
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 900.0,
+    "hold_s": 220,
+    "t_target": 168,
+    "total": 386
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 1500.0,
+    "hold_s": 210,
+    "t_target": 168,
+    "total": 373
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 900.0,
+    "hold_s": 10000,
+    "t_target": 182,
+    "total": 10182
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 1500.0,
+    "hold_s": 10000,
+    "t_target": 182,
+    "total": 10182
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 900.0,
+    "hold_s": 10000,
+    "t_target": 198,
+    "total": 10198
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 1500.0,
+    "hold_s": 10000,
+    "t_target": 198,
+    "total": 10198
+   }
+  ],
+  "tomato": [
+   {
+    "target_c": 85.0,
+    "hold_w": 900.0,
+    "hold_s": 270,
+    "t_target": 159,
+    "total": 426
+   },
+   {
+    "target_c": 85.0,
+    "hold_w": 1500.0,
+    "hold_s": 250,
+    "t_target": 159,
+    "total": 406
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 900.0,
+    "hold_s": 225,
+    "t_target": 168,
+    "total": 390
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 1500.0,
+    "hold_s": 210,
+    "t_target": 168,
+    "total": 375
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 900.0,
+    "hold_s": 10000,
+    "t_target": 183,
+    "total": 10183
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 1500.0,
+    "hold_s": 10000,
+    "t_target": 183,
+    "total": 10183
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 900.0,
+    "hold_s": 10000,
+    "t_target": 199,
+    "total": 10199
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 1500.0,
+    "hold_s": 10000,
+    "t_target": 199,
+    "total": 10199
+   }
+  ],
+  "ravioli_cream": [
+   {
+    "target_c": 85.0,
+    "hold_w": 900.0,
+    "hold_s": 760,
+    "t_target": 145,
+    "total": 903
+   },
+   {
+    "target_c": 85.0,
+    "hold_w": 1500.0,
+    "hold_s": 705,
+    "t_target": 145,
+    "total": 848
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 900.0,
+    "hold_s": 665,
+    "t_target": 164,
+    "total": 826
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 1500.0,
+    "hold_s": 620,
+    "t_target": 164,
+    "total": 784
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 900.0,
+    "hold_s": 640,
+    "t_target": 190,
+    "total": 830
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 1500.0,
+    "hold_s": 570,
+    "t_target": 190,
+    "total": 759
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 900.0,
+    "hold_s": 10000,
+    "t_target": 215,
+    "total": 10215
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 1500.0,
+    "hold_s": 10000,
+    "t_target": 215,
+    "total": 10215
+   }
+  ],
+  "gnocchi_rose": [
+   {
+    "target_c": 85.0,
+    "hold_w": 900.0,
+    "hold_s": 740,
+    "t_target": 162,
+    "total": 898
+   },
+   {
+    "target_c": 85.0,
+    "hold_w": 1500.0,
+    "hold_s": 655,
+    "t_target": 162,
+    "total": 815
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 900.0,
+    "hold_s": 675,
+    "t_target": 179,
+    "total": 851
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 1500.0,
+    "hold_s": 565,
+    "t_target": 179,
+    "total": 743
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 900.0,
+    "hold_s": 620,
+    "t_target": 207,
+    "total": 824
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 1500.0,
+    "hold_s": 540,
+    "t_target": 207,
+    "total": 743
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 900.0,
+    "hold_s": 10000,
+    "t_target": 230,
+    "total": 10230
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 1500.0,
+    "hold_s": 10000,
+    "t_target": 230,
+    "total": 10230
+   }
+  ],
+  "ragu": [
+   {
+    "target_c": 85.0,
+    "hold_w": 900.0,
+    "hold_s": 270,
+    "t_target": 162,
+    "total": 428
+   },
+   {
+    "target_c": 85.0,
+    "hold_w": 1500.0,
+    "hold_s": 250,
+    "t_target": 162,
+    "total": 408
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 900.0,
+    "hold_s": 230,
+    "t_target": 170,
+    "total": 399
+   },
+   {
+    "target_c": 88.0,
+    "hold_w": 1500.0,
+    "hold_s": 210,
+    "t_target": 170,
+    "total": 380
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 900.0,
+    "hold_s": 10000,
+    "t_target": 185,
+    "total": 10185
+   },
+   {
+    "target_c": 91.0,
+    "hold_w": 1500.0,
+    "hold_s": 10000,
+    "t_target": 185,
+    "total": 10185
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 900.0,
+    "hold_s": 10000,
+    "t_target": 196,
+    "total": 10196
+   },
+   {
+    "target_c": 94.0,
+    "hold_w": 1500.0,
+    "hold_s": 10000,
+    "t_target": 196,
+    "total": 10196
+   }
+  ]
+ },
+ "safe_recipes": {
+  "cream_mushroom": {
+   "power_w": 3500,
+   "target_c": 88.0,
+   "hold_w": 1500.0,
+   "hold_s": 210,
+   "t_target": 158,
+   "total": 364,
+   "check": {
+    "core75_share": 0.992,
+    "core_p1": 75.9,
+    "core_median": 87.3,
+    "time_total_s": [
+     382.1,
+     429.3
+    ],
+    "time_to_target_s": [
+     157.1,
+     204.3
+    ],
+    "ir_ahead_of_core_c": [
+     24.5,
+     44.8
+    ],
+    "water_lost_g": [
+     62.4,
+     128.3
+    ],
+    "wall_max_c": [
+     128.6,
+     145.2
+    ],
+    "scorch_index": [
+     0.9,
+     2.6
+    ],
+    "served_c": [
+     81.3,
+     84.0
+    ]
+   }
+  },
+  "rose": {
+   "power_w": 3500,
+   "target_c": 88.0,
+   "hold_w": 1500.0,
+   "hold_s": 210,
+   "t_target": 168,
+   "total": 373,
+   "check": {
+    "core75_share": 0.992,
+    "core_p1": 76.0,
+    "core_median": 87.3,
+    "time_total_s": [
+     392.1,
+     442.1
+    ],
+    "time_to_target_s": [
+     167.1,
+     217.1
+    ],
+    "ir_ahead_of_core_c": [
+     23.8,
+     43.9
+    ],
+    "water_lost_g": [
+     69.2,
+     142.5
+    ],
+    "wall_max_c": [
+     129.9,
+     149.6
+    ],
+    "scorch_index": [
+     1.0,
+     3.2
+    ],
+    "served_c": [
+     81.7,
+     84.5
+    ]
+   }
+  },
+  "tomato": {
+   "power_w": 3500,
+   "target_c": 88.0,
+   "hold_w": 1500.0,
+   "hold_s": 210,
+   "t_target": 168,
+   "total": 375,
+   "check": {
+    "core75_share": 0.992,
+    "core_p1": 75.9,
+    "core_median": 87.2,
+    "time_total_s": [
+     392.6,
+     442.8
+    ],
+    "time_to_target_s": [
+     167.6,
+     217.8
+    ],
+    "ir_ahead_of_core_c": [
+     23.7,
+     43.9
+    ],
+    "water_lost_g": [
+     69.3,
+     143.5
+    ],
+    "wall_max_c": [
+     129.9,
+     149.7
+    ],
+    "scorch_index": [
+     1.0,
+     3.2
+    ],
+    "served_c": [
+     81.8,
+     84.6
+    ]
+   }
+  },
+  "ravioli_cream": {
+   "power_w": 3500,
+   "target_c": 91.0,
+   "hold_w": 1500.0,
+   "hold_s": 570,
+   "t_target": 190,
+   "total": 759,
+   "check": {
+    "core75_share": 0.9942,
+    "core_p1": 76.6,
+    "core_median": 89.7,
+    "time_total_s": [
+     773.4,
+     900.0
+    ],
+    "time_to_target_s": [
+     187.8,
+     335.1
+    ],
+    "ir_ahead_of_core_c": [
+     55.3,
+     69.9
+    ],
+    "water_lost_g": [
+     221.7,
+     439.5
+    ],
+    "wall_max_c": [
+     148.5,
+     182.1
+    ],
+    "scorch_index": [
+     4.6,
+     32.2
+    ],
+    "served_c": [
+     85.4,
+     90.1
+    ]
+   }
+  },
+  "gnocchi_rose": {
+   "power_w": 3500,
+   "target_c": 88.0,
+   "hold_w": 1500.0,
+   "hold_s": 565,
+   "t_target": 179,
+   "total": 743,
+   "check": {
+    "core75_share": 0.9908,
+    "core_p1": 75.4,
+    "core_median": 86.5,
+    "time_total_s": [
+     756.2,
+     835.5
+    ],
+    "time_to_target_s": [
+     176.1,
+     255.4
+    ],
+    "ir_ahead_of_core_c": [
+     64.7,
+     74.7
+    ],
+    "water_lost_g": [
+     174.4,
+     323.3
+    ],
+    "wall_max_c": [
+     147.0,
+     184.5
+    ],
+    "scorch_index": [
+     3.9,
+     33.7
+    ],
+    "served_c": [
+     82.5,
+     86.0
+    ]
+   }
+  },
+  "ragu": {
+   "power_w": 3500,
+   "target_c": 88.0,
+   "hold_w": 1500.0,
+   "hold_s": 210,
+   "t_target": 170,
+   "total": 380,
+   "check": {
+    "core75_share": 0.9925,
+    "core_p1": 75.6,
+    "core_median": 87.1,
+    "time_total_s": [
+     394.5,
+     448.1
+    ],
+    "time_to_target_s": [
+     169.4,
+     223.0
+    ],
+    "ir_ahead_of_core_c": [
+     24.4,
+     44.9
+    ],
+    "water_lost_g": [
+     78.1,
+     157.9
+    ],
+    "wall_max_c": [
+     132.1,
+     157.1
+    ],
+    "scorch_index": [
+     1.2,
+     4.6
+    ],
+    "served_c": [
+     80.8,
+     84.0
+    ]
+   }
+  }
+ },
+ "sides": {
+  "cream_mushroom, 3500 W": {
+   "seconds": [
+    193,
+    262,
+    369
+   ],
+   "reach_target_s": 166
+  },
+  "rose, 3500 W": {
+   "seconds": [
+    203,
+    271,
+    377
+   ],
+   "reach_target_s": 176
+  },
+  "tomato, 3500 W": {
+   "seconds": [
+    203,
+    272,
+    379
+   ],
+   "reach_target_s": 177
+  },
+  "ravioli_cream, 3500 W": {
+   "seconds": [
+    431,
+    577,
+    762
+   ],
+   "reach_target_s": 180
+  },
+  "gnocchi_rose, 3500 W": {
+   "seconds": [
+    451,
+    576,
+    744
+   ],
+   "reach_target_s": 196
+  },
+  "ragu, 3500 W": {
+   "seconds": [
+    206,
+    276,
+    382
+   ],
+   "reach_target_s": 179
+  },
+  "cream_mushroom, 5000 W": {
+   "seconds": [
+    162,
+    235,
+    332
+   ],
+   "reach_target_s": 124
+  },
+  "cream_mushroom, 2300 W": {
+   "seconds": [
+    250,
+    320,
+    409
+   ],
+   "reach_target_s": 245
+  },
+  "cream_mushroom, 400 g": {
+   "seconds": [
+    175,
+    247,
+    351
+   ],
+   "reach_target_s": 142
+  },
+  "cream_mushroom, 800 g": {
+   "seconds": [
+    209,
+    275,
+    381
+   ],
+   "reach_target_s": 186
+  },
+  "cream_mushroom, frozen pasta (-5 C)": {
+   "seconds": [
+    225,
+    328,
+    450
+   ],
+   "reach_target_s": 188
+  },
+  "ravioli_cream, frozen (-5 C)": {
+   "seconds": [
+    556,
+    769,
+    987
+   ],
+   "reach_target_s": 220
+  },
+  "cream_mushroom, 8 rpm": {
+   "seconds": [
+    210,
+    275,
+    368
+   ],
+   "reach_target_s": 185
+  },
+  "cream_mushroom, 25 rpm": {
+   "seconds": [
+    187,
+    257,
+    362
+   ],
+   "reach_target_s": 160
+  },
+  "ravioli_cream, 18 rpm": {
+   "seconds": [
+    413,
+    549,
+    717
+   ],
+   "reach_target_s": 171
+  },
+  "cream_mushroom, drum at 20 deg": {
+   "seconds": [
+    191,
+    259,
+    366
+   ],
+   "reach_target_s": 163
+  },
+  "cream_mushroom, drum at 35 deg": {
+   "seconds": [
+    197,
+    266,
+    372
+   ],
+   "reach_target_s": 169
+  },
+  "cream_mushroom, drum at 45 deg": {
+   "seconds": [
+    200,
+    269,
+    375
+   ],
+   "reach_target_s": 172
+  },
+  "ravioli only 10 mm thick": {
+   "seconds": [
+    349,
+    476,
+    631
+   ],
+   "reach_target_s": 181
+  },
+  "ravioli only 8 mm thick": {
+   "seconds": [
+    282,
+    388,
+    518
+   ],
+   "reach_target_s": 179
+  },
+  "ravioli only 6 mm thick": {
+   "seconds": [
+    227,
+    303,
+    404
+   ],
+   "reach_target_s": 174
+  },
+  "gnocchi only 15 mm thick": {
+   "seconds": [
+    349,
+    450,
+    580
+   ],
+   "reach_target_s": 196
+  },
+  "gnocchi only 12 mm thick": {
+   "seconds": [
+    277,
+    357,
+    456
+   ],
+   "reach_target_s": 191
+  },
+  "wall_limit": {
+   "3500 W, limit 120 C": {
+    "core75_share": 0.9933,
+    "core_p1": 77.0,
+    "core_median": 87.3,
+    "time_total_s": [
+     404.7,
+     900.0
+    ],
+    "time_to_target_s": [
+     171.7,
+     296.5
+    ],
+    "ir_ahead_of_core_c": [
+     17.6,
+     41.0
+    ],
+    "water_lost_g": [
+     59.5,
+     151.9
+    ],
+    "wall_max_c": [
+     123.6,
+     127.9
+    ],
+    "scorch_index": [
+     0.8,
+     4.8
+    ],
+    "served_c": [
+     81.0,
+     84.0
+    ]
+   },
+   "3500 W, limit 130 C": {
+    "core75_share": 0.9927,
+    "core_p1": 76.0,
+    "core_median": 87.4,
+    "time_total_s": [
+     384.6,
+     441.6
+    ],
+    "time_to_target_s": [
+     159.5,
+     216.5
+    ],
+    "ir_ahead_of_core_c": [
+     23.0,
+     43.5
+    ],
+    "water_lost_g": [
+     62.0,
+     131.7
+    ],
+    "wall_max_c": [
+     128.5,
+     134.1
+    ],
+    "scorch_index": [
+     0.9,
+     2.3
+    ],
+    "served_c": [
+     81.4,
+     84.0
+    ]
+   },
+   "3500 W, limit 140 C": {
+    "core75_share": 0.9927,
+    "core_p1": 75.9,
+    "core_median": 87.4,
+    "time_total_s": [
+     381.9,
+     431.0
+    ],
+    "time_to_target_s": [
+     156.9,
+     205.9
+    ],
+    "ir_ahead_of_core_c": [
+     23.9,
+     44.7
+    ],
+    "water_lost_g": [
+     62.7,
+     130.4
+    ],
+    "wall_max_c": [
+     128.5,
+     142.8
+    ],
+    "scorch_index": [
+     0.9,
+     2.5
+    ],
+    "served_c": [
+     81.4,
+     84.0
+    ]
+   },
+   "3500 W, limit 160 C": {
+    "core75_share": 0.9927,
+    "core_p1": 75.9,
+    "core_median": 87.5,
+    "time_total_s": [
+     381.8,
+     429.0
+    ],
+    "time_to_target_s": [
+     156.8,
+     204.0
+    ],
+    "ir_ahead_of_core_c": [
+     24.0,
+     44.7
+    ],
+    "water_lost_g": [
+     62.8,
+     128.7
+    ],
+    "wall_max_c": [
+     128.5,
+     146.4
+    ],
+    "scorch_index": [
+     0.9,
+     2.7
+    ],
+    "served_c": [
+     81.4,
+     84.0
+    ]
+   },
+   "3500 W, limit 190 C": {
+    "core75_share": 0.9927,
+    "core_p1": 75.9,
+    "core_median": 87.5,
+    "time_total_s": [
+     381.8,
+     429.0
+    ],
+    "time_to_target_s": [
+     156.8,
+     204.0
+    ],
+    "ir_ahead_of_core_c": [
+     24.0,
+     44.7
+    ],
+    "water_lost_g": [
+     62.8,
+     128.7
+    ],
+    "wall_max_c": [
+     128.5,
+     146.4
+    ],
+    "scorch_index": [
+     0.9,
+     2.7
+    ],
+    "served_c": [
+     81.4,
+     84.0
+    ]
+   },
+   "5000 W, limit 120 C": {
+    "core75_share": 0.9927,
+    "core_p1": 76.4,
+    "core_median": 87.2,
+    "time_total_s": [
+     368.1,
+     900.0
+    ],
+    "time_to_target_s": [
+     137.1,
+     258.5
+    ],
+    "ir_ahead_of_core_c": [
+     22.1,
+     46.6
+    ],
+    "water_lost_g": [
+     64.8,
+     148.5
+    ],
+    "wall_max_c": [
+     125.2,
+     128.4
+    ],
+    "scorch_index": [
+     0.9,
+     5.1
+    ],
+    "served_c": [
+     80.9,
+     84.0
+    ]
+   },
+   "5000 W, limit 130 C": {
+    "core75_share": 0.9887,
+    "core_p1": 74.8,
+    "core_median": 87.4,
+    "time_total_s": [
+     348.6,
+     396.3
+    ],
+    "time_to_target_s": [
+     123.5,
+     171.2
+    ],
+    "ir_ahead_of_core_c": [
+     28.7,
+     50.2
+    ],
+    "water_lost_g": [
+     69.3,
+     137.4
+    ],
+    "wall_max_c": [
+     133.0,
+     135.8
+    ],
+    "scorch_index": [
+     1.0,
+     2.5
+    ],
+    "served_c": [
+     81.4,
+     84.0
+    ]
+   },
+   "5000 W, limit 140 C": {
+    "core75_share": 0.988,
+    "core_p1": 74.4,
+    "core_median": 87.4,
+    "time_total_s": [
+     343.4,
+     383.1
+    ],
+    "time_to_target_s": [
+     118.4,
+     158.0
+    ],
+    "ir_ahead_of_core_c": [
+     31.0,
+     51.5
+    ],
+    "water_lost_g": [
+     71.8,
+     137.0
+    ],
+    "wall_max_c": [
+     137.1,
+     145.1
+    ],
+    "scorch_index": [
+     1.1,
+     3.1
+    ],
+    "served_c": [
+     81.4,
+     84.0
+    ]
+   },
+   "5000 W, limit 160 C": {
+    "core75_share": 0.9873,
+    "core_p1": 74.4,
+    "core_median": 87.5,
+    "time_total_s": [
+     341.5,
+     377.8
+    ],
+    "time_to_target_s": [
+     116.5,
+     152.8
+    ],
+    "ir_ahead_of_core_c": [
+     32.0,
+     52.1
+    ],
+    "water_lost_g": [
+     73.5,
+     136.4
+    ],
+    "wall_max_c": [
+     137.1,
+     163.3
+    ],
+    "scorch_index": [
+     1.1,
+     5.5
+    ],
+    "served_c": [
+     81.4,
+     84.0
+    ]
+   },
+   "5000 W, limit 190 C": {
+    "core75_share": 0.9873,
+    "core_p1": 74.4,
+    "core_median": 87.5,
+    "time_total_s": [
+     341.1,
+     377.3
+    ],
+    "time_to_target_s": [
+     116.1,
+     152.2
+    ],
+    "ir_ahead_of_core_c": [
+     32.1,
+     52.1
+    ],
+    "water_lost_g": [
+     73.7,
+     136.6
+    ],
+    "wall_max_c": [
+     137.1,
+     167.9
+    ],
+    "scorch_index": [
+     1.1,
+     6.3
+    ],
+    "served_c": [
+     81.4,
+     84.0
+    ]
+   }
+  },
+  "sensor_error": {
+   "cream_mushroom, reads -5 C": 0.999,
+   "cream_mushroom, reads +5 C": 0.961,
+   "cream_mushroom, reads +10 C": 0.877,
+   "ravioli_cream, reads -5 C": 1.0,
+   "ravioli_cream, reads +5 C": 0.952,
+   "ravioli_cream, reads +10 C": 0.839
+  }
+ }
+}

@@ -1,0 +1,1512 @@
+{
+ "revB_sticky": {
+  "note": "spec rev B, pasta neither rinsed nor oiled (30-150 mN per touching point)",
+  "cases": {
+   "penne": {
+    "trials": 60,
+    "passed": 23,
+    "pass_rate": 0.383,
+    "ci95": [
+     0.271,
+     0.51
+    ],
+    "in_drum_mean": 0.89,
+    "in_drum_p5": 0.641,
+    "spilled_trials": 8,
+    "lost_g_mean": 1.12,
+    "lost_g_max": 17.4,
+    "hit_arm_trials": 18,
+    "cup_g_mean": 31.87,
+    "cup_g_p95": 90.9,
+    "cup_over_8g": 32,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne_tomato": {
+    "trials": 60,
+    "passed": 25,
+    "pass_rate": 0.417,
+    "ci95": [
+     0.301,
+     0.543
+    ],
+    "in_drum_mean": 0.9198,
+    "in_drum_p5": 0.7543,
+    "spilled_trials": 12,
+    "lost_g_mean": 1.72,
+    "lost_g_max": 28.3,
+    "hit_arm_trials": 17,
+    "cup_g_mean": 23.96,
+    "cup_g_p95": 71.6,
+    "cup_over_8g": 31,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli": {
+    "trials": 60,
+    "passed": 39,
+    "pass_rate": 0.65,
+    "ci95": [
+     0.524,
+     0.758
+    ],
+    "in_drum_mean": 0.9766,
+    "in_drum_p5": 0.8896,
+    "spilled_trials": 5,
+    "lost_g_mean": 0.21,
+    "lost_g_max": 2.5,
+    "hit_arm_trials": 5,
+    "cup_g_mean": 4.95,
+    "cup_g_p95": 24.2,
+    "cup_over_8g": 10,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "gnocchi": {
+    "trials": 60,
+    "passed": 20,
+    "pass_rate": 0.333,
+    "ci95": [
+     0.227,
+     0.459
+    ],
+    "in_drum_mean": 0.7766,
+    "in_drum_p5": 0.4726,
+    "spilled_trials": 2,
+    "lost_g_mean": 0.2,
+    "lost_g_max": 6.0,
+    "hit_arm_trials": 2,
+    "cup_g_mean": 56.1,
+    "cup_g_p95": 132.9,
+    "cup_over_8g": 36,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ragu": {
+    "trials": 60,
+    "passed": 27,
+    "pass_rate": 0.45,
+    "ci95": [
+     0.331,
+     0.575
+    ],
+    "in_drum_mean": 0.9229,
+    "in_drum_p5": 0.7758,
+    "spilled_trials": 20,
+    "lost_g_mean": 2.99,
+    "lost_g_max": 44.4,
+    "hit_arm_trials": 18,
+    "cup_g_mean": 35.56,
+    "cup_g_p95": 100.5,
+    "cup_over_8g": 32,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "big": {
+    "trials": 60,
+    "passed": 26,
+    "pass_rate": 0.433,
+    "ci95": [
+     0.316,
+     0.559
+    ],
+    "in_drum_mean": 0.9255,
+    "in_drum_p5": 0.7739,
+    "spilled_trials": 18,
+    "lost_g_mean": 3.83,
+    "lost_g_max": 51.9,
+    "hit_arm_trials": 22,
+    "cup_g_mean": 44.6,
+    "cup_g_p95": 127.4,
+    "cup_over_8g": 32,
+    "tunnel": 0,
+    "errors": 0
+   }
+  }
+ },
+ "remedy": {
+  "note": "sticky pasta, one change at a time",
+  "cases": {
+   "penne_tomato: spec (145 deg, 3 shakes of 12 deg)": {
+    "trials": 24,
+    "passed": 6,
+    "pass_rate": 0.25,
+    "ci95": [
+     0.12,
+     0.449
+    ],
+    "in_drum_mean": 0.8847,
+    "in_drum_p5": 0.6977,
+    "spilled_trials": 8,
+    "lost_g_mean": 3.2,
+    "lost_g_max": 28.3,
+    "hit_arm_trials": 10,
+    "cup_g_mean": 33.72,
+    "cup_g_p95": 86.1,
+    "cup_over_8g": 16,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne_tomato: tilt 160": {
+    "trials": 24,
+    "passed": 7,
+    "pass_rate": 0.292,
+    "ci95": [
+     0.149,
+     0.492
+    ],
+    "in_drum_mean": 0.8972,
+    "in_drum_p5": 0.7027,
+    "spilled_trials": 7,
+    "lost_g_mean": 2.3,
+    "lost_g_max": 29.1,
+    "hit_arm_trials": 11,
+    "cup_g_mean": 30.6,
+    "cup_g_p95": 91.5,
+    "cup_over_8g": 17,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne_tomato: 8 shakes": {
+    "trials": 24,
+    "passed": 6,
+    "pass_rate": 0.25,
+    "ci95": [
+     0.12,
+     0.449
+    ],
+    "in_drum_mean": 0.8799,
+    "in_drum_p5": 0.6007,
+    "spilled_trials": 8,
+    "lost_g_mean": 3.36,
+    "lost_g_max": 35.8,
+    "hit_arm_trials": 10,
+    "cup_g_mean": 35.08,
+    "cup_g_p95": 123.6,
+    "cup_over_8g": 16,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne_tomato: 3 knocks at 60 deg/s": {
+    "trials": 24,
+    "passed": 7,
+    "pass_rate": 0.292,
+    "ci95": [
+     0.149,
+     0.492
+    ],
+    "in_drum_mean": 0.8911,
+    "in_drum_p5": 0.7097,
+    "spilled_trials": 8,
+    "lost_g_mean": 3.83,
+    "lost_g_max": 29.1,
+    "hit_arm_trials": 11,
+    "cup_g_mean": 31.04,
+    "cup_g_p95": 70.3,
+    "cup_over_8g": 15,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne_tomato: 3 knocks at 120 deg/s": {
+    "trials": 24,
+    "passed": 7,
+    "pass_rate": 0.292,
+    "ci95": [
+     0.149,
+     0.492
+    ],
+    "in_drum_mean": 0.8958,
+    "in_drum_p5": 0.7295,
+    "spilled_trials": 8,
+    "lost_g_mean": 3.55,
+    "lost_g_max": 29.9,
+    "hit_arm_trials": 10,
+    "cup_g_mean": 29.83,
+    "cup_g_p95": 76.6,
+    "cup_over_8g": 13,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne_tomato: tilt 160 + 3 knocks": {
+    "trials": 24,
+    "passed": 7,
+    "pass_rate": 0.292,
+    "ci95": [
+     0.149,
+     0.492
+    ],
+    "in_drum_mean": 0.8961,
+    "in_drum_p5": 0.7044,
+    "spilled_trials": 8,
+    "lost_g_mean": 2.49,
+    "lost_g_max": 29.9,
+    "hit_arm_trials": 10,
+    "cup_g_mean": 30.79,
+    "cup_g_p95": 90.9,
+    "cup_over_8g": 16,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne_tomato: vibration 5 g, 1.5 s": {
+    "trials": 24,
+    "passed": 11,
+    "pass_rate": 0.458,
+    "ci95": [
+     0.279,
+     0.649
+    ],
+    "in_drum_mean": 0.9573,
+    "in_drum_p5": 0.7779,
+    "spilled_trials": 2,
+    "lost_g_mean": 0.78,
+    "lost_g_max": 11.2,
+    "hit_arm_trials": 10,
+    "cup_g_mean": 12.88,
+    "cup_g_p95": 71.1,
+    "cup_over_8g": 7,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli: spec (145 deg, 3 shakes of 12 deg)": {
+    "trials": 24,
+    "passed": 12,
+    "pass_rate": 0.5,
+    "ci95": [
+     0.314,
+     0.686
+    ],
+    "in_drum_mean": 0.9629,
+    "in_drum_p5": 0.8709,
+    "spilled_trials": 3,
+    "lost_g_mean": 0.31,
+    "lost_g_max": 2.5,
+    "hit_arm_trials": 3,
+    "cup_g_mean": 7.85,
+    "cup_g_p95": 28.4,
+    "cup_over_8g": 5,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli: tilt 160": {
+    "trials": 24,
+    "passed": 15,
+    "pass_rate": 0.625,
+    "ci95": [
+     0.427,
+     0.788
+    ],
+    "in_drum_mean": 0.968,
+    "in_drum_p5": 0.8596,
+    "spilled_trials": 3,
+    "lost_g_mean": 0.31,
+    "lost_g_max": 2.5,
+    "hit_arm_trials": 1,
+    "cup_g_mean": 6.74,
+    "cup_g_p95": 30.9,
+    "cup_over_8g": 5,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli: 8 shakes": {
+    "trials": 24,
+    "passed": 14,
+    "pass_rate": 0.583,
+    "ci95": [
+     0.388,
+     0.755
+    ],
+    "in_drum_mean": 0.968,
+    "in_drum_p5": 0.8806,
+    "spilled_trials": 3,
+    "lost_g_mean": 0.31,
+    "lost_g_max": 2.5,
+    "hit_arm_trials": 3,
+    "cup_g_mean": 6.74,
+    "cup_g_p95": 26.3,
+    "cup_over_8g": 4,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli: 3 knocks at 60 deg/s": {
+    "trials": 24,
+    "passed": 12,
+    "pass_rate": 0.5,
+    "ci95": [
+     0.314,
+     0.686
+    ],
+    "in_drum_mean": 0.9656,
+    "in_drum_p5": 0.8806,
+    "spilled_trials": 3,
+    "lost_g_mean": 0.31,
+    "lost_g_max": 2.5,
+    "hit_arm_trials": 3,
+    "cup_g_mean": 7.26,
+    "cup_g_p95": 26.3,
+    "cup_over_8g": 4,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli: 3 knocks at 120 deg/s": {
+    "trials": 24,
+    "passed": 15,
+    "pass_rate": 0.625,
+    "ci95": [
+     0.427,
+     0.788
+    ],
+    "in_drum_mean": 0.9712,
+    "in_drum_p5": 0.8806,
+    "spilled_trials": 3,
+    "lost_g_mean": 0.42,
+    "lost_g_max": 5.0,
+    "hit_arm_trials": 3,
+    "cup_g_mean": 5.94,
+    "cup_g_p95": 26.3,
+    "cup_over_8g": 4,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli: tilt 160 + 3 knocks": {
+    "trials": 24,
+    "passed": 16,
+    "pass_rate": 0.667,
+    "ci95": [
+     0.467,
+     0.82
+    ],
+    "in_drum_mean": 0.9726,
+    "in_drum_p5": 0.8885,
+    "spilled_trials": 2,
+    "lost_g_mean": 0.31,
+    "lost_g_max": 5.0,
+    "hit_arm_trials": 1,
+    "cup_g_mean": 5.73,
+    "cup_g_p95": 24.6,
+    "cup_over_8g": 5,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli: vibration 5 g, 1.5 s": {
+    "trials": 24,
+    "passed": 13,
+    "pass_rate": 0.542,
+    "ci95": [
+     0.351,
+     0.721
+    ],
+    "in_drum_mean": 0.9789,
+    "in_drum_p5": 0.9433,
+    "spilled_trials": 4,
+    "lost_g_mean": 0.62,
+    "lost_g_max": 5.0,
+    "hit_arm_trials": 2,
+    "cup_g_mean": 4.03,
+    "cup_g_p95": 12.1,
+    "cup_over_8g": 3,
+    "tunnel": 0,
+    "errors": 0
+   }
+  }
+ },
+ "clump": {
+  "note": "lumps glued to the pan wall with the given total pull-off force; the portion weighs 2-3 N; the glue is brittle: after 1 mm of movement only the normal stickiness is left",
+  "cases": {
+   "penne, 1 lump(s), glued with 3 N, spec shakes": {
+    "trials": 12,
+    "passed": 3,
+    "pass_rate": 0.25,
+    "ci95": [
+     0.089,
+     0.532
+    ],
+    "in_drum_mean": 0.2732,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 218.04,
+    "cup_g_p95": 300.0,
+    "cup_over_8g": 9,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 1 lump(s), glued with 3 N, 3 knocks": {
+    "trials": 12,
+    "passed": 4,
+    "pass_rate": 0.333,
+    "ci95": [
+     0.138,
+     0.609
+    ],
+    "in_drum_mean": 0.3555,
+    "in_drum_p5": 0.0137,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 193.36,
+    "cup_g_p95": 295.9,
+    "cup_over_8g": 8,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 1 lump(s), glued with 3 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 6,
+    "pass_rate": 0.5,
+    "ci95": [
+     0.254,
+     0.746
+    ],
+    "in_drum_mean": 0.5242,
+    "in_drum_p5": 0.0205,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 142.74,
+    "cup_g_p95": 293.8,
+    "cup_over_8g": 6,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 1 lump(s), glued with 6 N, spec shakes": {
+    "trials": 12,
+    "passed": 2,
+    "pass_rate": 0.167,
+    "ci95": [
+     0.047,
+     0.448
+    ],
+    "in_drum_mean": 0.2683,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.21,
+    "lost_g_max": 2.5,
+    "hit_arm_trials": 3,
+    "cup_g_mean": 219.29,
+    "cup_g_p95": 300.0,
+    "cup_over_8g": 9,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 1 lump(s), glued with 6 N, 3 knocks": {
+    "trials": 12,
+    "passed": 3,
+    "pass_rate": 0.25,
+    "ci95": [
+     0.089,
+     0.532
+    ],
+    "in_drum_mean": 0.3517,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 3,
+    "cup_g_mean": 194.5,
+    "cup_g_p95": 300.0,
+    "cup_over_8g": 8,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 1 lump(s), glued with 6 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 8,
+    "pass_rate": 0.667,
+    "ci95": [
+     0.391,
+     0.862
+    ],
+    "in_drum_mean": 0.6777,
+    "in_drum_p5": 0.0137,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 96.68,
+    "cup_g_p95": 295.9,
+    "cup_over_8g": 4,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 1 lump(s), glued with 12 N, spec shakes": {
+    "trials": 12,
+    "passed": 1,
+    "pass_rate": 0.083,
+    "ci95": [
+     0.015,
+     0.354
+    ],
+    "in_drum_mean": 0.175,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 2,
+    "lost_g_mean": 0.52,
+    "lost_g_max": 3.7,
+    "hit_arm_trials": 3,
+    "cup_g_mean": 246.99,
+    "cup_g_p95": 300.0,
+    "cup_over_8g": 10,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 1 lump(s), glued with 12 N, 3 knocks": {
+    "trials": 12,
+    "passed": 1,
+    "pass_rate": 0.083,
+    "ci95": [
+     0.015,
+     0.354
+    ],
+    "in_drum_mean": 0.176,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 5,
+    "lost_g_mean": 1.45,
+    "lost_g_max": 3.7,
+    "hit_arm_trials": 3,
+    "cup_g_mean": 245.74,
+    "cup_g_p95": 300.0,
+    "cup_over_8g": 10,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 1 lump(s), glued with 12 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 5,
+    "pass_rate": 0.417,
+    "ci95": [
+     0.193,
+     0.68
+    ],
+    "in_drum_mean": 0.5979,
+    "in_drum_p5": 0.0137,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.31,
+    "lost_g_max": 3.7,
+    "hit_arm_trials": 4,
+    "cup_g_mean": 120.33,
+    "cup_g_p95": 295.9,
+    "cup_over_8g": 5,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 1 lump(s), glued with 25 N, spec shakes": {
+    "trials": 12,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ],
+    "in_drum_mean": 0.0062,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 3,
+    "lost_g_mean": 1.14,
+    "lost_g_max": 7.5,
+    "hit_arm_trials": 2,
+    "cup_g_mean": 296.99,
+    "cup_g_p95": 300.0,
+    "cup_over_8g": 12,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 1 lump(s), glued with 25 N, 3 knocks": {
+    "trials": 12,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ],
+    "in_drum_mean": 0.0062,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 5,
+    "lost_g_mean": 2.08,
+    "lost_g_max": 7.5,
+    "hit_arm_trials": 1,
+    "cup_g_mean": 296.06,
+    "cup_g_p95": 300.0,
+    "cup_over_8g": 12,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 1 lump(s), glued with 25 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 3,
+    "pass_rate": 0.25,
+    "ci95": [
+     0.089,
+     0.532
+    ],
+    "in_drum_mean": 0.4212,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 3,
+    "lost_g_mean": 1.14,
+    "lost_g_max": 7.5,
+    "hit_arm_trials": 2,
+    "cup_g_mean": 172.51,
+    "cup_g_p95": 297.9,
+    "cup_over_8g": 7,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 3 N, spec shakes": {
+    "trials": 12,
+    "passed": 3,
+    "pass_rate": 0.25,
+    "ci95": [
+     0.089,
+     0.532
+    ],
+    "in_drum_mean": 0.288,
+    "in_drum_p5": 0.0193,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 213.59,
+    "cup_g_p95": 294.2,
+    "cup_over_8g": 9,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 3 N, 3 knocks": {
+    "trials": 12,
+    "passed": 4,
+    "pass_rate": 0.333,
+    "ci95": [
+     0.138,
+     0.609
+    ],
+    "in_drum_mean": 0.3676,
+    "in_drum_p5": 0.0193,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 189.73,
+    "cup_g_p95": 294.2,
+    "cup_over_8g": 8,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 3 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 7,
+    "pass_rate": 0.583,
+    "ci95": [
+     0.32,
+     0.807
+    ],
+    "in_drum_mean": 0.6103,
+    "in_drum_p5": 0.0563,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 116.91,
+    "cup_g_p95": 283.1,
+    "cup_over_8g": 5,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 6 N, spec shakes": {
+    "trials": 12,
+    "passed": 2,
+    "pass_rate": 0.167,
+    "ci95": [
+     0.047,
+     0.448
+    ],
+    "in_drum_mean": 0.2071,
+    "in_drum_p5": 0.0193,
+    "spilled_trials": 2,
+    "lost_g_mean": 0.62,
+    "lost_g_max": 3.7,
+    "hit_arm_trials": 3,
+    "cup_g_mean": 237.24,
+    "cup_g_p95": 294.2,
+    "cup_over_8g": 10,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 6 N, 3 knocks": {
+    "trials": 12,
+    "passed": 3,
+    "pass_rate": 0.25,
+    "ci95": [
+     0.089,
+     0.532
+    ],
+    "in_drum_mean": 0.3638,
+    "in_drum_p5": 0.0124,
+    "spilled_trials": 5,
+    "lost_g_mean": 1.35,
+    "lost_g_max": 3.7,
+    "hit_arm_trials": 5,
+    "cup_g_mean": 189.52,
+    "cup_g_p95": 294.2,
+    "cup_over_8g": 8,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 6 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 6,
+    "pass_rate": 0.5,
+    "ci95": [
+     0.254,
+     0.746
+    ],
+    "in_drum_mean": 0.6103,
+    "in_drum_p5": 0.0563,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.31,
+    "lost_g_max": 3.7,
+    "hit_arm_trials": 1,
+    "cup_g_mean": 116.59,
+    "cup_g_p95": 283.1,
+    "cup_over_8g": 5,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 12 N, spec shakes": {
+    "trials": 12,
+    "passed": 1,
+    "pass_rate": 0.083,
+    "ci95": [
+     0.015,
+     0.354
+    ],
+    "in_drum_mean": 0.1127,
+    "in_drum_p5": 0.0124,
+    "spilled_trials": 7,
+    "lost_g_mean": 2.7,
+    "lost_g_max": 7.5,
+    "hit_arm_trials": 3,
+    "cup_g_mean": 263.49,
+    "cup_g_p95": 296.3,
+    "cup_over_8g": 11,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 12 N, 3 knocks": {
+    "trials": 12,
+    "passed": 1,
+    "pass_rate": 0.083,
+    "ci95": [
+     0.015,
+     0.354
+    ],
+    "in_drum_mean": 0.1134,
+    "in_drum_p5": 0.017,
+    "spilled_trials": 5,
+    "lost_g_mean": 3.42,
+    "lost_g_max": 11.2,
+    "hit_arm_trials": 4,
+    "cup_g_mean": 262.55,
+    "cup_g_p95": 294.9,
+    "cup_over_8g": 11,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 12 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 5,
+    "pass_rate": 0.417,
+    "ci95": [
+     0.193,
+     0.68
+    ],
+    "in_drum_mean": 0.6044,
+    "in_drum_p5": 0.0479,
+    "spilled_trials": 5,
+    "lost_g_mean": 1.87,
+    "lost_g_max": 7.5,
+    "hit_arm_trials": 2,
+    "cup_g_mean": 116.8,
+    "cup_g_p95": 283.1,
+    "cup_over_8g": 5,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 25 N, spec shakes": {
+    "trials": 12,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ],
+    "in_drum_mean": 0.0183,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 9,
+    "lost_g_mean": 4.46,
+    "lost_g_max": 11.2,
+    "hit_arm_trials": 1,
+    "cup_g_mean": 290.04,
+    "cup_g_p95": 297.9,
+    "cup_over_8g": 12,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 25 N, 3 knocks": {
+    "trials": 12,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ],
+    "in_drum_mean": 0.0173,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 10,
+    "lost_g_mean": 4.77,
+    "lost_g_max": 11.2,
+    "hit_arm_trials": 1,
+    "cup_g_mean": 290.04,
+    "cup_g_p95": 296.3,
+    "cup_over_8g": 12,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne, 3 lump(s), glued with 25 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 3,
+    "pass_rate": 0.25,
+    "ci95": [
+     0.089,
+     0.532
+    ],
+    "in_drum_mean": 0.6006,
+    "in_drum_p5": 0.0341,
+    "spilled_trials": 6,
+    "lost_g_mean": 1.87,
+    "lost_g_max": 3.7,
+    "hit_arm_trials": 2,
+    "cup_g_mean": 117.94,
+    "cup_g_p95": 287.7,
+    "cup_over_8g": 5,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 3 N, spec shakes": {
+    "trials": 12,
+    "passed": 11,
+    "pass_rate": 0.917,
+    "ci95": [
+     0.646,
+     0.985
+    ],
+    "in_drum_mean": 0.9167,
+    "in_drum_p5": 0.55,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 18.37,
+    "cup_g_p95": 99.2,
+    "cup_over_8g": 1,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 3 N, 3 knocks": {
+    "trials": 12,
+    "passed": 12,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.757,
+     1.0
+    ],
+    "in_drum_mean": 1.0,
+    "in_drum_p5": 1.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.0,
+    "cup_g_p95": 0.0,
+    "cup_over_8g": 0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 3 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 11,
+    "pass_rate": 0.917,
+    "ci95": [
+     0.646,
+     0.985
+    ],
+    "in_drum_mean": 0.9167,
+    "in_drum_p5": 0.55,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 18.37,
+    "cup_g_p95": 99.2,
+    "cup_over_8g": 1,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 6 N, spec shakes": {
+    "trials": 12,
+    "passed": 12,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.757,
+     1.0
+    ],
+    "in_drum_mean": 1.0,
+    "in_drum_p5": 1.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.0,
+    "cup_g_p95": 0.0,
+    "cup_over_8g": 0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 6 N, 3 knocks": {
+    "trials": 12,
+    "passed": 12,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.757,
+     1.0
+    ],
+    "in_drum_mean": 1.0,
+    "in_drum_p5": 1.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.0,
+    "cup_g_p95": 0.0,
+    "cup_over_8g": 0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 6 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 11,
+    "pass_rate": 0.917,
+    "ci95": [
+     0.646,
+     0.985
+    ],
+    "in_drum_mean": 0.9167,
+    "in_drum_p5": 0.55,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 18.37,
+    "cup_g_p95": 99.2,
+    "cup_over_8g": 1,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 12 N, spec shakes": {
+    "trials": 12,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ],
+    "in_drum_mean": 0.0136,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.21,
+    "lost_g_max": 2.5,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 217.2,
+    "cup_g_p95": 220.4,
+    "cup_over_8g": 12,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 12 N, 3 knocks": {
+    "trials": 12,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ],
+    "in_drum_mean": 0.0136,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.21,
+    "lost_g_max": 2.5,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 217.2,
+    "cup_g_p95": 220.4,
+    "cup_over_8g": 12,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 12 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 11,
+    "pass_rate": 0.917,
+    "ci95": [
+     0.646,
+     0.985
+    ],
+    "in_drum_mean": 0.9167,
+    "in_drum_p5": 0.55,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 18.37,
+    "cup_g_p95": 99.2,
+    "cup_over_8g": 1,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 25 N, spec shakes": {
+    "trials": 12,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ],
+    "in_drum_mean": 0.0009,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.21,
+    "lost_g_max": 2.5,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 219.98,
+    "cup_g_p95": 220.4,
+    "cup_over_8g": 12,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 25 N, 3 knocks": {
+    "trials": 12,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.243
+    ],
+    "in_drum_mean": 0.0073,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.21,
+    "lost_g_max": 2.5,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 218.59,
+    "cup_g_p95": 220.4,
+    "cup_over_8g": 12,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli, 1 lump(s), glued with 25 N, vibration 5 g": {
+    "trials": 12,
+    "passed": 7,
+    "pass_rate": 0.583,
+    "ci95": [
+     0.32,
+     0.807
+    ],
+    "in_drum_mean": 0.6667,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 1,
+    "cup_g_mean": 73.47,
+    "cup_g_p95": 220.4,
+    "cup_over_8g": 4,
+    "tunnel": 0,
+    "errors": 0
+   }
+  }
+ },
+ "revA": {
+  "note": "old design: cup tips to the front at Y90 Z1400 over the lip of the drum at +45",
+  "cases": {
+   "penne": {
+    "trials": 40,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.088
+    ],
+    "in_drum_mean": 0.3327,
+    "in_drum_p5": 0.0483,
+    "spilled_trials": 40,
+    "lost_g_mean": 199.78,
+    "lost_g_max": 297.5,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.41,
+    "cup_g_p95": 3.7,
+    "cup_over_8g": 0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli": {
+    "trials": 40,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.088
+    ],
+    "in_drum_mean": 0.299,
+    "in_drum_p5": 0.055,
+    "spilled_trials": 40,
+    "lost_g_mean": 154.12,
+    "lost_g_max": 217.9,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.38,
+    "cup_g_p95": 0.2,
+    "cup_over_8g": 1,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "gnocchi": {
+    "trials": 40,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.088
+    ],
+    "in_drum_mean": 0.344,
+    "in_drum_p5": 0.094,
+    "spilled_trials": 40,
+    "lost_g_mean": 165.3,
+    "lost_g_max": 246.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.0,
+    "cup_g_p95": 0.0,
+    "cup_over_8g": 0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ragu": {
+    "trials": 40,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.088
+    ],
+    "in_drum_mean": 0.3832,
+    "in_drum_p5": 0.1439,
+    "spilled_trials": 40,
+    "lost_g_mean": 308.12,
+    "lost_g_max": 457.1,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.3,
+    "cup_g_p95": 2.1,
+    "cup_over_8g": 0,
+    "tunnel": 0,
+    "errors": 0
+   }
+  }
+ },
+ "revB_normal": {
+  "note": "spec rev B, pasta rinsed or lightly oiled (stick force 1-30 mN per touching point)",
+  "cases": {
+   "penne": {
+    "trials": 60,
+    "passed": 59,
+    "pass_rate": 0.983,
+    "ci95": [
+     0.911,
+     0.997
+    ],
+    "in_drum_mean": 0.9991,
+    "in_drum_p5": 0.9917,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.27,
+    "cup_g_p95": 2.5,
+    "cup_over_8g": 0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "penne_tomato": {
+    "trials": 60,
+    "passed": 57,
+    "pass_rate": 0.95,
+    "ci95": [
+     0.863,
+     0.983
+    ],
+    "in_drum_mean": 0.9984,
+    "in_drum_p5": 0.9988,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.5,
+    "cup_g_p95": 0.4,
+    "cup_over_8g": 1,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ravioli": {
+    "trials": 60,
+    "passed": 60,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.94,
+     1.0
+    ],
+    "in_drum_mean": 0.9996,
+    "in_drum_p5": 1.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.08,
+    "cup_g_p95": 0.0,
+    "cup_over_8g": 0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "gnocchi": {
+    "trials": 60,
+    "passed": 60,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.94,
+     1.0
+    ],
+    "in_drum_mean": 1.0,
+    "in_drum_p5": 1.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.0,
+    "cup_g_p95": 0.0,
+    "cup_over_8g": 0,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "ragu": {
+    "trials": 60,
+    "passed": 59,
+    "pass_rate": 0.983,
+    "ci95": [
+     0.911,
+     0.997
+    ],
+    "in_drum_mean": 0.9989,
+    "in_drum_p5": 0.992,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.53,
+    "cup_g_p95": 4.0,
+    "cup_over_8g": 1,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "big": {
+    "trials": 60,
+    "passed": 60,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.94,
+     1.0
+    ],
+    "in_drum_mean": 0.9993,
+    "in_drum_p5": 0.9938,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 0.43,
+    "cup_g_p95": 4.0,
+    "cup_over_8g": 0,
+    "tunnel": 0,
+    "errors": 0
+   }
+  }
+ },
+ "cheese": {
+  "note": "30 g grated cheese in the finish cup; stick force scaled with piece size (normal 0.5-13 mN, sticky 13-68 mN per touching point)",
+  "cases": {
+   "cheese30, spec (3 shakes of 12 deg) [normal]": {
+    "trials": 24,
+    "passed": 11,
+    "pass_rate": 0.458,
+    "ci95": [
+     0.279,
+     0.649
+    ],
+    "in_drum_mean": 0.7335,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 4,
+    "lost_g_mean": 0.14,
+    "lost_g_max": 1.6,
+    "hit_arm_trials": 1,
+    "cup_g_mean": 7.8,
+    "cup_g_p95": 29.8,
+    "cup_over_8g": 8,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "cheese30, 3 knocks [normal]": {
+    "trials": 24,
+    "passed": 10,
+    "pass_rate": 0.417,
+    "ci95": [
+     0.245,
+     0.612
+    ],
+    "in_drum_mean": 0.6976,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 4,
+    "lost_g_mean": 0.58,
+    "lost_g_max": 12.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 8.43,
+    "cup_g_p95": 29.8,
+    "cup_over_8g": 9,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "cheese30, vibration 5 g at 50 Hz, 1.5 s [normal]": {
+    "trials": 24,
+    "passed": 15,
+    "pass_rate": 0.625,
+    "ci95": [
+     0.427,
+     0.788
+    ],
+    "in_drum_mean": 0.9353,
+    "in_drum_p5": 0.5567,
+    "spilled_trials": 3,
+    "lost_g_mean": 0.06,
+    "lost_g_max": 0.7,
+    "hit_arm_trials": 1,
+    "cup_g_mean": 1.87,
+    "cup_g_p95": 12.9,
+    "cup_over_8g": 2,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "cheese30, vibration 10 g at 100 Hz, 1.5 s [normal]": {
+    "trials": 24,
+    "passed": 16,
+    "pass_rate": 0.667,
+    "ci95": [
+     0.467,
+     0.82
+    ],
+    "in_drum_mean": 0.9126,
+    "in_drum_p5": 0.5356,
+    "spilled_trials": 2,
+    "lost_g_mean": 0.06,
+    "lost_g_max": 1.0,
+    "hit_arm_trials": 1,
+    "cup_g_mean": 2.55,
+    "cup_g_p95": 13.6,
+    "cup_over_8g": 3,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "cheese30, spec (3 shakes of 12 deg) [sticky]": {
+    "trials": 24,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.138
+    ],
+    "in_drum_mean": 0.0,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 29.81,
+    "cup_g_p95": 29.8,
+    "cup_over_8g": 24,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "cheese30, 3 knocks [sticky]": {
+    "trials": 24,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.138
+    ],
+    "in_drum_mean": 0.0,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 29.81,
+    "cup_g_p95": 29.8,
+    "cup_over_8g": 24,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "cheese30, vibration 5 g at 50 Hz, 1.5 s [sticky]": {
+    "trials": 24,
+    "passed": 3,
+    "pass_rate": 0.125,
+    "ci95": [
+     0.043,
+     0.31
+    ],
+    "in_drum_mean": 0.1248,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 26.09,
+    "cup_g_p95": 29.8,
+    "cup_over_8g": 21,
+    "tunnel": 0,
+    "errors": 0
+   },
+   "cheese30, vibration 10 g at 100 Hz, 1.5 s [sticky]": {
+    "trials": 24,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.138
+    ],
+    "in_drum_mean": 0.0398,
+    "in_drum_p5": 0.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "hit_arm_trials": 0,
+    "cup_g_mean": 28.62,
+    "cup_g_p95": 29.8,
+    "cup_over_8g": 23,
+    "tunnel": 0,
+    "errors": 0
+   }
+  }
+ }
+}
