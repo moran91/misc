@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('exact boundary written by ShapeKit','CAx-IF Rec.Pracs.---Representation and Presentation of Product Manufacturing Information (PMI)---4.1---2024-06-20'),'2;1');
-FILE_NAME('body.step','2026-12-25T12:55:11Z',(''),(''),'ShapeKit 9b818382251d','ShapeKit 9b818382251d','');
+FILE_NAME('body.step','2026-12-25T15:02:37Z',(''),(''),'ShapeKit 9b818382251d','ShapeKit 9b818382251d','');
 FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));
 /* Solids only: the assembly tree, notes and surface bodies of a source file are left out. */ENDSEC;
 DATA;

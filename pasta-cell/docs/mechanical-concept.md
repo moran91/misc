@@ -6,12 +6,13 @@ Everything here comes from drawings and calculations. No part has been built.
 
 ## Overall
 
-About 2.46 m wide with control box, handles and the second stop button, 1.06 m deep, 1.90 m high, about 650 kg.
+About 2.46 m wide with control box, handles and the second stop button, 1.06 m deep, 1.90 m high, about 665 kg.
 From left to right: chilled counter with the cups, wet bay with the hot water bath and the sauce scale, cook head with funnel and bowl wheel
 under it, control column. Behind all of them the loader on two horizontal rails. Around it a slot-profile frame with panes and three locked doors.
 It stands under the kitchen's hood, next to hot tap water, a floor drain and its own circuits.
+The waterproof plug box of the bath hangs outside on the back panel and sticks out about 105 mm: leave at least 150 mm to the wall.
 
-166 made pieces (127 kinds, 218 kg), 57.5 m of slot profile in 65 pieces, about 800 bought pieces including every screw. The files are in `cad/`.
+177 made pieces (139 kinds, 234 kg), 57.5 m of slot profile in 65 pieces, about 800 bought pieces including every screw. The files are in `cad/`.
 
 Food touches only stainless steel 1.4301, the cooker's drum, food-grade silicone hose, paper bowls, POM and PE-HD.
 
@@ -40,8 +41,10 @@ Two half lids turn on 12 mm shafts at the left and right edge. Each has its own 
 * **Bath** on a shelf that adjusts in height. The drawing assumes 270 x 420 x 370 mm including the control head, tank edge at Z 850. The head may stand at most
   60 mm above the tank edge, or the travelling tool touches it.
 * **Grid plate** with two basket places. Overflow hose and drain go to the same line as the wash trough.
+* **Overflow pipe:** stainless, 42.4 mm, held by two clips on its own plate at the frame. The hose from the drain tap is 125 mm long and pushed on 27 mm at each end.
+  The drawing shows one worm clamp at each end; use two, there is room. The bath's shelf reaches under pipe and hose, so that a leak falls on the shelf.
 * **Rest for used baskets:** up to 8 hot, wet baskets nest into each other here and drip back into the bath. Staff take the stack out through the wet door.
-  They lift it about 30 cm, over the sauce hoses: use gloves.
+  They lift it 20 mm and pull it out to the front: use gloves. (The first layout needed about 30 cm, over the sauce hoses; those now run on the right of the stack.)
 * **Sauce jug** on its own scale at the front. The four nozzles stand on a bracket at the post, not on the scale.
 * **Drip shield** between bath and drum, sloping back into the bay.
 
@@ -76,7 +79,7 @@ Limit set before calculating: 4 times the strength needed, and the bend in the l
 | Arm bracket | 9.9 kg | 22 | 0.10 (2) |
 | Side arm of the tool | 3 x 910 g + 100 N + 1 kg | 9.1 | 0.37 (1) |
 | Cooker tray | 30 kg + 100 kg on one tray | 4.1 | 0.09 (2) |
-| Bath shelf | 4 x 25 kg | 5.3 | 0.32 (2) |
+| Bath shelf | 4 x 25 kg | 5.6 | 0.32 (2) |
 | Rest for baskets | 3.4 kg + 100 N | 4.9 | 0.05 (2) |
 | Front post | 250 N pushed | 17.5 | 0.28 (2) |
 | Upper beam, half lid | mast in the middle; 100 N | 18; 11 | rough estimates only, not a pass |
@@ -90,10 +93,14 @@ Tipping over: 250 N at 1.5 m height is about 7 times too little to tip the machi
 | Place | Gap |
 |---|---|
 | Sauce hoses at the counter's front right corner | about 1 mm |
+| Closed window flap to the face of the bay | 2 mm |
+| Tomato hose to the stack of used baskets | a few mm |
 | Bath grid to paddle | about 3 mm |
 | Open left arm to the counter's edge, back row | 4.9 mm |
 | Pour tube to cleaning door, to window | 5 mm |
 | Right arm to drip shield | 5.8 mm |
+
+The window flap and the wet door cannot both be fully open: close one before opening the other.
 
 The aim was 15 mm for everything that moves in air. These places need a slow first run with a hand on the stop button.
 
@@ -106,7 +113,8 @@ The aim was 15 mm for everything that moves in air. These places need a slow fir
 5. Hole patterns of the lift and arm modules, load cells, fans, trough pusher.
 6. Tomato pump head: size, bolt pattern and shaft are assumed (130 x 130 x 110 mm, 10 mm shaft). Measure it before the pump tray is cut.
 7. Legs of the counter (38 mm assumed) before the two forks at the counter are cut.
-8. Cable entries: 18 holes for M25 are drawn, for inserts with one, three or four cables. Let the electrician choose the inserts before the holes are cut.
+8. Cable entries: one hole for M32 (the cooker's cable) and 17 for M25 are drawn, for inserts with one, three or four cables. Let the electrician choose the inserts before the holes are cut.
+9. Cooker: how much cooling air it needs and where it draws it in. The sheets under the cook head leave slots 8 mm wide, about 1100 cm2 in total.
 
 ## 8. Dangers that remain and need the safety engineer
 

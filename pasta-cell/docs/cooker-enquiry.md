@@ -14,7 +14,7 @@
 > 2. Does the drum stop at any angle, and does it hold there with the power off?
 > 3. Can you supply terminals for external control: tilt up, tilt down, drum start/stop, drum speed, heating on/off, heating power (0-10 V or RS485)? If not, please send the wiring diagram and say whether the speed and power knobs are potentiometers, switches or encoders.
 > 4. Heating power at each knob position in watts, drum speed at each position in revolutions per minute.
-> 5. A dimension drawing: feet, tilt axis height above the feet, distance from the tilt axis to the drum mouth, outer diameter of the drum housing, and the space the housing needs while tilting.
+> 5. A dimension drawing: feet, tilt axis height above the feet, distance from the tilt axis to the drum mouth, outer diameter of the drum housing, and the space the housing needs while tilting. Where does the cooker draw in its cooling air, where does it blow it out, and how much free opening does it need below and behind it?
 > 6. Does the cooker have its own overheat cut-out, at which temperature, and is it reset by hand? What happens if the empty, dry pot is heated at full power: does the cooker switch off by itself, after how many seconds, and how hot is the pot then? Where on the fixed housing can we mount a second temperature sensor (bulb 6 x 98 mm)?
 > 7. Material and coating of the drum and the stirring blades, with the food-contact certificate.
 > 8. CE certificate, declaration of conformity and test reports (EN 60335-1, EN 60335-2-36 or -2-37, EMC). HS code.

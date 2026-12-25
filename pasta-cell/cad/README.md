@@ -5,7 +5,7 @@ Everything here was drawn and calculated on a computer. Nothing has been built. 
 | File | For whom |
 |---|---|
 | `machine-complete.step` | the whole machine in 3D, opens in any CAD program |
-| `step/` | one file for each made part (127 kinds, 166 pieces) |
+| `step/` | one file for each made part (139 kinds, 177 pieces) |
 | `dxf/` | flat shapes of the parts that are laser cut without bending |
 | `list-made-parts.csv` | metal shop: material, thickness, process, number of pieces |
 | `cut-list-profiles.csv` | supplier of the aluminium slot profile |

@@ -1,13 +1,14 @@
 ﻿part,material,thickness mm,process,count,outer size mm,weight each kg,file name,where
 Axle of the left belt wheel,1045 steel,see STEP,turn + drill + weld,1,57 x 57 x 32,0.147,idler_axle,loader.idler_axle
 "Back panel, lower left",304 stainless,1.5,laser cut,1,960 x 870 x 2,9.473,guard_back_left,guards.guard_back_left
-"Back panel, lower middle",304 stainless,1.5,laser cut,1,870 x 352 x 2,3.635,guard_back_wet,guards.guard_back_wet
+"Back panel, lower middle",304 stainless,1.5,laser cut,1,870 x 352 x 2,3.596,guard_back_wet,guards.guard_back_wet
 "Back panel, lower right",304 stainless,1.5,laser cut,1,870 x 725 x 2,7.486,guard_back_right,guards.guard_back_right
 "Back panel, upper",304 stainless,1.5,laser cut,1,2053 x 280 x 2,6.821,guard_back_up,guards.guard_back_up
 Chain holder for the lift,304 stainless,3,laser cut,1,91 x 58 x 3,0.117,chain_holder_z,loader.chain_holder_z
 Chain holder over the arm,304 stainless,3,laser cut,1,180 x 85 x 3,0.361,chain_bridge_y,loader.chain_bridge_y
 Corner plate,304 stainless,4,laser cut,2,122 x 122 x 4,0.232,corner_plate,frame_.corner_plates
-Cover for a cable opening,304 stainless,1.5,laser cut,3,160 x 108 x 2,0.168,cable_plate,guards.cable_plates
+Cover for a cable opening,304 stainless,1.5,laser cut,1,160 x 108 x 2,0.164,cable_plate,guards.cable_plate_first
+Cover for a cable opening,304 stainless,1.5,laser cut,2,160 x 108 x 2,0.168,cable_plate,guards.cable_plates
 "Fork for a counter leg, beam side",304 stainless,4,laser cut,2,136 x 65 x 4,0.205,counter_fork,frame_.counter_forks
 "Front panel, lower",304 stainless,1.5,laser cut,1,1103 x 458 x 2,5.989,guard_front_low,guards.guard_front_low
 "Left panel, lower",304 stainless,1.5,laser cut,1,958 x 750 x 2,8.216,guard_left_low,guards.guard_left_low
@@ -21,12 +22,19 @@ Arm drip tray,304 stainless,1,laser cut + bend,1,638 x 81 x 6,0.459,arm_tray,loa
 Back strip of the lid,304 stainless,1.5,laser cut + bend,1,406 x 20 x 12,0.182,lid_end,lids.end_left
 Back strip of the lid,304 stainless,1.5,laser cut + bend,1,428 x 20 x 12,0.192,lid_end,lids.end_right
 Belt drive bracket,304 stainless,5,laser cut + bend,2,68 x 64 x 42,0.246,x_motor_bracket,loader.drive_brackets
+Bottom sheet at the back,304 stainless,1.5,laser cut + bend,1,556 x 150 x 15,1.045,bottom_back,guards.bottom_back
+"Bottom sheet at the back, right end",304 stainless,1.5,laser cut + bend,1,150 x 112 x 15,0.184,bottom_back_end,guards.bottom_back_end
+Bottom sheet behind the counter,304 stainless,1.5,laser cut + bend,1,945 x 219 x 25,2.421,bottom_counter,guards.bottom_counter
+Bottom sheet under the bowl wheel,304 stainless,1.5,laser cut + bend,1,671 x 640 x 41,4.266,bottom_cook,guards.bottom_cook
+Bottom sheet under the water bath,304 stainless,1.5,laser cut + bend,1,930 x 342 x 46,3.919,bottom_bath,guards.bottom_bath
+Bottom strip between the back beams,304 stainless,1.5,laser cut + bend,1,671 x 124 x 2,0.935,bottom_strip,guards.bottom_strip
 Bowl deck,304 stainless,3,laser cut + bend,1,671 x 655 x 100,10.423,deck,cook.deck
 Bracket for both door switches,304 stainless,3,laser cut + bend,2,160 x 49 x 42,0.492,switch_bracket,doors.switch_bracket / doors.switch_bracket_r
+Bracket of the flap's lock switch,304 stainless,3,laser cut + bend,1,124 x 41 x 23,0.25,flap_switch_bracket,doors.flap_switch_bracket
 Cable tray on the loader beam,304 stainless,1.5,laser cut + bend,1,1860 x 50 x 18,1.35,cable_tray,guards.cable_tray
 Chain holder on the mast,304 stainless,4,laser cut + bend,1,386 x 70 x 58,0.967,chain_arm_x,loader.chain_arm_x
 Chain holder on the tool hanger,304 stainless,3,laser cut + bend,1,78 x 73 x 57,0.131,chain_arm_y,loader.chain_arm_y
-"Cleaning door, lower sheet",304 stainless,1.5,laser cut + bend,1,663 x 271 x 2,1.649,door_sheet,doors.door_sheet
+"Cleaning door, lower sheet",304 stainless,1.5,laser cut + bend,1,663 x 271 x 2,1.648,door_sheet,doors.door_sheet
 "Fork for a counter leg, post side",304 stainless,4,laser cut + bend,1,146 x 97 x 55,0.27,counter_fork_side,frame_.counter_fork_front
 "Fork for a counter leg, post side",304 stainless,4,laser cut + bend,1,118 x 97 x 55,0.231,counter_fork_side,frame_.counter_fork_back
 Grid plate for two baskets,304 stainless,2,laser cut + bend,1,270 x 268 x 26,0.74,bath_grid,wet.grid
@@ -40,6 +48,7 @@ Nozzle bar hook,304 stainless,4,laser cut + bend,1,86 x 82 x 42,0.23,bar_hook,co
 Shelf for the two small containers,304 stainless,2,laser cut + bend,1,357 x 254 x 236,2.033,tank_shelf,pumps.tank_shelf
 Sieve in the drain gutter,304 stainless,1,laser cut + bend,1,478 x 38 x 36,0.164,gutter_sieve,cook.gutter_sieve
 Splash cover of the lid drive,304 stainless,1,laser cut + bend,2,154 x 62 x 45,0.201,lid_motor_cover,lids.cover_left / lids.cover_right
+Stop of the window flap,304 stainless,2.5,laser cut + bend,1,170 x 32 x 14,0.144,flap_stop,doors.flap_stop
 Tray of the loader's cable chain,304 stainless,2,laser cut + bend,1,1010 x 106 x 52,2.697,chain_tray,guards.chain_tray
 Weighing arm,304 stainless,6,laser cut + bend,1,256 x 60 x 15,0.748,cell_arm,cook.cell_arm
 Wheel drive bridge,304 stainless,4,laser cut + bend,1,269 x 110 x 33,1.078,drive_bridge,cook.drive_bridge
@@ -62,7 +71,7 @@ Drip slide under the pour tube,304 stainless,1,laser cut + bend + weld,1,160 x 1
 Fan duct,304 stainless,1.5,laser cut + bend + weld,1,780 x 84 x 66,1.882,fan_duct,counter_.fan_duct
 Funnel rail,304 stainless,2,laser cut + bend + weld,1,277 x 93 x 35,0.535,funnel_rail,cook.rail_left
 Funnel rail,304 stainless,2,laser cut + bend + weld,1,277 x 93 x 20,0.467,funnel_rail,cook.rail_right
-Hand-off portal,304 stainless,1.5,laser cut + bend + weld,1,316 x 244 x 172,2.863,portal,doors.portal
+Hand-off portal,304 stainless,1.5,laser cut + bend + weld,1,343 x 244 x 172,2.994,portal,doors.portal
 Holder for the water valve,304 stainless,3,laser cut + bend + weld,2,300 x 86 x 30,0.332,valve_strap,cook.valve_straps
 Jug platform,304 stainless,2,laser cut + bend + weld,1,178 x 134 x 20,0.437,jug_platform,dosing.platform
 "Lid edge with hinge tube, left",304 stainless,1.5,laser cut + bend + weld,1,568 x 424 x 25,2.148,lid_frame_left,lids.frame_left
@@ -73,20 +82,22 @@ Plate for the water valves,304 stainless,3,laser cut + bend + weld,1,390 x 270 x
 Pour funnel,304 stainless,1.5,laser cut + bend + weld,1,395 x 309 x 236,2.466,funnel,cook.funnel
 Pump tray,304 stainless,2,laser cut + bend + weld,1,538 x 362 x 148,4.533,pump_tray,pumps.tray
 Rest for empty baskets,304 stainless,1.5,laser cut + bend + weld,1,202 x 87 x 43,0.45,basket_rest,wet.basket_rest
-Shelf under the bath,304 stainless,4,laser cut + bend + weld,1,508 x 314 x 40,5.826,bath_shelf,wet.shelf
+Shelf under the bath,304 stainless,4,laser cut + bend + weld,1,593 x 314 x 40,6.752,bath_shelf,wet.shelf
 Wash trough,304 stainless,1.5,laser cut + bend + weld,1,380 x 284 x 97,1.957,trough,cook.trough
 Finger guard of the fan,304 stainless,2,laser cut + thread,2,80 x 80 x 2,0.059,fan_guard,counter_.fan_guards
+Plate of the overflow pipe,304 stainless,5,laser cut + thread,1,233 x 80 x 5,0.73,standpipe_plate,wet.standpipe_plate
 Cap of a pipe clip,304 stainless,14 (solid),mill + drill,4,52 x 14 x 14,0.056,clip_cap,cook.strap_caps / wet.clip_caps
 Paddle with hook and tab,304 stainless,3 (blade),mill + drill,1,59 x 45 x 11,0.062,paddle,loader.paddle_right
 Paddle with hook and tab,304 stainless,3 (blade),mill + drill,1,59 x 45 x 11,0.062,paddle,loader.paddle_left
-Four sauce pipes in the counter's corner,304 stainless,see STEP,saw + bend + weld,1,453 x 142 x 55,0.201,sauce_pipes,pumps.corner_pipes
+Four sauce pipes in the counter's corner,304 stainless,see STEP,saw + bend + weld,1,428 x 142 x 55,0.188,sauce_pipes,pumps.corner_pipes
 Cabinet spacer,304 stainless,see STEP,saw + drill,2,24 x 24 x 16,0.048,cabinet_spacer,controls.spacers
 Cabinet spacer,304 stainless,see STEP,saw + drill,2,24 x 24 x 12,0.037,cabinet_spacer,controls.spacers_up
 Lid shaft,304 stainless,see STEP,saw + drill,1,632 x 12 x 12,0.566,lid_shaft,lids.shaft_left
 Lid shaft,304 stainless,see STEP,saw + drill,1,588 x 12 x 12,0.526,lid_shaft,lids.shaft_right
 Overflow pipe with loop,304 stainless,see STEP,saw + weld,1,299 x 23 x 22,0.194,standpipe_inner,wet.standpipe_inner
+"Overflow pipe, outer",304 stainless,2,saw + weld,1,325 x 70 x 69,0.752,standpipe,wet.standpipe
 Rack centre bar,304 stainless,see STEP,saw + weld,1,520 x 22 x 20,0.455,rack_bar,counter_.bar
-Nozzle bar,304 stainless,1.5,saw + weld + drill,1,665 x 113 x 55,1.501,nozzle_bar,cook.nozzle_bar
+Nozzle bar,304 stainless,1.5,saw + weld + drill,1,665 x 113 x 69,1.617,nozzle_bar,cook.nozzle_bar
 Paddle shaft,304 stainless,see STEP,turn + drill + mill,1,28 x 28 x 20,0.018,paddle_shaft,loader.shaft_right
 Paddle shaft,304 stainless,see STEP,turn + drill + mill,1,28 x 28 x 19,0.018,paddle_shaft,loader.shaft_left
 Wheel drive hub,304 stainless,see STEP,turn + drill + weld,1,90 x 90 x 65,0.992,wheel_hub,cook.hub
@@ -114,6 +125,7 @@ Cleaning door pane,Clear polycarbonate,5,CNC router,1,971 x 607 x 5,3.536,cleani
 Loading door pane,Clear polycarbonate,5,CNC router,1,908 x 842 x 5,4.587,loading_glass,doors.loading
 Wet door pane,Clear polycarbonate,5,CNC router,1,1206 x 252 x 5,1.823,wet_glass,doors.wet
 "Back panel, middle",Clear polycarbonate,5,CNC router + drill,1,2053 x 612 x 5,7.537,guard_back_mid,guards.guard_back_mid
+Flap of the bowl window,Clear polycarbonate,5,CNC router + drill,1,312 x 176 x 5,0.327,window_flap,doors.flap
 "Left panel, upper",Clear polycarbonate,5,CNC router + drill,1,1020 x 958 x 5,5.86,guard_left_up,guards.guard_left_up
 "Right panel, upper",Clear polycarbonate,5,CNC router + drill,1,958 x 440 x 5,2.527,guard_right_up,guards.guard_right_up
 Roof over the counter,Clear polycarbonate,5,CNC router + drill,1,960 x 958 x 5,5.516,roof_counter,guards.roof_counter

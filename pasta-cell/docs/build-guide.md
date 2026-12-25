@@ -50,7 +50,7 @@ If 0.1 to 0.5 fail, stop here. The cooker can still be used by hand or sold. Not
 
 ### Stage 1: half automatic
 Stand, funnel, wash trough, water bath, sauce pumps with the jug on its scale, control cabinet with stop button, both overheat cut-outs, and guards with a locked door
-around everything that moves by itself. A person moves the cups; the machine doses the sauce, says when the pasta is done, heats, mixes, pours, rinses.
+around everything that moves by itself, also from below (bottom sheets under the bath and under the cook head). A person moves the cups; the machine doses the sauce, says when the pasta is done, heats, mixes, pours, rinses.
 **No daily use without these guards**, not even "for a few days".
 
 | Test | Pass if |
@@ -78,7 +78,7 @@ Positions are taught with the key switch in "teach", the three-position switch h
 | 2.6 Power cut with a full cup in the air | arm does not drop, cup stays in the tool |
 
 ### Stage 3: bowls, guards, service
-Bowl wheel, bowl window with its locked flap, the last covers (bottom sheet at the back), touch screen.
+Bowl wheel, bowl window with its locked flap, the last covers (bottom sheets behind the counter and at the back), touch screen.
 
 | Test | Pass if |
 |---|---|
@@ -153,7 +153,7 @@ The tilt angle is always measured by our own inclinometer, never guessed from ti
 ### 4.5 Connecting the water bath
 
 Nothing inside the bought cooker is changed. Its plug goes into a socket behind K6. Its thermostat stays at 96 C (or a little higher; the software reads its own probe).
-The drain tap stays open into a hose (at least 60 mm long, two clamps at each end) that leads to an open stainless overflow pipe, clamped to the shelf, its rim at the wanted water level, then runs to the drain. **Never use a plastic pipe or a hose without clamps here: 8 litres of 96 C water stand behind it.** So the bath cannot overflow, and every small shot of fresh water
+The drain tap stays open into a hose (at least 60 mm long, two clamps at each end) that leads to an open stainless overflow pipe, held by two clips on its own plate at the frame, its rim at the wanted water level, then runs to the drain. **Never use a plastic pipe or a hose without clamps here: 8 litres of 96 C water stand behind it.** So the bath cannot overflow, and every small shot of fresh water
 pushes starchy water out. For the evening: heater off, wait until the water is below 50 C, only then pull the inner pipe and let the bath empty.
 The level switch and the probe hang in from above on the grid plate.
 
@@ -215,7 +215,7 @@ Meat never goes into the water bath, only into the drum.
 | S1 | press each stop button during fast movement, during heating, while a cup is tipped | everything still within 0.5 s, heat off, arm does not sink more than 3 mm, no cup falls |
 | S2 | open each door during movement (use the service key if it is locked) | as S1; closing the door does not restart anything |
 | S3 | hold K1 to K7 closed one at a time by hand (electrician, power off side) and try to reset | reset refused each time |
-| S4 | (a) empty dry drum, turning, full power, contact probe on the pot, software limit switched off, fire extinguisher at hand, one person at the stop button; (b) the same with the infrared cut-out bridged, stop by hand at 260 C; (c) pull the plug of the infrared sensor | (a) heat off before the pot is above 250 C, stays off until reset by hand; (b) if the bulb has not cut by 260 C it does not count as a second protection: ask the safety engineer for another one; (c) heat off |
+| S4 | (a) empty dry drum, turning, full power, contact probe on the pot, software limit switched off, fire extinguisher at hand, one person at the stop button; (b) electrician only: the same with the infrared cut-out out of action, stop by hand at 260 C, then put it back at once and repeat (a); (c) pull the plug of the infrared sensor | (a) heat off before the pot is above 250 C, stays off until reset by hand; (b) if the bulb has not cut by 260 C it does not count as a second protection: ask the safety engineer for another one; (c) heat off |
 | S5 | try to open the window flap while the wheel turns and while the trough moves; open it and order a movement; pull the plug of its switch | flap stays locked during movement; with an open flap or no plug nothing behind it moves |
 | S6 | switch the wash water valve on by software with the trough parked | no water |
 | S7 | pull the plug at ten different moments of a dish | nothing falls, restart asks a person whenever it cannot know what is in the drum, the bath or the jug |

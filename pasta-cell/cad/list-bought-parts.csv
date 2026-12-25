@@ -11,15 +11,17 @@ Belt wheel,"Timing belt wheel, 20 teeth, pitch 2 mm, bore 5 mm, two set screws",
 Belt wheel,"Timing belt wheel, 24 teeth, pitch 3 mm, bore 10 mm, two set screws",1,loader.tilt_wheel_a,yes
 Belt wheel,"Timing belt wheel, 24 teeth, pitch 3 mm, bore 8 mm, two set screws",1,loader.tilt_wheel_b,yes
 Bends of the wet bay's drain,"Waste pipe DN 40, two bends with push-in socket, 90 C",1,wet.drain_bend,yes
+Box for the bath's plug,"Waterproof box IP66/67 with hinged lid, for one mains plug in its socket 16 A, about 120 x 100 x 190 mm, two cable glands M20 below",1,guards.plug_box,yes
 Cable chain along the machine,"Cable chain igus E2.21.050.063.0, inside 21 x 50, outside 28 x 63.5, bend radius 63, about 1100 mm (33 links) with two end brackets",1,loader.cable_chain_x,yes
 Cable chain of the arm,"Cable chain igus E2.15.30.038.0, inside 14.4 x 30, outside 19.3 x 37.8, bend radius 38, about 380 mm with two end brackets",1,loader.cable_chain_y,yes
 Cable chain of the lift,"Cable chain igus E2.15.30.048.0, inside 14.4 x 30, outside 19.3 x 37.8, bend radius 48, about 600 mm with two end brackets",1,loader.cable_chain_z,yes
-Cable gland M25,"Cable gland M25 with nut, IP66; insert with 1 hole for mains cables, with 4 holes of 7 mm for all others",18,guards.cable_glands,yes
+Cable gland M25,"Cable gland M25 with nut, IP66; insert with 1 hole for mains cables, with 4 holes of 7 mm for all others",17,guards.cable_glands,yes
+Cable gland M32,"Cable gland M32 with nut, IP66, for one cable of 13 to 21 mm: the cooker's cable",1,guards.cable_gland_big,yes
 Cable ties and earth straps,Stainless or food-blue cable ties; earth strap M6 for every metal part a person can touch,1,set,no
 Cap screw,"Cap screw ISO 4762, M8 x 12 mm, A2-70, with spring washer",8,frame_.fork_screws,yes
 Cap screw,"Cap screw ISO 4762, M4 x 30 mm, A2-70, with spring washer",8,counter_.fan_screws,yes
 Cap screw,"Cap screw ISO 4762, M5 x 10 mm, A2-70, with spring washer",38,controls.angle_screws / loader.arm_bolts / loader.chain_x_tray_screws / loader.chain_z_arm_screws / loader.chain_z_screws / loader.drive_screws / pumps.pump_screws / pumps.tomato_motor_screws,yes
-Cap screw,"Cap screw ISO 4762, M8 x 14 mm, A2-70, with spring washer",6,cook.strap_screws / loader.drive_foot_screws,yes
+Cap screw,"Cap screw ISO 4762, M8 x 14 mm, A2-70, with spring washer",8,cook.strap_screws / loader.drive_foot_screws / wet.standpipe_plate_screws,yes
 Cap screw,"Cap screw ISO 4762, M6 x 14 mm, A2-70, with spring washer",12,loader.carriage_bolts / loader.guide_bolts,yes
 Cap screw,"Cap screw ISO 4762, M6 x 25 mm, A2-70, with spring washer",6,loader.mast_bolts,yes
 Cap screw,"Cap screw ISO 4762, M6 x 20 mm, A2-70, with spring washer",8,loader.lift_bolts,yes
@@ -28,10 +30,10 @@ Cap screw,"Cap screw ISO 4762, M5 x 14 mm, A2-70, with spring washer",4,loader.h
 Cap screw,"Cap screw ISO 4762, M6 x 18 mm, A2-70, with spring washer",2,loader.cell_bolts_top,yes
 Cap screw,"Cap screw ISO 4762, M6 x 16 mm, A2-70, with spring washer",2,loader.cell_bolts_low,yes
 Cap screw,"Cap screw ISO 4762, M5 x 18 mm, A2-70, with spring washer",2,loader.tool_bolts,yes
-Cap screw,"Cap screw ISO 4762, M4 x 10 mm, A2-70, with spring washer",4,loader.block_bolts,yes
+Cap screw,"Cap screw ISO 4762, M4 x 10 mm, A2-70, with spring washer",7,doors.flap_stop_screws / loader.block_bolts,yes
 Cap screw,"Cap screw ISO 4762, M5 x 12 mm, A2-70, with spring washer",10,loader.chain_bridge_screws / loader.chain_x_screws / pumps.tomato_head_screws,yes
-Cap screw,"Cap screw ISO 4762, M5 x 8 mm, A2-70, with spring washer",6,controls.housing_screws / loader.chain_x_end_screws,yes
-Cap screw,"Cap screw ISO 4762, M5 x 6 mm, A2-70, with spring washer",11,lids.motor_foot_screw_right / loader.chain_y_arm_screws / loader.chain_y_end_screws / loader.chain_z_end_screws / pumps.deck_screws,yes
+Cap screw,"Cap screw ISO 4762, M5 x 8 mm, A2-70, with spring washer",8,controls.housing_screws / doors.flap_switch_screws / loader.chain_x_end_screws,yes
+Cap screw,"Cap screw ISO 4762, M5 x 6 mm, A2-70, with spring washer",19,guards.plug_box_screws / lids.motor_foot_screw_right / loader.chain_y_arm_screws / loader.chain_y_end_screws / loader.chain_z_end_screws / pumps.deck_screws / wet.standpipe_clip_screws,yes
 Cap screw,"Cap screw ISO 4762, M4 x 8 mm, A2-70, with spring washer",8,lids.end_screws_left / lids.end_screws_right / loader.chain_y_screws / pumps.pump_small_screws,yes
 Cap screw,"Cap screw ISO 4762, M5 x 16 mm, A2-70, with spring washer",4,loader.belt_jaw_screws,yes
 Cap screw,"Cap screw ISO 4762, M5 x 20 mm, A2-70, with spring washer",10,cook.strap_cap_screws / loader.belt_clamp_screws / wet.clip_screws,yes
@@ -51,7 +53,7 @@ Countersunk screw M4,"Countersunk screw M4 x 10 mm, hexagon socket, stainless",3
 Deck screws,"Countersunk screw M6 x 14, stainless",8,cook.deck to the frame beams,no
 Door handle,"Bow handle, 180 mm hole distance, 20 mm grip, M6 from behind",3,doors.handle_l / doors.handle_r / doors.handle_w,yes
 Door seal,"Hollow silicone seal for slot 8, 3.5 mm high, grey, food grade",6,doors.cleaning_seals / doors.loading_seals / doors.wet_seals,yes
-Door switch with lock,"Safety switch with guard locking, coded tongue, 170 x 45 x 40 mm, IP67, locks by spring, opens with 24 V, key release",3,doors.switches,yes
+Door switch with lock,"Safety switch with guard locking, coded tongue, 170 x 45 x 40 mm, IP67, locks by spring, opens with 24 V, key release",4,doors.flap_switch / doors.switches,yes
 Down pipe of the drain line,"Waste pipe DN 40 with push-in socket, branch DN 40 and floor connection, 90 C",1,cook.drain_line,yes
 Drain cup and pipe of the wet bay,"Waste pipe DN 40 with open cup 80, pushed into the bend, 90 C",1,wet.drain,yes
 Drain pipe with cup,"Waste pipe DN 40 with open drain cup 67, pushed into the trap, 90 C",1,cook.drain,yes
@@ -62,13 +64,18 @@ Emergency stop button,"Emergency stop, 40 mm mushroom, turn to release, two open
 End stop,Rubber buffer 25 x 15 with M8 stud on a steel angle for slot 8,2,loader.stops,yes
 Fan 80 x 80 x 25,"Axial fan 80 x 80 x 25 mm, 24 V DC, IP67 or better, about 50 m3/h free flow, 2 to 4 W, with IP67 plug",2,counter_.fans,yes
 Forward arm module,"Belt module StepperOnline LA5-23LL483-500, stroke 500 mm, 48 mm per turn, NEMA 23, closed cover",1,loader.arm_body,yes
-Guard screw,"Button head screw M6x16 with captive washer, and T-nut M6 for slot 8",238,controls.heat_shield_screws / controls.shield_tab_screws / doors.door_sheet_screws / dosing.arm_screws / dosing.bracket_screws / frame_.corner_screws_a / frame_.corner_screws_b / frame_.link_screws_0 ,yes
+Guard screw,"Button head screw M6x16 with captive washer, and T-nut M6 for slot 8",259,controls.heat_shield_screws / controls.shield_tab_screws / doors.door_sheet_screws / dosing.arm_screws / dosing.bracket_screws / frame_.corner_screws_a / frame_.corner_screws_b / frame_.link_screws_0 ,yes
 Guide rail 20,"Profile guide rail HGR20, 1860 mm, M5 bolts every 60 mm",2,loader.rails,yes
+Handle of the window flap,"Bow handle, round bar 10 mm, hole distance 100 mm, 38 mm deep, M5 from behind with flat heads",1,doors.flap_handle,yes
 Hinge half on the door,"Door hinge 80 x 60 for slot 8, stainless pin, lifts off when open",7,doors.hinges_l_door / doors.hinges_r_door / doors.hinges_w_door,yes
 Hinge half on the post,"Door hinge 80 x 60 for slot 8, stainless pin, lifts off when open",7,doors.hinges_l_post / doors.hinges_r_post / doors.hinges_w_post,yes
+"Hinge of the window flap, fixed leaf","Continuous hinge, stainless, 170 mm long, about 32 mm open width, 1.5 mm thick, 7 mm knuckle: fixed leaf with pin",1,doors.flap_hinge_fixed,yes
+"Hinge of the window flap, moving leaf","Second leaf of the same continuous hinge, supplied together with the first",1,doors.flap_hinge_moving,yes
+Hose clamp,"Hose clamp with worm screw, stainless, 9 mm wide, 20 to 32 mm",3,wet.hose_clamps,yes
 "Hose cream, container to pump","Food-grade silicone hose 7.9 mm inside, 12.9 mm outside, for cream",1,pumps.hose_suck_cream,yes
 "Hose cream, corner pipe to nozzle block","Food-grade silicone hose 7.9 mm inside, 12.9 mm outside, for cream",1,dosing.hose_cream,yes
 "Hose cream, pump to corner pipe","Food-grade silicone hose 7.9 mm inside, 12.9 mm outside, for cream",1,pumps.hose_press_cream,yes
+Hose from the tap to the overflow pipe,"Silicone hose 20/26, 125 mm, 27 mm pushed on at both ends, with two clamps",1,wet.tap_hose,yes
 "Hose salt water, container to pump","Food-grade silicone hose 3.2 mm inside, 8 mm outside, for salt water",1,pumps.hose_suck_salt,yes
 "Hose salt water, corner pipe to nozzle block","Food-grade silicone hose 3.2 mm inside, 8 mm outside, for salt water",1,dosing.hose_salt,yes
 "Hose salt water, pump to corner pipe","Food-grade silicone hose 3.2 mm inside, 8 mm outside, for salt water",1,pumps.hose_press_salt,yes
@@ -82,6 +89,7 @@ Hot water hose,"Drinking-water hose 13/19 mm for 95 C, with two clamps, valve to
 Hot water hose to the bath,"Drinking-water hose 8/12 for 95 C, valve to bath",1,wet.fill_hose,yes
 Housing of the second stop button,"Push-button housing 68 x 68 x 52 mm, one 22.5 mm hole, IP66, yellow",1,guards.stop_box,yes
 Inductive switch M8,"Inductive switch M8 x 1, 50 mm, 24 V PNP, senses at 2 mm, IP69K, with two nuts and cable",2,cook.trough_switches,yes
+Infrared sensor for the pot wall,"Infrared thermometer 0..300 C, 4..20 mA, M18 housing, with air purge collar, for its own limit relay with manual reset set to 230 C, two nuts M18",1,cook.wall_eye,yes
 Infrared thermometer,"Infrared thermometer 0..300 C, RS485, M18 housing, with air purge collar",1,cook.eye,yes
 Jaw coupling 10 to 12,"Jaw coupling 25 x 28 mm, bores 10 and 12 mm, clamping hubs",2,lids.coupling_left / lids.coupling_right,yes
 Key release,"Release for the locked doors in a power cut, key switch on a stainless plate, wired to both locks",1,doors.key_release,yes
@@ -92,39 +100,45 @@ Levelling screw M12,Levelling foot M12 with 40 mm plate and lock nut,4,wet.level
 Lid drive,"24 V worm gear motor type 5882-50ZY, 10 mm shaft, self-locking",2,lids.motor_left / lids.motor_right,yes
 Lift module,"Ball-screw module FSL80, stroke 750 mm, length 984 mm, closed cover, for NEMA 23",1,loader.lift_body,yes
 Lift slide,comes with the lift module,1,loader.lift_slide,yes
-Light grid bar,"Safety light grid type 4, 160 mm high, 14 mm resolution, one bar of the pair",2,doors.light_bars,yes
 Light tower,"Signal tower 50 mm, red, amber, green, buzzer, 24 V, IP65",1,controls.tower,yes
+Limit relay for the pot wall's sensor,"Limit relay for 4..20 mA, one normally open contact, trips on a broken wire, manual reset; in the control cabinet",1,goes with cook.wall_eye,no
 Linear actuator,"Linear actuator 24 V, stroke 203 mm (8 inch), 308 mm from pin to pin when closed, end switches built in",1,cook.actuator,yes
-Lock tongue,"Coded tongue for the door switch, two one-way screws M5",3,doors.tongue_l / doors.tongue_r / doors.tongue_w,yes
+Lock tongue,"Coded tongue for the door switch, two one-way screws M5",4,doors.flap_tongue / doors.tongue_l / doors.tongue_r / doors.tongue_w,yes
 Long pipe of the wet bay's drain,"Waste pipe DN 40 with push-in socket, 510 mm, 90 C",1,wet.drain_line,yes
-Overflow hose,"Silicone hose 19/25, standpipe to drain cup",1,wet.overflow_hose,yes
+Mains cable of the water bath,"Belongs to the water bath: its own cable with plug, about 10 mm thick. If it is too short: a longer one from the electrician",1,guards.bath_cable,yes
+Mains cable to the plug box,"Rubber cable 3 x 2.5 mm2, about 13 mm thick, 2.6 m, from the control cabinet to the plug box",1,guards.socket_cable,yes
+Overflow hose,"Silicone hose 19/25, overflow pipe to drain cup, with one clamp",1,wet.overflow_hose,yes
 Packing strip,"Silicone strip 12 x 3.5 mm, food grade, cut to length",5,guards.packing_1 / guards.packing_3 / guards.packing_6 / guards.packing_7 / guards.packing_8,yes
 Paper bowl,"Round paper bowl 1300 ml, 184 mm rim, 66 mm high",5,cook.bowls,yes
 Pasta basket GN 1/9,"GN 1/9-100 stainless pan 176 x 108 x 100, with 5 mm holes in the bottom and the lower 60 mm of the walls, edges smoothed",13,counter_.baskets / loader.cup / wet.basket_b1 / wet.basket_b2 / wet.empty_baskets,yes
 "Peristaltic pump, large","Peristaltic pump with stepper motor, about 100 x 100 x 160, food-grade silicone tube 7.9 x 12.9 mm (inside x outside), clips open by hand",2,pumps.pump_cream / pumps.pump_spice,yes
 "Peristaltic pump, small","Peristaltic pump with small stepper motor, about 60 x 60 x 100, food-grade silicone tube 3.2 x 1.6",1,pumps.pump_small,yes
+Pipe clip,"Pipe clip with two feet, stainless, for pipe 42.4 mm, 20 mm wide",2,wet.standpipe_clips,yes
 Planetary gear 42,"Planetary gear 42 mm for NEMA 17, 20:1, shaft 8 mm",1,loader.tilt_gear,yes
 Planetary gear 60,"Planetary gear 60 mm for NEMA 23, 5:1, shaft 14 mm",1,cook.gear,yes
 Rail carriage 20,"Rail carriage HGW20CC with scrapers, 63 x 77.5 mm, height 30 mm",3,loader.carriages,yes
 Ready light,"LED signal strip 200 mm, green, red and white, 24 V, IP65",1,doors.ready_light,yes
 Reset button,"Push button 22 mm, blue, lit",1,controls.reset_button,yes
+Rivet nuts of the window flap's stop,"Rivet nut M4, stainless, for 2 mm sheet",3,doors.portal,no
 Round cup,"Round stainless sauce cup, 67 mm rim, 56 mm high, 0.1 l",12,counter_.round_cups,yes
 Rubber pad,"EPDM pad 50 x 50 x 3 mm, 60 Shore",4,cook.pads,yes
 Sauce container,"Clear polycarbonate container GN 1/3-200, 325 x 176 x 200 (small ones GN 1/6-100 and GN 1/9-100)",4,pumps.tank_salt / pumps.tank_spice / pumps.tanks_big,yes
 Screw nut,"Flanged nut Tr8x2, POM, right-hand thread",1,loader.nut_right,yes
 Screw nut,"Flanged nut Tr8x2, POM, left-hand thread",1,loader.nut_left,yes
+Screw with cap nut,"Countersunk screw M4 x 12, flat head 1.5 mm for thin sheet, with cap nut, stainless",3,doors.flap_hinge_bolts,yes
 Screws of the bar hooks,"Cap screw M8 x 16, stainless, with T-nut",4,"guards, hooks of the front bar",no
-Screws of the cable plates,"Pan head screw M4 x 12 with nut, stainless",12,guards.cable_plates,no
+Screws of the cable plates,"Pan head screw M4 x 12 with nut, stainless",12,guards.cable_plate_first and cable_plates,no
 Screws of the jug scale's arm,"Cap screw M6 x 12, stainless, with T-nut",4,dosing.scale_arm,no
 Screws of the nozzle holder,"Cap screw M8 x 16, stainless, with T-nut",2,dosing.nozzle_block,no
+Screws of the split cable entry,"Pan head screw M5 x 16 with nut, stainless",2,guards.cable_entry,no
 Screws of the valve plate,"Cap screw M8 x 16, stainless, with T-nut",3,wet.valve_plate,no
+Screws of the window flap's handle,"Flat head screw M5 x 10, stainless, from behind",2,doors.flap,no
 Shaft coupling,"Jaw coupling 30 mm, 42 mm long, bores 14 mm and 10 mm (measure the shaft of the pump head)",1,pumps.tomato_coupling,yes
-"Short hose, tap to standpipe","Silicone hose 20/26, 15 mm, with two clamps",1,wet.tap_hose,yes
 Small guide rail 12,"Miniature guide rail MGN12, stainless, 155 mm",1,loader.small_rail,yes
 Small rail carriage 12,"Miniature carriage MGN12C, stainless, 27 x 34.7 mm",2,loader.small_carriages,yes
 "Soft lip, left lid","Silicone lip 25 mm, food grade, clipped on the lid's edge",1,lids.lip_left,yes
 "Soft lip, right lid","Silicone lip 25 mm, food grade, clipped on the lid's edge",1,lids.lip_right,yes
-Standpipe,"Clear pipe 44 x 2, open at the top, on a tee fitting for hose 19",1,wet.standpipe,yes
+Split cable entry,"Split cable entry frame, IP54 or better, for an opening 86 x 36 mm, with split rubber inserts for one cable 13 mm and one cable 10 mm",1,guards.cable_entry,yes
 Stepper motor 42,"Stepper motor 42 x 42 x 75 mm (NEMA 17), 24 V, built-in drive",2,loader.grip_motor / loader.tilt_motor,yes
 Stepper motor 57,"Closed-loop stepper motor 57 x 57 x 100 mm (NEMA 23), 48 V, built-in drive",1,loader.x_motor,yes
 Stepper motor 57,"Closed-loop stepper motor 57 x 57 x 130 mm (NEMA 23), 48 V, built-in drive",1,loader.lift_motor,yes
@@ -134,6 +148,7 @@ Stop-after-this-dish button,"Push button 22 mm, white, lit",1,controls.last_butt
 Strain relief at the chain ends,"Strain relief comb to fit the chain, two for each of the three chains",6,"loader.cable_chain_x, _z and _y",no
 T-nuts for the counter forks,T-nut M8 for slot 8,8,frame_.fork_screws,no
 T-nuts for the lid blocks,"T-nut M6 for slot 8 (left lid) and M5 for slot 5 (right lid), motor plates included",6,lids,no
+T-nuts for the plate of the overflow pipe,T-nut M8 for slot 8,2,wet.standpipe_plate,no
 Timing belt,"Timing belt, pitch 5 mm, 15 mm wide, closed loop",1,loader.x_belt,yes
 Timing belt,"Timing belt, pitch 2 mm, 6 mm wide, closed loop",1,loader.grip_belt,yes
 Timing belt,"Timing belt, pitch 3 mm, 6 mm wide, closed loop",1,loader.tilt_belt,yes
