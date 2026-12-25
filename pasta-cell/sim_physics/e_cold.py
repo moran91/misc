@@ -85,7 +85,7 @@ def simulate(A, tmax, dt, nout):
         Tw = A[j, 10]
         tab = np.empty(TABN)
         for q in range(TABN):
-            tab[q] = top_flux(TAB0 + q * TABD, c)
+            tab[q] = top_flux(TAB0 + q * TABD, c) + (A[j, 21] if A.shape[1] > 21 else 0.0)
         dx, dy, dz = hx / NX, hy / NY, H / NZ
         T = np.full((NX, NY, NZ), T0)
         N = T.copy()
@@ -138,6 +138,7 @@ COVERS = {  # cover?, emissivity inside / outside, conductance of the sheet W/m2
     "clear single sheet": dict(cover=1, ein=0.90, eout=0.90, U=70.0),
     "clear double sheet (10 mm air)": dict(cover=1, ein=0.90, eout=0.90, U=5.0),
     "clear 30 mm insulated (3 sheets)": dict(cover=1, ein=0.90, eout=0.90, U=2.3),
+    "clear 16 mm twin-wall": dict(cover=1, ein=0.90, eout=0.90, U=4.3),        # catalogue U about 2.5 W/m2K with air on both sides
     "stainless sheet": dict(cover=1, ein=0.20, eout=0.25, U=5000.0),
     "stainless + 20 mm foam": dict(cover=1, ein=0.20, eout=0.25, U=1.6),
 }

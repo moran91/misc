@@ -162,6 +162,10 @@ class Funnel:
     out_d: float = 0.150
     rear_top_z: float | None = None     # top edge at the back, if it is lower than at the front
     square: bool = False                # outlet out_d x out_d instead of round
+    rear_lx: float | None = None        # inlet width at the back, if it is narrower than at the front
+    ear: float = 0.0                    # rear corners raised by this much ...
+    ear_w: float = 0.090                # ... falling to nothing over this width along the rear edge
+    lip: float = 0.0                    # rear edge bent inwards (to the front) by this much, level
 
 
 @dataclass(frozen=True)

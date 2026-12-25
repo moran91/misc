@@ -1,0 +1,1981 @@
+{
+ "case": "cups in at 3 C, counter air 1-2 C, kitchen 29-31 C; minutes at or below 5 C as [5 %, median, 95 %] of 400 random cases, 240 = still cold after 4 h",
+ "cases": {
+  "basket, penne 280 g | no fan, hot basket goes back into the rack | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    165,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 0.885,
+   "core_c_at_180min": 4.6,
+   "top10mm_minutes_below_5C": [
+    24,
+    32,
+    49
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.018,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 6.5
+  },
+  "basket, penne 280 g | no fan, hot basket goes back into the rack | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    62,
+    81,
+    117
+   ],
+   "core_ok_at_60_90_120min": [
+    0.968,
+    0.285,
+    0.037
+   ],
+   "core_ok_at_180min": 0.007,
+   "core_c_at_180min": 6.5,
+   "top10mm_minutes_below_5C": [
+    8,
+    10,
+    15
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 9.9
+  },
+  "basket, penne 280 g | no fan, hot basket goes back into the rack | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    43,
+    55,
+    76
+   ],
+   "core_ok_at_60_90_120min": [
+    0.268,
+    0.013,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 8.3,
+   "top10mm_minutes_below_5C": [
+    4,
+    6,
+    9
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 13.0
+  },
+  "basket, penne 280 g | no fan, hot basket goes back into the rack | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    35,
+    45,
+    59
+   ],
+   "core_ok_at_60_90_120min": [
+    0.043,
+    0.0,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 9.8,
+   "top10mm_minutes_below_5C": [
+    3,
+    5,
+    7
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 15.6
+  },
+  "basket, penne 280 g | no fan, hot baskets stay outside | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    165,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 0.885,
+   "core_c_at_180min": 4.6,
+   "top10mm_minutes_below_5C": [
+    24,
+    32,
+    49
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.018,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 6.5
+  },
+  "basket, penne 280 g | no fan, hot baskets stay outside | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    108,
+    158,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.995,
+    0.82
+   ],
+   "core_ok_at_180min": 0.375,
+   "core_c_at_180min": 5.1,
+   "top10mm_minutes_below_5C": [
+    14,
+    20,
+    31
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 7.4
+  },
+  "basket, penne 280 g | no fan, hot baskets stay outside | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    80,
+    114,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.82,
+    0.432
+   ],
+   "core_ok_at_180min": 0.135,
+   "core_c_at_180min": 5.6,
+   "top10mm_minutes_below_5C": [
+    10,
+    14,
+    24
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 8.3
+  },
+  "basket, penne 280 g | no fan, hot baskets stay outside | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    66,
+    90,
+    189
+   ],
+   "core_ok_at_60_90_120min": [
+    0.99,
+    0.492,
+    0.215
+   ],
+   "core_ok_at_180min": 0.06,
+   "core_c_at_180min": 6.1,
+   "top10mm_minutes_below_5C": [
+    7,
+    11,
+    20
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 9.1
+  },
+  "basket, penne 280 g | fan, hot basket goes back into the rack | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.2,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    0.993,
+    0.988
+   ],
+   "top10mm_ok_at_180min": 0.98,
+   "top10mm_c_at_180min": 4.1
+  },
+  "basket, penne 280 g | fan, hot basket goes back into the rack | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    136,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    0.975
+   ],
+   "core_ok_at_180min": 0.892,
+   "core_c_at_180min": 4.3,
+   "top10mm_minutes_below_5C": [
+    12,
+    23,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.113,
+    0.077,
+    0.075
+   ],
+   "top10mm_ok_at_180min": 0.07,
+   "top10mm_c_at_180min": 6.0
+  },
+  "basket, penne 280 g | fan, hot basket goes back into the rack | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    63,
+    113,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.968,
+    0.682,
+    0.458
+   ],
+   "core_ok_at_180min": 0.282,
+   "core_c_at_180min": 5.4,
+   "top10mm_minutes_below_5C": [
+    6,
+    9,
+    20
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.003,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 7.8
+  },
+  "basket, penne 280 g | fan, hot basket goes back into the rack | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    45,
+    67,
+    185
+   ],
+   "core_ok_at_60_90_120min": [
+    0.667,
+    0.22,
+    0.092
+   ],
+   "core_ok_at_180min": 0.055,
+   "core_c_at_180min": 6.4,
+   "top10mm_minutes_below_5C": [
+    4,
+    6,
+    12
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 9.6
+  },
+  "basket, penne 280 g | fan, hot baskets stay outside | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.2,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    0.993,
+    0.988
+   ],
+   "top10mm_ok_at_180min": 0.98,
+   "top10mm_c_at_180min": 4.1
+  },
+  "basket, penne 280 g | fan, hot baskets stay outside | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.6,
+   "top10mm_minutes_below_5C": [
+    38,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.868,
+    0.797,
+    0.76
+   ],
+   "top10mm_ok_at_180min": 0.725,
+   "top10mm_c_at_180min": 4.7
+  },
+  "basket, penne 280 g | fan, hot baskets stay outside | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 0.985,
+   "core_c_at_180min": 3.9,
+   "top10mm_minutes_below_5C": [
+    19,
+    61,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.5,
+    0.407,
+    0.378
+   ],
+   "top10mm_ok_at_180min": 0.357,
+   "top10mm_c_at_180min": 5.2
+  },
+  "basket, penne 280 g | fan, hot baskets stay outside | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    158,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.998,
+    0.98
+   ],
+   "core_ok_at_180min": 0.915,
+   "core_c_at_180min": 4.2,
+   "top10mm_minutes_below_5C": [
+    13,
+    28,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.245,
+    0.21,
+    0.195
+   ],
+   "top10mm_ok_at_180min": 0.18,
+   "top10mm_c_at_180min": 5.7
+  },
+  "basket, penne 280 g | fan, hot baskets stay outside, counter air 0-1 C | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 2.8,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.98,
+    0.97,
+    0.963
+   ],
+   "top10mm_ok_at_180min": 0.96,
+   "top10mm_c_at_180min": 3.9
+  },
+  "basket, penne 280 g | fan, hot baskets stay outside, counter air 0-1 C | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.1,
+   "top10mm_minutes_below_5C": [
+    27,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.838,
+    0.782,
+    0.772
+   ],
+   "top10mm_ok_at_180min": 0.772,
+   "top10mm_c_at_180min": 4.4
+  },
+  "basket, penne 280 g | fan, hot baskets stay outside, counter air 0-1 C | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 0.998,
+   "core_c_at_180min": 3.4,
+   "top10mm_minutes_below_5C": [
+    16,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.562,
+    0.532,
+    0.522
+   ],
+   "top10mm_ok_at_180min": 0.517,
+   "top10mm_c_at_180min": 4.9
+  },
+  "basket, ravioli 200 g | no fan, hot basket goes back into the rack | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    98,
+    146,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.988,
+    0.68
+   ],
+   "core_ok_at_180min": 0.345,
+   "core_c_at_180min": 5.2,
+   "top10mm_minutes_below_5C": [
+    39,
+    61,
+    183
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.502,
+    0.2,
+    0.12
+   ],
+   "top10mm_ok_at_180min": 0.055,
+   "top10mm_c_at_180min": 5.8
+  },
+  "basket, ravioli 200 g | no fan, hot basket goes back into the rack | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    38,
+    48,
+    65
+   ],
+   "core_ok_at_60_90_120min": [
+    0.098,
+    0.007,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 7.8,
+   "top10mm_minutes_below_5C": [
+    11,
+    16,
+    23
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 9.0
+  },
+  "basket, ravioli 200 g | no fan, hot basket goes back into the rack | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    26,
+    33,
+    44
+   ],
+   "core_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 10.1,
+   "top10mm_minutes_below_5C": [
+    6,
+    9,
+    14
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 11.9
+  },
+  "basket, ravioli 200 g | no fan, hot basket goes back into the rack | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    20,
+    26,
+    35
+   ],
+   "core_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 12.2,
+   "top10mm_minutes_below_5C": [
+    5,
+    6,
+    10
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 14.4
+  },
+  "basket, ravioli 200 g | no fan, hot baskets stay outside | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    98,
+    146,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.988,
+    0.68
+   ],
+   "core_ok_at_180min": 0.345,
+   "core_c_at_180min": 5.2,
+   "top10mm_minutes_below_5C": [
+    39,
+    61,
+    183
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.502,
+    0.2,
+    0.12
+   ],
+   "top10mm_ok_at_180min": 0.055,
+   "top10mm_c_at_180min": 5.8
+  },
+  "basket, ravioli 200 g | no fan, hot baskets stay outside | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    65,
+    86,
+    195
+   ],
+   "core_ok_at_60_90_120min": [
+    0.983,
+    0.425,
+    0.163
+   ],
+   "core_ok_at_180min": 0.06,
+   "core_c_at_180min": 6.0,
+   "top10mm_minutes_below_5C": [
+    22,
+    33,
+    66
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.08,
+    0.013,
+    0.003
+   ],
+   "top10mm_ok_at_180min": 0.003,
+   "top10mm_c_at_180min": 6.7
+  },
+  "basket, ravioli 200 g | no fan, hot baskets stay outside | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    47,
+    65,
+    115
+   ],
+   "core_ok_at_60_90_120min": [
+    0.615,
+    0.147,
+    0.04
+   ],
+   "core_ok_at_180min": 0.01,
+   "core_c_at_180min": 6.6,
+   "top10mm_minutes_below_5C": [
+    15,
+    22,
+    44
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.007,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 7.5
+  },
+  "basket, ravioli 200 g | no fan, hot baskets stay outside | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    39,
+    53,
+    91
+   ],
+   "core_ok_at_60_90_120min": [
+    0.338,
+    0.052,
+    0.01
+   ],
+   "core_ok_at_180min": 0.003,
+   "core_c_at_180min": 7.2,
+   "top10mm_minutes_below_5C": [
+    11,
+    17,
+    34
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 8.3
+  },
+  "basket, ravioli 200 g | fan, hot basket goes back into the rack | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.5,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "top10mm_ok_at_180min": 1.0,
+   "top10mm_c_at_180min": 3.8
+  },
+  "basket, ravioli 200 g | fan, hot basket goes back into the rack | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    65,
+    170,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.973,
+    0.797,
+    0.632
+   ],
+   "core_ok_at_180min": 0.485,
+   "core_c_at_180min": 5.0,
+   "top10mm_minutes_below_5C": [
+    19,
+    43,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.343,
+    0.215,
+    0.18
+   ],
+   "top10mm_ok_at_180min": 0.14,
+   "top10mm_c_at_180min": 5.6
+  },
+  "basket, ravioli 200 g | fan, hot basket goes back into the rack | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    35,
+    54,
+    163
+   ],
+   "core_ok_at_60_90_120min": [
+    0.37,
+    0.107,
+    0.07
+   ],
+   "core_ok_at_180min": 0.05,
+   "core_c_at_180min": 6.5,
+   "top10mm_minutes_below_5C": [
+    8,
+    14,
+    38
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.02,
+    0.015,
+    0.015
+   ],
+   "top10mm_ok_at_180min": 0.01,
+   "top10mm_c_at_180min": 7.4
+  },
+  "basket, ravioli 200 g | fan, hot basket goes back into the rack | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    25,
+    36,
+    68
+   ],
+   "core_ok_at_60_90_120min": [
+    0.065,
+    0.022,
+    0.013
+   ],
+   "core_ok_at_180min": 0.01,
+   "core_c_at_180min": 7.8,
+   "top10mm_minutes_below_5C": [
+    6,
+    9,
+    18
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 9.0
+  },
+  "basket, ravioli 200 g | fan, hot baskets stay outside | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.5,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "top10mm_ok_at_180min": 1.0,
+   "top10mm_c_at_180min": 3.8
+  },
+  "basket, ravioli 200 g | fan, hot baskets stay outside | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    0.998
+   ],
+   "core_ok_at_180min": 0.98,
+   "core_c_at_180min": 4.0,
+   "top10mm_minutes_below_5C": [
+    77,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.975,
+    0.94,
+    0.92
+   ],
+   "top10mm_ok_at_180min": 0.877,
+   "top10mm_c_at_180min": 4.4
+  },
+  "basket, ravioli 200 g | fan, hot baskets stay outside | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    107,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.975,
+    0.917
+   ],
+   "core_ok_at_180min": 0.833,
+   "core_c_at_180min": 4.4,
+   "top10mm_minutes_below_5C": [
+    32,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.755,
+    0.675,
+    0.613
+   ],
+   "top10mm_ok_at_180min": 0.57,
+   "top10mm_c_at_180min": 4.9
+  },
+  "basket, ravioli 200 g | fan, hot baskets stay outside | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    68,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.978,
+    0.825,
+    0.703
+   ],
+   "core_ok_at_180min": 0.615,
+   "core_c_at_180min": 4.8,
+   "top10mm_minutes_below_5C": [
+    20,
+    62,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.507,
+    0.398,
+    0.36
+   ],
+   "top10mm_ok_at_180min": 0.307,
+   "top10mm_c_at_180min": 5.4
+  },
+  "basket, ravioli 200 g | fan, hot baskets stay outside, counter air 0-1 C | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.1,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    0.998,
+    0.998
+   ],
+   "top10mm_ok_at_180min": 0.995,
+   "top10mm_c_at_180min": 3.5
+  },
+  "basket, ravioli 200 g | fan, hot baskets stay outside, counter air 0-1 C | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    0.998
+   ],
+   "core_ok_at_180min": 0.98,
+   "core_c_at_180min": 3.6,
+   "top10mm_minutes_below_5C": [
+    62,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.95,
+    0.935,
+    0.917
+   ],
+   "top10mm_ok_at_180min": 0.895,
+   "top10mm_c_at_180min": 4.1
+  },
+  "basket, ravioli 200 g | fan, hot baskets stay outside, counter air 0-1 C | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    116,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.975,
+    0.943
+   ],
+   "core_ok_at_180min": 0.9,
+   "core_c_at_180min": 4.0,
+   "top10mm_minutes_below_5C": [
+    26,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.782,
+    0.733,
+    0.7
+   ],
+   "top10mm_ok_at_180min": 0.685,
+   "top10mm_c_at_180min": 4.6
+  },
+  "pan, meat sauce 220 g | no fan, hot basket goes back into the rack | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    99,
+    157,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.988,
+    0.725
+   ],
+   "core_ok_at_180min": 0.398,
+   "core_c_at_180min": 5.1,
+   "top10mm_minutes_below_5C": [
+    93,
+    170,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    0.963,
+    0.72
+   ],
+   "top10mm_ok_at_180min": 0.438,
+   "top10mm_c_at_180min": 5.0
+  },
+  "pan, meat sauce 220 g | no fan, hot basket goes back into the rack | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    35,
+    47,
+    67
+   ],
+   "core_ok_at_60_90_120min": [
+    0.1,
+    0.013,
+    0.003
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 7.8,
+   "top10mm_minutes_below_5C": [
+    25,
+    37,
+    62
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.055,
+    0.007,
+    0.003
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 7.8
+  },
+  "pan, meat sauce 220 g | no fan, hot basket goes back into the rack | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    22,
+    30,
+    43
+   ],
+   "core_ok_at_60_90_120min": [
+    0.003,
+    0.0,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 10.3,
+   "top10mm_minutes_below_5C": [
+    12,
+    20,
+    33
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 10.2
+  },
+  "pan, meat sauce 220 g | no fan, hot basket goes back into the rack | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    16,
+    22,
+    33
+   ],
+   "core_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 12.6,
+   "top10mm_minutes_below_5C": [
+    8,
+    13,
+    23
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 12.5
+  },
+  "pan, meat sauce 220 g | no fan, hot baskets stay outside | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    99,
+    157,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.988,
+    0.725
+   ],
+   "core_ok_at_180min": 0.398,
+   "core_c_at_180min": 5.1,
+   "top10mm_minutes_below_5C": [
+    93,
+    170,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    0.963,
+    0.72
+   ],
+   "top10mm_ok_at_180min": 0.438,
+   "top10mm_c_at_180min": 5.0
+  },
+  "pan, meat sauce 220 g | no fan, hot baskets stay outside | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    63,
+    89,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.97,
+    0.47,
+    0.198
+   ],
+   "core_ok_at_180min": 0.077,
+   "core_c_at_180min": 6.0,
+   "top10mm_minutes_below_5C": [
+    55,
+    84,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.88,
+    0.417,
+    0.217
+   ],
+   "top10mm_ok_at_180min": 0.1,
+   "top10mm_c_at_180min": 5.9
+  },
+  "pan, meat sauce 220 g | no fan, hot baskets stay outside | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    45,
+    64,
+    129
+   ],
+   "core_ok_at_60_90_120min": [
+    0.578,
+    0.175,
+    0.062
+   ],
+   "core_ok_at_180min": 0.022,
+   "core_c_at_180min": 6.7,
+   "top10mm_minutes_below_5C": [
+    35,
+    57,
+    139
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.44,
+    0.16,
+    0.07
+   ],
+   "top10mm_ok_at_180min": 0.03,
+   "top10mm_c_at_180min": 6.6
+  },
+  "pan, meat sauce 220 g | no fan, hot baskets stay outside | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    35,
+    50,
+    96
+   ],
+   "core_ok_at_60_90_120min": [
+    0.323,
+    0.08,
+    0.022
+   ],
+   "core_ok_at_180min": 0.005,
+   "core_c_at_180min": 7.3,
+   "top10mm_minutes_below_5C": [
+    25,
+    41,
+    93
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.223,
+    0.065,
+    0.028
+   ],
+   "top10mm_ok_at_180min": 0.01,
+   "top10mm_c_at_180min": 7.3
+  },
+  "pan, meat sauce 220 g | fan, hot basket goes back into the rack | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.7,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "top10mm_ok_at_180min": 1.0,
+   "top10mm_c_at_180min": 3.7
+  },
+  "pan, meat sauce 220 g | fan, hot basket goes back into the rack | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    53,
+    99,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.875,
+    0.55,
+    0.388
+   ],
+   "core_ok_at_180min": 0.237,
+   "core_c_at_180min": 5.4,
+   "top10mm_minutes_below_5C": [
+    43,
+    92,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.775,
+    0.512,
+    0.375
+   ],
+   "top10mm_ok_at_180min": 0.25,
+   "top10mm_c_at_180min": 5.4
+  },
+  "pan, meat sauce 220 g | fan, hot basket goes back into the rack | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    28,
+    43,
+    93
+   ],
+   "core_ok_at_60_90_120min": [
+    0.147,
+    0.052,
+    0.03
+   ],
+   "core_ok_at_180min": 0.018,
+   "core_c_at_180min": 7.1,
+   "top10mm_minutes_below_5C": [
+    18,
+    32,
+    83
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.095,
+    0.048,
+    0.03
+   ],
+   "top10mm_ok_at_180min": 0.02,
+   "top10mm_c_at_180min": 7.1
+  },
+  "pan, meat sauce 220 g | fan, hot basket goes back into the rack | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    19,
+    29,
+    52
+   ],
+   "core_ok_at_60_90_120min": [
+    0.025,
+    0.01,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 8.7,
+   "top10mm_minutes_below_5C": [
+    10,
+    18,
+    41
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.013,
+    0.007,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 8.7
+  },
+  "pan, meat sauce 220 g | fan, hot baskets stay outside | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.7,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "top10mm_ok_at_180min": 1.0,
+   "top10mm_c_at_180min": 3.7
+  },
+  "pan, meat sauce 220 g | fan, hot baskets stay outside | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    158,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.998,
+    0.978
+   ],
+   "core_ok_at_180min": 0.917,
+   "core_c_at_180min": 4.2,
+   "top10mm_minutes_below_5C": [
+    162,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    0.993,
+    0.97
+   ],
+   "top10mm_ok_at_180min": 0.932,
+   "top10mm_c_at_180min": 4.2
+  },
+  "pan, meat sauce 220 g | fan, hot baskets stay outside | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    77,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.988,
+    0.905,
+    0.765
+   ],
+   "core_ok_at_180min": 0.652,
+   "core_c_at_180min": 4.7,
+   "top10mm_minutes_below_5C": [
+    68,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.973,
+    0.865,
+    0.757
+   ],
+   "top10mm_ok_at_180min": 0.68,
+   "top10mm_c_at_180min": 4.7
+  },
+  "pan, meat sauce 220 g | fan, hot baskets stay outside | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    53,
+    122,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.9,
+    0.64,
+    0.512
+   ],
+   "core_ok_at_180min": 0.4,
+   "core_c_at_180min": 5.2,
+   "top10mm_minutes_below_5C": [
+    43,
+    122,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.785,
+    0.61,
+    0.507
+   ],
+   "top10mm_ok_at_180min": 0.41,
+   "top10mm_c_at_180min": 5.2
+  },
+  "pan, meat sauce 220 g | fan, hot baskets stay outside, counter air 0-1 C | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 0.998,
+   "core_c_at_180min": 3.4,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "top10mm_ok_at_180min": 0.998,
+   "top10mm_c_at_180min": 3.4
+  },
+  "pan, meat sauce 220 g | fan, hot baskets stay outside, counter air 0-1 C | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    152,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.985,
+    0.97
+   ],
+   "core_ok_at_180min": 0.925,
+   "core_c_at_180min": 3.9,
+   "top10mm_minutes_below_5C": [
+    164,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    0.983,
+    0.97
+   ],
+   "top10mm_ok_at_180min": 0.932,
+   "top10mm_c_at_180min": 3.9
+  },
+  "pan, meat sauce 220 g | fan, hot baskets stay outside, counter air 0-1 C | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    73,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.98,
+    0.9,
+    0.802
+   ],
+   "core_ok_at_180min": 0.743,
+   "core_c_at_180min": 4.4,
+   "top10mm_minutes_below_5C": [
+    65,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.96,
+    0.885,
+    0.8
+   ],
+   "top10mm_ok_at_180min": 0.755,
+   "top10mm_c_at_180min": 4.4
+  },
+  "small cup, cheese 40 g | no fan, hot basket goes back into the rack | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    50,
+    67,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.63,
+    0.22,
+    0.14
+   ],
+   "core_ok_at_180min": 0.095,
+   "core_c_at_180min": 5.7,
+   "top10mm_minutes_below_5C": [
+    19,
+    25,
+    48
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.02,
+    0.015,
+    0.007
+   ],
+   "top10mm_ok_at_180min": 0.005,
+   "top10mm_c_at_180min": 6.4
+  },
+  "small cup, cheese 40 g | no fan, hot basket goes back into the rack | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    22,
+    27,
+    35
+   ],
+   "core_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 8.8,
+   "top10mm_minutes_below_5C": [
+    6,
+    9,
+    12
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 10.0
+  },
+  "small cup, cheese 40 g | no fan, hot basket goes back into the rack | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    15,
+    19,
+    25
+   ],
+   "core_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 11.4,
+   "top10mm_minutes_below_5C": [
+    4,
+    5,
+    8
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 13.1
+  },
+  "small cup, cheese 40 g | no fan, hot basket goes back into the rack | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    12,
+    16,
+    20
+   ],
+   "core_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 13.6,
+   "top10mm_minutes_below_5C": [
+    3,
+    4,
+    6
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 15.8
+  },
+  "small cup, cheese 40 g | no fan, hot baskets stay outside | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    50,
+    67,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.63,
+    0.22,
+    0.14
+   ],
+   "core_ok_at_180min": 0.095,
+   "core_c_at_180min": 5.7,
+   "top10mm_minutes_below_5C": [
+    19,
+    25,
+    48
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.02,
+    0.015,
+    0.007
+   ],
+   "top10mm_ok_at_180min": 0.005,
+   "top10mm_c_at_180min": 6.4
+  },
+  "small cup, cheese 40 g | no fan, hot baskets stay outside | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    34,
+    44,
+    76
+   ],
+   "core_ok_at_60_90_120min": [
+    0.11,
+    0.018,
+    0.013
+   ],
+   "core_ok_at_180min": 0.005,
+   "core_c_at_180min": 6.6,
+   "top10mm_minutes_below_5C": [
+    12,
+    16,
+    25
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 7.4
+  },
+  "small cup, cheese 40 g | no fan, hot baskets stay outside | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    27,
+    34,
+    54
+   ],
+   "core_ok_at_60_90_120min": [
+    0.025,
+    0.003,
+    0.003
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 7.3,
+   "top10mm_minutes_below_5C": [
+    8,
+    12,
+    19
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 8.2
+  },
+  "small cup, cheese 40 g | no fan, hot baskets stay outside | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    22,
+    29,
+    46
+   ],
+   "core_ok_at_60_90_120min": [
+    0.005,
+    0.0,
+    0.0
+   ],
+   "core_ok_at_180min": 0.0,
+   "core_c_at_180min": 7.9,
+   "top10mm_minutes_below_5C": [
+    6,
+    9,
+    16
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 9.0
+  },
+  "small cup, cheese 40 g | fan, hot basket goes back into the rack | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.5,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "top10mm_ok_at_180min": 0.993,
+   "top10mm_c_at_180min": 3.8
+  },
+  "small cup, cheese 40 g | fan, hot basket goes back into the rack | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    38,
+    144,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.738,
+    0.583,
+    0.517
+   ],
+   "core_ok_at_180min": 0.48,
+   "core_c_at_180min": 5.0,
+   "top10mm_minutes_below_5C": [
+    11,
+    23,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.193,
+    0.165,
+    0.147
+   ],
+   "top10mm_ok_at_180min": 0.145,
+   "top10mm_c_at_180min": 5.7
+  },
+  "small cup, cheese 40 g | fan, hot basket goes back into the rack | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    21,
+    32,
+    190
+   ],
+   "core_ok_at_60_90_120min": [
+    0.107,
+    0.072,
+    0.06
+   ],
+   "core_ok_at_180min": 0.052,
+   "core_c_at_180min": 6.5,
+   "top10mm_minutes_below_5C": [
+    5,
+    9,
+    21
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.015,
+    0.015,
+    0.013
+   ],
+   "top10mm_ok_at_180min": 0.01,
+   "top10mm_c_at_180min": 7.4
+  },
+  "small cup, cheese 40 g | fan, hot basket goes back into the rack | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    16,
+    22,
+    42
+   ],
+   "core_ok_at_60_90_120min": [
+    0.02,
+    0.013,
+    0.01
+   ],
+   "core_ok_at_180min": 0.01,
+   "core_c_at_180min": 7.8,
+   "top10mm_minutes_below_5C": [
+    4,
+    6,
+    11
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top10mm_ok_at_180min": 0.0,
+   "top10mm_c_at_180min": 9.0
+  },
+  "small cup, cheese 40 g | fan, hot baskets stay outside | 0 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.5,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "top10mm_ok_at_180min": 0.993,
+   "top10mm_c_at_180min": 3.8
+  },
+  "small cup, cheese 40 g | fan, hot baskets stay outside | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.993,
+    0.978
+   ],
+   "core_ok_at_180min": 0.965,
+   "core_c_at_180min": 3.9,
+   "top10mm_minutes_below_5C": [
+    39,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.922,
+    0.882,
+    0.863
+   ],
+   "top10mm_ok_at_180min": 0.853,
+   "top10mm_c_at_180min": 4.4
+  },
+  "small cup, cheese 40 g | fan, hot baskets stay outside | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    67,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.96,
+    0.892,
+    0.855
+   ],
+   "core_ok_at_180min": 0.843,
+   "core_c_at_180min": 4.4,
+   "top10mm_minutes_below_5C": [
+    18,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.637,
+    0.583,
+    0.57
+   ],
+   "top10mm_ok_at_180min": 0.557,
+   "top10mm_c_at_180min": 4.9
+  },
+  "small cup, cheese 40 g | fan, hot baskets stay outside | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    41,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.792,
+    0.688,
+    0.647
+   ],
+   "core_ok_at_180min": 0.623,
+   "core_c_at_180min": 4.8,
+   "top10mm_minutes_below_5C": [
+    11,
+    33,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.375,
+    0.33,
+    0.318
+   ],
+   "top10mm_ok_at_180min": 0.297,
+   "top10mm_c_at_180min": 5.4
+  },
+  "small cup, cheese 40 g | fan, hot baskets stay outside, counter air 0-1 C | 5 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "core_ok_at_180min": 1.0,
+   "core_c_at_180min": 3.0,
+   "top10mm_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.998,
+    0.998,
+    0.995
+   ],
+   "top10mm_ok_at_180min": 0.995,
+   "top10mm_c_at_180min": 3.5
+  },
+  "small cup, cheese 40 g | fan, hot baskets stay outside, counter air 0-1 C | 10 dishes/h": {
+   "core_minutes_below_5C": [
+    240,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    1.0,
+    0.993,
+    0.985
+   ],
+   "core_ok_at_180min": 0.98,
+   "core_c_at_180min": 3.5,
+   "top10mm_minutes_below_5C": [
+    30,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.925,
+    0.905,
+    0.9
+   ],
+   "top10mm_ok_at_180min": 0.895,
+   "top10mm_c_at_180min": 4.0
+  },
+  "small cup, cheese 40 g | fan, hot baskets stay outside, counter air 0-1 C | 15 dishes/h": {
+   "core_minutes_below_5C": [
+    80,
+    240,
+    240
+   ],
+   "core_ok_at_60_90_120min": [
+    0.968,
+    0.938,
+    0.92
+   ],
+   "core_ok_at_180min": 0.91,
+   "core_c_at_180min": 3.9,
+   "top10mm_minutes_below_5C": [
+    15,
+    240,
+    240
+   ],
+   "top10mm_ok_at_60_90_120min": [
+    0.72,
+    0.703,
+    0.695
+   ],
+   "top10mm_ok_at_180min": 0.69,
+   "top10mm_c_at_180min": 4.5
+  }
+ }
+}

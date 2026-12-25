@@ -449,5 +449,3912 @@
     "errors": 0
    }
   }
+ },
+ "lip": {
+  "note": "drum stands still while it tips, then 20 rpm for 8 s; 24 random pours of penne each",
+  "cases": {
+   "round outlet, rear edge bent in 35 mm, full tube": {
+    "trials": 24,
+    "passed": 22,
+    "pass_rate": 0.917,
+    "ci95": [
+     0.742,
+     0.977
+    ],
+    "in_bowl_mean": 0.9959,
+    "solid_in_bowl_mean": 0.999,
+    "solid_in_bowl_p5": 1.0,
+    "spilled_trials": 2,
+    "lost_g_mean": 0.5,
+    "lost_g_max": 9.7,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 6.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.5,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 1,
+    "drum_g_mean": 1.2,
+    "drum_g_max": 23.7,
+    "heap_mm_p95": 2.0,
+    "funnel_peak_g": 249.0,
+    "tunnel": 0,
+    "errors": 0,
+    "gap_to_swinging_cook_head_mm": 10.4,
+    "at_drum_deg": -11.0
+   },
+   "the same, inlet X +-170 and Y 40..345": {
+    "trials": 24,
+    "passed": 21,
+    "pass_rate": 0.875,
+    "ci95": [
+     0.69,
+     0.957
+    ],
+    "in_bowl_mean": 0.9928,
+    "solid_in_bowl_mean": 0.9964,
+    "solid_in_bowl_p5": 0.9894,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.1,
+    "lost_g_max": 2.0,
+    "piece_stuck_in_funnel_trials": 1,
+    "funnel_g_max": 5.7,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.1,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 1,
+    "drum_g_mean": 3.4,
+    "drum_g_max": 70.4,
+    "heap_mm_p95": 6.0,
+    "funnel_peak_g": 272.0,
+    "tunnel": 0,
+    "errors": 0,
+    "gap_to_swinging_cook_head_mm": 17.7,
+    "at_drum_deg": -32.0
+   },
+   "the same wide inlet, no tube": {
+    "trials": 24,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.138
+    ],
+    "in_bowl_mean": 0.8577,
+    "solid_in_bowl_mean": 0.8385,
+    "solid_in_bowl_p5": 0.7394,
+    "spilled_trials": 24,
+    "lost_g_mean": 79.4,
+    "lost_g_max": 176.7,
+    "piece_stuck_in_funnel_trials": 1,
+    "funnel_g_max": 6.0,
+    "lost_missed_funnel_g": 0.1,
+    "lost_missed_bowl_g": 79.2,
+    "lost_bounced_out_g": 0.1,
+    "solid_left_in_drum_trials": 2,
+    "drum_g_mean": 2.2,
+    "drum_g_max": 41.2,
+    "heap_mm_p95": -3.0,
+    "funnel_peak_g": 269.0,
+    "tunnel": 0,
+    "errors": 0,
+    "gap_to_swinging_cook_head_mm": 17.7,
+    "at_drum_deg": -32.0
+   },
+   "the same wide inlet, only the rear half of the tube": {
+    "trials": 24,
+    "passed": 15,
+    "pass_rate": 0.625,
+    "ci95": [
+     0.427,
+     0.788
+    ],
+    "in_bowl_mean": 0.9847,
+    "solid_in_bowl_mean": 0.9912,
+    "solid_in_bowl_p5": 0.9415,
+    "spilled_trials": 8,
+    "lost_g_mean": 6.0,
+    "lost_g_max": 60.7,
+    "piece_stuck_in_funnel_trials": 1,
+    "funnel_g_max": 5.7,
+    "lost_missed_funnel_g": 0.2,
+    "lost_missed_bowl_g": 5.7,
+    "lost_bounced_out_g": 0.1,
+    "solid_left_in_drum_trials": 2,
+    "drum_g_mean": 2.1,
+    "drum_g_max": 38.9,
+    "heap_mm_p95": 8.0,
+    "funnel_peak_g": 272.0,
+    "tunnel": 0,
+    "errors": 0,
+    "gap_to_swinging_cook_head_mm": 17.7,
+    "at_drum_deg": -32.0
+   }
+  }
+ },
+ "hold": {
+  "note": "lip funnel, full tube 8 mm above the bowl, drum turns 14 s at 20 rpm right after tipping; 40 new random draws; the second case (wide inlet) was stopped and replaced by stage causes",
+  "cases": {
+   "inlet X +-150, Y 60..345": {
+    "trials": 40,
+    "passed": 23,
+    "pass_rate": 0.575,
+    "ci95": [
+     0.422,
+     0.715
+    ],
+    "spilled_trials": 15,
+    "lost_g_mean": 2.4,
+    "lost_g_max": 19.5,
+    "piece_stuck_in_funnel_trials": 4,
+    "solid_left_in_drum_trials": 4,
+    "solid_in_bowl_mean": 0.9913
+   }
+  }
+ },
+ "causes": {
+  "note": "same 24 random draws for both; fast contact model",
+  "cases": {
+   "inlet X +-170, Y 40..345, rear edge bent in, tube, turns 14 s at once": {
+    "trials": 24,
+    "passed": 11,
+    "spilled_trials": 8,
+    "piece_stuck_in_funnel_trials": 3,
+    "pasta_left_in_drum_trials": 3
+   },
+   "rear wall leans forward, front edge 1030, 3 s pause before the drum turns, tube 8 mm above the bowl": {
+    "trials": 24,
+    "passed": 18,
+    "spilled_trials": 3,
+    "piece_stuck_in_funnel_trials": 1,
+    "pasta_left_in_drum_trials": 3
+   }
+  }
+ },
+ "final": {
+  "note": "funnel inlet X +-170, front edge Y 30 Z 1030, rear edge Y 295 Z 888, outlet 150 mm round at Y 245 Z 855; tube 160 mm inside from Z 852 to 5 mm above the bowl rim; drum still while tipping, 3 s pause, 10 s at 20 rpm",
+  "cases": {
+   "d_penne": {
+    "trials": 20,
+    "passed": 14,
+    "pass_rate": 0.7,
+    "ci95": [
+     0.481,
+     0.855
+    ],
+    "in_bowl_mean": 0.9211,
+    "solid_in_bowl_mean": 0.9591,
+    "solid_in_bowl_p5": 0.743,
+    "spilled_trials": 3,
+    "lost_g_mean": 0.6,
+    "lost_g_max": 5.7,
+    "piece_stuck_in_funnel_trials": 1,
+    "funnel_g_max": 2.5,
+    "lost_missed_funnel_g": 0.3,
+    "lost_missed_bowl_g": 0.3,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 6,
+    "drum_g_mean": 44.9,
+    "drum_g_max": 361.2,
+    "heap_mm_p95": 3.0,
+    "funnel_peak_g": 225.0,
+    "tunnel": 0,
+    "errors": 0,
+    "single_trials": [
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.7,
+      "funnel_mN": 2.8,
+      "tilt_deg_s": 12.4
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 3.7,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 18.9,
+      "funnel_mN": 39.5,
+      "tilt_deg_s": 12.2
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 14.9,
+      "stuck_in_funnel_g": 2.5,
+      "wall_mN": 22.7,
+      "funnel_mN": 33.5,
+      "tilt_deg_s": 18.0
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.7,
+      "funnel_mN": 29.2,
+      "tilt_deg_s": 8.3
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 123.2,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 25.3,
+      "funnel_mN": 5.5,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": false,
+      "lost_g": 4.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.1,
+      "funnel_mN": 4.8,
+      "tilt_deg_s": 19.0
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.8,
+      "funnel_mN": 15.0,
+      "tilt_deg_s": 7.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 16.7,
+      "funnel_mN": 6.9,
+      "tilt_deg_s": 19.7
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 7.5,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 20.9,
+      "funnel_mN": 2.1,
+      "tilt_deg_s": 17.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.8,
+      "funnel_mN": 11.9,
+      "tilt_deg_s": 19.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 6.7,
+      "funnel_mN": 30.5,
+      "tilt_deg_s": 13.5
+     },
+     {
+      "ok": false,
+      "lost_g": 5.7,
+      "pasta_left_in_drum_g": 70.9,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 21.2,
+      "funnel_mN": 2.1,
+      "tilt_deg_s": 12.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.4,
+      "funnel_mN": 5.5,
+      "tilt_deg_s": 13.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.5,
+      "funnel_mN": 4.5,
+      "tilt_deg_s": 18.6
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.8,
+      "funnel_mN": 31.6,
+      "tilt_deg_s": 13.0
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.2,
+      "funnel_mN": 3.8,
+      "tilt_deg_s": 18.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 9.6,
+      "funnel_mN": 16.5,
+      "tilt_deg_s": 15.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.7,
+      "funnel_mN": 8.6,
+      "tilt_deg_s": 15.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.2,
+      "funnel_mN": 2.0,
+      "tilt_deg_s": 7.8
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 18.7,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 18.0,
+      "funnel_mN": 36.0,
+      "tilt_deg_s": 14.8
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 13.4,
+    "at_drum_deg": -4.0
+   },
+   "d_ravioli": {
+    "trials": 12,
+    "passed": 8,
+    "pass_rate": 0.667,
+    "ci95": [
+     0.391,
+     0.862
+    ],
+    "in_bowl_mean": 0.8875,
+    "solid_in_bowl_mean": 1.0,
+    "solid_in_bowl_p5": 1.0,
+    "spilled_trials": 4,
+    "lost_g_mean": 0.8,
+    "lost_g_max": 4.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.8,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 0,
+    "drum_g_mean": 52.8,
+    "drum_g_max": 180.0,
+    "heap_mm_p95": -3.0,
+    "funnel_peak_g": 225.0,
+    "tunnel": 0,
+    "errors": 0,
+    "single_trials": [
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.7,
+      "funnel_mN": 2.8,
+      "tilt_deg_s": 12.4
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 22.7,
+      "funnel_mN": 33.5,
+      "tilt_deg_s": 18.0
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.7,
+      "funnel_mN": 29.2,
+      "tilt_deg_s": 8.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 25.3,
+      "funnel_mN": 5.5,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 18.9,
+      "funnel_mN": 39.5,
+      "tilt_deg_s": 12.2
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.1,
+      "funnel_mN": 4.8,
+      "tilt_deg_s": 19.0
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.8,
+      "funnel_mN": 15.0,
+      "tilt_deg_s": 7.2
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 16.7,
+      "funnel_mN": 6.9,
+      "tilt_deg_s": 19.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 6.7,
+      "funnel_mN": 30.5,
+      "tilt_deg_s": 13.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 20.9,
+      "funnel_mN": 2.1,
+      "tilt_deg_s": 17.8
+     },
+     {
+      "ok": false,
+      "lost_g": 4.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 21.2,
+      "funnel_mN": 2.1,
+      "tilt_deg_s": 12.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.8,
+      "funnel_mN": 11.9,
+      "tilt_deg_s": 19.9
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 13.4,
+    "at_drum_deg": -4.0
+   },
+   "d_gnocchi": {
+    "trials": 12,
+    "passed": 11,
+    "pass_rate": 0.917,
+    "ci95": [
+     0.646,
+     0.985
+    ],
+    "in_bowl_mean": 0.8089,
+    "solid_in_bowl_mean": 0.998,
+    "solid_in_bowl_p5": 0.9893,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.7,
+    "lost_g_max": 8.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.7,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 0,
+    "drum_g_mean": 97.2,
+    "drum_g_max": 256.0,
+    "heap_mm_p95": -10.0,
+    "funnel_peak_g": 231.0,
+    "tunnel": 0,
+    "errors": 0,
+    "single_trials": [
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.7,
+      "funnel_mN": 2.8,
+      "tilt_deg_s": 12.4
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.7,
+      "funnel_mN": 29.2,
+      "tilt_deg_s": 8.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 22.7,
+      "funnel_mN": 33.5,
+      "tilt_deg_s": 18.0
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 18.9,
+      "funnel_mN": 39.5,
+      "tilt_deg_s": 12.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 25.3,
+      "funnel_mN": 5.5,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.1,
+      "funnel_mN": 4.8,
+      "tilt_deg_s": 19.0
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.8,
+      "funnel_mN": 15.0,
+      "tilt_deg_s": 7.2
+     },
+     {
+      "ok": false,
+      "lost_g": 8.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 16.7,
+      "funnel_mN": 6.9,
+      "tilt_deg_s": 19.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 6.7,
+      "funnel_mN": 30.5,
+      "tilt_deg_s": 13.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 20.9,
+      "funnel_mN": 2.1,
+      "tilt_deg_s": 17.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.8,
+      "funnel_mN": 11.9,
+      "tilt_deg_s": 19.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 21.2,
+      "funnel_mN": 2.1,
+      "tilt_deg_s": 12.2
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 13.4,
+    "at_drum_deg": -4.0
+   }
+  }
+ },
+ "final_with_stop": {
+  "note": "funnel inlet X +-170, front edge Y 30 Z 1030, rear edge Y 295 Z 888, outlet 150 mm round at Y 245 Z 855; tube 160 mm inside from Z 852 to 5 mm above the bowl rim; drum still while tipping, 3 s pause, 10 s at 20 rpm; the drum stops at -12 deg for 3 s on the way",
+  "cases": {
+   "d_penne": {
+    "trials": 16,
+    "passed": 12,
+    "pass_rate": 0.75,
+    "ci95": [
+     0.505,
+     0.898
+    ],
+    "in_bowl_mean": 0.9633,
+    "solid_in_bowl_mean": 0.9769,
+    "solid_in_bowl_p5": 0.9035,
+    "spilled_trials": 3,
+    "lost_g_mean": 0.4,
+    "lost_g_max": 2.5,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.4,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 1,
+    "drum_g_mean": 20.9,
+    "drum_g_max": 332.3,
+    "heap_mm_p95": -0.0,
+    "funnel_peak_g": 218.0,
+    "tunnel": 0,
+    "errors": 0,
+    "single_trials": [
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.6,
+      "funnel_mN": 37.6,
+      "tilt_deg_s": 10.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 9.1,
+      "funnel_mN": 4.0,
+      "tilt_deg_s": 12.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.4,
+      "funnel_mN": 11.4,
+      "tilt_deg_s": 12.4
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.3,
+      "funnel_mN": 11.1,
+      "tilt_deg_s": 12.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 7.0,
+      "funnel_mN": 7.2,
+      "tilt_deg_s": 7.2
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 108.3,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 22.0,
+      "funnel_mN": 14.4,
+      "tilt_deg_s": 17.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.5,
+      "funnel_mN": 7.7,
+      "tilt_deg_s": 19.4
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.0,
+      "funnel_mN": 17.4,
+      "tilt_deg_s": 9.0
+     },
+     {
+      "ok": false,
+      "lost_g": 2.5,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 9.6,
+      "funnel_mN": 3.8,
+      "tilt_deg_s": 11.6
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.4,
+      "funnel_mN": 2.7,
+      "tilt_deg_s": 12.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.5,
+      "funnel_mN": 4.0,
+      "tilt_deg_s": 19.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.7,
+      "funnel_mN": 4.3,
+      "tilt_deg_s": 7.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.9,
+      "funnel_mN": 11.3,
+      "tilt_deg_s": 16.2
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.8,
+      "funnel_mN": 3.8,
+      "tilt_deg_s": 15.0
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 7.1,
+      "funnel_mN": 3.7,
+      "tilt_deg_s": 9.6
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.9,
+      "funnel_mN": 13.4,
+      "tilt_deg_s": 9.2
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 13.4,
+    "at_drum_deg": -4.0
+   },
+   "d_ravioli": {
+    "trials": 12,
+    "passed": 7,
+    "pass_rate": 0.583,
+    "ci95": [
+     0.32,
+     0.807
+    ],
+    "in_bowl_mean": 0.9741,
+    "solid_in_bowl_mean": 1.0,
+    "solid_in_bowl_p5": 1.0,
+    "spilled_trials": 5,
+    "lost_g_mean": 1.2,
+    "lost_g_max": 4.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 1.2,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 0,
+    "drum_g_mean": 11.2,
+    "drum_g_max": 134.0,
+    "heap_mm_p95": -4.0,
+    "funnel_peak_g": 165.0,
+    "tunnel": 0,
+    "errors": 0,
+    "single_trials": [
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 9.1,
+      "funnel_mN": 4.0,
+      "tilt_deg_s": 12.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.6,
+      "funnel_mN": 37.6,
+      "tilt_deg_s": 10.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.4,
+      "funnel_mN": 11.4,
+      "tilt_deg_s": 12.4
+     },
+     {
+      "ok": false,
+      "lost_g": 4.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 22.0,
+      "funnel_mN": 14.4,
+      "tilt_deg_s": 17.9
+     },
+     {
+      "ok": false,
+      "lost_g": 4.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.3,
+      "funnel_mN": 11.1,
+      "tilt_deg_s": 12.1
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.5,
+      "funnel_mN": 7.7,
+      "tilt_deg_s": 19.4
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 7.0,
+      "funnel_mN": 7.2,
+      "tilt_deg_s": 7.2
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.4,
+      "funnel_mN": 2.7,
+      "tilt_deg_s": 12.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.0,
+      "funnel_mN": 17.4,
+      "tilt_deg_s": 9.0
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 9.6,
+      "funnel_mN": 3.8,
+      "tilt_deg_s": 11.6
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.7,
+      "funnel_mN": 4.3,
+      "tilt_deg_s": 7.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.5,
+      "funnel_mN": 4.0,
+      "tilt_deg_s": 19.9
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 13.4,
+    "at_drum_deg": -4.0
+   }
+  }
+ },
+ "collar": {
+  "note": "funnel inlet X +-170, front edge Y 30 Z 1030, rear edge Y 295 Z 888, outlet 150 mm round at Y 245 Z 855; tube 160 mm inside from Z 852 to 5 mm above the bowl rim; drum still while tipping, 3 s pause, 10 s at 20 rpm; flat ring of 230 mm on the lower end of the tube",
+  "cases": {
+   "d_penne": {
+    "trials": 24,
+    "passed": 15,
+    "pass_rate": 0.625,
+    "ci95": [
+     0.427,
+     0.788
+    ],
+    "in_bowl_mean": 0.9475,
+    "solid_in_bowl_mean": 0.9742,
+    "solid_in_bowl_p5": 0.8052,
+    "spilled_trials": 6,
+    "lost_g_mean": 0.8,
+    "lost_g_max": 4.5,
+    "piece_stuck_in_funnel_trials": 2,
+    "funnel_g_max": 5.7,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.8,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 4,
+    "drum_g_mean": 29.3,
+    "drum_g_max": 316.1,
+    "heap_mm_p95": 1.0,
+    "funnel_peak_g": 249.0,
+    "tunnel": 0,
+    "errors": 0,
+    "single_trials": [
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.2,
+      "funnel_mN": 13.4,
+      "tilt_deg_s": 16.7
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.1,
+      "funnel_mN": 12.4,
+      "tilt_deg_s": 15.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 13.9,
+      "funnel_mN": 5.3,
+      "tilt_deg_s": 11.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 10.8,
+      "funnel_mN": 2.8,
+      "tilt_deg_s": 15.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.0,
+      "funnel_mN": 5.7,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.0,
+      "funnel_mN": 11.7,
+      "tilt_deg_s": 15.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 6.0,
+      "funnel_mN": 6.3,
+      "tilt_deg_s": 18.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.8,
+      "funnel_mN": 21.1,
+      "tilt_deg_s": 18.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.0,
+      "funnel_mN": 2.7,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.3,
+      "funnel_mN": 3.1,
+      "tilt_deg_s": 17.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 6.9,
+      "funnel_mN": 3.6,
+      "tilt_deg_s": 18.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 7.6,
+      "funnel_mN": 10.1,
+      "tilt_deg_s": 8.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.8,
+      "funnel_mN": 2.4,
+      "tilt_deg_s": 16.9
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 82.1,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 28.5,
+      "funnel_mN": 29.5,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 59.7,
+      "stuck_in_funnel_g": 3.7,
+      "wall_mN": 28.9,
+      "funnel_mN": 18.9,
+      "tilt_deg_s": 8.6
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.8,
+      "funnel_mN": 3.5,
+      "tilt_deg_s": 10.7
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 3.7,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 28.6,
+      "funnel_mN": 18.5,
+      "tilt_deg_s": 8.1
+     },
+     {
+      "ok": false,
+      "lost_g": 4.5,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 14.8,
+      "funnel_mN": 20.4,
+      "tilt_deg_s": 17.6
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "funnel_mN": 6.6,
+      "tilt_deg_s": 9.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.9,
+      "funnel_mN": 5.3,
+      "tilt_deg_s": 7.8
+     },
+     {
+      "ok": false,
+      "lost_g": 4.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.4,
+      "funnel_mN": 10.4,
+      "tilt_deg_s": 13.1
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 13.7,
+      "funnel_mN": 7.7,
+      "tilt_deg_s": 16.0
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 3.7,
+      "wall_mN": 10.3,
+      "funnel_mN": 38.3,
+      "tilt_deg_s": 9.9
+     },
+     {
+      "ok": false,
+      "lost_g": 4.0,
+      "pasta_left_in_drum_g": 29.9,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 20.7,
+      "funnel_mN": 2.4,
+      "tilt_deg_s": 17.5
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 13.4,
+    "at_drum_deg": -4.0
+   }
+  }
+ },
+ "collar_to_and_fro": {
+  "note": "funnel inlet X +-170, front edge Y 30 Z 1030, rear edge Y 295 Z 888, outlet 150 mm round at Y 245 Z 855; tube 160 mm inside from Z 852 to 5 mm above the bowl rim; drum still while tipping, 3 s pause, 10 s at 20 rpm; flat ring of 230 mm; the drum turns to and fro, 1 s each way, reversed in 0.25 s",
+  "cases": {
+   "d_penne": {
+    "trials": 24,
+    "passed": 15,
+    "pass_rate": 0.625,
+    "ci95": [
+     0.427,
+     0.788
+    ],
+    "in_bowl_mean": 0.9416,
+    "solid_in_bowl_mean": 0.9768,
+    "solid_in_bowl_p5": 0.8762,
+    "spilled_trials": 6,
+    "lost_g_mean": 0.8,
+    "lost_g_max": 4.5,
+    "piece_stuck_in_funnel_trials": 2,
+    "funnel_g_max": 9.5,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.8,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 4,
+    "drum_g_mean": 32.5,
+    "drum_g_max": 331.3,
+    "heap_mm_p95": 1.0,
+    "funnel_peak_g": 249.0,
+    "tunnel": 0,
+    "errors": 0,
+    "single_trials": [
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.2,
+      "funnel_mN": 13.4,
+      "tilt_deg_s": 16.7
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.1,
+      "funnel_mN": 12.4,
+      "tilt_deg_s": 15.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 13.9,
+      "funnel_mN": 5.3,
+      "tilt_deg_s": 11.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 10.8,
+      "funnel_mN": 2.8,
+      "tilt_deg_s": 15.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.0,
+      "funnel_mN": 5.7,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.0,
+      "funnel_mN": 11.7,
+      "tilt_deg_s": 15.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.8,
+      "funnel_mN": 21.1,
+      "tilt_deg_s": 18.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 6.0,
+      "funnel_mN": 6.3,
+      "tilt_deg_s": 18.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.0,
+      "funnel_mN": 2.7,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.3,
+      "funnel_mN": 3.1,
+      "tilt_deg_s": 17.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 6.9,
+      "funnel_mN": 3.6,
+      "tilt_deg_s": 18.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 7.6,
+      "funnel_mN": 10.1,
+      "tilt_deg_s": 8.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.8,
+      "funnel_mN": 2.4,
+      "tilt_deg_s": 16.9
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 93.3,
+      "stuck_in_funnel_g": 7.5,
+      "wall_mN": 28.5,
+      "funnel_mN": 29.5,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 41.1,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 28.9,
+      "funnel_mN": 18.9,
+      "tilt_deg_s": 8.6
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.8,
+      "funnel_mN": 3.5,
+      "tilt_deg_s": 10.7
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 28.6,
+      "funnel_mN": 18.5,
+      "tilt_deg_s": 8.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "funnel_mN": 6.6,
+      "tilt_deg_s": 9.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.9,
+      "funnel_mN": 5.3,
+      "tilt_deg_s": 7.8
+     },
+     {
+      "ok": false,
+      "lost_g": 4.5,
+      "pasta_left_in_drum_g": 3.7,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 14.8,
+      "funnel_mN": 20.4,
+      "tilt_deg_s": 17.6
+     },
+     {
+      "ok": false,
+      "lost_g": 4.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.4,
+      "funnel_mN": 10.4,
+      "tilt_deg_s": 13.1
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 13.7,
+      "funnel_mN": 7.7,
+      "tilt_deg_s": 16.0
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 3.7,
+      "wall_mN": 10.3,
+      "funnel_mN": 38.3,
+      "tilt_deg_s": 9.9
+     },
+     {
+      "ok": false,
+      "lost_g": 4.0,
+      "pasta_left_in_drum_g": 14.9,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 20.7,
+      "funnel_mN": 2.4,
+      "tilt_deg_s": 17.5
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 13.4,
+    "at_drum_deg": -4.0
+   }
+  }
+ },
+ "outlet_and_bowl_60_mm_lower": {
+  "note": "funnel inlet X +-170, front edge Y 30 Z 1030, rear edge Y 295 Z 888, outlet 150 mm round at Y 245 Z 855; tube 160 mm inside from Z 852 to 5 mm above the bowl rim; drum still while tipping, 3 s pause, 10 s at 20 rpm; BUT outlet, tube, bowl and deck 60 mm lower (outlet Z 795, bowl rim Z 690); same draws as stage collar",
+  "cases": {
+   "d_penne": {
+    "trials": 24,
+    "passed": 21,
+    "pass_rate": 0.875,
+    "ci95": [
+     0.69,
+     0.957
+    ],
+    "in_bowl_mean": 0.9469,
+    "solid_in_bowl_mean": 0.9668,
+    "solid_in_bowl_p5": 0.7337,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.1,
+    "lost_g_max": 2.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.1,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 3,
+    "drum_g_mean": 30.7,
+    "drum_g_max": 391.9,
+    "heap_mm_p95": 1.0,
+    "funnel_peak_g": 258.0,
+    "tunnel": 0,
+    "errors": 0,
+    "single_trials": [
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.2,
+      "funnel_mN": 13.4,
+      "tilt_deg_s": 16.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.1,
+      "funnel_mN": 12.4,
+      "tilt_deg_s": 15.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 13.9,
+      "funnel_mN": 5.3,
+      "tilt_deg_s": 11.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 10.8,
+      "funnel_mN": 2.8,
+      "tilt_deg_s": 15.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.0,
+      "funnel_mN": 11.7,
+      "tilt_deg_s": 15.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.0,
+      "funnel_mN": 5.7,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 6.0,
+      "funnel_mN": 6.3,
+      "tilt_deg_s": 18.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.8,
+      "funnel_mN": 21.1,
+      "tilt_deg_s": 18.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.0,
+      "funnel_mN": 2.7,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.3,
+      "funnel_mN": 3.1,
+      "tilt_deg_s": 17.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 6.9,
+      "funnel_mN": 3.6,
+      "tilt_deg_s": 18.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 7.6,
+      "funnel_mN": 10.1,
+      "tilt_deg_s": 8.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.8,
+      "funnel_mN": 2.4,
+      "tilt_deg_s": 16.9
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 141.9,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 28.5,
+      "funnel_mN": 29.5,
+      "tilt_deg_s": 18.8
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 93.3,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 28.9,
+      "funnel_mN": 18.9,
+      "tilt_deg_s": 8.6
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 28.6,
+      "funnel_mN": 18.5,
+      "tilt_deg_s": 8.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.8,
+      "funnel_mN": 3.5,
+      "tilt_deg_s": 10.7
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 14.8,
+      "funnel_mN": 20.4,
+      "tilt_deg_s": 17.6
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "funnel_mN": 6.6,
+      "tilt_deg_s": 9.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.9,
+      "funnel_mN": 5.3,
+      "tilt_deg_s": 7.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 10.3,
+      "funnel_mN": 38.3,
+      "tilt_deg_s": 9.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.4,
+      "funnel_mN": 10.4,
+      "tilt_deg_s": 13.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 13.7,
+      "funnel_mN": 7.7,
+      "tilt_deg_s": 16.0
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 3.7,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 20.7,
+      "funnel_mN": 2.4,
+      "tilt_deg_s": 17.5
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 15.6,
+    "at_drum_deg": -26.0
+   }
+  }
+ },
+ "outlet_and_bowl_60_mm_lower_new_draws": {
+  "note": "funnel inlet X +-170, front edge Y 30 Z 1030, rear edge Y 295 Z 888, outlet 150 mm round at Y 245 Z 855; tube 160 mm inside from Z 852 to 5 mm above the bowl rim; drum still while tipping, 3 s pause, 10 s at 20 rpm; BUT outlet, tube, bowl and deck 60 mm lower (outlet Z 795, bowl rim Z 690)",
+  "cases": {
+   "d_penne": {
+    "trials": 20,
+    "passed": 17,
+    "pass_rate": 0.85,
+    "ci95": [
+     0.64,
+     0.948
+    ],
+    "in_bowl_mean": 0.9669,
+    "solid_in_bowl_mean": 0.9863,
+    "solid_in_bowl_p5": 0.9658,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.0,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 4,
+    "drum_g_mean": 19.2,
+    "drum_g_max": 253.5,
+    "heap_mm_p95": -1.0,
+    "funnel_peak_g": 226.0,
+    "tunnel": 0,
+    "errors": 0,
+    "single_trials": [
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.1,
+      "funnel_mN": 31.6,
+      "tilt_deg_s": 14.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.3,
+      "funnel_mN": 4.0,
+      "tilt_deg_s": 9.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.4,
+      "funnel_mN": 29.8,
+      "tilt_deg_s": 10.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.3,
+      "funnel_mN": 3.8,
+      "tilt_deg_s": 10.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.7,
+      "funnel_mN": 3.1,
+      "tilt_deg_s": 19.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 10.6,
+      "funnel_mN": 19.0,
+      "tilt_deg_s": 15.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.0,
+      "funnel_mN": 16.8,
+      "tilt_deg_s": 17.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.4,
+      "funnel_mN": 2.4,
+      "tilt_deg_s": 15.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "funnel_mN": 2.5,
+      "tilt_deg_s": 10.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.8,
+      "funnel_mN": 20.7,
+      "tilt_deg_s": 11.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 6.7,
+      "funnel_mN": 6.5,
+      "tilt_deg_s": 10.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.8,
+      "funnel_mN": 8.3,
+      "tilt_deg_s": 17.5
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 63.5,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 26.6,
+      "funnel_mN": 7.3,
+      "tilt_deg_s": 9.6
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 16.7,
+      "funnel_mN": 24.0,
+      "tilt_deg_s": 12.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.7,
+      "funnel_mN": 8.0,
+      "tilt_deg_s": 8.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 3.7,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 18.7,
+      "funnel_mN": 9.7,
+      "tilt_deg_s": 9.2
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 7.5,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 16.5,
+      "funnel_mN": 11.4,
+      "tilt_deg_s": 7.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.8,
+      "funnel_mN": 29.3,
+      "tilt_deg_s": 13.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 7.5,
+      "funnel_mN": 2.1,
+      "tilt_deg_s": 12.3
+     },
+     {
+      "ok": false,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 7.5,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 22.6,
+      "funnel_mN": 8.2,
+      "tilt_deg_s": 9.3
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 15.6,
+    "at_drum_deg": -26.0
+   },
+   "d_ravioli": {
+    "trials": 12,
+    "passed": 11,
+    "pass_rate": 0.917,
+    "ci95": [
+     0.646,
+     0.985
+    ],
+    "in_bowl_mean": 0.9762,
+    "solid_in_bowl_mean": 1.0,
+    "solid_in_bowl_p5": 1.0,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.2,
+    "lost_g_max": 2.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.0,
+    "lost_bounced_out_g": 0.2,
+    "solid_left_in_drum_trials": 0,
+    "drum_g_mean": 11.2,
+    "drum_g_max": 134.0,
+    "heap_mm_p95": -8.0,
+    "funnel_peak_g": 214.0,
+    "tunnel": 0,
+    "errors": 0,
+    "single_trials": [
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.1,
+      "funnel_mN": 31.6,
+      "tilt_deg_s": 14.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.4,
+      "funnel_mN": 29.8,
+      "tilt_deg_s": 10.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.3,
+      "funnel_mN": 3.8,
+      "tilt_deg_s": 10.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.3,
+      "funnel_mN": 4.0,
+      "tilt_deg_s": 9.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.7,
+      "funnel_mN": 3.1,
+      "tilt_deg_s": 19.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 10.6,
+      "funnel_mN": 19.0,
+      "tilt_deg_s": 15.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.0,
+      "funnel_mN": 16.8,
+      "tilt_deg_s": 17.1
+     },
+     {
+      "ok": false,
+      "lost_g": 2.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "funnel_mN": 2.5,
+      "tilt_deg_s": 10.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.4,
+      "funnel_mN": 2.4,
+      "tilt_deg_s": 15.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.8,
+      "funnel_mN": 20.7,
+      "tilt_deg_s": 11.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 26.6,
+      "funnel_mN": 7.3,
+      "tilt_deg_s": 9.6
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 16.7,
+      "funnel_mN": 24.0,
+      "tilt_deg_s": 12.1
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 15.6,
+    "at_drum_deg": -26.0
+   },
+   "d_gnocchi": {
+    "trials": 12,
+    "passed": 12,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.757,
+     1.0
+    ],
+    "in_bowl_mean": 0.958,
+    "solid_in_bowl_mean": 1.0,
+    "solid_in_bowl_p5": 1.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.0,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 0,
+    "drum_g_mean": 21.5,
+    "drum_g_max": 258.0,
+    "heap_mm_p95": -7.0,
+    "funnel_peak_g": 230.0,
+    "tunnel": 0,
+    "errors": 0,
+    "single_trials": [
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.1,
+      "funnel_mN": 31.6,
+      "tilt_deg_s": 14.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.3,
+      "funnel_mN": 4.0,
+      "tilt_deg_s": 9.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.4,
+      "funnel_mN": 29.8,
+      "tilt_deg_s": 10.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 8.3,
+      "funnel_mN": 3.8,
+      "tilt_deg_s": 10.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.7,
+      "funnel_mN": 3.1,
+      "tilt_deg_s": 19.8
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 10.6,
+      "funnel_mN": 19.0,
+      "tilt_deg_s": 15.5
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.0,
+      "funnel_mN": 16.8,
+      "tilt_deg_s": 17.1
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.4,
+      "funnel_mN": 2.4,
+      "tilt_deg_s": 15.2
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "funnel_mN": 2.5,
+      "tilt_deg_s": 10.9
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.8,
+      "funnel_mN": 20.7,
+      "tilt_deg_s": 11.3
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 26.6,
+      "funnel_mN": 7.3,
+      "tilt_deg_s": 9.6
+     },
+     {
+      "ok": true,
+      "lost_g": 0.0,
+      "pasta_left_in_drum_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 16.7,
+      "funnel_mN": 24.0,
+      "tilt_deg_s": 12.1
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 15.6,
+    "at_drum_deg": -26.0
+   }
+  }
+ },
+ "tracks": {
+  "note": "lost pieces of stage final, X and Y in mm at Z 710-745: 1454/317 1424/450 1457/463 1873/302 1415/338 1370/401 1423/453 1486/462 1473/377 1415/473. They leave over the rear corners and sides of the funnel at Z about 890. Wheel bowl two stations after the pour point: centre X 1392, Y 392, radius 92.",
+  "cases": {}
+ },
+ "second_turn": {
+  "note": "outlet and bowl 60 mm lower, cover plate over the other bowls, second turn of 10 s if more than 2 % of the pasta is still in the drum; pour angle -45 or -55 deg, same draws",
+  "cases": {
+   "-45 deg, d_penne": {
+    "trials": 20,
+    "passed": 19,
+    "pass_rate": 0.95,
+    "ci95": [
+     0.764,
+     0.991
+    ],
+    "in_bowl_mean": 0.9589,
+    "solid_in_bowl_mean": 0.982,
+    "solid_in_bowl_p5": 0.9708,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.1,
+    "lost_g_max": 2.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.1,
+    "lost_missed_bowl_g": 0.0,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 2,
+    "drum_g_mean": 23.7,
+    "drum_g_max": 308.5,
+    "heap_mm_p95": 2.0,
+    "funnel_peak_g": 251.0,
+    "tunnel": 0,
+    "errors": 0,
+    "passed_cover": 19,
+    "single_trials": [
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 15.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.4,
+      "tilt_deg_s": 9.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.3,
+      "tilt_deg_s": 14.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 10.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 14.1,
+      "tilt_deg_s": 9.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.4,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 3.7,
+      "drum_end_g": 3.7,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 23.0,
+      "tilt_deg_s": 12.8
+     },
+     {
+      "ok": false,
+      "ok_cover": false,
+      "lost_g": 2.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 2.0,
+      "beside_where": [
+       [
+        -53,
+        -143
+       ]
+      ],
+      "drum_after_first_turn_g": 126.9,
+      "drum_end_g": 104.5,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 26.6,
+      "tilt_deg_s": 17.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.8,
+      "tilt_deg_s": 12.0
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.8,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 22.2,
+      "tilt_deg_s": 19.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "tilt_deg_s": 15.3
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.1,
+      "tilt_deg_s": 15.9
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.3,
+      "tilt_deg_s": 16.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.9,
+      "tilt_deg_s": 8.3
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.3,
+      "tilt_deg_s": 13.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.7,
+      "tilt_deg_s": 11.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.5,
+      "tilt_deg_s": 11.3
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.9,
+      "tilt_deg_s": 9.1
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.6,
+      "tilt_deg_s": 10.7
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 15.6,
+    "at_drum_deg": -26.0
+   },
+   "-45 deg, d_ravioli": {
+    "trials": 14,
+    "passed": 14,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.785,
+     1.0
+    ],
+    "in_bowl_mean": 0.9536,
+    "solid_in_bowl_mean": 1.0,
+    "solid_in_bowl_p5": 1.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 2.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.0,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 0,
+    "drum_g_mean": 22.0,
+    "drum_g_max": 134.0,
+    "heap_mm_p95": -6.0,
+    "funnel_peak_g": 227.0,
+    "tunnel": 0,
+    "errors": 0,
+    "passed_cover": 14,
+    "single_trials": [
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 15.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.4,
+      "tilt_deg_s": 9.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 14.1,
+      "tilt_deg_s": 9.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 26.6,
+      "tilt_deg_s": 17.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 10.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.3,
+      "tilt_deg_s": 14.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.4,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 23.0,
+      "tilt_deg_s": 12.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.8,
+      "tilt_deg_s": 12.0
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.8,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "tilt_deg_s": 15.3
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.3,
+      "tilt_deg_s": 16.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 22.2,
+      "tilt_deg_s": 19.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.9,
+      "tilt_deg_s": 9.1
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 15.6,
+    "at_drum_deg": -26.0
+   },
+   "-45 deg, d_gnocchi": {
+    "trials": 14,
+    "passed": 14,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.785,
+     1.0
+    ],
+    "in_bowl_mean": 0.8959,
+    "solid_in_bowl_mean": 1.0,
+    "solid_in_bowl_p5": 1.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.0,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 0,
+    "drum_g_mean": 53.3,
+    "drum_g_max": 258.0,
+    "heap_mm_p95": -7.0,
+    "funnel_peak_g": 254.0,
+    "tunnel": 0,
+    "errors": 0,
+    "passed_cover": 14,
+    "single_trials": [
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 15.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.4,
+      "tilt_deg_s": 9.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.3,
+      "tilt_deg_s": 14.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 10.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 26.6,
+      "tilt_deg_s": 17.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 14.1,
+      "tilt_deg_s": 9.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.4,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.8,
+      "tilt_deg_s": 12.0
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 23.0,
+      "tilt_deg_s": 12.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.8,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "tilt_deg_s": 15.3
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.3,
+      "tilt_deg_s": 16.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 22.2,
+      "tilt_deg_s": 19.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.9,
+      "tilt_deg_s": 9.1
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 15.6,
+    "at_drum_deg": -26.0
+   },
+   "-55 deg, d_penne": {
+    "trials": 20,
+    "passed": 18,
+    "pass_rate": 0.9,
+    "ci95": [
+     0.699,
+     0.972
+    ],
+    "in_bowl_mean": 0.9348,
+    "solid_in_bowl_mean": 0.9469,
+    "solid_in_bowl_p5": 0.8909,
+    "spilled_trials": 1,
+    "lost_g_mean": 0.2,
+    "lost_g_max": 3.7,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.2,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 1,
+    "drum_g_mean": 9.1,
+    "drum_g_max": 172.9,
+    "heap_mm_p95": 2.0,
+    "funnel_peak_g": 258.0,
+    "tunnel": 0,
+    "errors": 1,
+    "passed_cover": 18,
+    "single_trials": [
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 15.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.4,
+      "tilt_deg_s": 9.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 14.1,
+      "tilt_deg_s": 9.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.3,
+      "tilt_deg_s": 14.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.4,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 10.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.8,
+      "tilt_deg_s": 12.0
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.8,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": false,
+      "ok_cover": false,
+      "lost_g": 3.7,
+      "on_cover_g": 3.7,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 29.9,
+      "drum_end_g": 14.9,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 23.0,
+      "tilt_deg_s": 12.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 22.2,
+      "tilt_deg_s": 19.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "tilt_deg_s": 15.3
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.3,
+      "tilt_deg_s": 16.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.1,
+      "tilt_deg_s": 15.9
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.9,
+      "tilt_deg_s": 9.1
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.7,
+      "tilt_deg_s": 11.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.9,
+      "tilt_deg_s": 8.3
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 4.3,
+      "tilt_deg_s": 13.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.5,
+      "tilt_deg_s": 11.3
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.6,
+      "tilt_deg_s": 10.7
+     },
+     {
+      "ok": false,
+      "ok_cover": false,
+      "error": "bug in my table code (fixed), not in the physics; repeated below",
+      "wall_mN": 26.6,
+      "tilt_deg_s": 17.5,
+      "half_time_step": {
+       "ok": false,
+       "ok_cover": false,
+       "error": null,
+       "lost_g": 2.0,
+       "cover_g": 0.0,
+       "drum_solid_after_first_g": 182.93333333333337,
+       "drum_solid_g": 182.93333333333337,
+       "funnel_solid_g": 0.0
+      },
+      "repeated": {
+       "ok": false,
+       "ok_cover": false,
+       "lost_g": 7.7,
+       "cover_g": 0.0,
+       "beside_g": 7.7,
+       "drum_solid_after_first_g": 130.7,
+       "drum_solid_g": 108.3,
+       "funnel_solid_g": 11.2
+      }
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 15.6,
+    "at_drum_deg": -26.0
+   },
+   "-55 deg, d_ravioli": {
+    "trials": 14,
+    "passed": 14,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.785,
+     1.0
+    ],
+    "in_bowl_mean": 0.9614,
+    "solid_in_bowl_mean": 1.0,
+    "solid_in_bowl_p5": 1.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.0,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 0,
+    "drum_g_mean": 18.4,
+    "drum_g_max": 134.0,
+    "heap_mm_p95": -6.0,
+    "funnel_peak_g": 229.0,
+    "tunnel": 0,
+    "errors": 0,
+    "passed_cover": 14,
+    "single_trials": [
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 15.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 14.1,
+      "tilt_deg_s": 9.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.4,
+      "tilt_deg_s": 9.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 26.6,
+      "tilt_deg_s": 17.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 10.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.3,
+      "tilt_deg_s": 14.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.4,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 23.0,
+      "tilt_deg_s": 12.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.8,
+      "tilt_deg_s": 12.0
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.8,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "tilt_deg_s": 15.3
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 22.2,
+      "tilt_deg_s": 19.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.3,
+      "tilt_deg_s": 16.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.9,
+      "tilt_deg_s": 9.1
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 15.6,
+    "at_drum_deg": -26.0
+   },
+   "-55 deg, d_gnocchi": {
+    "trials": 14,
+    "passed": 14,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.785,
+     1.0
+    ],
+    "in_bowl_mean": 0.9149,
+    "solid_in_bowl_mean": 1.0,
+    "solid_in_bowl_p5": 1.0,
+    "spilled_trials": 0,
+    "lost_g_mean": 0.0,
+    "lost_g_max": 0.0,
+    "piece_stuck_in_funnel_trials": 0,
+    "funnel_g_max": 0.0,
+    "lost_missed_funnel_g": 0.0,
+    "lost_missed_bowl_g": 0.0,
+    "lost_bounced_out_g": 0.0,
+    "solid_left_in_drum_trials": 0,
+    "drum_g_mean": 43.6,
+    "drum_g_max": 260.0,
+    "heap_mm_p95": -7.0,
+    "funnel_peak_g": 259.0,
+    "tunnel": 0,
+    "errors": 0,
+    "passed_cover": 14,
+    "single_trials": [
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 15.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.4,
+      "tilt_deg_s": 9.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.3,
+      "tilt_deg_s": 14.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 14.1,
+      "tilt_deg_s": 9.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.4,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 5.3,
+      "tilt_deg_s": 10.2
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 26.6,
+      "tilt_deg_s": 17.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 2.8,
+      "tilt_deg_s": 12.0
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 23.0,
+      "tilt_deg_s": 12.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 3.8,
+      "tilt_deg_s": 11.5
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 11.5,
+      "tilt_deg_s": 15.3
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 22.2,
+      "tilt_deg_s": 19.7
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 12.3,
+      "tilt_deg_s": 16.8
+     },
+     {
+      "ok": true,
+      "ok_cover": true,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0,
+      "handoff_bowl_g": 0.0,
+      "beside_g": 0.0,
+      "beside_where": [],
+      "drum_after_first_turn_g": null,
+      "drum_end_g": 0.0,
+      "stuck_in_funnel_g": 0.0,
+      "wall_mN": 15.9,
+      "tilt_deg_s": 9.1
+     }
+    ],
+    "gap_to_swinging_cook_head_mm": 15.6,
+    "at_drum_deg": -26.0
+   }
+  }
+ },
+ "second_turn_sticky_wall": {
+  "note": "does the second turn help at all?  the 6 penne draws that left pasta in the drum in the two stages \"60 mm lower\", repeated with the second turn at -45 and -55 deg (chosen draws: no pass rate!)",
+  "cases": {
+   "-45 deg": {
+    "trials_chosen": [
+     {
+      "wall_mN": 28.6,
+      "ok": false,
+      "ok_cover": false,
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "lost_g": 2.0,
+      "on_cover_g": 0.0
+     },
+     {
+      "wall_mN": 26.6,
+      "ok": false,
+      "ok_cover": false,
+      "drum_after_first_turn_g": 63.5,
+      "drum_end_g": 48.5,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0
+     },
+     {
+      "wall_mN": 28.5,
+      "ok": false,
+      "ok_cover": false,
+      "drum_after_first_turn_g": 141.9,
+      "drum_end_g": 74.7,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0
+     },
+     {
+      "wall_mN": 28.9,
+      "ok": false,
+      "ok_cover": false,
+      "drum_after_first_turn_g": 93.3,
+      "drum_end_g": 70.9,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0
+     },
+     {
+      "wall_mN": 16.5,
+      "ok": true,
+      "ok_cover": true,
+      "drum_after_first_turn_g": 7.5,
+      "drum_end_g": 0.0,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0
+     },
+     {
+      "wall_mN": 22.6,
+      "ok": false,
+      "ok_cover": false,
+      "drum_after_first_turn_g": 7.5,
+      "drum_end_g": 0.0,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0
+     }
+    ]
+   },
+   "-55 deg": {
+    "trials_chosen": [
+     {
+      "wall_mN": 28.5,
+      "ok": false,
+      "ok_cover": false,
+      "drum_after_first_turn_g": 123.2,
+      "drum_end_g": 67.2,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0
+     },
+     {
+      "wall_mN": 28.9,
+      "ok": false,
+      "ok_cover": false,
+      "drum_after_first_turn_g": 112.0,
+      "drum_end_g": 100.8,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0
+     },
+     {
+      "wall_mN": 28.6,
+      "ok": true,
+      "ok_cover": true,
+      "drum_after_first_turn_g": 0.0,
+      "drum_end_g": 0.0,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0
+     },
+     {
+      "wall_mN": 26.6,
+      "ok": false,
+      "ok_cover": false,
+      "drum_after_first_turn_g": 85.9,
+      "drum_end_g": 48.5,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0
+     },
+     {
+      "wall_mN": 16.5,
+      "ok": true,
+      "ok_cover": true,
+      "drum_after_first_turn_g": 3.7,
+      "drum_end_g": 3.7,
+      "lost_g": 0.0,
+      "on_cover_g": 0.0
+     },
+     {
+      "wall_mN": 22.6,
+      "ok": false,
+      "ok_cover": true,
+      "drum_after_first_turn_g": 7.5,
+      "drum_end_g": 3.7,
+      "lost_g": 2.0,
+      "on_cover_g": 2.0
+     }
+    ]
+   }
+  }
  }
 }

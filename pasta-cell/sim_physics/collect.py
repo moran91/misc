@@ -36,6 +36,11 @@ def main():
         "G_wheel": {k: G[k] for k in ("slosh_hz", "config", "limits") if k in G},
         "H_orders_per_hour": H,
     }
+    pour = R("rc_pour")
+    for v in pour.values():                                      # single trials stay in results/
+        for q in v.get("cases", {}).values():
+            q.pop("single_trials", None)
+    out = {"read_me": out.pop("read_me"), "revC": dict(dip=R("rc_dip"), basket_tipping=R("rc_tip"), drum=R("rc_drum"), pour=pour, pumps_and_jug=R("rc_pumps"), lids=R("rc_lids"), lid_opening_rule=R("rc_rule"), orders=R("rc_queue")), "revB_before": out}
     json.dump(out, open(os.path.join(HERE, "results.json"), "w"), indent=1)
     print("results.json:", os.path.getsize(os.path.join(HERE, "results.json")) // 1024, "kB")
 

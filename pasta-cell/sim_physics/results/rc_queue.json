@@ -1,0 +1,635 @@
+{
+ "note": "wait = order until the bowl stands in the window, minutes [median, 95 %]; menu mix {\"cream_mushroom\": 0.2, \"rose\": 0.2, \"tomato\": 0.2, \"ragu\": 0.1, \"ravioli_cream\": 0.15, \"gnocchi_rose\": 0.15}",
+ "seconds": {
+  "T1": 36.0,
+  "T3": [
+   15.4,
+   8.6,
+   13.1
+  ],
+  "T4": [
+   11.3,
+   14.0,
+   8.3
+  ],
+  "T5": [
+   16.5,
+   8.6,
+   13.1
+  ],
+  "T6": [
+   15.4,
+   8.6,
+   13.1
+  ],
+  "to_cook": 4.2,
+  "to_pour": 7.7,
+  "pour_s": 30.7,
+  "wash_s": 91.0
+ },
+ "cases": {
+  "rev C with the safe times, 2 wash cycles, 2 bath places": {
+   "dishes_per_hour_max": 9.0,
+   "alone_s": {
+    "cream_mushroom": 343,
+    "rose": 352,
+    "tomato": 404,
+    "ragu": 413,
+    "ravioli_cream": 502,
+    "gnocchi_rose": 407
+   },
+   "alone_mean_s": 397,
+   "loader_busy_share_at_full_load": 0.39,
+   "drum_busy_share_at_full_load": 0.98,
+   "extra_time_in_water_s_50_95": [
+    0,
+    52
+   ],
+   "wait_min_50_95": {
+    "5": [
+     8.4,
+     22.0
+    ],
+    "8": [
+     16.3,
+     51.8
+    ],
+    "10": [
+     31.0,
+     88.4
+    ],
+    "12": [
+     47.1,
+     124.2
+    ],
+    "15": [
+     85.7,
+     196.4
+    ]
+   },
+   "served_within_15_min": {
+    "5": 0.82,
+    "8": 0.46,
+    "10": 0.21,
+    "12": 0.15,
+    "15": 0.06
+   },
+   "loader_busy_share": {
+    "5": 0.22,
+    "8": 0.33,
+    "10": 0.36,
+    "12": 0.37,
+    "15": 0.38
+   }
+  },
+  "1 wash cycle": {
+   "dishes_per_hour_max": 9.8,
+   "alone_s": {
+    "cream_mushroom": 343,
+    "rose": 352,
+    "tomato": 404,
+    "ragu": 413,
+    "ravioli_cream": 502,
+    "gnocchi_rose": 407
+   },
+   "alone_mean_s": 397,
+   "loader_busy_share_at_full_load": 0.43,
+   "drum_busy_share_at_full_load": 0.97,
+   "extra_time_in_water_s_50_95": [
+    0,
+    16
+   ],
+   "wait_min_50_95": {
+    "5": [
+     8.4,
+     18.7
+    ],
+    "8": [
+     13.3,
+     39.9
+    ],
+    "10": [
+     23.6,
+     70.5
+    ],
+    "12": [
+     36.6,
+     99.8
+    ],
+    "15": [
+     69.3,
+     164.5
+    ]
+   },
+   "served_within_15_min": {
+    "5": 0.87,
+    "8": 0.57,
+    "10": 0.3,
+    "12": 0.19,
+    "15": 0.08
+   },
+   "loader_busy_share": {
+    "5": 0.22,
+    "8": 0.33,
+    "10": 0.39,
+    "12": 0.4,
+    "15": 0.42
+   }
+  },
+  "1 bath place": {
+   "dishes_per_hour_max": 8.7,
+   "alone_s": {
+    "cream_mushroom": 343,
+    "rose": 352,
+    "tomato": 404,
+    "ragu": 413,
+    "ravioli_cream": 502,
+    "gnocchi_rose": 407
+   },
+   "alone_mean_s": 397,
+   "loader_busy_share_at_full_load": 0.38,
+   "drum_busy_share_at_full_load": 0.98,
+   "extra_time_in_water_s_50_95": [
+    0,
+    16
+   ],
+   "wait_min_50_95": {
+    "5": [
+     8.5,
+     23.5
+    ],
+    "8": [
+     17.9,
+     57.2
+    ],
+    "10": [
+     34.3,
+     96.5
+    ],
+    "12": [
+     52.1,
+     134.2
+    ],
+    "15": [
+     91.9,
+     209.4
+    ]
+   },
+   "served_within_15_min": {
+    "5": 0.81,
+    "8": 0.42,
+    "10": 0.19,
+    "12": 0.13,
+    "15": 0.06
+   },
+   "loader_busy_share": {
+    "5": 0.22,
+    "8": 0.32,
+    "10": 0.36,
+    "12": 0.36,
+    "15": 0.37
+   }
+  },
+  "1 wash cycle, tomatoes in the basket": {
+   "dishes_per_hour_max": 10.3,
+   "alone_s": {
+    "cream_mushroom": 343,
+    "rose": 352,
+    "tomato": 349,
+    "ragu": 413,
+    "ravioli_cream": 502,
+    "gnocchi_rose": 407
+   },
+   "alone_mean_s": 386,
+   "loader_busy_share_at_full_load": 0.43,
+   "drum_busy_share_at_full_load": 0.99,
+   "extra_time_in_water_s_50_95": [
+    0,
+    16
+   ],
+   "wait_min_50_95": {
+    "5": [
+     8.0,
+     17.5
+    ],
+    "8": [
+     11.8,
+     34.5
+    ],
+    "10": [
+     19.9,
+     60.4
+    ],
+    "12": [
+     31.0,
+     87.7
+    ],
+    "15": [
+     60.9,
+     148.4
+    ]
+   },
+   "served_within_15_min": {
+    "5": 0.9,
+    "8": 0.64,
+    "10": 0.36,
+    "12": 0.23,
+    "15": 0.09
+   },
+   "loader_busy_share": {
+    "5": 0.21,
+    "8": 0.32,
+    "10": 0.38,
+    "12": 0.4,
+    "15": 0.42
+   }
+  },
+  "1 wash cycle, tomatoes in the basket, cheese before the pasta": {
+   "dishes_per_hour_max": 11.1,
+   "alone_s": {
+    "cream_mushroom": 313,
+    "rose": 322,
+    "tomato": 319,
+    "ragu": 383,
+    "ravioli_cream": 465,
+    "gnocchi_rose": 370
+   },
+   "alone_mean_s": 354,
+   "loader_busy_share_at_full_load": 0.46,
+   "drum_busy_share_at_full_load": 0.99,
+   "extra_time_in_water_s_50_95": [
+    7,
+    7
+   ],
+   "wait_min_50_95": {
+    "5": [
+     6.5,
+     15.0
+    ],
+    "8": [
+     9.8,
+     27.1
+    ],
+    "10": [
+     15.3,
+     46.7
+    ],
+    "12": [
+     23.3,
+     69.6
+    ],
+    "15": [
+     48.4,
+     123.1
+    ]
+   },
+   "served_within_15_min": {
+    "5": 0.95,
+    "8": 0.75,
+    "10": 0.49,
+    "12": 0.31,
+    "15": 0.13
+   },
+   "loader_busy_share": {
+    "5": 0.21,
+    "8": 0.33,
+    "10": 0.39,
+    "12": 0.42,
+    "15": 0.45
+   }
+  },
+  "1 wash cycle, lift at 400 mm/s": {
+   "dishes_per_hour_max": 10.1,
+   "alone_s": {
+    "cream_mushroom": 335,
+    "rose": 344,
+    "tomato": 396,
+    "ragu": 399,
+    "ravioli_cream": 491,
+    "gnocchi_rose": 396
+   },
+   "alone_mean_s": 388,
+   "loader_busy_share_at_full_load": 0.37,
+   "drum_busy_share_at_full_load": 0.98,
+   "extra_time_in_water_s_50_95": [
+    0,
+    16
+   ],
+   "wait_min_50_95": {
+    "5": [
+     8.2,
+     17.8
+    ],
+    "8": [
+     12.3,
+     36.5
+    ],
+    "10": [
+     21.7,
+     65.2
+    ],
+    "12": [
+     33.6,
+     93.4
+    ],
+    "15": [
+     65.0,
+     155.9
+    ]
+   },
+   "served_within_15_min": {
+    "5": 0.89,
+    "8": 0.61,
+    "10": 0.33,
+    "12": 0.21,
+    "15": 0.08
+   },
+   "loader_busy_share": {
+    "5": 0.19,
+    "8": 0.29,
+    "10": 0.34,
+    "12": 0.35,
+    "15": 0.37
+   }
+  },
+  "1 wash cycle, ravioli 8 mm, gnocchi 12 mm": {
+   "dishes_per_hour_max": 9.8,
+   "alone_s": {
+    "cream_mushroom": 343,
+    "rose": 352,
+    "tomato": 404,
+    "ragu": 413,
+    "ravioli_cream": 342,
+    "gnocchi_rose": 337
+   },
+   "alone_mean_s": 363,
+   "loader_busy_share_at_full_load": 0.43,
+   "drum_busy_share_at_full_load": 0.97,
+   "extra_time_in_water_s_50_95": [
+    0,
+    0
+   ],
+   "wait_min_50_95": {
+    "5": [
+     6.7,
+     17.9
+    ],
+    "8": [
+     12.4,
+     39.4
+    ],
+    "10": [
+     22.7,
+     69.4
+    ],
+    "12": [
+     35.7,
+     99.1
+    ],
+    "15": [
+     68.7,
+     163.7
+    ]
+   },
+   "served_within_15_min": {
+    "5": 0.89,
+    "8": 0.59,
+    "10": 0.32,
+    "12": 0.2,
+    "15": 0.08
+   },
+   "loader_busy_share": {
+    "5": 0.22,
+    "8": 0.33,
+    "10": 0.39,
+    "12": 0.4,
+    "15": 0.42
+   }
+  },
+  "cooker tilts at 7 deg/s": {
+   "dishes_per_hour_max": 8.5,
+   "alone_s": {
+    "cream_mushroom": 351,
+    "rose": 360,
+    "tomato": 412,
+    "ragu": 421,
+    "ravioli_cream": 506,
+    "gnocchi_rose": 411
+   },
+   "alone_mean_s": 404,
+   "loader_busy_share_at_full_load": 0.37,
+   "drum_busy_share_at_full_load": 0.98,
+   "extra_time_in_water_s_50_95": [
+    0,
+    57
+   ],
+   "wait_min_50_95": {
+    "5": [
+     9.2,
+     24.6
+    ],
+    "8": [
+     19.3,
+     60.5
+    ],
+    "10": [
+     37.3,
+     102.8
+    ],
+    "12": [
+     54.9,
+     141.8
+    ],
+    "15": [
+     97.1,
+     219.2
+    ]
+   },
+   "served_within_15_min": {
+    "5": 0.78,
+    "8": 0.38,
+    "10": 0.17,
+    "12": 0.12,
+    "15": 0.06
+   },
+   "loader_busy_share": {
+    "5": 0.22,
+    "8": 0.32,
+    "10": 0.35,
+    "12": 0.36,
+    "15": 0.36
+   }
+  },
+  "cooker tilts at 20 deg/s": {
+   "dishes_per_hour_max": 9.7,
+   "alone_s": {
+    "cream_mushroom": 335,
+    "rose": 343,
+    "tomato": 396,
+    "ragu": 405,
+    "ravioli_cream": 497,
+    "gnocchi_rose": 402
+   },
+   "alone_mean_s": 390,
+   "loader_busy_share_at_full_load": 0.42,
+   "drum_busy_share_at_full_load": 0.97,
+   "extra_time_in_water_s_50_95": [
+    0,
+    24
+   ],
+   "wait_min_50_95": {
+    "5": [
+     8.3,
+     19.1
+    ],
+    "8": [
+     13.7,
+     42.2
+    ],
+    "10": [
+     25.0,
+     74.1
+    ],
+    "12": [
+     38.5,
+     105.1
+    ],
+    "15": [
+     72.5,
+     171.0
+    ]
+   },
+   "served_within_15_min": {
+    "5": 0.87,
+    "8": 0.55,
+    "10": 0.28,
+    "12": 0.18,
+    "15": 0.07
+   },
+   "loader_busy_share": {
+    "5": 0.22,
+    "8": 0.33,
+    "10": 0.38,
+    "12": 0.4,
+    "15": 0.41
+   }
+  },
+  "slow heating (95 % kitchen)": {
+   "dishes_per_hour_max": 7.9,
+   "alone_s": {
+    "cream_mushroom": 389,
+    "rose": 403,
+    "tomato": 455,
+    "ragu": 474,
+    "ravioli_cream": 502,
+    "gnocchi_rose": 407
+   },
+   "alone_mean_s": 433,
+   "loader_busy_share_at_full_load": 0.34,
+   "drum_busy_share_at_full_load": 0.98,
+   "extra_time_in_water_s_50_95": [
+    0,
+    58
+   ],
+   "wait_min_50_95": {
+    "5": [
+     10.8,
+     29.2
+    ],
+    "8": [
+     24.6,
+     75.2
+    ],
+    "10": [
+     47.2,
+     123.9
+    ],
+    "12": [
+     67.9,
+     168.0
+    ],
+    "15": [
+     114.2,
+     252.0
+    ]
+   },
+   "served_within_15_min": {
+    "5": 0.7,
+    "8": 0.28,
+    "10": 0.13,
+    "12": 0.09,
+    "15": 0.05
+   },
+   "loader_busy_share": {
+    "5": 0.21,
+    "8": 0.31,
+    "10": 0.33,
+    "12": 0.33,
+    "15": 0.34
+   }
+  },
+  "2900 W": {
+   "dishes_per_hour_max": 8.5,
+   "alone_s": {
+    "cream_mushroom": 365,
+    "rose": 375,
+    "tomato": 428,
+    "ragu": 437,
+    "ravioli_cream": 502,
+    "gnocchi_rose": 407
+   },
+   "alone_mean_s": 414,
+   "loader_busy_share_at_full_load": 0.37,
+   "drum_busy_share_at_full_load": 0.98,
+   "extra_time_in_water_s_50_95": [
+    0,
+    60
+   ],
+   "wait_min_50_95": {
+    "5": [
+     9.3,
+     24.5
+    ],
+    "8": [
+     19.2,
+     60.1
+    ],
+    "10": [
+     36.9,
+     102.0
+    ],
+    "12": [
+     54.4,
+     140.7
+    ],
+    "15": [
+     96.4,
+     217.7
+    ]
+   },
+   "served_within_15_min": {
+    "5": 0.78,
+    "8": 0.38,
+    "10": 0.17,
+    "12": 0.12,
+    "15": 0.06
+   },
+   "loader_busy_share": {
+    "5": 0.22,
+    "8": 0.32,
+    "10": 0.35,
+    "12": 0.36,
+    "15": 0.37
+   }
+  }
+ },
+ "refill_after_dishes": {
+  "big_slots": 10.9,
+  "small_slots": 10.0,
+  "cream container": 56,
+  "tomato container": 44,
+  "spice container": 97,
+  "brine container": 114,
+  "bowls_on_wheel": 4
+ }
+}

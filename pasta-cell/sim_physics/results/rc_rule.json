@@ -1,0 +1,261 @@
+{
+ "note": "Rule for the software: how many openings of its half lid may a cup see, and how old may it get?     python3 rc_rule.py  -> results/rc_rule.json\n\nSame food model as rc_lids.py.  Openings come evenly at o per hour; the cup may be used until min(max age, N / o).  A pair (max age, N) is good if in 99 % of\nthe random cases the core stays at 5 C or below up to that moment, for EVERY pace from 4 to 30 openings an hour (30 = 15 dishes an hour).\nFans: two 80 mm fans on a duct of 50 cm2.  Hand calculation, not measured: 45-90 m3/h, 0.2-0.4 m/s over the cups, 2.5-8 W/m2K at the food, and the air gets\n0.2-1.0 K warmer on its way, because the lids let in about 25 W.\n",
+ "rule": {
+  "basket, penne 280 g | counter air 0-1 C": {
+   "max age 180 min": {
+    "openings": 50,
+    "core_share": 0.99,
+    "top10mm_share": 0.145,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 150 min": {
+    "openings": 50,
+    "core_share": 0.99,
+    "top10mm_share": 0.145,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 120 min": {
+    "openings": 50,
+    "core_share": 0.99,
+    "top10mm_share": 0.145,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 90 min": {
+    "openings": 90,
+    "core_share": 0.997,
+    "top10mm_share": 0.148,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 60 min": {
+    "openings": 90,
+    "core_share": 1.0,
+    "top10mm_share": 0.168,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   }
+  },
+  "basket, ravioli 200 g | counter air 0-1 C": {
+   "max age 180 min": {
+    "openings": 22,
+    "core_share": 0.992,
+    "top10mm_share": 0.487,
+    "openings_if_the_top_10_mm_must_hold_too": 4
+   },
+   "max age 150 min": {
+    "openings": 22,
+    "core_share": 0.992,
+    "top10mm_share": 0.487,
+    "openings_if_the_top_10_mm_must_hold_too": 4
+   },
+   "max age 120 min": {
+    "openings": 22,
+    "core_share": 0.992,
+    "top10mm_share": 0.487,
+    "openings_if_the_top_10_mm_must_hold_too": 4
+   },
+   "max age 90 min": {
+    "openings": 24,
+    "core_share": 0.99,
+    "top10mm_share": 0.468,
+    "openings_if_the_top_10_mm_must_hold_too": 4
+   },
+   "max age 60 min": {
+    "openings": 24,
+    "core_share": 0.997,
+    "top10mm_share": 0.468,
+    "openings_if_the_top_10_mm_must_hold_too": 6
+   }
+  },
+  "pan, meat sauce 220 g | counter air 0-1 C": {
+   "max age 180 min": {
+    "openings": 10,
+    "core_share": 1.0,
+    "top10mm_share": 1.0,
+    "openings_if_the_top_10_mm_must_hold_too": 10
+   },
+   "max age 150 min": {
+    "openings": 16,
+    "core_share": 0.99,
+    "top10mm_share": 0.988,
+    "openings_if_the_top_10_mm_must_hold_too": 14
+   },
+   "max age 120 min": {
+    "openings": 18,
+    "core_share": 0.99,
+    "top10mm_share": 0.97,
+    "openings_if_the_top_10_mm_must_hold_too": 14
+   },
+   "max age 90 min": {
+    "openings": 18,
+    "core_share": 0.99,
+    "top10mm_share": 0.97,
+    "openings_if_the_top_10_mm_must_hold_too": 14
+   },
+   "max age 60 min": {
+    "openings": 18,
+    "core_share": 0.995,
+    "top10mm_share": 0.97,
+    "openings_if_the_top_10_mm_must_hold_too": 14
+   }
+  },
+  "small cup, cheese 40 g | counter air 0-1 C": {
+   "max age 180 min": {
+    "openings": 12,
+    "core_share": 0.993,
+    "top10mm_share": 0.463,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 150 min": {
+    "openings": 12,
+    "core_share": 0.993,
+    "top10mm_share": 0.463,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 120 min": {
+    "openings": 12,
+    "core_share": 0.993,
+    "top10mm_share": 0.463,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 90 min": {
+    "openings": 12,
+    "core_share": 0.993,
+    "top10mm_share": 0.463,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 60 min": {
+    "openings": 12,
+    "core_share": 0.995,
+    "top10mm_share": 0.463,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   }
+  },
+  "basket, penne 280 g | counter air 1-2 C": {
+   "max age 180 min": {
+    "openings": 28,
+    "core_share": 0.995,
+    "top10mm_share": 0.043,
+    "openings_if_the_top_10_mm_must_hold_too": 0
+   },
+   "max age 150 min": {
+    "openings": 28,
+    "core_share": 0.995,
+    "top10mm_share": 0.043,
+    "openings_if_the_top_10_mm_must_hold_too": 0
+   },
+   "max age 120 min": {
+    "openings": 34,
+    "core_share": 0.99,
+    "top10mm_share": 0.032,
+    "openings_if_the_top_10_mm_must_hold_too": 0
+   },
+   "max age 90 min": {
+    "openings": 38,
+    "core_share": 0.99,
+    "top10mm_share": 0.027,
+    "openings_if_the_top_10_mm_must_hold_too": 0
+   },
+   "max age 60 min": {
+    "openings": 90,
+    "core_share": 1.0,
+    "top10mm_share": 0.04,
+    "openings_if_the_top_10_mm_must_hold_too": 0
+   }
+  },
+  "basket, ravioli 200 g | counter air 1-2 C": {
+   "max age 180 min": {
+    "openings": 6,
+    "core_share": 1.0,
+    "top10mm_share": 0.8,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 150 min": {
+    "openings": 6,
+    "core_share": 1.0,
+    "top10mm_share": 0.8,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 120 min": {
+    "openings": 6,
+    "core_share": 1.0,
+    "top10mm_share": 0.8,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 90 min": {
+    "openings": 14,
+    "core_share": 0.993,
+    "top10mm_share": 0.463,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   },
+   "max age 60 min": {
+    "openings": 18,
+    "core_share": 0.997,
+    "top10mm_share": 0.348,
+    "openings_if_the_top_10_mm_must_hold_too": 2
+   }
+  },
+  "pan, meat sauce 220 g | counter air 1-2 C": {
+   "max age 180 min": {
+    "openings": 6,
+    "core_share": 1.0,
+    "top10mm_share": 0.995,
+    "openings_if_the_top_10_mm_must_hold_too": 6
+   },
+   "max age 150 min": {
+    "openings": 6,
+    "core_share": 1.0,
+    "top10mm_share": 0.995,
+    "openings_if_the_top_10_mm_must_hold_too": 6
+   },
+   "max age 120 min": {
+    "openings": 6,
+    "core_share": 1.0,
+    "top10mm_share": 0.995,
+    "openings_if_the_top_10_mm_must_hold_too": 6
+   },
+   "max age 90 min": {
+    "openings": 10,
+    "core_share": 0.997,
+    "top10mm_share": 0.987,
+    "openings_if_the_top_10_mm_must_hold_too": 8
+   },
+   "max age 60 min": {
+    "openings": 16,
+    "core_share": 0.993,
+    "top10mm_share": 0.928,
+    "openings_if_the_top_10_mm_must_hold_too": 10
+   }
+  },
+  "small cup, cheese 40 g | counter air 1-2 C": {
+   "max age 180 min": {
+    "openings": 4,
+    "core_share": 0.998,
+    "top10mm_share": 0.662,
+    "openings_if_the_top_10_mm_must_hold_too": 0
+   },
+   "max age 150 min": {
+    "openings": 4,
+    "core_share": 0.998,
+    "top10mm_share": 0.662,
+    "openings_if_the_top_10_mm_must_hold_too": 0
+   },
+   "max age 120 min": {
+    "openings": 4,
+    "core_share": 0.998,
+    "top10mm_share": 0.662,
+    "openings_if_the_top_10_mm_must_hold_too": 0
+   },
+   "max age 90 min": {
+    "openings": 4,
+    "core_share": 0.998,
+    "top10mm_share": 0.662,
+    "openings_if_the_top_10_mm_must_hold_too": 0
+   },
+   "max age 60 min": {
+    "openings": 6,
+    "core_share": 0.998,
+    "top10mm_share": 0.577,
+    "openings_if_the_top_10_mm_must_hold_too": 0
+   }
+  }
+ }
+}

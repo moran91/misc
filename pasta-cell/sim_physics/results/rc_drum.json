@@ -1,0 +1,1140 @@
+{
+ "case": "drum just washed (45-65 C), sauce 5-10 C, extras 3-5 C in 8 mm pieces, then pasta at 83-89 C with 15-40 g of water, cheese 28 s later at 5 C, 35 s mixing after that; [5 %, median, 95 %] of 2000 random kitchens",
+ "heating": {
+  "cream_mushroom, 3500 W": {
+   "seconds_to_90C": [
+    123.6,
+    169.7,
+    187.7
+   ],
+   "wall_max_c": [
+    132.0,
+    160.4
+   ]
+  },
+  "cream_mushroom, 2900 W": {
+   "seconds_to_90C": [
+    145.4,
+    202.4,
+    225.5
+   ],
+   "wall_max_c": [
+    126.6,
+    151.2
+   ]
+  },
+  "cream_mushroom, 2300 W": {
+   "seconds_to_90C": [
+    180.9,
+    257.4,
+    292.8
+   ],
+   "wall_max_c": [
+    120.9,
+    142.3
+   ]
+  },
+  "rose, 3500 W": {
+   "seconds_to_90C": [
+    136.5,
+    187.7,
+    209.0
+   ],
+   "wall_max_c": [
+    140.1,
+    173.1
+   ]
+  },
+  "rose, 2900 W": {
+   "seconds_to_90C": [
+    159.2,
+    222.4,
+    249.0
+   ],
+   "wall_max_c": [
+    133.6,
+    162.2
+   ]
+  },
+  "rose, 2300 W": {
+   "seconds_to_90C": [
+    197.3,
+    282.8,
+    326.7
+   ],
+   "wall_max_c": [
+    126.8,
+    152.0
+   ]
+  },
+  "tomato, 3500 W": {
+   "seconds_to_90C": [
+    138.6,
+    189.6,
+    211.2
+   ],
+   "wall_max_c": [
+    139.7,
+    172.4
+   ],
+   "seconds_until_extras_core_75": [
+    173.7,
+    231.1,
+    263.9
+   ],
+   "hold_needed_after_90C_s": [
+    31.2,
+    82.4,
+    110.6
+   ]
+  },
+  "tomato, 2900 W": {
+   "seconds_to_90C": [
+    161.9,
+    224.2,
+    251.4
+   ],
+   "wall_max_c": [
+    133.2,
+    161.7
+   ],
+   "seconds_until_extras_core_75": [
+    189.9,
+    250.0,
+    284.4
+   ],
+   "hold_needed_after_90C_s": [
+    23.8,
+    75.3,
+    103.6
+   ]
+  },
+  "tomato, 2300 W": {
+   "seconds_to_90C": [
+    200.9,
+    283.9,
+    325.1
+   ],
+   "wall_max_c": [
+    126.3,
+    150.9
+   ],
+   "seconds_until_extras_core_75": [
+    215.3,
+    283.2,
+    316.2
+   ],
+   "hold_needed_after_90C_s": [
+    10.6,
+    63.0,
+    95.6
+   ]
+  },
+  "ravioli_cream, 3500 W": {
+   "seconds_to_90C": [
+    114.4,
+    163.7,
+    184.9
+   ],
+   "wall_max_c": [
+    133.4,
+    162.7
+   ]
+  },
+  "ravioli_cream, 2900 W": {
+   "seconds_to_90C": [
+    134.7,
+    197.8,
+    226.7
+   ],
+   "wall_max_c": [
+    128.3,
+    155.1
+   ]
+  },
+  "ravioli_cream, 2300 W": {
+   "seconds_to_90C": [
+    168.6,
+    259.7,
+    306.9
+   ],
+   "wall_max_c": [
+    123.2,
+    147.3
+   ]
+  },
+  "gnocchi_rose, 3500 W": {
+   "seconds_to_90C": [
+    129.0,
+    182.4,
+    205.7
+   ],
+   "wall_max_c": [
+    141.1,
+    175.0
+   ]
+  },
+  "gnocchi_rose, 2900 W": {
+   "seconds_to_90C": [
+    150.8,
+    218.2,
+    249.0
+   ],
+   "wall_max_c": [
+    134.7,
+    165.3
+   ]
+  },
+  "gnocchi_rose, 2300 W": {
+   "seconds_to_90C": [
+    187.1,
+    284.7,
+    333.7
+   ],
+   "wall_max_c": [
+    128.5,
+    156.0
+   ]
+  },
+  "ragu, 3500 W": {
+   "seconds_to_90C": [
+    144.0,
+    204.5,
+    231.3
+   ],
+   "wall_max_c": [
+    149.7,
+    187.0
+   ],
+   "seconds_until_extras_core_75": [
+    178.7,
+    238.3,
+    272.2
+   ],
+   "hold_needed_after_90C_s": [
+    29.9,
+    82.5,
+    110.8
+   ]
+  },
+  "ragu, 2900 W": {
+   "seconds_to_90C": [
+    168.2,
+    242.4,
+    278.8
+   ],
+   "wall_max_c": [
+    142.0,
+    176.1
+   ],
+   "seconds_until_extras_core_75": [
+    195.6,
+    261.2,
+    293.7
+   ],
+   "hold_needed_after_90C_s": [
+    22.6,
+    75.0,
+    105.1
+   ]
+  },
+  "ragu, 2300 W": {
+   "seconds_to_90C": [
+    208.2,
+    313.7,
+    367.1
+   ],
+   "wall_max_c": [
+    134.3,
+    165.0
+   ],
+   "seconds_until_extras_core_75": [
+    221.4,
+    295.4,
+    329.7
+   ],
+   "hold_needed_after_90C_s": [
+    9.2,
+    63.4,
+    96.2
+   ]
+  },
+  "ragu, 3500 W, meat sauce in lumps of 12 mm": {
+   "seconds_until_extras_core_75": [
+    236.2,
+    333.6,
+    385.4
+   ],
+   "hold_needed_after_90C_s": [
+    87.1,
+    188.3,
+    237.1
+   ]
+  },
+  "ragu, 3500 W, meat sauce in lumps of 20 mm": {
+   "seconds_until_extras_core_75": [
+    423.4,
+    561.6,
+    588.2
+   ],
+   "hold_needed_after_90C_s": [
+    283.3,
+    429.1,
+    471.9
+   ]
+  }
+ },
+ "energy_gap_worst": 0.0,
+ "extras_core_at_least_75_when_mixing_ends": {
+  "tomato, 3500 W, hold 5 s": 0.8595,
+  "tomato, 3500 W, hold 10 s": 0.8815,
+  "tomato, 3500 W, hold 30 s": 0.96,
+  "tomato, 3500 W, hold 40 s": 0.977,
+  "tomato, 3500 W, hold 50 s": 0.9865,
+  "tomato, 3500 W, hold 60 s": 0.991,
+  "tomato, 3500 W, hold 70 s": 0.995,
+  "tomato, 3500 W, hold 80 s": 0.9975,
+  "tomato, 2900 W, hold 5 s": 0.8905,
+  "tomato, 2900 W, hold 10 s": 0.917,
+  "tomato, 2900 W, hold 30 s": 0.973,
+  "tomato, 2900 W, hold 40 s": 0.9825,
+  "tomato, 2900 W, hold 50 s": 0.989,
+  "tomato, 2900 W, hold 60 s": 0.9925,
+  "tomato, 2900 W, hold 70 s": 0.997,
+  "tomato, 2900 W, hold 80 s": 0.998,
+  "ragu, 3500 W, hold 5 s": 0.8335,
+  "ragu, 3500 W, hold 10 s": 0.864,
+  "ragu, 3500 W, hold 30 s": 0.948,
+  "ragu, 3500 W, hold 40 s": 0.97,
+  "ragu, 3500 W, hold 50 s": 0.98,
+  "ragu, 3500 W, hold 60 s": 0.987,
+  "ragu, 3500 W, hold 70 s": 0.992,
+  "ragu, 3500 W, hold 80 s": 0.9965,
+  "ragu, 2900 W, hold 5 s": 0.869,
+  "ragu, 2900 W, hold 10 s": 0.8945,
+  "ragu, 2900 W, hold 30 s": 0.9605,
+  "ragu, 2900 W, hold 40 s": 0.976,
+  "ragu, 2900 W, hold 50 s": 0.9845,
+  "ragu, 2900 W, hold 60 s": 0.9915,
+  "ragu, 2900 W, hold 70 s": 0.9945,
+  "ragu, 2900 W, hold 80 s": 0.9975
+ },
+ "after_pasta_and_cheese": {
+  "cream_mushroom, 0 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.2,
+    88.4,
+    90.5
+   ],
+   "mix_c_after_30s": [
+    83.4,
+    86.2,
+    89.0
+   ],
+   "mix_c_after_60s": [
+    85.2,
+    88.6,
+    92.1
+   ],
+   "lowest_mix_c": [
+    82.3,
+    83.1,
+    85.9
+   ],
+   "sensor_at_end_c": [
+    85.0,
+    86.3,
+    89.7
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    80.9,
+    82.1,
+    85.9
+   ]
+  },
+  "cream_mushroom, 500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.2,
+    88.4,
+    90.5
+   ],
+   "mix_c_after_30s": [
+    83.8,
+    86.6,
+    89.5
+   ],
+   "mix_c_after_60s": [
+    86.3,
+    89.8,
+    93.4
+   ],
+   "lowest_mix_c": [
+    82.5,
+    83.4,
+    86.2
+   ],
+   "sensor_at_end_c": [
+    86.4,
+    87.7,
+    91.1
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    82.2,
+    83.3,
+    87.2
+   ]
+  },
+  "cream_mushroom, 1000 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.2,
+    88.4,
+    90.5
+   ],
+   "mix_c_after_30s": [
+    84.1,
+    87.0,
+    90.0
+   ],
+   "mix_c_after_60s": [
+    87.4,
+    91.0,
+    94.9
+   ],
+   "lowest_mix_c": [
+    82.8,
+    83.7,
+    86.6
+   ],
+   "sensor_at_end_c": [
+    87.6,
+    89.0,
+    92.6
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    83.2,
+    84.5,
+    88.6
+   ]
+  },
+  "cream_mushroom, 1500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.2,
+    88.4,
+    90.5
+   ],
+   "mix_c_after_30s": [
+    84.5,
+    87.4,
+    90.3
+   ],
+   "mix_c_after_60s": [
+    88.4,
+    92.2,
+    95.9
+   ],
+   "lowest_mix_c": [
+    83.1,
+    84.0,
+    86.9
+   ],
+   "sensor_at_end_c": [
+    88.6,
+    90.1,
+    93.9
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    84.2,
+    85.5,
+    89.8
+   ]
+  },
+  "rose, 0 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.0,
+    88.3,
+    90.5
+   ],
+   "mix_c_after_30s": [
+    84.9,
+    87.9,
+    90.9
+   ],
+   "mix_c_after_60s": [
+    86.1,
+    89.8,
+    93.6
+   ],
+   "lowest_mix_c": [
+    83.7,
+    84.6,
+    87.4
+   ],
+   "sensor_at_end_c": [
+    86.2,
+    87.5,
+    91.1
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    81.8,
+    83.0,
+    87.1
+   ]
+  },
+  "rose, 500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.0,
+    88.3,
+    90.5
+   ],
+   "mix_c_after_30s": [
+    85.2,
+    88.2,
+    91.3
+   ],
+   "mix_c_after_60s": [
+    87.1,
+    90.8,
+    94.8
+   ],
+   "lowest_mix_c": [
+    84.0,
+    84.9,
+    87.6
+   ],
+   "sensor_at_end_c": [
+    87.3,
+    88.7,
+    92.4
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    82.9,
+    84.1,
+    88.3
+   ]
+  },
+  "rose, 1000 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.0,
+    88.3,
+    90.5
+   ],
+   "mix_c_after_30s": [
+    85.5,
+    88.5,
+    91.7
+   ],
+   "mix_c_after_60s": [
+    88.1,
+    91.9,
+    95.8
+   ],
+   "lowest_mix_c": [
+    84.2,
+    85.1,
+    87.7
+   ],
+   "sensor_at_end_c": [
+    88.3,
+    89.8,
+    93.6
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    83.8,
+    85.1,
+    89.4
+   ]
+  },
+  "rose, 1500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.0,
+    88.3,
+    90.5
+   ],
+   "mix_c_after_30s": [
+    85.7,
+    88.9,
+    91.9
+   ],
+   "mix_c_after_60s": [
+    88.9,
+    93.0,
+    96.2
+   ],
+   "lowest_mix_c": [
+    84.5,
+    85.3,
+    87.8
+   ],
+   "sensor_at_end_c": [
+    89.1,
+    90.7,
+    94.7
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    84.7,
+    86.0,
+    90.5
+   ]
+  },
+  "tomato, 0 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.6,
+    89.0,
+    91.3
+   ],
+   "mix_c_after_30s": [
+    84.7,
+    87.7,
+    90.8
+   ],
+   "mix_c_after_60s": [
+    86.0,
+    89.7,
+    93.5
+   ],
+   "lowest_mix_c": [
+    83.5,
+    84.5,
+    87.4
+   ],
+   "sensor_at_end_c": [
+    85.8,
+    87.2,
+    90.9
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    81.5,
+    82.9,
+    87.0
+   ]
+  },
+  "tomato, 500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.6,
+    89.0,
+    91.3
+   ],
+   "mix_c_after_30s": [
+    85.0,
+    88.1,
+    91.2
+   ],
+   "mix_c_after_60s": [
+    87.0,
+    90.8,
+    94.8
+   ],
+   "lowest_mix_c": [
+    83.8,
+    84.7,
+    87.7
+   ],
+   "sensor_at_end_c": [
+    87.1,
+    88.5,
+    92.2
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    82.8,
+    83.9,
+    88.2
+   ]
+  },
+  "tomato, 1000 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.6,
+    89.0,
+    91.3
+   ],
+   "mix_c_after_30s": [
+    85.4,
+    88.5,
+    91.6
+   ],
+   "mix_c_after_60s": [
+    88.0,
+    91.9,
+    95.8
+   ],
+   "lowest_mix_c": [
+    84.0,
+    85.0,
+    88.0
+   ],
+   "sensor_at_end_c": [
+    88.1,
+    89.7,
+    93.5
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    83.9,
+    85.0,
+    89.4
+   ]
+  },
+  "tomato, 1500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.6,
+    89.0,
+    91.3
+   ],
+   "mix_c_after_30s": [
+    85.7,
+    88.8,
+    91.9
+   ],
+   "mix_c_after_60s": [
+    89.0,
+    93.0,
+    96.3
+   ],
+   "lowest_mix_c": [
+    84.3,
+    85.3,
+    88.2
+   ],
+   "sensor_at_end_c": [
+    89.1,
+    90.7,
+    94.6
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    84.6,
+    86.0,
+    90.6
+   ]
+  },
+  "ravioli_cream, 0 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    85.8,
+    88.1,
+    90.2
+   ],
+   "mix_c_after_30s": [
+    81.1,
+    84.0,
+    87.0
+   ],
+   "mix_c_after_60s": [
+    83.9,
+    87.3,
+    90.8
+   ],
+   "lowest_mix_c": [
+    79.8,
+    80.6,
+    83.5
+   ],
+   "sensor_at_end_c": [
+    84.3,
+    85.4,
+    88.6
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    79.6,
+    80.8,
+    84.7
+   ]
+  },
+  "ravioli_cream, 500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    85.8,
+    88.1,
+    90.2
+   ],
+   "mix_c_after_30s": [
+    81.5,
+    84.4,
+    87.5
+   ],
+   "mix_c_after_60s": [
+    85.1,
+    88.5,
+    92.3
+   ],
+   "lowest_mix_c": [
+    80.0,
+    80.9,
+    83.9
+   ],
+   "sensor_at_end_c": [
+    85.7,
+    86.9,
+    90.1
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    80.8,
+    82.1,
+    86.0
+   ]
+  },
+  "ravioli_cream, 1000 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    85.8,
+    88.1,
+    90.2
+   ],
+   "mix_c_after_30s": [
+    81.8,
+    84.8,
+    87.9
+   ],
+   "mix_c_after_60s": [
+    86.2,
+    89.8,
+    94.0
+   ],
+   "lowest_mix_c": [
+    80.3,
+    81.3,
+    84.3
+   ],
+   "sensor_at_end_c": [
+    86.6,
+    88.1,
+    91.6
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    81.9,
+    83.2,
+    87.4
+   ]
+  },
+  "ravioli_cream, 1500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    85.8,
+    88.1,
+    90.2
+   ],
+   "mix_c_after_30s": [
+    82.2,
+    85.2,
+    88.4
+   ],
+   "mix_c_after_60s": [
+    87.2,
+    91.1,
+    95.3
+   ],
+   "lowest_mix_c": [
+    80.6,
+    81.6,
+    84.6
+   ],
+   "sensor_at_end_c": [
+    87.7,
+    89.1,
+    93.1
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    82.9,
+    84.3,
+    88.7
+   ]
+  },
+  "gnocchi_rose, 0 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    85.8,
+    88.1,
+    90.3
+   ],
+   "mix_c_after_30s": [
+    83.6,
+    86.6,
+    89.8
+   ],
+   "mix_c_after_60s": [
+    85.2,
+    88.9,
+    92.7
+   ],
+   "lowest_mix_c": [
+    82.4,
+    83.3,
+    86.3
+   ],
+   "sensor_at_end_c": [
+    85.6,
+    86.9,
+    90.4
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    80.9,
+    82.1,
+    86.2
+   ]
+  },
+  "gnocchi_rose, 500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    85.8,
+    88.1,
+    90.3
+   ],
+   "mix_c_after_30s": [
+    83.9,
+    87.0,
+    90.2
+   ],
+   "mix_c_after_60s": [
+    86.2,
+    90.0,
+    94.0
+   ],
+   "lowest_mix_c": [
+    82.6,
+    83.6,
+    86.6
+   ],
+   "sensor_at_end_c": [
+    86.7,
+    88.1,
+    91.7
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    82.0,
+    83.2,
+    87.4
+   ]
+  },
+  "gnocchi_rose, 1000 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    85.8,
+    88.1,
+    90.3
+   ],
+   "mix_c_after_30s": [
+    84.2,
+    87.3,
+    90.6
+   ],
+   "mix_c_after_60s": [
+    87.2,
+    91.0,
+    95.3
+   ],
+   "lowest_mix_c": [
+    82.9,
+    83.9,
+    86.8
+   ],
+   "sensor_at_end_c": [
+    87.5,
+    89.1,
+    92.9
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    82.8,
+    84.1,
+    88.6
+   ]
+  },
+  "gnocchi_rose, 1500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    85.8,
+    88.1,
+    90.3
+   ],
+   "mix_c_after_30s": [
+    84.5,
+    87.6,
+    90.9
+   ],
+   "mix_c_after_60s": [
+    88.0,
+    92.1,
+    96.0
+   ],
+   "lowest_mix_c": [
+    83.1,
+    84.1,
+    87.1
+   ],
+   "sensor_at_end_c": [
+    88.4,
+    89.9,
+    94.1
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    83.7,
+    85.1,
+    89.7
+   ]
+  },
+  "ragu, 0 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.1,
+    88.6,
+    91.0
+   ],
+   "mix_c_after_30s": [
+    81.3,
+    84.3,
+    87.4
+   ],
+   "mix_c_after_60s": [
+    84.1,
+    87.6,
+    91.3
+   ],
+   "lowest_mix_c": [
+    79.6,
+    80.6,
+    83.6
+   ],
+   "sensor_at_end_c": [
+    84.0,
+    85.4,
+    89.4
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    79.6,
+    80.9,
+    84.9
+   ]
+  },
+  "ragu, 500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.1,
+    88.6,
+    91.0
+   ],
+   "mix_c_after_30s": [
+    81.5,
+    84.6,
+    87.7
+   ],
+   "mix_c_after_60s": [
+    84.9,
+    88.5,
+    92.2
+   ],
+   "lowest_mix_c": [
+    79.9,
+    80.8,
+    83.9
+   ],
+   "sensor_at_end_c": [
+    85.4,
+    86.7,
+    90.6
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    80.7,
+    81.9,
+    85.9
+   ]
+  },
+  "ragu, 1000 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.1,
+    88.6,
+    91.0
+   ],
+   "mix_c_after_30s": [
+    81.8,
+    84.9,
+    88.0
+   ],
+   "mix_c_after_60s": [
+    85.7,
+    89.4,
+    93.3
+   ],
+   "lowest_mix_c": [
+    80.1,
+    81.1,
+    84.1
+   ],
+   "sensor_at_end_c": [
+    86.4,
+    87.9,
+    91.8
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    81.5,
+    82.7,
+    86.9
+   ]
+  },
+  "ragu, 1500 W while mixing": {
+   "mix_c_when_pasta_is_in": [
+    86.1,
+    88.6,
+    91.1
+   ],
+   "mix_c_after_30s": [
+    82.1,
+    85.2,
+    88.3
+   ],
+   "mix_c_after_60s": [
+    86.5,
+    90.3,
+    94.3
+   ],
+   "lowest_mix_c": [
+    80.3,
+    81.3,
+    84.4
+   ],
+   "sensor_at_end_c": [
+    87.1,
+    88.8,
+    92.9
+   ],
+   "sensor_78_or_more": 1.0,
+   "mix_78_or_more": 1.0,
+   "in_the_bowl_c": [
+    82.3,
+    83.5,
+    87.8
+   ]
+  }
+ }
+}

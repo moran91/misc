@@ -1,0 +1,374 @@
+{
+ "layout": "suction 0.4 m with 0.2 m lift, 1.1 m hose to the nozzle 0.6 m higher, tube wall 2.4 mm or more",
+ "tubes": {
+  "cream, 6.4 mm, 11.5 g/s wanted": {
+   "pump_rpm": 244,
+   "flow_g_s_5_50": [
+    11.16,
+    11.44
+   ],
+   "starved_share": 0.0,
+   "suction_kpa_95": 11.82,
+   "pressure_kpa_95": 32.99,
+   "hose_holds_g": 49
+  },
+  "cream, 7.9 mm, 11.5 g/s wanted": {
+   "pump_rpm": 180,
+   "flow_g_s_5_50": [
+    11.4,
+    11.47
+   ],
+   "starved_share": 0.0,
+   "suction_kpa_95": 6.42,
+   "pressure_kpa_95": 18.15,
+   "hose_holds_g": 74
+  },
+  "cream, 9.5 mm, 11.5 g/s wanted": {
+   "pump_rpm": 124,
+   "flow_g_s_5_50": [
+    11.46,
+    11.48
+   ],
+   "starved_share": 0.0,
+   "suction_kpa_95": 4.18,
+   "pressure_kpa_95": 11.99,
+   "hose_holds_g": 107
+  },
+  "tomato, 9.5 mm, 10.5 g/s wanted": {
+   "pump_rpm": 110,
+   "flow_g_s_5_50": [
+    9.18,
+    10.17
+   ],
+   "starved_share": 0.103,
+   "suction_kpa_95": 23.97,
+   "pressure_kpa_95": 66.42,
+   "hose_holds_g": 111
+  },
+  "tomato, 12.7 mm, 10.5 g/s wanted": {
+   "pump_rpm": 61,
+   "flow_g_s_5_50": [
+    10.02,
+    10.37
+   ],
+   "starved_share": 0.0,
+   "suction_kpa_95": 14.43,
+   "pressure_kpa_95": 40.2,
+   "hose_holds_g": 198
+  },
+  "spice, 4.8 mm, 3.0 g/s wanted": {
+   "pump_rpm": 103,
+   "flow_g_s_5_50": [
+    2.77,
+    2.94
+   ],
+   "starved_share": 0.018,
+   "suction_kpa_95": 18.73,
+   "pressure_kpa_95": 52.01,
+   "hose_holds_g": 28
+  },
+  "spice, 6.4 mm, 3.0 g/s wanted": {
+   "pump_rpm": 62,
+   "flow_g_s_5_50": [
+    2.93,
+    2.98
+   ],
+   "starved_share": 0.0,
+   "suction_kpa_95": 10.65,
+   "pressure_kpa_95": 29.8,
+   "hose_holds_g": 50
+  },
+  "spice, 7.9 mm, 3.0 g/s wanted": {
+   "pump_rpm": 46,
+   "flow_g_s_5_50": [
+    2.96,
+    2.99
+   ],
+   "starved_share": 0.0,
+   "suction_kpa_95": 7.25,
+   "pressure_kpa_95": 20.45,
+   "hose_holds_g": 76
+  },
+  "spice, 9.5 mm, 3.0 g/s wanted": {
+   "pump_rpm": 32,
+   "flow_g_s_5_50": [
+    2.98,
+    2.99
+   ],
+   "starved_share": 0.0,
+   "suction_kpa_95": 5.4,
+   "pressure_kpa_95": 15.36,
+   "hose_holds_g": 110
+  },
+  "brine, 3.2 mm, 2.0 g/s wanted": {
+   "pump_rpm": 126,
+   "flow_g_s_5_50": [
+    1.99,
+    2.0
+   ],
+   "starved_share": 0.0,
+   "suction_kpa_95": 3.05,
+   "pressure_kpa_95": 8.99,
+   "hose_holds_g": 14
+  },
+  "brine, 4.8 mm, 2.0 g/s wanted": {
+   "pump_rpm": 59,
+   "flow_g_s_5_50": [
+    2.0,
+    2.0
+   ],
+   "starved_share": 0.0,
+   "suction_kpa_95": 2.48,
+   "pressure_kpa_95": 7.42,
+   "hose_holds_g": 32
+  }
+ },
+ "dose_error_g_95_and_99_percent": {
+  "cream, last 15 g slow": {
+   "error": [
+    0.36,
+    0.47
+   ],
+   "tolerance": 4,
+   "outside_tolerance": 0.0
+  },
+  "cream, last 10 g slow": {
+   "error": [
+    0.36,
+    0.47
+   ],
+   "tolerance": 4,
+   "outside_tolerance": 0.0
+  },
+  "tomato, last 15 g slow": {
+   "error": [
+    0.64,
+    0.79
+   ],
+   "tolerance": 5,
+   "outside_tolerance": 0.0
+  },
+  "tomato, last 10 g slow": {
+   "error": [
+    0.64,
+    0.79
+   ],
+   "tolerance": 5,
+   "outside_tolerance": 0.0
+  },
+  "spice, last 15 g slow": {
+   "error": [
+    0.45,
+    0.58
+   ],
+   "tolerance": 1.5,
+   "outside_tolerance": 0.0
+  },
+  "spice, last 3 g slow": {
+   "error": [
+    0.45,
+    0.58
+   ],
+   "tolerance": 1.5,
+   "outside_tolerance": 0.0
+  },
+  "brine, last 15 g slow": {
+   "error": [
+    0.32,
+    0.42
+   ],
+   "tolerance": 1.0,
+   "outside_tolerance": 0.0
+  },
+  "brine, last 2 g slow": {
+   "error": [
+    0.32,
+    0.42
+   ],
+   "tolerance": 1.0,
+   "outside_tolerance": 0.0
+  }
+ },
+ "dosing_time_s_50_95": {
+  "cream_mushroom": {
+   "last 15 g slow for all": [
+    88,
+    94
+   ],
+   "slow part per liquid 10/10/3/2 g": [
+    57,
+    58
+   ]
+  },
+  "rose": {
+   "last 15 g slow for all": [
+    69,
+    74
+   ],
+   "slow part per liquid 10/10/3/2 g": [
+    53,
+    55
+   ]
+  },
+  "tomato": {
+   "last 15 g slow for all": [
+    67,
+    71
+   ],
+   "slow part per liquid 10/10/3/2 g": [
+    48,
+    49
+   ]
+  },
+  "ravioli_cream": {
+   "last 15 g slow for all": [
+    61,
+    65
+   ],
+   "slow part per liquid 10/10/3/2 g": [
+    41,
+    42
+   ]
+  },
+  "gnocchi_rose": {
+   "last 15 g slow for all": [
+    58,
+    61
+   ],
+   "slow part per liquid 10/10/3/2 g": [
+    45,
+    47
+   ]
+  },
+  "ragu": {
+   "last 15 g slow for all": [
+    40,
+    43
+   ],
+   "slow part per liquid 10/10/3/2 g": [
+    25,
+    26
+   ]
+  }
+ },
+ "left_in_jug_g_5_50_95": {
+  "cream 80 g, 3 s tipped": [
+   6,
+   10,
+   18
+  ],
+  "cream 80 g, 8 s tipped": [
+   3,
+   6,
+   11
+  ],
+  "cream 200 g, 3 s tipped": [
+   6,
+   11,
+   20
+  ],
+  "cream 200 g, 8 s tipped": [
+   4,
+   7,
+   12
+  ],
+  "cream 340 g, 3 s tipped": [
+   7,
+   12,
+   22
+  ],
+  "cream 340 g, 8 s tipped": [
+   4,
+   8,
+   13
+  ],
+  "tomato 80 g, 3 s tipped": [
+   35,
+   51,
+   75
+  ],
+  "tomato 80 g, 8 s tipped": [
+   23,
+   37,
+   48
+  ],
+  "tomato 200 g, 3 s tipped": [
+   39,
+   56,
+   82
+  ],
+  "tomato 200 g, 8 s tipped": [
+   26,
+   41,
+   52
+  ],
+  "tomato 340 g, 3 s tipped": [
+   44,
+   62,
+   91
+  ],
+  "tomato 340 g, 8 s tipped": [
+   29,
+   45,
+   58
+  ]
+ },
+ "jug_stream": {
+  "20 deg/s": {
+   "inside_the_mouth_by_mm_1_50": [
+    92,
+    124
+   ],
+   "hits_wall_at_mm_from_closed_end_5_95": [
+    -4,
+    129
+   ],
+   "speed_there_m_s_50_99": [
+    2.6,
+    2.8
+   ]
+  },
+  "40 deg/s": {
+   "inside_the_mouth_by_mm_1_50": [
+    92,
+    124
+   ],
+   "hits_wall_at_mm_from_closed_end_5_95": [
+    -4,
+    130
+   ],
+   "speed_there_m_s_50_99": [
+    2.6,
+    2.8
+   ]
+  },
+  "60 deg/s": {
+   "inside_the_mouth_by_mm_1_50": [
+    92,
+    123
+   ],
+   "hits_wall_at_mm_from_closed_end_5_95": [
+    -4,
+    129
+   ],
+   "speed_there_m_s_50_99": [
+    2.6,
+    2.8
+   ]
+  },
+  "120 deg/s": {
+   "inside_the_mouth_by_mm_1_50": [
+    92,
+    122
+   ],
+   "hits_wall_at_mm_from_closed_end_5_95": [
+    -4,
+    130
+   ],
+   "speed_there_m_s_50_99": [
+    2.7,
+    2.9
+   ]
+  }
+ }
+}

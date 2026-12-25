@@ -31,7 +31,7 @@ def default_params():
     d = M["drum"]
     return dict(load="d_penne", seed=0, cook_deg=d["cook_deg"], pour_deg=d["pour_deg"], tilt_dps=10.0, tilt_acc=40.0,
                 rpm=0.0, hold=2.0, dx=0.0, dy=0.0, bowl_dx=0.0, bowl_dy=0.0,
-                funnel=asdict(Funnel()), pour_y=Bowl().y, deck_drop=0.0, sleeve=0.0, sleeve_gap=0.015, sleeve_part="full", rpm_after=0.0, halt_deg=None, halt_s=0.0, ribs=3,
+                funnel=asdict(Funnel()), pour_y=Bowl().y, deck_drop=0.0, sleeve=0.0, sleeve_gap=0.015, sleeve_part="full", collar=0.0, cover_up=0.0, second_turn=0.0, weigh_s=3.0, flip_s=0.0, flip_ramp=0.25, rpm_after=0.0, turn_delay=-0.3, stop_with_hook=False, halt_deg=None, halt_s=0.0, ribs=3,
                 mu_ff=0.30, a_ff=0.010, mu_drum=0.20, a_drum=0.010, mu_fun=0.25, a_fun=0.010, mu_bowl=0.35,
                 damp=0.8, dt=0.002, solref=0.005, condim=4)
 
@@ -48,7 +48,8 @@ def funnel_shell(F: Funnel, nq=4):
     """square-to-round sheet metal: 4 flat triangles and 4 quarter cones.  Returns list of triangles (world, outlet at x=0)"""
     x, y0, y1 = F.lx / 2, F.y - F.front, F.y + F.back
     zr = F.top_z if F.rear_top_z is None else F.rear_top_z
-    C = [np.array([x, y1, zr]), np.array([-x, y1, zr]), np.array([-x, y0, F.top_z]), np.array([x, y0, F.top_z])]
+    xr = x if F.rear_lx is None else F.rear_lx / 2
+    C = [np.array([xr, y1, zr]), np.array([-xr, y1, zr]), np.array([-x, y0, F.top_z]), np.array([x, y0, F.top_z])]
     def p(a):
         r = F.out_d / 2 / (max(abs(np.cos(a)), abs(np.sin(a))) if F.square else 1.0)
         return np.array([r * np.cos(a), F.y + r * np.sin(a), F.out_z])
@@ -58,6 +59,14 @@ def funnel_shell(F: Funnel, nq=4):
         for j in range(nq):
             tris.append(np.array([C[k], p(a0 + j * np.pi / 2 / nq), p(a0 + (j + 1) * np.pi / 2 / nq)]))
         tris.append(np.array([C[k], C[(k + 1) % 4], p(a0 + np.pi / 2)]))
+    if F.ear:                                                    # upright corner plates: on the rear edge and along the sides up to the front edge
+        up = np.array([0, 0, F.ear])
+        for sg, q, f in ((1, C[0], C[3]), (-1, C[1], C[2])):
+            tris += [np.array([q, q + up, q - np.array([sg * F.ear_w, 0, 0])]), np.array([q, q + up, f])]
+    if F.lip:                                                    # level strip that turns back what climbs the rear wall
+        a, b = C[0], C[1]
+        q = np.array([0, -F.lip, 0])
+        tris += [np.array([a, b, a + q]), np.array([b, b + q, a + q])]
     return tris
 
 
@@ -69,6 +78,8 @@ def funnel_xml(F: Funnel, t=0.012, rgba="0.70 0.75 0.80 0.35"):
         n /= np.linalg.norm(n)
         if (tri.mean(0) - c) @ n < 0:
             n = -n
+        if np.ptp(tri[:, 2]) < 1e-9:                             # the level lip is thickened upwards: its lower face is exact
+            n = np.array([0, 0, 1.0])
         a, b = prism(f"funnel{i}", tri, n, t, rgba)
         ms += a
         gs += b
@@ -94,7 +105,7 @@ def bowl_geoms(B: Bowl, dx=0.0, dy=0.0, n=28, t=0.008, rgba="0.86 0.78 0.66 0.55
     return s
 
 
-def sleeve_geoms(F: Funnel, B: Bowl, d_in, gap, n=24, t=0.004, rgba="0.45 0.60 0.75 0.40", part="full"):
+def sleeve_geoms(F: Funnel, B: Bowl, d_in, gap, n=24, t=0.004, rgba="0.45 0.60 0.75 0.40", part="full", collar=0.0):
     """short tube between funnel outlet and bowl; it sits on the trough slide and is under the funnel when the trough is parked.
     part="rear": only the rear half (a curved plate on the front end of the trough)"""
     z1, z0 = F.out_z - 0.003, B.rim_z + gap
@@ -105,6 +116,45 @@ def sleeve_geoms(F: Funnel, B: Bowl, d_in, gap, n=24, t=0.004, rgba="0.45 0.60 0
             continue
         s += (f'<geom name="funnelsleeve{i}" class="wall" type="box" size="{t/2} {d_in/2*np.tan(np.pi/n)+0.0006:.6g} {(z1-z0)/2:.6g}" '
               f'pos="{(d_in/2+t/2)*np.cos(a):.6g} {F.y+(d_in/2+t/2)*np.sin(a):.6g} {(z0+z1)/2:.6g}" quat="{g.f(g.quat_z(a))}" rgba="{rgba}"/>')
+        if collar:                                               # flat ring around the lower end, outer diameter `collar`: covers the gap to the bowl rim
+            r0, r1 = d_in / 2, collar / 2
+            s += (f'<geom name="funnelcollar{i}" class="wall" type="box" size="{(r1-r0)/2:.6g} {r1*np.tan(np.pi/n)+0.0006:.6g} 0.0015" '
+                  f'pos="{(r0+r1)/2*np.cos(a):.6g} {F.y+(r0+r1)/2*np.sin(a):.6g} {z0+0.0015:.6g}" quat="{g.f(g.quat_z(a))}" rgba="{rgba}"/>')
+    return s
+
+
+WHEEL = dict(x=-0.120, y=0.365, R=0.272, hole=0.100, handoff=(-0.197, 0.213))     # x from the pour point; hand-off station stays open: the bowl is lifted out there
+
+
+def on_cover(x, y, by=0.245):
+    """is (x, y) over the cover plate?  Wheel disc without: ring for the tube, slot to the front for the tube when the trough moves, hand-off station"""
+    W = WHEEL
+    return ((np.hypot(x - W["x"], y - W["y"]) < W["R"]) & (np.hypot(x, y - by) > W["hole"]) & ~((np.abs(x) < W["hole"]) & (y < by))
+            & (np.hypot(x - W["handoff"][0], y - W["handoff"][1]) > W["hole"]))
+
+
+def cover_geoms(B, up, edge=0.015, t=0.003, rgba="0.55 0.60 0.65 0.6"):
+    """plate `up` above the rims (lower face), all its edges turned up by `edge`"""
+    z, s, k, W = B.rim_z + up, "", 0, WHEEL
+    X, h = np.arange(-0.400, 0.1601, 0.002), 0.010
+    for y in np.arange(W["y"] - W["R"] + h / 2, W["y"] + W["R"], h):
+        o = np.flatnonzero(np.diff(np.r_[0, on_cover(X, np.full_like(X, y), B.y).astype(int), 0]))
+        for a, b in zip(o[::2], o[1::2]):
+            x0, x1 = X[a], X[b - 1]
+            if x1 - x0 > 0.003:
+                s += f'<geom name="cover{k}" class="wall" type="box" size="{(x1-x0)/2:.5g} {h/2:.5g} {t/2}" pos="{(x0+x1)/2:.5g} {y:.5g} {z+t/2:.5g}" rgba="{rgba}"/>'
+                k += 1
+    E = []                                                       # edge pieces: centre, direction
+    for cx, cy, r, out in ((W["x"], W["y"], W["R"], -1), (0.0, B.y, W["hole"], 1), (*W["handoff"], W["hole"], 1)):
+        n = int(2 * np.pi * r / 0.02)
+        for a in np.arange(n) * 2 * np.pi / n:
+            q = r + out * 0.003
+            E.append((cx + q * np.cos(a), cy + q * np.sin(a), a + np.pi / 2, np.pi * r / n + 0.001))
+    E += [(sg * (W["hole"] + 0.003), y, np.pi / 2, 0.0105) for sg in (-1, 1) for y in np.arange(0.080, B.y, 0.02)]
+    for x, y, a, l in E:
+        if on_cover(np.array([x]), np.array([y]), B.y)[0]:
+            s += f'<geom name="cover{k}" class="wall" type="box" size="{l:.5g} 0.001 {edge/2}" pos="{x:.5g} {y:.5g} {z+t+edge/2:.5g}" quat="{g.f(g.quat_z(a))}" rgba="{rgba}"/>'
+            k += 1
     return s
 
 
@@ -184,7 +234,7 @@ def build(P):
     body = g.drum_body(drum, ribs=P["ribs"], casing=True).replace('<body name="drumtilt" pos="0 ', f'<body name="drumtilt" pos="{P["dx"]:.6g} ')
     xml = (head + '<worldbody><light pos="0.8 -1.2 2.6" dir="-.45 .6 -.7"/>'
            + f'<geom name="floor" type="plane" size="3 3 0.1" pos="0 0 {B.deck_z}" rgba="0.93 0.93 0.92 1" class="wall"/>'
-           + body + ("" if P.get("nofunnel") else fg + bowl_geoms(B, P["bowl_dx"], P["bowl_dy"]) + (sleeve_geoms(F, B, P["sleeve"], P["sleeve_gap"], part=P["sleeve_part"]) if P["sleeve"] else "")) + g.food_xml(kinds, pos, quat, g.FOOD_ATTR) + "</worldbody></mujoco>")
+           + body + ("" if P.get("nofunnel") else fg + bowl_geoms(B, P["bowl_dx"], P["bowl_dy"]) + (sleeve_geoms(F, B, P["sleeve"], P["sleeve_gap"], part=P["sleeve_part"], collar=P["collar"]) if P["sleeve"] else "") + (cover_geoms(B, P["cover_up"]) if P["cover_up"] else "")) + g.food_xml(kinds, pos, quat, g.FOOD_ATTR) + "</worldbody></mujoco>")
     m = mujoco.MjModel.from_xml_string(xml)
     # food first in the model? the drum joints come first, food after (same order as in fill_drum)
     q = q.copy()
@@ -194,7 +244,7 @@ def build(P):
         q[a] += P["dx"]
         q[a + 1] += P["dy"]
     g.set_surfaces(m, P["mu_ff"], P["a_ff"], {"drum": (P["mu_drum"], P["a_drum"]), "rib": (P["mu_drum"], P["a_drum"]), "casing": (P["mu_fun"], P["a_fun"]),
-                                              "funnel": (P["mu_fun"], P["a_fun"]), "bowl": (P["mu_bowl"], P["a_fun"]), "floor": (1.0, 0.2)})
+                                              "funnel": (P["mu_fun"], P["a_fun"]), "cover": (P["mu_fun"], P["a_fun"]), "bowl": (P["mu_bowl"], P["a_fun"]), "floor": (1.0, 0.2)})
     return m, drum, F, B, kinds, q, spin
 
 
@@ -235,10 +285,26 @@ def run_pour(over=None, keep=None, hook=None):
     rec_v = []
     crossed = np.zeros(len(kinds), bool)
     seen_f, seen_b = np.zeros(len(kinds), bool), np.zeros(len(kinds), bool)       # was ever inside the funnel / inside the bowl
-    for i in range(int(T / dt)):
+    T1, after1, i = T, np.nan, -1
+    past = np.full((len(kinds), 2), np.nan)                      # where a piece passes the height of the bowl rim
+    while True:
+        i += 1
+        if i >= int(T / dt):
+            if not P["second_turn"] or T > T1:
+                break
+            after1 = float(masses[in_d & solid].sum() * 1000)   # the scale says: more than 2 % of the pasta missing -> wait weigh_s, turn once more
+            if after1 <= 0.02 * masses[solid].sum() * 1000:
+                break
+            T = T1 + P["weigh_s"] + P["second_turn"]
         t = i * dt
         b, bv = tt.at(t)
-        w = om if t < T_tilt - 0.3 else max(om, P["rpm_after"] * 2 * np.pi / 60)
+        w = om if t < T_tilt + P["turn_delay"] else max(om, P["rpm_after"] * 2 * np.pi / 60)
+        if T1 <= t < T1 + P["weigh_s"]:
+            w = 0.0
+        if P["flip_s"] and t > T_tilt + P["turn_delay"]:          # turn to and fro: +rpm for flip_s, ramp of flip_ramp, -rpm for flip_s, ...
+            u = (t - T_tilt - P["turn_delay"]) % (2 * (P["flip_s"] + P["flip_ramp"]))
+            a1, a2, a3 = P["flip_s"], P["flip_s"] + P["flip_ramp"], 2 * P["flip_s"] + P["flip_ramp"]
+            w *= 1.0 if u < a1 else 1 - 2 * (u - a1) / P["flip_ramp"] if u < a2 else -1.0 if u < a3 else -1 + 2 * (u - a3) / P["flip_ramp"]
         spin += w * dt
         d.qpos[q1], d.qpos[q2] = np.radians(90 - b), spin
         d.qvel[v1], d.qvel[v2] = -np.radians(bv), w
@@ -253,6 +319,8 @@ def run_pour(over=None, keep=None, hook=None):
             seen_f |= in_f
             seen_b |= (rb < B.top_r - 0.004) & (x[:, 2] < B.rim_z)
             now = x[:, 2] < B.rim_z
+            q = now & np.isnan(past[:, 0])
+            past[q] = x[q, :2]
             nw = now & ~crossed & (rb < B.top_r)
             if nw.any():
                 for k in np.where(nw)[0]:
@@ -264,12 +332,13 @@ def run_pour(over=None, keep=None, hook=None):
             tcount += int((in_d & (r > drum.r + 0.006) & (s < drum.length - 0.03)).sum())
             hist.append((t, b, float(masses[in_d].sum()), float(masses[in_f].sum()), float(masses[in_b].sum())))
             if t > T_tilt + 0.5 and x_old is not None:           # stop early once drum and funnel are empty and the bowl is at rest
-                calm = not in_d.any() and not in_f.any() and (not in_b.any() or np.linalg.norm(x[in_b] - x_old[in_b], axis=1).max() < 0.03 * 5 * dt)
+                out = ~(in_d | in_f | in_b)
+                calm = not in_d.any() and not in_f.any() and not (out.any() and np.linalg.norm(x[out] - x_old[out], axis=1).max() > 0.05 * 5 * dt) and (not in_b.any() or np.linalg.norm(x[in_b] - x_old[in_b], axis=1).max() < 0.03 * 5 * dt)
                 still = still + 1 if calm else 0
             x_old = x.copy()
         if hook:
             hook(m, d, t, i)
-        elif still >= 25:
+        if still >= 25 and (P["stop_with_hook"] or not hook):
             break
     if g.unstable(d):
         raise RuntimeError("run blew up")
@@ -280,12 +349,16 @@ def run_pour(over=None, keep=None, hook=None):
     rb = np.hypot(x[:, 0] - P["bowl_dx"], x[:, 1] - B.y - P["bowl_dy"])
     in_b = (rb < B.top_r + 0.003) & (x[:, 2] < B.rim_z + 0.06) & (x[:, 2] > B.deck_z)
     in_f = (~in_d) & (~in_b) & (x[:, 2] > F.out_z - 0.03) & (x[:, 2] < F.top_z + 0.05) & (np.abs(x[:, 0]) < F.lx / 2 + 0.02) & (x[:, 1] > F.y - F.front - 0.02) & (x[:, 1] < F.y + F.back + 0.02)
+    if P["sleeve"]:                                              # a lump that hangs in the tube is stuck, not spilled
+        in_f |= (~in_d) & (~in_b) & (rb < P["sleeve"] / 2 + 0.005) & (x[:, 2] > B.rim_z) & (x[:, 2] < F.out_z)
     hang = np.zeros(len(kinds), bool)
     for k in np.where(kinds_a == "chain")[0]:                                       # a strand that hangs over the rim of the bowl counts as spilled
         y = d.xipos[links[k]]
         hang[k] = bool(((np.hypot(y[:, 0] - P["bowl_dx"], y[:, 1] - B.y - P["bowl_dy"]) > B.top_r + 0.008) & (y[:, 2] < B.rim_z - 0.004)).any())
     in_b &= ~hang
     lost = ~(in_d | in_b | in_f)
+    cov = lost & on_cover(x[:, 0], x[:, 1], B.y) & (x[:, 2] > B.rim_z) & (x[:, 2] < B.rim_z + 0.08) if P["cover_up"] else np.zeros(len(kinds), bool)
+    hand = lost & ~cov & (np.hypot(past[:, 0] - WHEEL["handoff"][0], past[:, 1] - WHEEL["handoff"][1]) < B.top_r)
     tot = masses.sum()
     H = np.array(hist)
     out95 = H[np.argmax(H[:, 2] < 0.05 * tot), :2] if (H[:, 2] < 0.05 * tot).any() else [np.nan, np.nan]
@@ -299,9 +372,12 @@ def run_pour(over=None, keep=None, hook=None):
                lost_missed_funnel_g=float(masses[lost & ~seen_f].sum() * 1000), lost_missed_bowl_g=float(masses[lost & seen_f & ~seen_b].sum() * 1000),
                lost_out_of_bowl_g=float(masses[lost & seen_b].sum() * 1000),
                lost_where=[[round(float(v) * 1000) for v in x[k]] for k in np.where(lost)[0][:4]],
+               cover_g=float(masses[cov].sum() * 1000), handoff_bowl_g=float(masses[hand].sum() * 1000), beside_g=float(masses[lost & ~cov & ~hand].sum() * 1000),
+               beside_where=[[None if np.isnan(v) else round(float(v) * 1000) for v in past[k]] for k in np.where(lost & ~cov)[0][:4]], drum_solid_after_first_g=after1,
                hang_over_rim_g=float(masses[hang].sum() * 1000), t_end=round(t, 2),
                total_g=float(tot * 1000), wall_s=round(time.time() - t_wall, 1))
     res["ok"] = bool(res["solid_in_bowl"] >= 0.98 and res["lost_g"] < 0.05 and res["funnel_solid_g"] < 0.05)
+    res["ok_cover"] = bool(res["solid_in_bowl"] >= 0.98 and res["funnel_solid_g"] < 0.05 and not (lost & ~cov).any())
     if keep is not None:
         keep.update(m=m, d=d, hist=H, P=P)
     return res

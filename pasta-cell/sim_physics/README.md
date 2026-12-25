@@ -1,7 +1,8 @@
 # Physics tests for the pasta machine
 
 These scripts test the shape and the process of the machine before metal is bought. All numbers for sizes and speeds come from
-`config/machine.yaml` and `docs/spec.md` (rev B).
+`config/machine.yaml` and `docs/spec.md`. The first design (rev B: cold pasta heated in the drum) is frozen in `revb/`, so its tests can
+still be repeated. The files that start with `rc_` test the present design (rev C: hot water bath, jug on a scale, half lids).
 
 * What we found, round by round: [`test-log.md`](test-log.md)
 * Final numbers: [`results.json`](results.json) (made by `collect.py` from the files in `results/`)
@@ -16,7 +17,24 @@ Python 3.13:
 Pictures of the 3D scenes also need the software renderer OSMesa (`apt install libosmesa6`).
 Fillings of cups and drum are stored in a temporary folder. Set `SIM_CACHE=/some/folder` to choose where.
 
-## Run
+## Run the tests of the present design (rev C)
+
+| Test | Command | Time on 4 cores | Writes to `results/` |
+|---|---|---|---|
+| 1. Dip in the hot water | `python3 rc_dip.py` | 10 min | `rc_dip.json` |
+| 1b. Hot wet pasta out of the basket | `python3 rc_tip.py 8` | 6 min | `rc_tip.json` |
+| 2. Drum with sauce and extras | `python3 rc_drum.py` | 3 min | `rc_drum.json` |
+| 3. Funnel and pour | `python3 rc_pour.py` (or one stage: `landing`, `base`, `lip`, `hold`, `final`, `halt`, `collar`, `low`, `low_final`, `second_turn`, `second_turn_sticky`) | 1 h | `rc_pour.json` |
+| 4. and 6. Jug, pumps, hoses, dose error | `python3 rc_pumps.py` | 2 min | `rc_pumps.json` |
+| 5. Cold holding under the half lids | `python3 rc_lids.py` | 15 min | `rc_lids.json` |
+| 5b. How many lid openings a cup may see | `python3 rc_rule.py` | 5 min | `rc_rule.json` |
+| 7. Orders per hour | `python3 rc_queue.py` | 1 min | `rc_queue.json` |
+| Pictures | `python3 rc_pictures.py` | seconds | `pictures/rc_*.png` |
+| One summary file | `python3 collect.py` | seconds | `results.json` |
+
+The times are rough. Other work on the same computer makes them longer.
+
+## Run the tests of the first design (rev B)
 
 | Test | Command | Time on 4 cores | Writes |
 |---|---|---|---|

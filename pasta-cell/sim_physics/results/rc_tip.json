@@ -1,0 +1,185 @@
+{
+ "note": "hot wet portion out of the basket; friction on the basket wall 0.44, all other errors random",
+ "cases": {
+  "penne, 10 mN per touching point": {
+   "trials": 8,
+   "passed": 8,
+   "pass_rate": 1.0,
+   "ci95": [
+    0.676,
+    1.0
+   ],
+   "in_drum_mean": 1.0,
+   "in_drum_p5": 1.0,
+   "spilled_trials": 0,
+   "lost_g_mean": 0.0,
+   "lost_g_max": 0.0,
+   "hit_arm_trials": 0,
+   "cup_g_mean": 0.0,
+   "cup_g_p95": 0.0,
+   "cup_over_8g": 0,
+   "tunnel": 0,
+   "errors": 0
+  },
+  "penne, 20 mN per touching point": {
+   "trials": 8,
+   "passed": 8,
+   "pass_rate": 1.0,
+   "ci95": [
+    0.676,
+    1.0
+   ],
+   "in_drum_mean": 0.9984,
+   "in_drum_p5": 0.9919,
+   "spilled_trials": 0,
+   "lost_g_mean": 0.0,
+   "lost_g_max": 0.0,
+   "hit_arm_trials": 0,
+   "cup_g_mean": 0.47,
+   "cup_g_p95": 2.4,
+   "cup_over_8g": 0,
+   "tunnel": 0,
+   "errors": 0
+  },
+  "penne, 40 mN per touching point": {
+   "trials": 8,
+   "passed": 7,
+   "pass_rate": 0.875,
+   "ci95": [
+    0.529,
+    0.978
+   ],
+   "in_drum_mean": 0.9782,
+   "in_drum_p5": 0.9067,
+   "spilled_trials": 1,
+   "lost_g_mean": 1.87,
+   "lost_g_max": 14.9,
+   "hit_arm_trials": 0,
+   "cup_g_mean": 4.67,
+   "cup_g_p95": 18.3,
+   "cup_over_8g": 1,
+   "tunnel": 0,
+   "errors": 0
+  },
+  "ravioli, 10 mN per touching point": {
+   "trials": 8,
+   "passed": 8,
+   "pass_rate": 1.0,
+   "ci95": [
+    0.676,
+    1.0
+   ],
+   "in_drum_mean": 1.0,
+   "in_drum_p5": 1.0,
+   "spilled_trials": 0,
+   "lost_g_mean": 0.0,
+   "lost_g_max": 0.0,
+   "hit_arm_trials": 0,
+   "cup_g_mean": 0.0,
+   "cup_g_p95": 0.0,
+   "cup_over_8g": 0,
+   "tunnel": 0,
+   "errors": 0
+  },
+  "ravioli, 20 mN per touching point": {
+   "trials": 8,
+   "passed": 8,
+   "pass_rate": 1.0,
+   "ci95": [
+    0.676,
+    1.0
+   ],
+   "in_drum_mean": 1.0,
+   "in_drum_p5": 1.0,
+   "spilled_trials": 0,
+   "lost_g_mean": 0.0,
+   "lost_g_max": 0.0,
+   "hit_arm_trials": 0,
+   "cup_g_mean": 0.0,
+   "cup_g_p95": 0.0,
+   "cup_over_8g": 0,
+   "tunnel": 0,
+   "errors": 0
+  },
+  "ravioli, 40 mN per touching point": {
+   "trials": 8,
+   "passed": 8,
+   "pass_rate": 1.0,
+   "ci95": [
+    0.676,
+    1.0
+   ],
+   "in_drum_mean": 0.9972,
+   "in_drum_p5": 0.9887,
+   "spilled_trials": 0,
+   "lost_g_mean": 0.0,
+   "lost_g_max": 0.0,
+   "hit_arm_trials": 0,
+   "cup_g_mean": 0.62,
+   "cup_g_p95": 2.5,
+   "cup_over_8g": 0,
+   "tunnel": 0,
+   "errors": 0
+  },
+  "gnocchi, 10 mN per touching point": {
+   "trials": 8,
+   "passed": 8,
+   "pass_rate": 1.0,
+   "ci95": [
+    0.676,
+    1.0
+   ],
+   "in_drum_mean": 1.0,
+   "in_drum_p5": 1.0,
+   "spilled_trials": 0,
+   "lost_g_mean": 0.0,
+   "lost_g_max": 0.0,
+   "hit_arm_trials": 0,
+   "cup_g_mean": 0.0,
+   "cup_g_p95": 0.0,
+   "cup_over_8g": 0,
+   "tunnel": 0,
+   "errors": 0
+  },
+  "gnocchi, 20 mN per touching point": {
+   "trials": 8,
+   "passed": 8,
+   "pass_rate": 1.0,
+   "ci95": [
+    0.676,
+    1.0
+   ],
+   "in_drum_mean": 1.0,
+   "in_drum_p5": 1.0,
+   "spilled_trials": 0,
+   "lost_g_mean": 0.0,
+   "lost_g_max": 0.0,
+   "hit_arm_trials": 0,
+   "cup_g_mean": 0.0,
+   "cup_g_p95": 0.0,
+   "cup_over_8g": 0,
+   "tunnel": 0,
+   "errors": 0
+  },
+  "gnocchi, 40 mN per touching point": {
+   "trials": 8,
+   "passed": 6,
+   "pass_rate": 0.75,
+   "ci95": [
+    0.409,
+    0.929
+   ],
+   "in_drum_mean": 0.9881,
+   "in_drum_p5": 0.9452,
+   "spilled_trials": 0,
+   "lost_g_mean": 0.0,
+   "lost_g_max": 0.0,
+   "hit_arm_trials": 0,
+   "cup_g_mean": 3.0,
+   "cup_g_p95": 13.8,
+   "cup_over_8g": 1,
+   "tunnel": 0,
+   "errors": 0
+  }
+ }
+}
