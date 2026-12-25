@@ -48,15 +48,16 @@ By hand: chilled cooked pasta into boiling water in a basket, sauce into the dru
 
 If 0.1 to 0.5 fail, stop here. The cooker can still be used by hand or sold. Nothing else has been bought.
 
-### Stage 1: the first half, a building stage and not for daily use
-Stand, funnel, wash trough, water bath, sauce pumps with the jug on its scale, control cabinet with stop button, both overheat cut-outs, and guards with a locked door
-around everything that moves by itself, also from below (bottom sheets under the bath and under the cook head). The technician moves the baskets for the tests, with the basket handle and long gloves, and only after the machine has stopped and the door has unlocked. The machine doses the sauce, heats, mixes, pours, rinses.
+### Stage 1: the closed machine without its loader, a building stage and not for daily use
+Whole frame, stand, funnel, wash trough, bowl wheel, window with its locked flap, water bath, chilled counter (empty), sauce pumps with the jug on its scale, control cabinet with stop button, both overheat cut-outs,
+all panels also from below, and the three locked doors. Of the loader only the rails, carriages, belt motor and belt wheels go in now, because they cannot be reached later. The motor gets no power yet.
+**Nothing moves by motor while a panel is missing or a door is open, not even slowly.** A single motor may turn on the bench without the part it drives. The technician moves the baskets for the tests, with the basket handle and long gloves, and only after the machine has stopped and the door has unlocked. The machine doses the sauce, heats, mixes, pours, rinses.
 **Not for daily work in this state.** A person would have to lift dripping baskets from 96 C water over the drum mouth at chest height, and every opened door stops the machine.
 That invites people to bypass the door switches. A half automatic machine for every day would need its own loading place outside the guard; it has not been designed.
 
 | Test | Pass if |
 |---|---|
-| 1.1 Stop button, thermostat, bath level (section 6, S1 to S4, S11, S12 and S16) | all pass |
+| 1.1 Stop button, thermostat, bath level (section 6: S1 to S6, S8 to S14, S16 and S17) | all pass |
 | 1.2 Each pump, 20 doses into the jug, checked on a second scale | cream and tomato within 5 g, spice paste within 1.5 g, salt water within 1 g |
 | 1.3 Bath: 10 baskets one after the other, every 4 minutes | water never below 92 C, coldest piece of each basket 75 C or more after the set time |
 | 1.4 30 dishes in a row with water-based dummy food, then 30 real ones | no stop that needs a tool, every dish at 75 C or more, every bowl within 5 % of its target weight |
@@ -65,8 +66,8 @@ That invites people to bypass the door switches. A half automatic machine for ev
 If money or space is tight, stop after stage 0: the cooker alone already does the stirring, and it is a finished product with its maker's own protections.
 
 ### Stage 2: the loader
-Frame, rails, mast, arm, cup tool, chilled counter with cup rack and the two half lids.
-**The panels, the three doors and their switches are mounted before the loader moves faster than 10 % of its speed.** The lift pushes with an estimated 850 to 1,700 N, far more than a hand can stand.
+Mast, lift, arm, cup tool, cable chains, cup rack with its fans and the two half lids. Main switch off and padlocked while they go in; a few panels come off for it.
+**Every panel, door, lock and the flap is back before the first motor of the loader gets power.** The lift pushes with an estimated 850 to 1,700 N, far more than a hand can stand.
 Positions are taught with all doors and the flap closed, looking through the panes, at 10 % speed at most. To measure or adjust something inside: main switch off, padlock on, then open the door. Nobody is inside while a drive has power.
 
 | Test | Pass if |
@@ -78,10 +79,8 @@ Positions are taught with all doors and the flap closed, looking through the pan
 | 2.5 Lids | open and close 200 times, closed: no gap wider than 3 mm; loggers in the middle and in the top layer of a cup of cheese, meat sauce, ravioli and penne, 3 hours in the warm kitchen, lids opened as in a busy hour: note after how many openings each passes 5 C, and set the limits in `machine.yaml` below that |
 | 2.6 Power cut with a full cup in the air | arm does not drop, cup stays in the tool |
 
-### Stage 3: bowls, guards, service
-The steps in the 3D model mount window, flap and covers together with the other guards, before the first fast movement. That order counts.
-
-Bowl wheel, bowl window with its locked flap, the last covers (bottom sheets behind the counter and at the back), touch screen.
+### Stage 3: screen, all tests, first weeks
+Touch screen and light tower. The order of the steps in the 3D model counts.
 
 | Test | Pass if |
 |---|---|
@@ -236,7 +235,7 @@ Meat never goes into the water bath, only into the drum.
 | No. | Do | Pass if |
 |---|---|---|
 | S1 | press each stop button during fast movement, during heating, while a cup is tipped | everything still within 0.5 s, heat off, arm does not sink more than 3 mm, no cup falls |
-| S2 | open each door during movement (use the service key if it is locked) | as S1; closing the door does not restart anything |
+| S2 | open each door while the machine runs empty: pull its red release handle | as S1; closing the door does not restart anything |
 | S3 | hold K1 to K7 closed one at a time by hand (electrician, power off side) and try to reset | reset refused each time |
 | S4 | (a) electrician, fire extinguisher at hand, one person at the stop button, stop by hand at 260 C at the latest: empty dry drum, turning, full power, one contact probe on the pot and one beside the bulb on the housing. The program's own temperature limit is raised for this test only and set back at once, both written down; (b) bulb thermostat taken off the machine and warmed in a heat block with a reference thermometer; (c) pull the plug of the infrared sensor. **No protection is ever bridged for a test** | (a) heat off before the pot is above 250 C, stays off until reset by hand; (b) it switches at its set temperature. Compare with (a): if the place beside the bulb was still cooler than that when the pot reached 250 C, the bulb is too slow and does not count as a second protection: ask the safety engineer for another one; (c) heat off |
 | S5 | try to open the window flap while the wheel turns and while the trough moves; open it and order a movement; pull the plug of its switch | flap stays locked during movement; with an open flap or no plug nothing behind it moves |

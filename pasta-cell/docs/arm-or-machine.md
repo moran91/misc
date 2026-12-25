@@ -29,7 +29,7 @@ It makes up to about 90 meals an hour.
 ## What would change the decision
 
 * **No machine builder nearby:** take A with the 10 kg arm. Cook head, bath, pumps, cups, bowl wheel, software and tests stay the same; only the loader is swapped.
-* **Fewer than about 30 pasta dishes a day:** stay at the cooker alone, loaded by hand. It does the stirring work for a small part of the money. (D would first need a safe loading place outside the guard. The first half of machine B is not that.)
+* **Fewer than about 30 pasta dishes a day:** stay at the cooker alone, loaded by hand. It does the stirring work for a small part of the money. (D would first need a safe loading place outside the guard. The machine body of B without its loader is not that.)
 * **More than about 100 a day:** two drums under the same loader, before anything else.
 
 ## How the numbers were found
