@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('exact boundary written by ShapeKit'),'2;1');
-FILE_NAME('body.step','2026-12-25T15:08:29Z',(''),(''),'ShapeKit 9b818382251d','ShapeKit 9b818382251d','');
+FILE_NAME('body.step','2026-12-25T17:47:21Z',(''),(''),'ShapeKit 9b818382251d','ShapeKit 9b818382251d','');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 /* Solids only: the assembly tree, notes and surface bodies of a source file are left out. */ENDSEC;
 DATA;
@@ -972,7 +972,7 @@ DATA;
 #965=PRESENTATION_STYLE_ASSIGNMENT((#964));
 #966=STYLED_ITEM('color',(#965),#958);
 #967=MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',(#966),#13);
-#968=DESCRIPTIVE_REPRESENTATION_ITEM('Clear polycarbonate','Clear polycarbonate');
+#968=DESCRIPTIVE_REPRESENTATION_ITEM('Clear polycarbonate 5 mm, UL 94 V-0','Clear polycarbonate 5 mm, UL 94 V-0');
 #969=REPRESENTATION('material name',(#968),#13);
 #970=PROPERTY_DEFINITION('material property','material name',#7);
 #971=PROPERTY_DEFINITION_REPRESENTATION(#970,#969);

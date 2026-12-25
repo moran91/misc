@@ -126,7 +126,8 @@ This is an overview for planning. The licensed electrician draws the final circu
 * **Two overheat cut-outs at the drum**, both wired into the coil circuit of K1 and K2, both reset by hand only:
   (a) a second infrared sensor that looks at the inner wall of the pot, with its own limit relay set to 230 C; a broken wire must also cut. Steam and grease on the lens would make it read too cold,
   so a small oil-free pump blows clean, dry air through collars at both infrared lenses the whole time, and a pressure switch near the lenses sits in the same coil circuit. Each collar has a small fixed restrictor (hole about 1.5 mm), so the switch can have a lower and an upper limit:
-  pump stopped, hose kinked or a hose off its collar all leave this window. Set both limits on the real machine, with each of these faults made on purpose (S16);
+  pump stopped, hose kinked or a hose off its collar all leave this window. Set both limits on the real machine, with each of these faults made on purpose (S16); a half kinked hose may stay unnoticed. The switch is an ordinary one: its output has to be on only inside the window,
+  through a relay, and the electrician has to judge what happens if this output sticks. That is why staff test it every morning (section 5);
   (b) a thermostat bulb on the fixed housing, set to about 234 C.
   Why two: the pot turns, so the bulb can only sit on the housing behind an air gap. Estimated, not measured: an empty pot at full power reaches 260 C after 2 to 2.5 minutes, when non-stick coatings start to break down,
   and could stand at 340 to 440 C before the bulb reacts. That is hot enough to light cooking oil. The software also stops at 190 C, but that is a wall temperature it calculates, not one it measures, and software is not a protection. Test S4 proves both on the real pot.
@@ -221,7 +222,7 @@ Meat never goes into the water bath, only into the drum.
 | When | What |
 |---|---|
 | After every dish | machine rinses the drum with hot water by itself |
-| Every morning, before the heat goes on | wipe both infrared lenses with a soft cloth, check that air comes out of their collars. After the first warm rinse the display of the limit relay and the food thermometer on the screen should agree within 10 C |
+| Every morning, before the heat goes on | wipe both infrared lenses with a soft cloth, check that air comes out of their collars. Switch the lens air off for a moment: the screen must report that the heat is blocked. After the first warm rinse the display of the limit relay and the food thermometer on the screen should agree within 10 C |
 | Every 4 hours of use | pump program "clean lines" |
 | Every 2 hours and before a longer pause | clean jug; look into the drum; if a film is left, start "extra wash"; skim the bath |
 | 4 used baskets are in the wet bay | take the stack out in its carrier with gloves; do not let it grow to 8 |
