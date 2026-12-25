@@ -32,7 +32,7 @@ machine has to show on the real parts before the next stage is worth its money.
 Each stage only starts when the one before has passed.
 
 ### Stage 0: the cooker alone, everything by hand
-Buy one cooker with electric tilt. Set it on a strong table under the hood, connected by the electrician. Use the pasta boiler or pot you already have.
+Buy one cooker with electric tilt. Set it on a strong table under the hood, connected by the electrician. Never leave it alone while it is on. Use the pasta boiler or pot you already have.
 By hand: chilled cooked pasta into boiling water in a basket, sauce into the drum, heat to 90 C, drain the pasta, tip it in, cheese, mix, pour into a bowl.
 
 | Test | Pass if |
@@ -43,13 +43,15 @@ By hand: chilled cooked pasta into boiling water in a basket, sauce into the dru
 | 0.4 Taste, blind, against the pan version | at least 4 of 5 tasters cannot pick the machine version as worse |
 | 0.5 Filled pasta | at most 1 piece in 12 torn |
 | 0.6 Rinse with 2 x 0.7 l hot water, 8 s spin each, then a white cloth | no food pieces, no smell of the last dish. Try once with one rinse only: it would save about 35 s per dish |
-| 0.7 Fill in the measuring sheet in `cooker-enquiry.md` | all values known, all clearances in `spec.md` still hold |
+| 0.7 Overheating (electrician, fire extinguisher at hand, hood on, nobody else near): empty DRY drum, full power, a contact probe on the pot, stop by hand at 240 C at the latest | note how fast the pot heats and whether the cooker cuts by itself. The two overheat cut-outs of stage 1 must both be proven the same way before anyone cooks in the finished machine (S4) |
+| 0.8 Fill in the measuring sheet in `cooker-enquiry.md` | all values known, all clearances in `spec.md` still hold |
 
 If 0.1 to 0.5 fail, stop here. The cooker can still be used by hand or sold. Nothing else has been bought.
 
 ### Stage 1: half automatic
-Stand, funnel, wash trough, water bath, sauce pumps with the jug on its scale, control cabinet with stop button. A person moves the cups; the machine doses the
-sauce, says when the pasta is done, heats, mixes, pours, rinses.
+Stand, funnel, wash trough, water bath, sauce pumps with the jug on its scale, control cabinet with stop button, both overheat cut-outs, and guards with a locked door
+around everything that moves by itself. A person moves the cups; the machine doses the sauce, says when the pasta is done, heats, mixes, pours, rinses.
+**No daily use without these guards**, not even "for a few days".
 
 | Test | Pass if |
 |---|---|
@@ -63,6 +65,8 @@ This stage already removes the standing-and-stirring work. If money or space is 
 
 ### Stage 2: the loader
 Frame, rails, mast, arm, cup tool, chilled counter with cup rack and the two half lids.
+**The panels, the three doors and their switches are mounted before the loader moves faster than 10 % of its speed.** The lift pushes with an estimated 850 to 1,700 N, far more than a hand can stand.
+Positions are taught with the key switch in "teach", the three-position switch held in the hand, at 10 % speed at most, one person alone inside the reach.
 
 | Test | Pass if |
 |---|---|
@@ -74,7 +78,7 @@ Frame, rails, mast, arm, cup tool, chilled counter with cup rack and the two hal
 | 2.6 Power cut with a full cup in the air | arm does not drop, cup stays in the tool |
 
 ### Stage 3: bowls, guards, service
-Bowl wheel, window with hand sensor, guards, door switches, touch screen.
+Bowl wheel, bowl window with its locked flap, the last covers (bottom sheet at the back), touch screen.
 
 | Test | Pass if |
 |---|---|
@@ -94,8 +98,9 @@ This is an overview for planning. The licensed electrician draws the final circu
 
 | Load | Feed | Rating | Notes |
 |---|---|---|---|
-| Cooker | own 230 V circuit | 5 kW, 22 A | 32 A breaker, 30 mA residual-current device of a type suited to power electronics (the electrician chooses), always earthed. The maker asks for a leakage breaker above 32 A |
-| Water bath | own 230 V circuit | about 3 kW, 13 A | 16 A breaker, 30 mA, through contactor K6 |
+| Cooker | own 230 V circuit | 5 kW, 22 A | cable 3 x 6 mm2 (2.5 mm2 would carry less than the breaker allows), 32 A breaker, 30 mA residual-current device of a type suited to power electronics (the electrician chooses), always earthed. The maker asks for a leakage breaker above 32 A |
+| Water bath | own 230 V circuit | about 3.4 kW, 15 A | cable 3 x 2.5 mm2, 16 A breaker, 30 mA, through contactor K6. Plug and socket in a waterproof box (IP66 or better) away from the steam |
+| Main switch | on the cabinet | lockable, red and yellow | cuts cooker, water bath and control cabinet together, so that a technician can lock everything off with one padlock. A label says: "The chilled counter stays on, pull its plug" |
 | Chilled counter | own socket on another circuit | about 0.3 kW | never switched off by the stop circuit: food has to stay cold |
 | Control cabinet | 230 V, 10 A, 30 mA | about 0.6 kW | feeds the two supplies below |
 | 48 V DC, 480 W | in the cabinet | motors X, Y, Z, wheel | through contactors K3 and K4 |
@@ -105,21 +110,29 @@ This is an overview for planning. The licensed electrician draws the final circu
 
 * Two red stop buttons (front right, rear left) and the switches of the three doors (loading, wet, cleaning), two contacts each, wired as two separate channels into one safety relay.
 * Blue reset button outside the guard, where the whole machine can be seen. Closing a door never restarts anything by itself.
-* The safety relay switches five contactors: **K1 and K2 in series** for the cooker's 230 V, **K3 and K4 in series** for the 48 V motor supply,
-  **K5** for the 24 V branch of tilt, grip, trough, lids and water valves. Each contactor for direct current uses its three poles in series.
-  One closed (feedback) contact of each goes in series into the reset loop, so a stuck contactor prevents the next start.
-  The safety engineer decides whether the 24 V branch needs a second contactor as well.
-* **Water bath:** contactor K6 switches its 230 V. The coil of K6 is fed from the K5 branch and runs through the level switch in the bath: no water or stop pressed, no heat.
+* The safety relay switches six contactors: **K1 and K2 in series** for the cooker's 230 V, **K3 and K4 in series** for the 48 V motor supply,
+  **K5 and K7 in series** for the 24 V branch of sauce pumps, tilt, grip, trough, lids and water valves. Each contactor for direct current uses its three poles in series.
+  One closed (feedback) contact of each, K6 of the water bath included, goes in series into the reset loop, so a stuck contactor prevents the next start.
+* **Water bath:** contactor K6 switches its 230 V. The coil of K6 is fed from the branch behind K5 and K7 and runs through the level switch in the bath: no water or stop pressed, no heat.
   The bath's own thermostat and overheat cut-out stay in use.
 * 230 V and extra-low voltage never share a contactor.
-* The four sauce pumps keep their 24 V after a stop: their rollers are enclosed and the software stops them. If the safety engineer wants them off as well, put them behind K5.
-* **Overheat cut-out at the drum** (own sensor, reset by hand only) opens K1. The bought one cuts at about 234 C; the software already stops at 190 C, and non-stick coatings start to break down at about 260 C.
-  The drum turns, so the sensor can only sit on the fixed housing: ask the cooker maker for the place, and test it (S4).
+* The four sauce pumps lose their 24 V with every stop and every open door. The pump heads open by hand and their rollers can crush a finger, so the counter door in front of them also gets a sign.
+* **Two overheat cut-outs at the drum**, both wired into the coil circuit of K1 and K2, both reset by hand only:
+  (a) a second infrared sensor that looks at the inner wall of the pot, with its own limit relay set to 230 C; a broken wire must also cut;
+  (b) a thermostat bulb on the fixed housing, set to about 234 C.
+  Why two: the pot turns, so the bulb can only sit on the housing behind an air gap. Estimated, not measured: an empty pot at full power reaches 260 C after 2 to 2.5 minutes, when non-stick coatings start to break down,
+  and could stand at 340 to 440 C before the bulb reacts. That is hot enough to light cooking oil. The software already stops at 190 C, but software is not a protection. Test S4 proves both on the real pot.
+  Ask the cooker maker what protection against dry heating the cooker has itself.
+* **Software release for heat and for motion:** two extra relays in series with the coils of K1/K2 and of K3/K4/K5/K7. The software opens them when the cooker takes current although heat should be off,
+  when the drum stands still while heating, and when the program itself stops.
 * **Vertical axis brake:** needs current to open. The current passes the software's relay AND one closing contact each of K3 and K4. So the brake closes
   whenever the lift motor has no power, whatever the software or K5 does. A protection diode sits across the brake coil.
 * **Wash water valve** (closed without current): its coil current runs through the "trough at wash" switch and K5.
-* **Light grid at the bowl window** (160 mm high): its own safety relay cuts 48 V of the wheel drive and 24 V of the trough drive while a hand is in the window.
+* **Flap at the bowl window** with a switch that locks it (locked by a spring, unlocked by power): its own safety relay cuts 48 V of the wheel drive and 24 V of the trough drive as long as the flap is not closed and locked.
+  The software unlocks it only when both stand still. (The first design had a light grid instead. From the grid to the pour tube are only 148 mm: the drives would have had to stop within 0.074 s, which ordinary parts do not manage.)
 * **Door switches with lock:** the software unlocks them only when everything stands still. They need an emergency release with a key.
+
+* **Teaching:** a key switch and a three-position switch held in the hand allow slow movement (10 % at most) with an open door. Letting go or gripping hard stops everything.
 
 What the software may do on top of that: stop earlier, more gently, and tell people why. What it can never do: override any of these.
 
@@ -140,8 +153,8 @@ The tilt angle is always measured by our own inclinometer, never guessed from ti
 ### 4.5 Connecting the water bath
 
 Nothing inside the bought cooker is changed. Its plug goes into a socket behind K6. Its thermostat stays at 96 C (or a little higher; the software reads its own probe).
-The drain tap stays open into a hose that rises to an open overflow pipe at the wanted water level, then runs to the drain. So the bath cannot overflow, and every small shot of fresh water
-pushes starchy water out. For the evening, the hose is laid flat and the bath empties.
+The drain tap stays open into a hose (at least 60 mm long, two clamps at each end) that leads to an open stainless overflow pipe, clamped to the shelf, its rim at the wanted water level, then runs to the drain. **Never use a plastic pipe or a hose without clamps here: 8 litres of 96 C water stand behind it.** So the bath cannot overflow, and every small shot of fresh water
+pushes starchy water out. For the evening: heater off, wait until the water is below 50 C, only then pull the inner pipe and let the bath empty.
 The level switch and the probe hang in from above on the grid plate.
 
 ### 4.6 Earthing
@@ -189,7 +202,8 @@ Meat never goes into the water bath, only into the drum.
 |---|---|
 | After every dish | machine rinses the drum with hot water by itself |
 | Every 2 hours and before a longer pause | clean jug; look into the drum; if a film is left, start "extra wash"; skim the bath |
-| End of day | empty the bath and wipe it. Take out: stirring blades, funnel, trough, sauce nozzles and platform, grid plate, cup rack and its tray, paddles, bowl wheel, drip tray: dishwasher. Wipe the lids and the drum (soft sponge, no metal), wipe the guards. Pump program "clean lines": warm water, cleaner, water, until clear |
+| 4 used baskets are in the wet bay | take the stack out in its carrier with gloves; do not let it grow to 8 |
+| End of day | bath heater off, wait until the water is below 50 C, then empty the bath and wipe it. Take out: stirring blades, funnel, trough, sauce nozzles and platform, grid plate, cup rack and its tray, paddles, bowl wheel, drip tray: dishwasher. Wipe the lids and the drum (soft sponge, no metal), wipe the guards. Pump program "clean lines": warm water, cleaner, water, until clear |
 | Never | hose down the cooker's casing, the bath's electric head or the control cabinet (the maker allows water only on the drum) |
 | Weekly | descale the bath, grease on rails (food-grade), belts, hose check, thermostat test, weigh a 500 g test weight on all three scales |
 | Every 3 months or 150 hours of pumping | new pump hoses (150 hours is what the pump maker states) |
@@ -200,15 +214,17 @@ Meat never goes into the water bath, only into the drum.
 |---|---|---|
 | S1 | press each stop button during fast movement, during heating, while a cup is tipped | everything still within 0.5 s, heat off, arm does not sink more than 3 mm, no cup falls |
 | S2 | open each door during movement (use the service key if it is locked) | as S1; closing the door does not restart anything |
-| S3 | hold K1 to K5 closed one at a time by hand (electrician, power off side) and try to reset | reset refused each time |
-| S4 | warm the thermostat's sensor in oil | cuts at its set value, stays off until reset by hand |
-| S5 | hand into the window while the wheel turns, while the trough moves; measure the time from hand to standstill | stops before the hand can reach a moving part. Calculated from the drawing with a hand speed of 2 m/s, for light grid, relay and motor together: trough and pour tube 0.074 s, wheel 0.097 s, rim of the bowl 0.105 s |
+| S3 | hold K1 to K7 closed one at a time by hand (electrician, power off side) and try to reset | reset refused each time |
+| S4 | (a) empty dry drum, turning, full power, contact probe on the pot, software limit switched off, fire extinguisher at hand, one person at the stop button; (b) the same with the infrared cut-out bridged, stop by hand at 260 C; (c) pull the plug of the infrared sensor | (a) heat off before the pot is above 250 C, stays off until reset by hand; (b) if the bulb has not cut by 260 C it does not count as a second protection: ask the safety engineer for another one; (c) heat off |
+| S5 | try to open the window flap while the wheel turns and while the trough moves; open it and order a movement; pull the plug of its switch | flap stays locked during movement; with an open flap or no plug nothing behind it moves |
 | S6 | switch the wash water valve on by software with the trough parked | no water |
 | S7 | pull the plug at ten different moments of a dish | nothing falls, restart asks a person whenever it cannot know what is in the drum, the bath or the jug |
 | S8 | pull each data line and each sensor plug while cooking | heat off within 3 s, clear message |
 | S9 | lean on the machine with 25 kg at 1.5 m height, front and sides | feet stay on the floor, wall brackets firm |
-| S10 | try to reach moving or hot parts through every opening with a test finger and a 40 mm rod | not reachable |
+| S10 | try to reach moving or hot parts through every opening with a test finger and a 40 mm rod, also from below and from the back | not reachable (from below: more than 850 mm of rod before the first moving part) |
 | S11 | lift the bath's level switch out of the water, then press stop with the bath heating | heater off both times, K6 open |
+| S12 | teach mode: let go of the hand switch, then grip it hard, both during a slow movement | stops both times; never faster than 10 % |
+| S13 | turn the main switch off | cooker, water bath and cabinet are dead (electrician measures) |
 
 ## 7. A day with the machine
 

@@ -2,7 +2,7 @@
 from html import escape
 from pathlib import Path
 
-W, H = 1500, 1290
+W, H = 1500, 1346
 out = []
 INK, RED, BLUE, GREY = "#2b1512", "#c62a1c", "#1f5f8b", "#6d5a55"
 
@@ -36,14 +36,14 @@ def head(y, s, sub):
 
 
 # 1. power
-head(42, "1. Power", "Red boxes are contactors: the stop circuit opens all of them.")
+head(42, "1. Power", "Red boxes are contactors: the stop circuit opens all of them. One lockable main switch in front of cooker, bath and cabinet (not of the counter).")
 rows = [92, 156, 220, 330, 470]
-box(30, rows[0], 270, 46, ["32 A breaker, 30 mA RCD", "type F, own circuit"])
+box(30, rows[0], 270, 46, ["32 A breaker, 30 mA RCD", "type F, own circuit, cable 6 mm2"])
 line((300, 115), (560, 115)); contactor(560, 95, "K1"); line((614, 115), (650, 115), arrow=False); contactor(650, 95, "K2")
 line((704, 115), (1060, 115)); box(1060, 92, 400, 46, ["Drum cooker", "230 V, 5 kW, always earthed"])
-box(30, rows[1], 270, 46, ["16 A breaker, 30 mA RCD", "type A, own circuit"])
+box(30, rows[1], 270, 46, ["16 A breaker, 30 mA RCD", "type A, own circuit, cable 2.5 mm2"])
 line((300, 179), (605, 179)); contactor(605, 159, "K6"); line((659, 179), (1060, 179))
-box(1060, 156, 400, 46, ["Water bath", "230 V, 3 kW, keeps its own thermostat and cut-out"])
+box(1060, 156, 400, 46, ["Water bath", "230 V, 3.4 kW, keeps its own thermostat and cut-out"])
 box(30, rows[2], 270, 46, ["Socket on another circuit", "never switched off by the machine"])
 line((300, 243), (1060, 243)); box(1060, 220, 400, 46, ["Chilled counter", "food has to stay cold after a stop"])
 box(30, rows[3], 270, 46, ["10 A breaker, 30 mA RCD", "type A, for the control cabinet"])
@@ -51,9 +51,9 @@ line((300, 353), (340, 353), (340, 329), (370, 329)); line((340, 353), (340, 443
 box(370, 306, 160, 46, ["48 V supply", "480 W"]); line((530, 329), (560, 329)); contactor(560, 309, "K3"); line((614, 329), (650, 329), arrow=False)
 contactor(650, 309, "K4"); line((704, 329), (1060, 329)); box(1060, 306, 400, 46, ["Drives: left-right, forward, lift, bowl wheel", "48 V DC"])
 box(370, 420, 160, 46, ["24 V supply", "240 W"])
-line((530, 443), (545, 443), (545, 393), (1060, 393)); box(1060, 370, 400, 46, ["Always on: controller, screen, modules, sensors,", "pump drives, lights, door locks"], bold_first=False)
-line((545, 443), (605, 443)); contactor(605, 423, "K5"); line((659, 443), (1060, 443), arrow=True)
-box(1060, 424, 400, 62, ["Cup tilt, cup grip, trough, lids, water valves,", "coil of K6. Tilt and grip take 36 V at most:", "never connect them to 48 V"], bold_first=False)
+line((530, 443), (545, 443), (545, 393), (1060, 393)); box(1060, 370, 400, 46, ["Always on: controller, screen, modules, sensors,", "lights, door locks"], bold_first=False)
+line((545, 443), (560, 443)); contactor(560, 423, "K5"); line((614, 443), (650, 443), arrow=False); contactor(650, 423, "K7"); line((704, 443), (1060, 443))
+box(1060, 424, 400, 62, ["Sauce pumps, cup tilt, grip, trough, lids, water valves,", "coil of K6. Tilt and grip take 36 V at most:", "never connect them to 48 V"], bold_first=False)
 line((545, 443), (545, 520), (605, 520)); box(605, 497, 130, 46, ["Relay 22.5", "software"]); line((735, 520), (775, 520), arrow=False)
 box(775, 497, 105, 46, ["extra contact", "of K3"], fill="#ffe1db", stroke=RED, color=RED, bold_first=False); line((880, 520), (905, 520), arrow=False)
 box(905, 497, 105, 46, ["extra contact", "of K4"], fill="#ffe1db", stroke=RED, color=RED, bold_first=False)
@@ -71,18 +71,19 @@ for i, n in enumerate(names):
     x += 172
 line((868, y + 64), (930, y + 64), color=RED); line((868, y + 78), (930, y + 78), color=RED)
 box(930, y + 40, 190, 62, ["Safety relay", "both channels must agree"], fill="#ffc83d")
-line((1120, y + 71), (1180, y + 71), color=RED); box(1180, y + 45, 280, 52, ["Coils of K1, K2, K3, K4, K5", "drop together"], fill="#ffe1db", stroke=RED, color=RED)
-box(700, y + 130, 420, 46, ["Reset button (blue) in series with one feedback", "contact each of K1 to K5: a stuck one blocks the start"], bold_first=False)
+line((1120, y + 71), (1180, y + 71), color=RED); box(1180, y + 45, 280, 52, ["Coils of K1, K2, K3, K4, K5, K7", "drop together, K6 follows"], fill="#ffe1db", stroke=RED, color=RED)
+box(700, y + 130, 420, 46, ["Reset button (blue) in series with one feedback", "contact each of K1 to K7: a stuck one blocks the start"], bold_first=False)
 line((1025, y + 130), (1025, y + 104))
 text(30, y + 222, "These act on their own as well:", 16, 600)
-own = [("Overheat cut-out at the drum, reset by hand", "opens K1"), ("Level switch in the water bath", "opens K6: no water, no heat"),
-       ("Switch: trough stands under the funnel", "lets the wash water valve open"), ("Light grid at the bowl window, own safety relay", "cuts power of bowl wheel and trough")]
+own = [("Infrared eye on the pot, 230 C, manual reset", "opens K1 and K2"), ("Overheat sensor on the drum housing, manual reset", "opens K1 and K2"), ("Level switch in the water bath", "opens K6: no water, no heat"),
+       ("Switch: trough stands under the funnel", "lets the wash water valve open"), ("Flap of the bowl window with lock, own safety relay", "cuts power of bowl wheel and trough"),
+       ("Software release for heat and for motion", "in series with those coils")]
 for i, (a, b) in enumerate(own):
     xx, yy = 30 + (i % 2) * 730, y + 240 + (i // 2) * 56
     box(xx, yy, 380, 42, a, bold_first=False); line((xx + 380, yy + 21), (xx + 430, yy + 21), color=RED); box(xx + 430, yy, 270, 42, b, fill="#ffe1db", stroke=RED, color=RED, bold_first=False)
 
 # 3. data
-y = 1010
+y = 1066
 head(y, "3. Data lines", "Three RS485 pairs, one line each, 120 ohm at both ends. The number is the address (Modbus RTU).")
 box(30, y + 95, 160, 62, ["Controller", "small Linux computer"], fill="#ffc83d"); line((190, y + 126), (230, y + 126), color=BLUE, arrow=False)
 box(230, y + 95, 170, 62, ["4-port converter", "isolated"])

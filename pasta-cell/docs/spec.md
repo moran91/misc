@@ -103,7 +103,7 @@ Everything on the cook side is rev B plus 360 mm in X.
   While the loader travels in the cook-head zone, the TCP stays between Y 245 and Y 270 (wash nozzle in front, cook head behind).
 * Bowl deck at Z 620, bowl rim Z 690 (60 mm lower than first drawn: result of the pouring tests). A removable cover lies 8 mm above the rims of all bowls except the one at the window, with a 15 mm turned-up edge and a slot open to the front at X 1590..1780 for the moving pour tube. Wheel centre X 1560, Y 365, pour point X 1680, Y 245.
   Wheel stations every 72 deg; the next station after the pour point (one step clockwise seen from above) is X 1483, Y 213,
-  right behind the hand-off window in the front guard (about X 1351..1592, Z 630..790, 160 mm high to match the light grid).
+  right behind the hand-off window in the front guard (about X 1351..1592, Z 630..790). The window has a clear flap, hinged at its left side, with a guard-locking switch (see section 5).
   Above that station nothing may be lower than Z 780, so that the bowl can be lifted out over the wheel.
 * Funnel: side edges X 1510 and 1850; front edge Y 30, Z 1030; rear edge Y 295, Z 888, the rear wall leans forward over the outlet; outlet 150 round at X 1680, Y 245, Z 795.
   Pour tube 160 inside, Z 695..792, fixed to the front of the trough: trough parked = tube under the funnel, trough at wash = tube waits in front.
@@ -143,10 +143,11 @@ Three RS485 Modbus RTU buses from one Linux controller:
 | C | 37 | jug weight transmitter |
 
 Relay module 21: 1 drum tilt up, 2 drum tilt down, 3 drum run, 4 drum reverse, 5 heat enable, 6 wash water valve,
-7 trough to park, 8 trough to wash. Relay module 22: 1 ready light, 2 beeper, 3 alarm light, 4 door unlock, 5 brake release (Z), 6..8 spare.
+7 trough to park, 8 trough to wash. Relay module 22: 1 ready light, 2 beeper, 3 alarm light, 4 door unlock, 5 brake release (Z), 6 heat permit (in series with the coils of K1/K2),
+7 motion permit (in series with the coils of K3/K4/K5/K7), 8 window flap unlock.
 Relay module 24: 1 left lid open, 2 left lid close, 3 right lid open, 4 right lid close, 5 bath heater, 6 bath water valve, 7..8 spare.
 Inputs 21: 1 safety chain OK, 2 doors closed, 3 trough at wash, 4 trough at park, 5 wheel home, 6 drum over-temperature OK,
-7 spare, 8 hand in window. Inputs 22: 1 cream low, 2 tomato low, 3 reset button, 4 stop-after-dish button, 5 drain high level,
+7 spare, 8 window flap closed and locked. Inputs 22: 1 cream low, 2 tomato low, 3 reset button, 4 stop-after-dish button, 5 drain high level,
 6 drum turning (4 marks), 7..8 spare.
 Inputs 24: 1 left lid is open, 2 left lid is closed, 3 right lid is open, 4 right lid is closed, 5 bath water above minimum, 6..8 spare.
 Analog 23: 1 heat power 0-10 V, 2 drum speed 0-10 V.
@@ -160,13 +161,19 @@ little fresh hot water after every basket, so starch leaves through the overflow
 
 ### Hard-wired protection that does NOT depend on software
 
-* Emergency stop and the door switches (loading door, wet door and cleaning door, all with lock) open the safety relay. It drops five contactors: K1 and K2 in series for the cook head's 230 V,
-  K3 and K4 in series for the 48 V motor supply, K5 for the 24 V branch (tilt motor, grip motor, trough, half lids, both water valves, coil of K6).
+* Emergency stop and the door switches (loading door, wet door and cleaning door, all with lock) open the safety relay. It drops six contactors: K1 and K2 in series for the cook head's 230 V,
+  K3 and K4 in series for the 48 V motor supply, K5 and K7 in series for the 24 V branch (sauce pumps, tilt motor, grip motor, trough, half lids, both water valves, coil of K6).
   The lift brake gets its current only through an extra closing contact of K3 AND of K4: no 48 V, no open brake, even if K5 sticks.
 * Bath heater: contactor K6. Its coil current runs through the bath's level switch (no water, no heat) and comes from the K5 branch.
-* Independent over-temperature thermostat on the drum cuts the heat contactor, manual reset.
+* **Two overheat cut-outs for the drum, both hard-wired in the coil circuit of K1 and K2, both with manual reset:** (a) a second infrared sensor that looks at the inner wall of the pot above the food,
+  with its own limit relay set to 230 C (a broken wire or no signal also cuts); (b) the thermostat bulb on the fixed housing. The bulb alone is too slow: it sits behind an air gap, because the pot turns.
+* The heat permit and motion permit relays are not optional. The software opens the heat permit whenever the cooker takes current although heat should be off, or the drum stands still while heating.
+* The closed (feedback) contacts of K1 to K7, K6 included, are all in the reset loop: one stuck contactor and the machine cannot be reset.
+* One lockable main switch cuts cooker, water bath and control cabinet together. The chilled counter stays on.
 * The wash-water valve coil is wired through the "trough at wash" switch: no trough, no water.
-* The hand sensor (light grid) at the bowl window has its own safety relay, which cuts the drive power of the wheel and the trough directly.
+* **Window flap** with a guard-locking switch (locked by a spring, unlocked by power) and its own safety relay: the flap not closed and locked = no drive power for the wheel and the trough.
+  The software unlocks it only when both stand still. In a power cut it stays locked. (This replaces a light grid: a hand would have reached the pour tube 0.074 s after passing it, sooner than ordinary drives stop.)
+* Teaching with an open door: only with a key switch AND a three-position enabling switch held in the hand, at 10 % speed at most.
 * The Z brake closes when motor power is lost (see K3 and K4 above). The normal resting position of the trough is under the funnel.
 
 ### Rules the software must keep (checked by an independent monitor in the simulation)
@@ -177,7 +184,7 @@ little fresh hot water after every basket, so starch leaves through the overflow
    the last surface reading is at least 78 C, all weights fit. Anything else is presented as "do not serve" with the alarm light.
 4. Drum heat is never on with an empty drum for more than 15 s, or with the drum not turning for more than 3 s. Bath heat is never on below the minimum water level.
 5. X and Y never move by more than 3 mm while a tool or cup is lower than the hover height over the rack, or lower than its rim allows at the bath and at the dosing place.
-6. Neither the wheel nor the trough moves while a hand is in the window.
+6. Neither the wheel nor the trough moves unless the window flap is closed and locked, and the flap is unlocked only while both stand still. With a "do not serve" bowl behind it, it stays locked until staff confirm on the screen that they will throw the bowl away.
 7. The drum is washed after every dish before new food goes in.
 8. A cup is used for 180 min at most AND only until its half lid was opened N times since the cup went in. N = 50 for penne, 22 for ravioli and gnocchi, 10 for meat sauce
    and other extras, 12 for cheese, as long as the counter air stayed at 0 to 1 C; with air of 1 to 2 C it is 28, 6, 6 and 4. A cup from a counter whose product temperature went above

@@ -110,7 +110,7 @@ The aim was 15 mm for everything that moves in air. These places need a slow fir
 
 ## 8. Dangers that remain and need the safety engineer
 
-* The hand sensor at the bowl window only protects if wheel and trough stand still in time: trough and pour tube within 0.074 s, wheel within 0.097 s (calculated, hand speed 2 m/s, light grid type 4 with 14 mm resolution). Measure it. If it takes longer, the window needs a longer tunnel or a flap.
+* The bowl window has a flap that is locked while the wheel or the trough moves. Before that a light grid was planned; the drives would have had to stop within 0.074 s, so it was dropped.
 * The lift brake must hold the arm with a full cup when the power is cut. Test it loaded.
 * The drum is hot and steam comes out when the cleaning door is opened right after cooking.
 * Hot, wet baskets are taken out by hand.
