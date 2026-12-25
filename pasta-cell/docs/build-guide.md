@@ -21,8 +21,8 @@ machine has to show on the real parts before the next stage is worth its money.
 1. **Power.** Ask the electrician for two free circuits next to the place under the hood: single phase 32 A for the cooker (rated 5 kW, about 22 A)
    and single phase 16 A for the water bath (about 3 kW, 13 A), better on different phases.
 2. **Hood.** Water bath and drum make steam and grease vapour. Both have to stand under an existing hood or get one (about 1.1 m wide area).
-3. **Room.** 2.3 m wide, 1.0 m deep, 1.9 m high. The control cabinet is the last 0.27 m on the right; it can also hang on a wall close by, then 2.0 m are enough.
-   1 m free in front, 35 to 50 cm free behind the cooker (maker's manual), a floor that carries about 600 kg on eight feet.
+3. **Room.** 2.5 m wide, 1.1 m deep, 1.9 m high, and at least 150 mm to the wall behind it (plug box, cables). The control cabinet is the last 0.27 m on the right; it can also hang on a wall close by, then about 2.2 m are enough.
+   1 m free in front, 35 to 50 cm free behind the cooker itself (maker's manual; count the space inside the machine and ask the maker), a floor that carries about 750 kg on its feet, food and water included.
 4. **Water.** A hot-water tap (not above 65 C) and a floor drain or sink within 3 m.
 5. **Food rules.** See section 5. Ask about chilled and frozen cooked pasta before the first cup is filled.
 6. **Cooker.** Written answers from the maker to `cooker-enquiry.md`. No electric tilt, no order.
@@ -78,6 +78,8 @@ Positions are taught with the key switch in "teach", the three-position switch h
 | 2.6 Power cut with a full cup in the air | arm does not drop, cup stays in the tool |
 
 ### Stage 3: bowls, guards, service
+The steps in the 3D model mount window, flap and covers together with the other guards, before the first fast movement. That order counts.
+
 Bowl wheel, bowl window with its locked flap, the last covers (bottom sheets behind the counter and at the back), touch screen.
 
 | Test | Pass if |
@@ -215,7 +217,7 @@ Meat never goes into the water bath, only into the drum.
 | S1 | press each stop button during fast movement, during heating, while a cup is tipped | everything still within 0.5 s, heat off, arm does not sink more than 3 mm, no cup falls |
 | S2 | open each door during movement (use the service key if it is locked) | as S1; closing the door does not restart anything |
 | S3 | hold K1 to K7 closed one at a time by hand (electrician, power off side) and try to reset | reset refused each time |
-| S4 | (a) empty dry drum, turning, full power, contact probe on the pot, software limit switched off, fire extinguisher at hand, one person at the stop button; (b) electrician only: the same with the infrared cut-out out of action, stop by hand at 260 C, then put it back at once and repeat (a); (c) pull the plug of the infrared sensor | (a) heat off before the pot is above 250 C, stays off until reset by hand; (b) if the bulb has not cut by 260 C it does not count as a second protection: ask the safety engineer for another one; (c) heat off |
+| S4 | (a) electrician, fire extinguisher at hand, one person at the stop button, stop by hand at 260 C at the latest: empty dry drum, turning, full power, one contact probe on the pot and one beside the bulb on the housing. The program's own temperature limit is raised for this test only and set back at once, both written down; (b) bulb thermostat taken off the machine and warmed in a heat block with a reference thermometer; (c) pull the plug of the infrared sensor. **No protection is ever bridged for a test** | (a) heat off before the pot is above 250 C, stays off until reset by hand; (b) it switches at its set temperature. Compare with (a): if the place beside the bulb was still cooler than that when the pot reached 250 C, the bulb is too slow and does not count as a second protection: ask the safety engineer for another one; (c) heat off |
 | S5 | try to open the window flap while the wheel turns and while the trough moves; open it and order a movement; pull the plug of its switch | flap stays locked during movement; with an open flap or no plug nothing behind it moves |
 | S6 | switch the wash water valve on by software with the trough parked | no water |
 | S7 | pull the plug at ten different moments of a dish | nothing falls, restart asks a person whenever it cannot know what is in the drum, the bath or the jug |
