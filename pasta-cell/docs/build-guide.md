@@ -192,7 +192,7 @@ Meat never goes into the water bath, only into the drum.
 | End of day | empty the bath and wipe it. Take out: stirring blades, funnel, trough, sauce nozzles and platform, grid plate, cup rack and its tray, paddles, bowl wheel, drip tray: dishwasher. Wipe the lids and the drum (soft sponge, no metal), wipe the guards. Pump program "clean lines": warm water, cleaner, water, until clear |
 | Never | hose down the cooker's casing, the bath's electric head or the control cabinet (the maker allows water only on the drum) |
 | Weekly | descale the bath, grease on rails (food-grade), belts, hose check, thermostat test, weigh a 500 g test weight on all three scales |
-| Every 3 months or 500 hours of pumping | new pump hoses |
+| Every 3 months or 150 hours of pumping | new pump hoses (150 hours is what the pump maker states) |
 
 ## 6. Tests of the protections (repeat after every change, and every month)
 
