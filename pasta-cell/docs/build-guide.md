@@ -70,7 +70,7 @@ Frame, rails, mast, arm, cup tool, chilled counter with cup rack and the two hal
 | 2.2 Arm sag with a 0.9 kg cup in front | less than 2 mm more than with an empty tool |
 | 2.3 Pick and return, every slot, both bath places and the jug, 20 times each, empty, then with 650 g of rice | no miss, no touch of a neighbour cup |
 | 2.4 Tip real portions: hot pasta from the basket, extras, sauce from the jug, cheese | less than 8 g of solids or 20 g of sauce left after at most 3 shakes, nothing beside the drum |
-| 2.5 Lids | open and close 200 times, closed: no gap wider than 3 mm; a dummy cup stays at 5 C or less for 3 hours in the warm kitchen with 10 picks an hour |
+| 2.5 Lids | open and close 200 times, closed: no gap wider than 3 mm; loggers in the middle and in the top layer of a cup of cheese, meat sauce, ravioli and penne, 3 hours in the warm kitchen, lids opened as in a busy hour: note after how many openings each passes 5 C, and set the limits in `machine.yaml` below that |
 | 2.6 Power cut with a full cup in the air | arm does not drop, cup stays in the tool |
 
 ### Stage 3: bowls, guards, service
@@ -158,7 +158,7 @@ they were updated in 2026: have your food-safety adviser confirm them.**
 |---|---|
 | Cooked pasta, cooling | 20 C or less after 1 hour, 5 C or less after 2 hours |
 | Cups in the fridge and in the counter | 5 C or less, measured in a dummy cup; above that all open cups are refused |
-| Time of a cup in the counter | at most 180 minutes under working lids; 40 minutes from the moment a lid stays open |
+| Time of a cup in the counter | at most 180 minutes under working lids, and only for a counted number of lid openings (cheese 12, meat sauce 10, ravioli and gnocchi 22, penne 50; fewer if the counter air is above 1 C); 40 minutes from the moment a lid stays open |
 | Pasta | full time in water of at least 92 C, so the inside is well above 75 C |
 | Sauce and extras | 90 C in the drum, extras in pieces of 8 mm or smaller |
 | Serving | surface of every dish 78 C or more, measured in the drum before pouring |
@@ -202,7 +202,7 @@ Meat never goes into the water bath, only into the drum.
 | S2 | open each door during movement (use the service key if it is locked) | as S1; closing the door does not restart anything |
 | S3 | hold K1 to K5 closed one at a time by hand (electrician, power off side) and try to reset | reset refused each time |
 | S4 | warm the thermostat's sensor in oil | cuts at its set value, stays off until reset by hand |
-| S5 | hand into the window while the wheel turns, while the trough moves | stops before the hand can reach a moving part |
+| S5 | hand into the window while the wheel turns, while the trough moves; measure the time from hand to standstill | stops before the hand can reach a moving part; the drawing needs about 0.09 s or less |
 | S6 | switch the wash water valve on by software with the trough parked | no water |
 | S7 | pull the plug at ten different moments of a dish | nothing falls, restart asks a person whenever it cannot know what is in the drum, the bath or the jug |
 | S8 | pull each data line and each sensor plug while cooking | heat off within 3 s, clear message |
@@ -215,7 +215,7 @@ Meat never goes into the water bath, only into the drum.
 * **Morning:** cook and chill the pasta, fill baskets, extras and cheese cups, sieve and fill sauces, fit the cleaned parts, fill the bath and start. The bath needs about 15 minutes to get hot. The machine homes itself, runs a rinse, primes the hoses into the jug and weighs a bowl.
 * **Before service:** baskets, extras and cheese for about eight dishes into the counter: the ones you sell most. Scan or tap which cup went into which place. Clean jug on the platform. Bowls on the wheel.
 * **Service:** orders come from the screen (or the till). Green light and beep: take the bowl, lid on, next bowl onto the empty place.
-* **Refill:** the screen says which cup it needs and where to put it. It finishes the current dish, opens the lids, unlocks the door, waits.
+* **Refill:** the screen says which cup it needs and where to put it. In a busy hour cheese and meat cups are used up after about 30 minutes, so load only as many as you need. Take the stack of used baskets out through the wet door (gloves, they are hot). It finishes the current dish, opens the lids, unlocks the door, waits.
 * **Night:** the list on the screen, 30 to 35 minutes.
 
 What staff do when something goes wrong is in `fault-table.md`.

@@ -78,7 +78,7 @@ Everything on the cook side is rev B plus 360 mm in X.
 * **Half lids:** left lid covers columns A to C, hinge shaft along Y at X 11, Z 895; right lid covers D to F, hinge shaft at X 910. Closed they lie at Z 890..910 and
   their stiff ends stop at X 425 and 475; two soft silicone lips, 25 mm long, close the seam, because the open side arm of the tool reaches X 470 in column C and X 430 in column D.
   Open they stand upright, up to Z about 1350. The right lid has a corner cut-out at the front for the sauce hoses.
-* **Water bath** (assumed 325 x 450 x 225): X 935..1260, Y 245..695, top edge Z 855, on a shelf that adjusts by +-60 mm and also takes units up to 330 x 580 x 300.
+* **Water bath** (assumed 270 x 420 x 370 with its control head): tank edge Z 850, head at most 60 mm above the tank edge, on a shelf that adjusts by +-60 mm and also takes units up to 330 x 580 x 300.
   Usable tank opening needed: at least 235 (X) x 170 (Y), 120 to 160 deep. Two basket places in the grid plate: `B1` X 1033, `B2` X 1163, both Y 440.
   Basket rim plane Z 865, pick height Z 900, water level Z 840, at least 35 mm between basket and heating element.
 * **Dosing place** `J`: jug centre X 1163, Y 140, rim plane Z 1005, pick height Z 1040. The nozzles stand above the front half of the jug
@@ -101,12 +101,14 @@ Everything on the cook side is rev B plus 360 mm in X.
 * Cook-head zone = TCP X above 1360. The loader may be inside it only while the drum stands at LOAD (the drum corner swings up to Z 1510).
 * Over the drum there is only the wash spray nozzle, X 1564, Y 130, Z 1465, leaning 20 deg to the back, and the infrared sensor, X 1796, Y 130, Z 1480, looking into the drum at COOK.
   While the loader travels in the cook-head zone, the TCP stays between Y 245 and Y 270 (wash nozzle in front, cook head behind).
-* Bowl deck at Z 680, bowl rim Z 750. Wheel centre X 1560, Y 365, pour point X 1680, Y 245.
+* Bowl deck at Z 620, bowl rim Z 690 (60 mm lower than first drawn: result of the pouring tests). A removable cover lies 5 to 10 mm above the rims of all bowls except the one at the window. Wheel centre X 1560, Y 365, pour point X 1680, Y 245.
   Wheel stations every 72 deg; the next station after the pour point (one step clockwise seen from above) is X 1483, Y 213,
-  right behind the hand-off window in the front guard (about X 1360..1600, Z 690..850, 160 mm high to match the light grid).
+  right behind the hand-off window in the front guard (about X 1351..1592, Z 630..790, 160 mm high to match the light grid).
   Above that station nothing may be lower than Z 840, so that the bowl can be lifted out over the wheel.
-* Funnel: inlet about X 1530..1830, Y 60..345, high at the front (Z 985), low at the back (about Z 890); outlet 140 x 140 at X 1680, Y 245, Z 855 (final shape from the pouring tests).
-  Trough zone Z 765..855. Trough: wash position X 1680, Y 245, parked 203 mm further back.
+* Funnel: side edges X 1510 and 1850; front edge Y 30, Z 1030; rear edge Y 295, Z 888, the rear wall leans forward over the outlet; outlet 150 round at X 1680, Y 245, Z 795.
+  Pour tube 160 inside, Z 695..792, fixed to the front of the trough: trough parked = tube under the funnel, trough at wash = tube waits in front.
+  Trough zone Z 705..795. Trough: wash position X 1680, Y 245, parked 203 mm further back.
+* Pouring: the drum stands still while it tips to POUR, waits 3 s, then turns 10 s at 20 rpm. If the bowl scale shows food missing, it turns 10 s more.
 * Frame: 40 mm posts centred at X -25, 925, 1285 and 2000, Y -20 and 910, top at Z about 1890. Control column on the right, X 2040..2290.
 * Travel: X 1610 (world 100..1710), Y 450 (world 140..590), Z 750 (world 850..1600), tilt -5..165 deg.
 
@@ -177,7 +179,10 @@ little fresh hot water after every basket, so starch leaves through the overflow
 5. X and Y never move by more than 3 mm while a tool or cup is lower than the hover height over the rack, or lower than its rim allows at the bath and at the dosing place.
 6. Neither the wheel nor the trough moves while a hand is in the window.
 7. The drum is washed after every dish before new food goes in.
-8. A cup past its time limit (180 min under the lids, less when the lids open often: number from the cold tests), or that stood in a counter whose product temperature went above 5 C, is never used. A lid that stays open for more than 60 s counts as open cups: from then on 40 min.
+8. A cup is used for 180 min at most AND only until its half lid was opened N times since the cup went in. N = 50 for penne, 22 for ravioli and gnocchi, 10 for meat sauce
+   and other extras, 12 for cheese, as long as the counter air stayed at 0 to 1 C; with air of 1 to 2 C it is 28, 6, 6 and 4. A cup from a counter whose product temperature went above
+   5 C is never used. A lid that stays open for more than 60 s counts as open cups: from then on 40 min.
+   (From the cold tests: the core stays at 5 C or below in 99 % of cases. The top 10 mm can get warmer: check with a logger and ask the food-safety adviser.)
 9. After a power cut the machine works out what is in the drum, the bath and the jug before doing anything else. If it cannot know, it asks a person.
 10. Every dish leaves a record: cups, weights, doses, dip time and water temperature, highest and final temperature, times, result.
 11. The loader enters the cook-head zone only when the drum stands at LOAD, and the drum leaves LOAD only when the loader is out of the zone.
