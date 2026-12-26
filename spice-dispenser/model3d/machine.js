@@ -134,7 +134,9 @@ export function machine() {
   const sw = wire([V(-20, 150, 178), V(-40, 116, 172), V(-90, 112, 170), V(-170, 80, 150), V(-185, 45, 60)], 0xc8372a, 1.4); root.add(sw);
   const brick = group(root, -40, 0, -40); brick.add(box(110, 32, 50, M.black, -330, 11, -150, 6)); brick.add(label('24 V  4 A', 60, 18, '#e8e4dc', '#231815', 90)); brick.children[1].rotation.x = -Math.PI / 2; brick.children[1].position.set(-330, 27.3, -150);
   const bw = wire([V(-275, 11, -150), V(-255, 4, -120), V(-262, 10, -60), V(-243, 34, -12)], 0x141516, 2.6), mains = wire([V(-385, 11, -150), V(-430, 0, -160), V(-520, -2, -120), V(-700, -2, -260)], 0x141516, 3.2); root.add(bw, mains);
-  Object.assign(out, { scr, can, ct, pl, cell, bowl, eb, leds, esp, wires, hw, sw, bw, looms: [...wires, hw, sw, bw], plate, face });
+  Object.assign(out, { fr, sc, hx, brick, scr, can, ct, pl, cell, bowl, eb, leds, esp, wires, hw, sw, bw, looms: [...wires, hw, sw, bw], plate, face });
   out.anchors = { 'Touch screen': [scr, V(40, 42, 8)], 'Motor': [out.tubes[2].g.children[0], V(-20, 22, 10)], 'Steel spring': [out.tubes[2].rot, V(120, 9, 0)], 'Spice jar': [out.tubes[2].g.children.find(c => c.userData.ex?.y === 96), V(65, 150, 18)], 'Lid': [out.tubes[3].g.children.find(c => c.userData.ex?.y === 128), V(65, 178, 0)], 'Clear tee': [out.tubes[2].g.children.find(c => c.userData.ex?.y === 62), V(98, 0, 15)], 'Bowl': [bowl, V(52, 80, 20)], 'Scale': [cell, V(6, 27, 10)], 'Control board (ESP32)': [bd, V(-20, 8, 40)], '24 V power': [brick, V(-330, 28, -130)] };
   return out;
 }
+
+export { mesh, box, cylY, cylX, pipe, tube, alongX, rail, wire, label, std, speckle };
