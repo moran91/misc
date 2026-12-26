@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Spice dispenser in 3D</title>
+<meta name="claude:search" content="Animated 3D model of a touch screen spice dispenser, true to size. Play a one minute film that shows the recipe tap, the radio signal, the spring auger pushing spice, the scale weighing it and the small top-ups, or pick a recipe, turn the machine by hand, take it apart and look inside. Dark brown controls under a warm kitchen scene. Also known as an exploded view or working model of a spice robot.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Montserrat:wght@500&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#231815;color:#fff7ea;font:17px/1.45 Barlow,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+#stage{flex:1;position:relative;min-height:0;background:#d8c3a2;touch-action:none}canvas{display:block;width:100%;height:100%}#stage canvas:focus-visible{outline:3px solid #f4b41f;outline-offset:-3px}
+#labels span{position:absolute;left:0;top:0;padding:3px 9px;background:#231815;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none;will-change:transform}
+#labels span::after{content:"";position:absolute;left:12px;top:100%;width:2px;height:16px;background:#231815}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#231815;font-weight:600;font-size:19px;text-align:center;padding:20px}
+.panel{padding:14px max(3vw,16px) 14px;display:grid;gap:10px}
+.say{display:grid;grid-template-columns:minmax(200px,270px) minmax(0,1fr);gap:4px 28px;align-items:baseline;min-height:3.1em}h1{font:700 34px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;margin:0;color:#f4b41f}#cap{margin:0;max-width:85ch;font-size:19px}
+.bar{position:relative;height:44px}#seek{position:absolute;inset:0;width:100%;height:44px;margin:0;appearance:none;background:none;cursor:pointer}
+#seek::-webkit-slider-runnable-track{height:8px;background:linear-gradient(#f4b41f,#f4b41f) 0/var(--p,0%) 100% no-repeat #5a463d}#seek::-moz-range-track{height:8px;background:linear-gradient(#f4b41f,#f4b41f) 0/var(--p,0%) 100% no-repeat #5a463d}
+#seek::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff}#seek::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}button,select{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 16px;border:2px solid #8a7166;background:#231815;color:#fff7ea;cursor:pointer;border-radius:0}button:hover,select:hover{border-color:#f4b41f}button[aria-pressed=true]{background:#fff7ea;color:#231815;border-color:#fff7ea}#play{background:#f4b41f;color:#231815;border-color:#f4b41f;min-width:104px}
+#chaps{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-6px}#chaps button{border:0;padding:8px 10px;white-space:nowrap;color:#cdb9ac;flex:none}#chaps button[aria-current=true]{color:#fff;text-decoration:underline;text-decoration-color:#f4b41f;text-decoration-thickness:3px;text-underline-offset:7px}
+label.r{display:flex;align-items:center;gap:10px;font-weight:600}.sp{flex:1}:focus-visible{outline:3px solid #f4b41f;outline-offset:2px}[hidden]{display:none!important}
+.film .bar,.film .row,.film #chaps{display:none}.film .panel{padding:16px 40px 20px}.film h1{font-size:40px}.film #cap{font-size:23px;line-height:1.35}.film .say{min-height:100px;align-items:start;grid-template-columns:270px minmax(0,1fr)}
+@media(max-width:700px){.say{grid-template-columns:minmax(0,1fr);min-height:7.4em;align-content:start}h1{font-size:28px}#cap{font-size:16px}.panel{gap:4px;padding-block:10px}.bar,#seek{height:36px}button,select{padding:8px 11px;font-size:15px}#play{min-width:84px}.sp{display:none}#labels span{font-size:13px;padding:2px 6px}label.r span{display:none}}
+@media(max-height:620px){#chaps{display:none}}
+</style></head><body>
+<main id="stage" aria-label="3D model"><div id="wait">Building the machine…</div><div id="labels" aria-hidden="true"></div></main>
+<section class="panel"><div class="say"><h1 id="title">The machine</h1><p id="cap">Five clear tubes, one for each spice. All five pour into one bowl, and the bowl stands on a scale.</p></div>
+<div class="bar"><input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the film"></div>
+<nav id="chaps" aria-label="Chapters"></nav>
+<div class="row"><button id="play" type="button">Pause</button><label class="r"><span>Recipe</span><select id="recipe" aria-label="Recipe"></select></label><span class="sp"></span><button id="cam" type="button" hidden>Follow the film</button><button id="apart" type="button" aria-pressed="false">Take apart</button><button id="names" type="button" aria-pressed="false">Names</button></div></section>
+<script type="module" src="./main.js"></script></body></html>
