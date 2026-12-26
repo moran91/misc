@@ -3,7 +3,7 @@
 import math
 
 # J/(g K); anything not listed counts as 3.4
-CP = {"water": 4.18, "tomato": 3.95, "cream": 3.35, "brine": 3.9, "truffle_oil": 2.0, "parmesan": 2.3,
+CP = {"water": 4.18, "tomato": 3.95, "cream": 3.35, "brine": 3.9, "spice": 3.6, "truffle_oil": 2.0, "parmesan": 2.3,
       "mozzarella": 2.7, "pasta": 3.3, "gnocchi": 3.4, "ravioli": 3.2, "mushrooms": 3.9, "cherry_tomatoes": 4.0}
 
 
@@ -42,8 +42,22 @@ class Stuff:
         self.g.clear()
 
 
+# How food in the counter warms up, per cold_class: (air to top, top to middle layer, that one to the core, open lid, shut lid, air to core), per
+# second. Fitted to the 3-D cold model of sim_physics for a kitchen that is worse than about 98.5 % of its 600 random kitchens (29 to 31 C,
+# weak air flow), with lids that open for 18 to 55 s at a time and air that moves; error 0.03 to 0.07 C on average, 0.13 C at most on the low side.
+COLD = {"pasta": (0.002735, 0.0003117, 0.001452, 0.0768, 0.009448, 1.1e-07), "filled": (0.004822, 0.0005633, 0.002604, 0.1345, 0.01822, 1.1e-07),
+        "extras": (0.01873, 0.0002824, 0.009454, 0.949, 0.08125, 1.1e-07), "small": (0.00334, 0.006291, 0.00181, 0.06558, 0.01206, 1.1e-07)}
+
+
+def warm_up(cup: "Cup", cold_class: str, dt: float, air: float, open_share: float) -> None:
+    ka, k1, k2, lid, leak, side = COLD.get(cold_class, COLD["small"])
+    top, mid, core = cup.layers
+    cup.layers = [top + dt * (ka * (air - top) + k1 * (mid - top) + lid * open_share + leak), mid + dt * (k1 * (top - mid) + k2 * (core - mid)),
+                  core + dt * (k2 * (mid - core) + side * (air - core))]
+
+
 class Cup:
-    """A kit cup or finish cup. `stuck` is the part that needs shaking, `glued` never comes out."""
+    """Basket, pan, small cup or jug. `stuck` is the part that needs shaking, `glued` never comes out."""
 
     _next = 1
 
@@ -53,12 +67,27 @@ class Cup:
         self.kind, self.type, self.tare, self.food = kind, type_, tare, food
         self.stuck, self.glued = stuck, glued
         self.loaded_t = 0.0
+        self.open_since = None          # when its lid had been open for a minute, for the first time
         self.warmest = food.temp        # highest product temperature it has stood in
         self.net_at_load = food.mass
+        self.water = 0.0                # bath water hanging in the basket
+        self.keeps = 25.0               # ... and how much of it stays after draining
+        self.hot_s = 0.0                # seconds in water of at least 92 C
+        self.bath_s = 0.0               # seconds in the water altogether
+        self.dose_s = None              # jug: when the first sauce went in
+        self.hand_g = 0.0               # jug: grams that a person has put in or taken out since it was filled
+        self.thick = 0.0                # jug: grams that stay in it after a tomato sauce, on top of `glued`
+        self.lid0 = self.lid_s = 0.0    # seconds its half lid has been open: when it was put in, and from then until it was taken out
+        self.air0 = (0.0, 0.0)          # when it was put in: (time, sum of the air temperature)
+        self.air_mean = 0.0             # average of the counter air from then until it was taken out
+        self.out_t = None               # when it was last lifted out of its place in the counter
+        self.layers = [3.0, 3.0, 3.0]   # true temperature of the food: top, below, middle (see COLD)
+        self.lifts: list = []           # times at which the basket was lifted a little in the bath
+        self.up = False
 
     @property
     def gross(self) -> float:
-        return self.tare + self.food.mass
+        return self.tare + self.food.mass + self.water
 
 
 class Bowl:
@@ -67,6 +96,7 @@ class Bowl:
         self.food = Stuff()
         self.batch = None
         self.batch_t = 0.0              # when the dish was poured
+        self.confirmed = False          # a person has promised to throw it away
         self.water = 0.0
 
     @property
@@ -129,6 +159,8 @@ class Motor:
         self.pos = 0.0
         self.home_at, self.lo, self.hi = home_at, lo, hi
         self.friction = friction            # rev/s2 when coasting without power
+        self.quick_dec = 400.0              # rev/s2 with its quick stop
+        self.halted = False                 # its quick-stop input is on: brakes, and takes no new move
         self.motor_power = True
         self.logic = True
         self.boot_until = 0.0
@@ -148,6 +180,8 @@ class Motor:
         self.contact = None                 # function -> smallest possible mech, or None
         self.touching = False
         self.stall_t = 0.0
+        self.slipped = 0.0                  # belt jumped so far, in mm or degrees
+        self.faults: set = set()            # no_brake: does not obey its quick stop
         self.starts = 0                     # how many moves were started, for the monitor
 
     @property
@@ -178,13 +212,14 @@ class Motor:
             self.logic = logic
             if logic:                                           # wakes up without any memory
                 self.base, self.pos = self.mech, 0.0
+                self.slipped = 0.0
                 self.move, self.v = None, 0.0
                 self.homed, self.alarm, self.enabled, self.path_done = False, 0, True, False
                 self.boot_until = t + self.BOOT_S
                 self.soft = False
 
     def start(self, t, target, rps, acc, dec) -> None:
-        if not self.holding:
+        if not self.holding or self.halted:
             return                                              # the drive takes the command and does nothing
         if self.move and not self.move.brake and abs(self.move.target - target) < 1e-9:
             return
@@ -195,14 +230,22 @@ class Motor:
         self.stall_t = 0.0
         self.starts += 1
 
-    def stop(self, t, dec=400.0) -> None:
+    def stop(self, t) -> None:
+        if "no_brake" in self.faults:
+            return
         self._mark(t)
         self.homing = None
-        if self.move:
-            self.move = _Move.braking(t, self.pos, self.v, dec)
+        if self.move and not self.move.brake or self.v and not self.move:
+            self.move = _Move.braking(t, self.pos, self.v, self.quick_dec)
+
+    def halt(self, t, on: bool) -> None:
+        """The quick-stop input, wired to the safety relay."""
+        if on and not self.halted:
+            self.stop(t)
+        self.halted = on
 
     def home(self, t, positive, fast_rps, slow_rps) -> None:
-        if not self.holding or self.home_at is None:
+        if not self.holding or self.halted or self.home_at is None:
             return
         self._mark(t)
         self.homed = False
@@ -214,6 +257,7 @@ class Motor:
 
     def zero_here(self) -> None:
         self.base, self.pos = self.mech, 0.0
+        self.slipped = 0.0
 
     def push(self, delta) -> None:
         """Somebody moves the part by hand (the motor has no power)."""
@@ -225,6 +269,7 @@ class Motor:
     def slip(self, delta) -> None:
         """Belt or coupling slips: the part moves, the encoder does not see it."""
         self.base += delta
+        self.slipped += delta
 
     def _mark(self, t) -> None:
         self.old_status = self._status_now()
@@ -254,6 +299,7 @@ class Motor:
                 self._go(t, dt, self.pos)
                 if t >= end:
                     self.base, self.pos = self.mech, 0.0
+                    self.slipped = 0.0
                     self.homing, self.homed, self.path_done, self.v = None, True, True, 0.0
                 return
             new = self.pos + s * min(fast * dt, left / self.unit)
@@ -301,7 +347,7 @@ class Motor:
 
 
 class Tube:
-    """The liquid in one pump tube, from the nozzle (front) to the container (back), in gram."""
+    """What is in the hose of one pump, from the nozzle (front) to the container (back), in gram: sauce, rinse water or air."""
 
     def __init__(self, grams: float):
         self.size = grams
@@ -318,73 +364,117 @@ class Tube:
         else:
             self.seg.append([kind, g])
 
-    def _pop(self, end, g) -> float:
-        """Take g gram off one end; returns how much of it was liquid."""
-        liquid = 0.0
+    def _pop(self, end, g) -> dict:
+        """Take g gram off one end; returns how much of it was what."""
+        out = {}
         i = 0 if end == "front" else -1
         while g > 1e-12 and self.seg:
-            part = min(g, self.seg[i][1])
-            if self.seg[i][0] == "liquid":
-                liquid += part
+            kind, there = self.seg[i]
+            part = min(g, there)
+            out[kind] = out.get(kind, 0.0) + part
             self.seg[i][1] -= part
             g -= part
             if self.seg[i][1] <= 1e-12:
                 self.seg.pop(i)
-        return liquid
-
-    def forward(self, g, from_tank) -> float:
-        """Pump g gram; `from_tank` of it is liquid, the rest air. Returns the liquid leaving the nozzle."""
-        out = self._pop("front", g)
-        self._push("back", "liquid", from_tank)
-        self._push("back", "air", g - from_tank)
         return out
 
-    def backward(self, g) -> float:
-        """Returns the liquid that went back into the container."""
+    def forward(self, g, kind, grams) -> dict:
+        """Pump g gram; `grams` of it is `kind`, the rest air. Returns what leaves the nozzle."""
+        out = self._pop("front", g)
+        self._push("back", kind, grams)
+        self._push("back", "air", g - grams)
+        return out
+
+    def backward(self, g) -> dict:
+        """Returns what leaves the other end."""
         back = self._pop("back", g)
         self._push("front", "air", g)
         return back
 
-    def liquid_at(self, depth) -> bool:
-        for kind, g in self.seg:
-            if depth < g:
-                return kind == "liquid"
-            depth -= g
-        return False
-
-    @property
-    def liquid(self) -> float:
-        return sum(g for kind, g in self.seg if kind == "liquid")
+    def in_front(self, depth, kind="liquid") -> float:
+        """Gram of `kind` in the first part of the hose."""
+        total = 0.0
+        for k, g in self.seg:
+            part = min(g, depth)
+            total += part if k == kind else 0.0
+            depth -= part
+            if depth <= 0:
+                break
+        return total
 
 
 class Pump:
-    def __init__(self, name, cfg, cal=1.0):
+    """A hose pump that pushes a sauce out of a cold container through a short hose into the jug."""
+
+    DRIP_G = 0.35                           # falls down shortly after the pump has stopped
+    ROLLERS = 3                             # assumed: with every roller that lets go of the hose the flow nearly stops
+    PULSE = 0.8
+
+    def __init__(self, name, cfg, cal=1.0, hose=1.0):
         self.name = name
         self.nominal = cfg["g_per_rev"]
         self.g_per_rev = self.nominal * cal
+        self.gear = cfg.get("gear", 1)
         self.motor = Motor(name, 1.0, friction=200.0)
-        self.tube = Tube(cfg["line_g"])
-        self.sensor_depth = cfg["suck_back_g"] * 1.6
+        self.warm = cfg["warm_hose_g"] * hose   # this part of the hose, next to the nozzle, is outside the cold counter
+        self.tube = Tube(cfg["hose_g"] * hose)
+        self.tube.seg = [["air", self.warm * 1.1], ["liquid", self.tube.size - 1.1 * self.warm]]
+        self.source = "tank"                    # where the suction end hangs: tank, water (bucket) or air
+        self.warm_s = 0.0                       # so long there has been sauce in the warm part
+        self.powered_s = 0.0                    # ... and the pump could have drawn it back
+        self.used_t = None                      # first use since the last rinse
+        self.rinsed_g = 0.0                     # rinse water that has come out since the last sauce
         self.tank = 0.0
         self.capacity = cfg["tank_g"]
         self.blocked = False
-        self.hose_off = False               # delivers beside the drum
-        self._last = 0.0
+        self.hose_off = False               # delivers beside the jug
+        self.drop = 0.0
+        self.still = 0.0
 
-    def step(self, t, dt) -> float:
-        """Returns the grams that left the nozzle."""
+    def _pushed(self, turns: float) -> float:
+        a = 2 * math.pi * self.ROLLERS
+        return turns - self.PULSE * math.sin(a * turns) / a
+
+    def step(self, t, dt) -> dict:
+        """Returns the grams that left the nozzle: {"liquid": .., "water": ..}"""
         m = self.motor
         if self.blocked and m.busy:
             m.blocked = True
         before = m.pos
         m.step(t, dt)
-        turned = m.pos - before
+        turned = self._pushed(m.pos / self.gear) - self._pushed(before / self.gear)
         if not turned:
-            return 0.0
+            self.still += dt
+            if self.drop and self.still > 0.25:
+                g, self.drop = self.drop, 0.0
+                return {"liquid": g}
+            return {}
+        self.still = 0.0
         g = turned * self.g_per_rev
         if g > 0:
-            got = min(g, self.tank)
-            self.tank -= got
-            return self.tube.forward(g, got)
-        self.tank += self.tube.backward(-g)
-        return 0.0
+            got = min(g, self.tank) if self.source == "tank" else g if self.source == "water" else 0.0
+            self.tank -= got if self.source == "tank" else 0.0
+            out = self.tube.forward(g, "water" if self.source == "water" else "liquid", got)
+            sauce, water = out.get("liquid", 0.0), out.get("water", 0.0)
+            if sauce:
+                self.used_t = t if self.used_t is None else self.used_t
+                self.rinsed_g = 0.0
+            elif water:
+                self.rinsed_g += water
+                if self.rinsed_g > 0.8 * self.tube.size:
+                    self.used_t = None
+            hang = min(self.DRIP_G - self.drop, 0.2 * sauce)
+            self.drop += hang
+            return {"liquid": sauce - hang, "water": water}
+        back = self.tube.backward(-g)
+        if self.source == "tank":
+            self.tank += back.get("liquid", 0.0)
+        return {}
+
+    def stand(self, dt) -> None:
+        """Sauce in the warm part of the hose? A film on the wall is always there and does not count."""
+        if self.tube.in_front(self.warm) > 0.15 * self.warm:
+            self.warm_s += dt
+            self.powered_s = self.powered_s + dt if self.motor.motor_power and not self.blocked else 0.0
+        else:
+            self.warm_s = self.powered_s = 0.0

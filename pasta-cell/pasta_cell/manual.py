@@ -1,8 +1,9 @@
 """Cleaning mode and manual (jog) mode. Both can only be entered when the machine is idle, and both use the same
 interlocks as the automatic mode."""
 
+from .dosing import PumpStopped
 from .errors import CommandError, CupFault, DishFault, Refused, StopFault
-from .kernel import TICK, gather
+from .kernel import TICK
 
 
 class Panel:
@@ -42,10 +43,12 @@ class Panel:
             action, f, args = self.job
             self.busy, self.message = action, ""
             try:
-                await f(**args)
                 self.message = "Done."
+                await f(**args)
             except Refused as r:                  # an interlock: tell the person, nothing has moved
                 self.message = "Not possible: " + r.why + "."
+            except PumpStopped as p:
+                self.message = "Not possible: " + p.why + "."
             except (DishFault, CupFault) as f_:
                 self.message = self.m.notes.text(f_.code, f_.info)["title"]
             except (TypeError, ValueError, KeyError) as e:
@@ -65,26 +68,34 @@ class Cleaning(Panel):
         self.m.cooking.after_wash()
         await self.m.drum.tilt_to(self.m.drum.load)
 
-    async def do_sauces_to_cold(self) -> None:
-        await self.m.dosing.all_to_cold()
+    async def do_clean_lines(self) -> None:
+        """The four sauce hoses: sauce back into the containers, hot water through the hoses into the jug, hoses empty."""
+        m, j = self.m, self.m.jug
+        if not j.standing or j.reading > j.j["tare_ok_g"][1]:
+            raise Refused("an empty jug has to stand in its place")
+        if not await j.powered(20.0):
+            raise Refused("the door in front of the pumps is open")
+        m.say("Sauce goes back into the containers")
+        before, sound = m.store["lines"], not j.lines_spoiled
+        j.spoil_lines("RINSE_BROKEN_OFF")                      # from now on nobody knows where the hoses hang if this stops half way
+        if sound:
+            for p in j.pumps.values():
+                await p.check_memory()
+                await p.turn(-(1.2 * p.hose - min(p.air or 0.0, p.warm)) / p.g_per_rev, p.cfg["rpm"])
+        if await m.ask("LINES_WATER", {"done": "The hoses hang in the hot water, the door is closed", "no": "Do not rinse now, the hoses are still in their containers"}) != "done":
+            m.store.put("lines", before)
+            m.say("")
+            return
+        await j.powered()
+        await j.rinse_lines(lambda name: m.say(f"Rinsing: {name}"))
+        m.say("")
+        await m.ask("LINES_BACK", {"done": "The hoses are back in their containers"})
+        j.lines_clean()
 
-    async def do_rinse_lines(self, liquid: str | None = None) -> None:
-        """The person has put the suction tubes into hot water: pump it through into the drum, then into the drain."""
-        m = self.m
-        if m.content.state != "clean":
-            raise Refused("the drum is not clean")
-        m.content.set_dirty()
-        pumps = [m.dosing.pumps[liquid]] if liquid else list(m.dosing.pumps.values())
-        for p in pumps:
-            p.set_gap(None)
-        try:
-            await gather(*(p.turn(2.0 * p.line) for p in pumps))
-            await gather(*(p.turn(-1.1 * p.line) for p in pumps))
-        finally:
-            for p in pumps:
-                p.set_gap(None)
-                m.inventory.block_liquid(p.name, "LINE_RINSED")
-        await self.do_wash()
+    async def do_doors(self) -> None:
+        """The loader drives away first, then the doors are unlocked (see Machine._live)."""
+        self.m.want = "doors"
+        self.leave = True
 
     async def do_drum_down(self) -> None:
         """Mouth down over the trough, for wiping."""
@@ -116,10 +127,16 @@ class Manual(Panel):
             x, y, _ = lo.here
             await lo.xy_to(*((want + a.world_offset, y) if axis == "x" else (x, want + a.world_offset)), 0.3)
 
+    def request(self, action: str, **args) -> str:
+        """Nobody is inside while a drive has power. An open door has stopped the machine already."""
+        if action != "done" and not self.m.flap.locked:
+            raise CommandError("Close the bowl window first. By hand the machine moves only when all doors and the window are closed.")
+        return super().request(action, **args)
+
     async def do_goto(self, place: str) -> None:
         lo = self.m.loader
-        if place in lo.geo.slots:
-            await lo.to_slot(place)
+        if place in lo.geo.places:
+            await lo.above(place)
         elif place == "gate":
             await lo.to_gate()
         elif place == "pour":
@@ -154,18 +171,22 @@ class Manual(Panel):
     async def do_wheel(self, pocket: int, station: int) -> None:
         await self.m.wheel.go(int(pocket), int(station) % self.m.wheel.n)
 
+    async def do_lid(self, side: str, open: bool) -> None:
+        if side not in self.m.lids.halves:
+            raise ValueError(side)
+        self.m.lids.ask(side, "open" if open else "closed")
+
     async def do_pump(self, liquid: str, grams: float) -> None:
-        """For calibration: a cup on a kitchen scale is held under the nozzle... with the drum as catcher."""
-        grams = float(grams)
+        """Pumps into the jug and reads the jug scale: shows how good the pump and its calibration are."""
+        grams, j = float(grams), self.m.jug
         if not 0 < grams <= 200:
             raise Refused("1 to 200 g")
-        m = self.m
-        if m.content.state == "food":
-            raise Refused("there is food in the drum")
-        m.content.set_dirty()
-        got = await m.dosing.pumps[liquid].dose(grams)
-        m.inventory.take(liquid, grams)
-        self.message = f"{got:.1f} g pumped"
+        if j.state not in ("clean", "dirty") or not j.standing or j.reading > j.j["tare_ok_g"][1] + 400:
+            raise Refused("an empty jug has to stand in its place")
+        j.set_dirty()                                      # afterwards a person changes the jug
+        self.m.inventory.take(liquid, grams)
+        got, per_rev = await j.try_out(liquid, grams)
+        self.message = f"planned {grams:.1f} g, weighed {got:.1f} g ({per_rev:.3f} g per revolution)"
 
     async def do_wash(self) -> None:
         await self.m.wash.run()
@@ -181,6 +202,7 @@ class Manual(Panel):
         held = m.store["held"]
         if held:
             raise StopFault("UNKNOWN_CUP")
+        m.lids.close_all()
         await m.loader.to_gate()
 
     def view(self) -> dict:
@@ -190,4 +212,4 @@ class Manual(Panel):
             x, y, z = lo.here
             pos = {"x": round(x, 1), "y": round(y, 1), "z": round(z, 1), "tilt": round(lo.tilt.pos, 1),
                    "tool": round(lo.grip.pos, 2)}
-        return {**super().view(), "pos": pos, "slots": list(lo.geo.slots), "drum": self.m.drum.angle}
+        return {**super().view(), "pos": pos, "places": list(lo.geo.places), "drum": self.m.drum.angle}

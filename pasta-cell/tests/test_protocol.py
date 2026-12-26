@@ -123,6 +123,12 @@ def test_impossible_requests_are_refused_before_sending(wire):
     assert w.bus.frames == 0
 
 
+@pytest.fixture(autouse=True)
+def real_terminals(monkeypatch):
+    """These tests are about the serial line itself: always over pseudo-terminals, whatever PASTA_FAST says."""
+    monkeypatch.setattr(ptybus, "FAST", False)
+
+
 def test_adapter_pulled_out_and_back(wire, monkeypatch):
     s = MemorySlave(1)
     s.holding[0] = 5

@@ -3,6 +3,7 @@
 import random
 import shutil
 import tempfile
+import time as _time
 from pathlib import Path
 
 from .. import config
@@ -42,6 +43,9 @@ class Rig:
         self.seed = seed
         self.rng = random.Random(f"people {seed}")
         self.world = World(self.cfg.machine, seed, wiring, truth, drum_deg)
+        self.world.loads = self.cfg.recipes["loads"]
+        if self.cfg.machine["kitchen_tests"]["one_wash_cycle"]:
+            self.world.WASHED_G = 1.5                             # assumed: that much may stay after a single rinse
         self.clock = VirtualClock(self.world)
         self.slaves = build(self.world)
         self.buses = {n: SimBus(n, self.clock, s, self.cfg.machine["buses"][n]["baud"], seed=f"{seed}{n}")
@@ -64,7 +68,12 @@ class Rig:
         self.boot()
 
     def _says(self):
-        return self.machine.snapshot()["drum"]["state"] if self.machine else None
+        """What the machine shows about the food in it."""
+        if not self.machine:
+            return None
+        s = self.machine.snapshot()
+        return {"drum": s["drum"]["state"], "bath": [p for p, b in s["bath"]["places"].items() if b], "jug": s["jug"]["state"],
+                "asks": (s["question"] or (s["alarm"] if s["mode"] in ("stopped", "loading") else None) or {}).get("code"), "mode": s["mode"]}
 
     # --- the controller -------------------------------------------------------------------------------
 
@@ -99,6 +108,8 @@ class Rig:
     def press(self, command: str, **args):
         """A button on the screen. Raises CommandError with the text the person sees."""
         result = self.machine.execute(command, **args)
+        if command == "throw_away" and self.world.window_bowl is not None:
+            self.world.window_bowl.confirmed = True
         if command in ("start", "load_done", "answer"):           # these buttons say that the machine starts
             self.monitor.start_pressed(self.world)
         return result
@@ -141,12 +152,25 @@ class Rig:
     def age_cups(self, seconds: float) -> None:
         """All cups were loaded that much earlier (saves two hours of simulated waiting)."""
         m = self.machine
-        for slot, cup in self.world.rack.items():
+        for slot in self.world.slots:
+            cup = self.world.rack[slot]
             if cup is not None:
                 cup.loaded_t -= seconds
             s = m.inventory.slot(slot)
             if s.get("t"):
-                m.store.put("slot:" + slot, {**s, "t": s["t"] - seconds})
+                m.store.put("slot:" + slot, {**s, "t": s["t"] - seconds, "until": s["until"] - seconds})
+
+    def lids_were_open(self, seconds: float) -> None:
+        """Both lids have already been open for so long since the cups were put in."""
+        st = self.machine.store
+        for h in self.world.lid:
+            self.world.lid_s[h] += seconds
+            st.put("opened:" + h, st.get("opened:" + h, 0.0) + seconds)
+
+    def age_jug(self, seconds: float) -> None:
+        self.world.rack["J"].loaded_t -= seconds
+        j = self.machine.store["jug"]
+        self.machine.store.put("jug", {**j, "clean_t": j["clean_t"] - seconds})
 
     def power_back(self) -> None:
         self.world.restore_mains()
@@ -161,8 +185,10 @@ class Rig:
         w.frozen.clear()
         for m in w.drives.values():
             m.blocked = m.obstacle = False
+            m.faults.clear()
         for p in w.pumps.values():
             p.blocked = p.hose_off = False
+            p.motor.faults.clear()
             p.g_per_rev = p.nominal
         for b in self.buses.values():
             b.noise, b.cut = None, False
@@ -173,6 +199,7 @@ class Rig:
         for f in self.on_repair:
             f(self)
         w.mess.clear()
+        w.pot_glass, w.lens_air = 1.0, 1.0
         w.thermostat_ok = True
 
     def scan(self) -> None:
@@ -202,8 +229,20 @@ class Rig:
             self.scan()
         return until is not None and bool(until())
 
+    def whole_log(self) -> list[tuple[float, str]]:
+        """The event log of all runs of the program, with simulated seconds."""
+        start, t, out = self.clock.wall() - self.clock.now(), 0.0, []
+        for line in (self.data_dir / "events.log").read_text(encoding="utf-8").splitlines():
+            try:
+                t, line = _time.mktime(_time.strptime(line[:19], "%Y-%m-%d %H:%M:%S")) - start, line[20:]
+            except ValueError:
+                pass                                          # further lines of a traceback
+            out.append((t, line))
+        return out
+
     def check_records(self) -> None:
-        self.monitor.check_records(self.world, self.machine.records.read_all(), self.clock.wall_start)
+        self.monitor.check_records(self.world, self.machine.records.read_all(), self.clock.wall_start,
+                                   {0.0, self.clock.wall_shift})
 
     def close(self) -> None:
         if self.machine is not None:
@@ -223,16 +262,25 @@ class Rig:
 
     def make_cup(self, type_: str, share: float = 1.0, stuck=None) -> Cup:
         """A cup as a person would fill it: small errors, now and then a clump."""
-        r, rng = self.cfg.recipes, self.rng
-        kind = "kit" if type_ in r["kits"] else "finish"
-        c = r["kits" if kind == "kit" else "finishes"][type_]
+        rng = self.rng
+        c = self.cfg.recipes["loads"][type_]
+        kind, small = c["cup"], c["cup"] == "small"
         off = min(max(rng.gauss(0, c["tol_g"] * 0.25), -0.7 * c["tol_g"]), 0.7 * c["tol_g"])
         k = (1 + off / c["net_g"]) * share
-        tare = {"kit": 260, "finish": 90}[kind] + rng.uniform(-1, 1) * {"kit": 3, "finish": 1}[kind]
+        tare = (120 if small else 260) + rng.uniform(-1, 1) * (1 if small else 3)
         food = Stuff({n: g * k for n, g in c["contents_g"].items()}, self.world.product)
         if stuck is None:
-            stuck = rng.uniform(0.05, 0.4) if kind == "kit" and rng.random() < self.world.truth.clump_odds else 0.0
-        return Cup(kind, type_, tare, food, stuck=stuck * food.mass)
+            stuck = rng.uniform(0.05, 0.4) if not small and rng.random() < self.world.truth.clump_odds else 0.0
+        cup = Cup(kind, type_, tare, food, stuck=stuck * food.mass)
+        cup.keeps = rng.uniform(15, 40)
+        return cup
+
+    def make_jug(self) -> Cup:
+        """A clean, empty jug; a film of sauce stays in it every time it is emptied, much more after a tomato sauce
+        (assumed: 20 to 57 g altogether, but much the same from jug to jug on one day; the machine allows 60 g)."""
+        jug = Cup("jug", None, 260 + self.rng.uniform(-12, 12), Stuff(), glued=self.rng.uniform(3, 9))
+        jug.thick = self.world.truth.jug_film_g + self.rng.uniform(-6, 6)
+        return jug
 
     def make_bowl(self, count: int = 1) -> Bowl:
         return Bowl(self.rng.gauss(24.0, 0.5), count)
@@ -240,7 +288,7 @@ class Rig:
     def fill_everything(self, cups: dict | None = None) -> None:
         """Shortcut for tests that are not about loading: cups, bowls and sauces are there and the screen knows."""
         w, m = self.world, self.machine
-        for slot, type_ in (cups or self.default_cups()).items():
+        for slot, type_ in (self.default_cups() if cups is None else cups).items():
             w.put_cup(slot, self.make_cup(type_))
             m.inventory.load(slot, type_)
         for i in range(len(w.pockets)):
@@ -248,13 +296,38 @@ class Rig:
         for name in w.pumps:
             w.refill(name)
             m.inventory.refilled(name)
-            w.pumps[name].tube.seg = [["liquid", w.pumps[name].tube.size]]
+        w.put_cup("J", self.make_jug())
+        m.jug.fresh_one()
+        # Put into service: one tomato sauce was tipped before, so the machine knows about how much of it stays in the jug.
+        m.store.put("jug_film:thick", round(w.truth.jug_film_g + 6.0, 1))
+        m.store.put("stations", True)
+        for p in m.jug.pumps.values():                            # the hoses are as World leaves them: drawn empty at the end
+            m.store.put("hose:" + p.name, {"air": round(p.warm * 1.1, 1), "t": None})
+        m.store.put("lens_t", round(m.clock.wall(), 1))           # the morning check has been done
+
+    def usual_cups(self, big: bool, places: int) -> list[str]:
+        """The loads that the dishes of the recipe file need, for the big or the small places of the counter: the most used first,
+        baskets before cheese before other extras. Those of several dishes get a place more, if everything then still fits in twice."""
+        r = self.cfg.recipes
+        need: dict[str, int] = {}
+        for part in ("basket", "finish", "extras"):
+            for d in r["dishes"].values():
+                if d.get(part) and (r["loads"][d[part]]["cup"] != "small") == big:
+                    need[d[part]] = need.get(d[part], 0) + 1
+        first = sorted(need, key=lambda t: -need[t])
+        again = [t for t in first if need[t] > 1]
+        return first + again if 2 * len(first + again) <= places else first
 
     def default_cups(self, dish: str | None = None) -> dict:
-        r = self.cfg.recipes
-        kits, fins = list(r["kits"]), list(r["finishes"])
+        """What a person puts where when nobody has ordered anything special."""
+        kind = self.cfg.machine["rack"]["slot_types"]
+        k = [s for s in self.world.slots if kind[s[2:]] == "big"]
+        f = [s for s in self.world.slots if kind[s[2:]] == "small"]
         if dish:
-            kits, fins = [r["dishes"][dish]["kit"]], [r["dishes"][dish]["finish"]]
-        k = [s for s in self.world.rack if s[2] == "K"]
-        f = [s for s in self.world.rack if s[2] == "F"]
-        return {**{s: kits[i % len(kits)] for i, s in enumerate(k)}, **{s: fins[i % len(fins)] for i, s in enumerate(f)}}
+            r = self.cfg.recipes
+            types = [r["dishes"][dish][p] for p in ("basket", "extras", "finish") if r["dishes"][dish].get(p)]
+            big = [t for t in types if r["loads"][t]["cup"] != "small"]
+            small = [t for t in types if r["loads"][t]["cup"] == "small"]
+        else:
+            big, small = self.usual_cups(True, len(k)), self.usual_cups(False, len(f))
+        return {s: types[i % len(types)] for places, types in ((k, big), (f, small)) if types for i, s in enumerate(places)}

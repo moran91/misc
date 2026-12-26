@@ -1,0 +1,6 @@
+pyyaml>=6
+pyserial>=3.5
+# only for the tests
+pytest>=8
+pytest-xdist>=3
+pytest-timeout>=2

@@ -57,8 +57,14 @@ class RelayCookHead(CookHead):
         self.rpm = 0.0
         self.spin_t = -1e9
         self.spin_edges = 0
+        self.slower, self.slower_t = 0.0, -1e9
+        self.heat_min = cfg.machine["safety"]["heat_min_deg"]
         self.watt = 0.0
         self.heat_t = -1e9
+        self.cold_t = m.clock.now()                 # since when no heat has been ordered
+        self.last_angle: tuple[float, float] | None = None      # (time, degrees)
+        self.motor_t = m.clock.now()                # when the tilt motor was last on
+        self.step: tuple[float, float] | None = None            # a sudden change of the angle that is not explained yet
 
     # --- tilt -----------------------------------------------------------------------------------------
 
@@ -79,10 +85,13 @@ class RelayCookHead(CookHead):
 
     def _drive(self, way: int) -> None:
         self.tilting = way
+        self.motor_t = self.clock.now()
         self.io.set("drum_down" if way > 0 else "drum_up", False)
         self.io.set("drum_up" if way > 0 else "drum_down", True)
 
     def tilt_off(self) -> None:
+        if self.tilting:
+            self.motor_t = self.clock.now()
         self.tilting = 0
         self.pulse_end = None
         self.io.set("drum_up", False)
@@ -108,6 +117,7 @@ class RelayCookHead(CookHead):
         try:
             while abs(deg - a) > self.fine:
                 way = 1 if deg > a else -1
+                self._not_blindly(a, way)
                 ok = await self._run(way, deg, end)
                 if not ok:
                     failed += 1
@@ -149,13 +159,23 @@ class RelayCookHead(CookHead):
                 raise StopFault("TILT_WRONG_WAY")
             if now - mark_t > 1.4 or now > end:
                 self.tilt_off()
+                self.m.store.put("blind_deg", self.m.store.get("blind_deg", 0.0) + way * (now - mark_t) * self.c["tilt_deg_s"])
                 return False
         self.tilt_off()
         self.proven = True
+        if self.m.store.get("blind_deg"):
+            self.m.store.put("blind_deg", 0.0)
         await sleep(self.clock, 0.45)
         over = (self.angle - deg) * way if self.angle is not None else 0.0
         self.lead[way] = min(max(self.lead[way] + 0.6 * over, 0.3), 6.0)
         return True
+
+    def _not_blindly(self, a: float, way: int) -> None:
+        """The motor ran and the angle did not follow. Is the drum stuck or the sensor? Nobody knows, so count as if the
+        drum had moved every time, and stop before food could run out."""
+        blind = self.m.store.get("blind_deg", 0.0)
+        if blind and way < 0 and self.m.content.state == "food" and a + blind - 1.8 * self.c["tilt_deg_s"] < self.c["spill_deg"]:
+            raise StopFault("TILT_BLIND", angle=round(a))
 
     async def prove(self) -> None:
         """Move the drum a little and see whether the inclinometer follows (after every start)."""
@@ -185,6 +205,8 @@ class RelayCookHead(CookHead):
         if self.rpm == 0 or not self.io.on("drum_run"):
             self.spin_edges = self.io.edges.get("drum_turning", 0)
             self.spin_t = self.clock.now()
+        if self.rpm < rpm:                                      # the drum needs a moment to become faster
+            self.slower, self.slower_t = self.rpm or rpm, self.clock.now()
         self.rpm = rpm
         self.io.set_mv("drum_speed", (rpm - c["rpm_min"]) / (c["rpm_max"] - c["rpm_min"]) * 10000)
         self.io.set("drum_reverse", False)
@@ -200,7 +222,8 @@ class RelayCookHead(CookHead):
     @property
     def edge_limit(self) -> float:
         """Longest time between two changes of the turning sensor at the present speed."""
-        return 1.7 * 60.0 / max(self.rpm, 1) / (2 * self.c["turn_marks"]) + 0.3
+        rpm = min(self.rpm, self.slower) if self.clock.now() - self.slower_t < 3.0 else self.rpm
+        return 1.7 * 60.0 / max(rpm, 1) / (2 * self.c["turn_marks"]) + 0.3
 
     @property
     def turn_unseen(self) -> bool:
@@ -218,13 +241,17 @@ class RelayCookHead(CookHead):
         if self.io.edges["drum_turning"] - self.spin_edges < 2:
             return False
         fresh = self.clock.now() - self.io.read_t[self.io.in_wire["drum_turning"][0]] < 0.8
-        return fresh and self.io.since("drum_turning") < self.edge_limit
+        # 2.4 s: whatever the bus does, the heat goes off before the drum has stood still for 3 s (rule 4)
+        return fresh and self.io.seen_since("drum_turning") < self.edge_limit and self.io.since("drum_turning") < 2.4
 
     # --- heat -----------------------------------------------------------------------------------------
 
     def heat(self, watt: float) -> None:
         """Set the heating power. Must be called again at least every 3 s, otherwise the heat goes off."""
         lo, hi = self.c["power_min_w"], self.c["power_max_w"]
+        if self.step or self.too_low:                            # the angle has just jumped or sagged: watch() finds out why
+            self.heat_off()
+            return
         self.m.guard.heat()
         self.heat_t = self.clock.now()
         if watt < lo:                                            # below the smallest setting: switch on and off
@@ -236,6 +263,12 @@ class RelayCookHead(CookHead):
         self.watt = min(watt, hi)
         self.io.set_mv("heat", (self.watt - lo) / (hi - lo) * 10000)
         self.io.set("heat", True)
+
+    @property
+    def too_low(self) -> bool:
+        """Below this angle the infrared cut-out does not see the wall of the pot."""
+        a = self.angle
+        return a is None or a < self.heat_min
 
     def heat_off(self) -> None:
         """The heat only. The supply of the whole head (heat_permit) belongs to power.py: without it the drum could
@@ -249,12 +282,23 @@ class RelayCookHead(CookHead):
     def watch(self) -> StopFault | None:
         now = self.clock.now()
         if self.watt or self.io.on("heat"):
-            if not self.turning:
+            if not self.turning or self.too_low:
                 self.heat_off()
             if now - self.heat_t > 3.0:                          # nobody controls the heat any more
                 self.heat_off()
+            self.cold_t = now
+        elif self.io.get("heater_on") and min(now - self.cold_t, self.io.since("heater_on")) > self.c["heater_off_s"]:
+            return StopFault("HEATER_STUCK")
         if self.pulse_end is not None and now >= self.pulse_end:
             self.tilt_off()
+        slipped = self._slipped()
+        if slipped:
+            self.expected = self.step = None
+            if self.m.mode != "stopped" or now - self.m.stopped_t < 3.0:        # later it is somebody who works at it
+                self.m.store.put("angle_slipped", True)
+            return StopFault("ANGLE_SLIPPED", angle=round(self.last_angle[1]))
+        if slipped is None:
+            return None
         if self.expected is None or self.tilting:
             return None
         a = self.angle
@@ -277,6 +321,28 @@ class RelayCookHead(CookHead):
             return StopFault("DRUM_DRIFTS", angle=round(a))
         self._drive(-1 if off > 0 else 1)
         self.pulse_end = now + max(0.08, abs(off) / self.c["tilt_deg_s"] - 0.05)
+        return None
+
+    def _slipped(self) -> bool | None:
+        """The angle has made one step that no motor and no falling drum can make: the sensor itself has moved. From then
+        on its LOAD is not LOAD any more, and nothing else could tell (rule 11). None = a step, wait for the next values."""
+        s = self.io.sensors["incl"]
+        if s.value is None or self.last_angle and s.t <= self.last_angle[0]:
+            return None if self.step else False
+        old, self.last_angle = self.last_angle, (s.t, s.value)
+        if self.tilting:
+            self.motor_t = s.t
+        if self.step:                                            # a drum that really moves goes on moving
+            t, a = self.step
+            if abs(s.value - a) > 1.0:
+                self.step = None
+                return False
+            return True if s.t - t > 0.4 else None
+        speed = self.c["slip_rest_deg_s"] if s.t - self.motor_t > 1.5 else 2.0 * self.c["tilt_deg_s"]
+        if old is None or abs(s.value - old[1]) <= self.c["slip_deg"] + speed * (s.t - old[0]):
+            return False
+        self.step = (s.t, s.value)
+        s.hurry(1.0)
         return None
 
     def stop(self) -> None:

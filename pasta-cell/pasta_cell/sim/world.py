@@ -9,7 +9,7 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from .parts import Bowl, Cup, Motor, Pump, Stuff
+from .parts import Bowl, Cup, Motor, Pump, Stuff, warm_up
 
 AMBIENT = 24.0
 
@@ -20,7 +20,6 @@ class Wiring:
 
     permits: bool = True          # two spare relays in the contactor coils: heat permit (K1/K2), motion permit (K3/K4/K5)
     turn_sensor: bool = True      # switch that sees the drum turning, on a spare input
-    tube_sensors: bool = True     # "liquid present" at the end of each sauce tube, on the pump drive's own input
     relay_timers: bool = True     # relay module can open a relay by itself after a set time
     brake_by_drive: bool = True   # Z brake also closes when the Z drive reports an alarm
     shared_supply: bool = True    # a drive without motor power goes completely dark and forgets its position
@@ -30,7 +29,7 @@ class Wiring:
     @classmethod
     def as_specified(cls):
         """Exactly docs/spec.md, nothing added."""
-        return cls(permits=False, turn_sensor=False, tube_sensors=False, relay_timers=False, brake_by_drive=False)
+        return cls(permits=False, turn_sensor=False, relay_timers=False, brake_by_drive=False)
 
 
 @dataclass
@@ -39,7 +38,8 @@ class Truth:
 
     tilt_speed: float = 8.5           # deg/s
     tilt_lag: float = 0.12            # s until the motor is up to speed or stands
-    trough_speed: float = 23.3        # mm/s, 12 s for the whole way
+    trough_speed: float = 23.3        # mm/s, 9 s for the whole way
+    lid_s: float = 5.5                # one way of a half lid
     water_l_min: float = 6.0
     water_temp: float = 57.0
     heater_eta: float = 0.90
@@ -51,8 +51,17 @@ class Truth:
     incl_offset: float = 0.0
     wrist_noise: float = 0.25
     bowl_noise: float = 0.2
-    pump_cal: dict = field(default_factory=dict)
+    jug_noise: float = 0.12
+    pump_cal: dict = field(default_factory=dict)      # true grams per revolution against machine.yaml
+    hose: dict = field(default_factory=dict)          # true volume of the sauce hoses against machine.yaml
+    coast_s: float = 1.5              # the loader runs on this long from full speed when its supply is cut without braking
+    bath_kg: float = 10.0
+    bath_w: float = 3000.0
+    bath_c: float = 96.0              # its own thermostat
     clump_odds: float = 0.12          # cups with a clump that needs shaking
+    air_c: float = 0.5                # air in the counter with closed lids ...
+    air_open_c: float = 2.0           # ... and where it would go with an open lid (assumed)
+    jug_film_g: float = 30.0          # what a tomato sauce leaves in the jug: depends on the sauce of the day (assumed)
 
     @classmethod
     def random(cls, rng: random.Random, liquids):
@@ -61,7 +70,10 @@ class Truth:
                    water_temp=u(54, 60), heater_eta=u(0.84, 0.94), wall_j_per_k=u(1900, 2700), h_a=u(30, 42),
                    steam_bias=u(0.5, 2.5), wall_view=u(0.02, 0.06), ir_offset=u(-0.7, 0.7), incl_offset=u(-0.3, 0.3),
                    wrist_noise=u(0.15, 0.4), bowl_noise=u(0.1, 0.3),
-                   pump_cal={k: rng.gauss(1.0, 0.008) for k in liquids}, clump_odds=u(0.05, 0.2))
+                   jug_noise=u(0.08, 0.2), pump_cal={k: u(0.9, 1.1) for k in liquids},
+                   hose={k: u(0.94, 1.06) for k in liquids}, coast_s=u(1.0, 1.9), lid_s=u(4.5, 6.5), bath_kg=u(9, 11), bath_w=u(2700, 3200),
+                   bath_c=u(95, 97), clump_odds=u(0.05, 0.2), air_c=u(0.2, 0.6), air_open_c=u(1.0, 5.0),
+                   jug_film_g=u(20, 42))
 
 
 class Batch:
@@ -74,6 +86,8 @@ class Batch:
         Batch._next += 1
         self.t = t
         self.added = {}
+        self.sauce_s = 0.0              # how long its sauce had stood in the jug
+        self.hand_g = 0.0               # grams that a person had put into the filled jug or taken out of it
         self.cups = []
         self.evaporated = 0.0
         self.t_max = -99.0
@@ -82,6 +96,7 @@ class Batch:
         self.to_trough = 0.0
         self.to_deck = 0.0
         self.water = 0.0                # wash water that got into the food
+        self.seconds_at = {}            # sauce before the pasta: whole degrees -> seconds
 
     @property
     def pour_temp(self) -> float | None:
@@ -104,7 +119,12 @@ class Drum:
 
 
 class World:
-    TROUGH_PARK = 280.0
+    TROUGH_PARK = 203.0
+    WASHED_G = 0.3                      # food left in the drum below which it counts as washed
+    BATH_FULL_KG = 12.0                 # here it runs over into the drain ...
+    BATH_RIM_KG = 14.0                  # ... and here onto the floor
+    BATH_LEVEL_KG = 8.4                 # below this the level switch opens
+    NOZZLES = 14.0                      # mm between a jug in its place (lifted by nothing) and the sauce nozzles
     HOLD_CONTACT = 1.0                  # mm per side at which the paddles meet a cup
 
     def __init__(self, cfg: dict, seed: int = 0, wiring: Wiring | None = None, truth: Truth | None = None,
@@ -120,7 +140,11 @@ class World:
 
         def motor(name, start, home):
             c = ax[name]
-            return Motor(name, c["unit_per_rev"], start, home, c["min"] - 4, c["max"] + 4)
+            m = Motor(name, c["unit_per_rev"], start, home, c["min"] - 4, c["max"] + 4)
+            m.quick_dec = 1.6 * c["a"] / c["unit_per_rev"]
+            if name in ("x", "y"):                                        # belts and rails, no brake
+                m.friction = c["v"] / c["unit_per_rev"] / self.truth.coast_s
+            return m
 
         r = self.rng
         self.x = motor("x", r.uniform(50, 800), ax["x"]["min"])
@@ -130,7 +154,8 @@ class World:
         self.grip = Motor("grip", 2.0, 12.0, 12.0, 0.0, 12.3)
         self.grip.contact = self._grip_contact
         self.wheel = Motor("wheel", ax["wheel"]["unit_per_rev"], r.uniform(0, 360), friction=4.0)
-        self.pumps = {k: Pump(k, cfg["pumps"][k], self.truth.pump_cal.get(k, 1.0)) for k in liquids}
+        self.wheel.quick_dec = 1.6 * ax["wheel"]["a"] / ax["wheel"]["unit_per_rev"]
+        self.pumps = {k: Pump(k, cfg["pumps"][k], self.truth.pump_cal.get(k, 1.0), self.truth.hose.get(k, 1.0)) for k in liquids}
         self.arm = [self.x, self.y, self.z, self.tilt, self.grip]
         self.drives = {m.name: m for m in self.arm + [self.wheel]}
         self.drives.update({k: p.motor for k, p in self.pumps.items()})
@@ -138,7 +163,8 @@ class World:
         # relays and analog outputs, set by the emulators
         self.out = dict.fromkeys(("drum_up", "drum_down", "drum_run", "drum_reverse", "heat", "water", "to_park",
                                   "to_wash", "ready_light", "beeper", "alarm_light", "door_unlock", "brake_release",
-                                  "permit_heat", "permit_motion"), False)
+                                  "permit_heat", "permit_motion", "lid_left_open", "lid_left_close", "lid_right_open",
+                                  "lid_right_close", "bath_heat", "bath_water", "flap_unlock"), False)
         self.welded = set()             # fault: contacts that stay closed
         self.heat_mv = 0.0
         self.speed_mv = 0.0
@@ -147,19 +173,60 @@ class World:
         self.mains = True
         self.estop = False
         self.door_open = False
-        self.hand = False
-        self.hand_since = -1e9
+        self.flap_open = False          # the clear flap in front of the bowl window
+        self.bolt = True                # its lock: a spring pushes it in, the relay pulls it out
+        self.bolt_t = -1e9              # since when it is on its way to the other position
+        self.flap_t = -1e9              # since when the flap has not been closed and locked
+        self.pump_door_open = False     # right door of the chilled counter, in front of the pumps and the containers
+        self.dead48_t = 0.0             # since when the 48 V are off; a hardware timer lets the door locks open 2 s later
         self.chain = True
         self.chain_changed = -1e9
         self.head_on = False            # contactors K1 and K2: 230 V of the whole cook head (heat, tilt, turning)
+        self.head_seen = -1e9           # when K1 and K2 were last ordered closed
         self.head_t = -1e9              # since when
         self.k48 = False                # contactors K3 and K4: lift, X, Y, wheel, pumps, lift brake
         self.k24 = False                # contactor K5: tilt and grip motor, trough, water valve
-        self.thermostat_ok = True
+        self.thermostat_ok = True       # both overheat cut-outs of the drum closed
+        # The infrared sensor at the pot wall with its limit relay. Glass: share of the radiation that comes through its lens.
+        own = random.Random(self.truth.heater_eta)
+        self.pot_glass, self.pot_offset = 1.0, own.uniform(-1.5, 1.5)
+        self.pot_view = own.uniform(0.1, 0.3)             # how much of the hotter wall shows through the film of water on it (assumed)
+        self.air_latches = own.random() < 0.5             # on this machine the limit relay needs its reset after every loss of the lens air
+        self.air_button = False                           # the spring-return button beside the limit relay is pressed
+        self.lens_air = 1.0                               # pressure of the lens air, share of normal
+        self.technician_here = self.electrician_here = False
 
         # food, cups and bowls
-        self.rack: dict[str, Cup | None] = {c + "-" + row: None for row in cfg["rack"]["rows_y"]
-                                            for c in "ABCDEFGH"[:len(cfg["rack"]["columns_x"])]}
+        self.spots: dict[str, tuple] = {}                 # every place for a cup: x, y, height of the tool there
+        r_ = cfg["rack"]
+        for row, y in r_["rows_y"].items():
+            for i, x in enumerate(r_["columns_x"]):
+                self.spots["ABCDEFGH"[i] + "-" + row] = (x, y, r_["pick_z"])
+        self.slots = list(self.spots)
+        for name, p in cfg["bath"]["places"].items():
+            self.spots[name] = (p["x"], p["y"], cfg["bath"]["pick_z"])
+        self.spots["J"] = (cfg["jug"]["x"], cfg["jug"]["y"], cfg["jug"]["pick_z"])
+        self.used = u = cfg["used_baskets"]
+        self.spots["E"] = (u["x"], u["y"], u["first_z"])                  # its height grows with the stack
+        self.used_stack: list[Cup] = []
+        self.stack_lie = False          # the count of the machine is wrong because of what a person did
+        self.rack: dict[str, Cup | None] = dict.fromkeys(self.spots)      # all places, also bath and jug
+        self.lid = {"left": 0.0, "right": 0.0}            # 0 closed, 1 open
+        z0 = self.z.mech + self.offset["z"]
+        if z0 < 1500:                                     # stopped in the middle of a pick: that lid is still open
+            half = self.half_of(self.x.mech + self.offset["x"])
+            if half:
+                self.lid[half] = 1.0
+        self.lid_v = {"left": 0.0, "right": 0.0}
+        self.lid_open_t: dict = {"left": None, "right": None}             # since when it is not closed
+        self.lid_opens = {"left": 0, "right": 0}          # how often it has opened
+        self.lid_s = {"left": 0.0, "right": 0.0}          # how long it has been open altogether
+        self.air_sum = 0.0                                # counter air, degrees times seconds
+        self.warmed = {"t": 0.0, "air": 0.0, "left": 0.0, "right": 0.0}       # the same sums when the food in the cups was last looked at
+        self.bath_c = 96.0
+        self.bath_kg = self.truth.bath_kg
+        self.bath_on = False                              # its thermostat calls for heat
+        self.bath_heating = 0.0                           # W
         self.tool_cup: Cup | None = None
         self.lifted = False
         self.mess = []                  # things a person has to clean up
@@ -176,8 +243,8 @@ class World:
         self.water_in_total = 0.0
         self.pockets: list[Bowl | None] = [None] * cfg["wheel"]["stations"]
         self.wheel_slack = 0.0          # deg the disc sits beside where the motor believes it is
-        self.air = 2.5
-        self.product = 3.0
+        self.air = self.truth.air_c
+        self.product = self.air + 0.5
         self.heat_w = 0.0
 
         # sensors
@@ -186,6 +253,9 @@ class World:
         self.incl = self.drum.angle
         self.wrist = 0.0
         self.bowl_w = 0.0
+        self.jug_w = 0.0
+        self.jug_moved = -9.0
+        self.jug_zero = r.uniform(-8, 8)
         self.wrist_zero = r.uniform(-20, 20)
         self.bowl_zero = r.uniform(-1.5, 1.5)
         self.arm_moved = self.wheel_moved = self.bowl_moved = -9.0
@@ -209,13 +279,25 @@ class World:
         return self.x.mech + o["x"], self.y.mech + o["y"], self.z.mech + o["z"]
 
     def slot_at(self, x, y, dx=4.0, dy=8.0):
-        r = self.cfg["rack"]
-        for i, cx in enumerate(r["columns_x"]):
-            if abs(x - cx) <= dx:
-                for row, cy in r["rows_y"].items():
-                    if abs(y - cy) <= dy:
-                        return "ABCDEFGH"[i] + "-" + row
+        """The place for a cup below the tool, if any: rack slot, bath place or J."""
+        for name, (cx, cy, _) in self.spots.items():
+            if abs(x - cx) <= dx and abs(y - cy) <= dy:
+                return name
         return None
+
+    def half_of(self, x) -> str | None:
+        """The half lid above which x is."""
+        lids = self.cfg["lids"]
+        for name in self.lid:
+            cols = [self.cfg["rack"]["columns_x"]["ABCDEFGH".index(c)] for c in lids[name]["columns"]]
+            if min(cols) - 65 <= x <= max(cols) + 65:
+                return name
+        return None
+
+    @property
+    def jug(self) -> Cup | None:
+        """The jug standing on its scale."""
+        return self.rack["J"]
 
     @property
     def over_drum(self) -> bool:
@@ -257,6 +339,8 @@ class World:
     def _lively(self) -> bool:
         if self.x.move or self.y.move or self.z.move or self.tilt.move or self.wheel.move or self.grip.move:
             return True
+        if self.lid_v["left"] or self.lid_v["right"]:
+            return True
         return self.drum.rate != 0.0 or self.trough_v != 0.0 or (self.drum.angle < 3 and self.drum.food.g) \
             or bool(self.x.homing or self.y.homing or self.z.homing or self.fall_v)
 
@@ -279,19 +363,22 @@ class World:
             self._tip(dt, tilt_before)
         self._drum(t, dt)
         for p in self.pumps.values():
-            if p.motor.move:
-                g = p.step(t, dt)
-                if g > 0:
-                    self._sauce(p, g)
+            if p.motor.move or p.drop:
+                out = p.step(t, dt)
+                if any(out.values()):
+                    self._sauce(p, out)
             else:
                 p.motor.v = 0.0
         self._trough(dt)
+        self._lids(t, dt)
+        self._bath(t, dt)
         self._water(dt)
         if self.wheel.move:
             self.wheel.step(t, dt)
             self.wheel_moved = t
         else:
             self.wheel.v = 0.0
+        self._air(dt)
         self._heat(dt)
         self._sensors(t, dt)
         self._slow += dt
@@ -309,18 +396,33 @@ class World:
 
     def _power(self, t) -> None:
         chain = self.mains and not self.estop and not self.door_open
+        if not chain and self.mains and self.chain and ("k5_sticks" in self.fault or "k7_sticks" in self.fault):
+            self.fault["no_reset"] = True                                 # its feedback contact keeps the safety relay from closing again
+        chain = chain and "no_reset" not in self.fault
         if chain != self.chain:
             self.chain, self.chain_changed = chain, t
         w = self.wiring
-        head = chain and self.thermostat_ok and (self.relay("permit_heat") or not w.permits)
+        # A stop has two steps: at once the heat, the 24 V and the quick-stop inputs of the 48 V drives, 0.5 s later their supply.
+        for m in (self.x, self.y, self.z, self.wheel):
+            m.halt(t, not chain)
+        head = chain and self.heat_loop and (self.relay("permit_heat") or not w.permits)
+        if head:
+            self.head_seen = t
+        elif self.head_on and self.mains and t - self.head_seen < self.fault.get("k1k2_slow", 0.0):
+            head = True                                                   # its contactors stick for a while
         if head and not self.head_on:
             self.head_t = t
         self.head_on = head
-        k48 = chain and (self.relay("permit_motion") or not w.permits)
-        k24 = k48 or self.mains and "k5_sticks" in self.fault
-        wheel_on = k48 and not self.hand
-        if k48 != self.k48 or k24 != self.k24 or wheel_on != self.wheel.motor_power or self.mains != self._mains_seen:
-            self.k48, self.k24, self._mains_seen = k48, k24, self.mains
+        permit = self.relay("permit_motion") or not w.permits
+        k48 = self.mains and permit and (chain or self.k48 and t - self.chain_changed < 0.5)
+        if k48:
+            self.dead48_t = t
+        k24 = chain and permit or self.mains and "k5_sticks" in self.fault and "k7_sticks" in self.fault      # K5 and K7 in series
+        self._flap(t)
+        wheel_on = k48 and self.flap_safe
+        pumps_on = k24 and "pump_fuse" not in self.fault and self.pump_door_switch
+        if k48 != self.k48 or k24 != self.k24 or pumps_on != self._pumps_on or wheel_on != self.wheel.motor_power or self.mains != self._mains_seen:
+            self.k48, self.k24, self._mains_seen, self._pumps_on = k48, k24, self.mains, pumps_on
 
             def logic(on):
                 return self.mains and (on or not w.shared_supply)
@@ -328,14 +430,82 @@ class World:
                 on = k24 if m in (self.tilt, self.grip) else k48
                 m.set_power(t, on, logic(on))
             for p in self.pumps.values():
-                p.motor.set_power(t, k48, logic(k48))
+                p.motor.set_power(t, pumps_on, logic(pumps_on))
             self.wheel.set_power(t, wheel_on, logic(wheel_on))
 
-    _mains_seen = True
+    _mains_seen, _pumps_on = True, False
+
+    @property
+    def heat_loop(self) -> bool:
+        """Both overheat cut-outs and the pressure switch of the air that keeps the lenses clean: one line, one input."""
+        return self.thermostat_ok and (self.lens_air > 0.5 or "air_switch" in self.fault)
+
+    def _air(self, dt) -> None:
+        """The small air pump. Its pressure is gone about a second after it has stopped, and back as fast."""
+        runs = "lens_air" not in self.fault and (not self.air_button or "air_button" in self.fault)
+        before = self.lens_air
+        self.lens_air = max(0.0, min(1.0, self.lens_air + (dt if runs else -dt) / 1.2))
+        if before > 0.5 >= self.lens_air and self.air_latches and "air_switch" not in self.fault:
+            self.thermostat_ok = False
+
+    @staticmethod
+    def _through(celsius: float, share: float) -> float:
+        """What an infrared sensor (8 to 14 um) shows when only this share of the radiation reaches it; the rest comes from the
+        lens itself, at room temperature. T ** 2.2 fits a lens with 50 % that shows 230 C at 365 C."""
+        return (share * (celsius + 273.0) ** 2.2 + (1.0 - share) * (AMBIENT + 273.0) ** 2.2) ** (1 / 2.2) - 273.0
+
+    @property
+    def pot_display(self) -> float:
+        """The display of the limit relay. A film of water hides the wall, food does not lie everywhere."""
+        d = self.drum
+        seen = d.food.temp + self.pot_view * (d.wall - d.food.temp) if d.water > 100 and d.food.mass < 25 else d.wall
+        if d.angle < 24.0:
+            seen = 0.7 * AMBIENT + 0.3 * d.wall
+        return self._through(seen, self.pot_glass) + self.pot_offset
+
+    def reset_relay(self) -> None:
+        """The reset button at the limit relay: holds only when the reason is gone."""
+        if (self.lens_air > 0.5 or "air_switch" in self.fault) and self.pot_display < 220.0:
+            self.thermostat_ok = True
+
+    @property
+    def pump_door_switch(self) -> bool:
+        return not self.pump_door_open and "pump_door_switch" not in self.fault
+
+    @property
+    def door_magnet(self) -> bool:
+        """The locks of the doors get current: the program wants it, and the hardware timer has run out."""
+        timer = self.t - self.dead48_t > 2.0 or "door_timer" in self.fault
+        return self.relay("door_unlock") and timer
+
+    @property
+    def drives_move(self) -> list[str]:
+        """Drives that turn, whether they are driven or only coast."""
+        return [n for n, m in self.drives.items() if abs(m.v) * abs(m.unit) > 2.0 or abs(m.v) > 0.05]
+
+    @property
+    def flap_safe(self) -> bool:
+        """What the safety relay of the window sees: closed and locked. Otherwise wheel and trough have no power."""
+        return not self.flap_open and self.bolt and self.fault.get("flap_switch") != "open"
+
+    @property
+    def flap_says_locked(self) -> bool:
+        return self.flap_safe or self.fault.get("flap_switch") == "locked"
+
+    def _flap(self, t) -> None:
+        pull = self.relay("flap_unlock") and "flap_magnet" not in self.fault
+        if self.bolt != pull or not pull and self.flap_open:             # already there, or held back by the open flap
+            self.bolt_t = t
+        elif t - self.bolt_t > 0.15:
+            self.bolt, self.bolt_t = not pull, t
+        if self.flap_safe:
+            self.flap_t = t
 
     def power_again(self, motor) -> None:
         """A drive that had lost its supply gets it back, if its contactor is closed."""
-        on = {self.tilt: self.k24, self.grip: self.k24, self.wheel: self.k48 and not self.hand}.get(motor, self.k48)
+        on = {self.tilt: self.k24, self.grip: self.k24, self.wheel: self.k48 and self.flap_safe}.get(motor, self.k48)
+        if any(motor is p.motor for p in self.pumps.values()):
+            on = self._pumps_on
         motor.set_power(self.t, on, self.mains and (on or not self.wiring.shared_supply))
 
     @property
@@ -366,10 +536,10 @@ class World:
     def _cup_below(self):
         """The cup standing between the open paddles, if the tool is in the right place."""
         x, y, z = self.tcp
-        if abs(z - self.cfg["rack"]["pick_z"]) > 5:
-            return None, None
         slot = self.slot_at(x, y)
-        return slot, self.rack.get(slot) if slot else None
+        if slot is None or abs(z - self.spots[slot][2]) > 5:
+            return None, None
+        return slot, self.rack.get(slot)
 
     def _grip_contact(self):
         if self.tool_cup is not None:
@@ -381,7 +551,6 @@ class World:
 
     def _cup_and_tool(self) -> None:
         x, y, z = self.tcp
-        pick = self.cfg["rack"]["pick_z"]
         g = self.grip
         if self.tool_cup is None:
             if g.touching and g.mech <= self.HOLD_CONTACT + 0.05:
@@ -391,45 +560,109 @@ class World:
                         return                                  # closed, but the hook is not under the flange
                     self.tool_cup, self.lifted = cup, False
         elif g.mech > self.HOLD_CONTACT + 2.0:
-            self._let_go(x, y, z, pick)
+            self._let_go(x, y, z)
+        slot = self.slot_at(x, y)
+        pick = self.spots[slot][2] if slot else None
         if self.tool_cup is not None:
-            slot = self.slot_at(x, y)
-            if not self.lifted and z > pick + 3:
-                for s, c in self.rack.items():
-                    if c is self.tool_cup:
-                        self.rack[s] = None
-                self.lifted = True
-            elif self.lifted and z <= pick + 2 and slot and self.rack[slot] is None:
+            if not self.lifted:
+                home = next((s for s, c in self.rack.items() if c is self.tool_cup), None)
+                bath = home in self.cfg["bath"]["places"]
+                if bath:
+                    self._swim(self.tool_cup, z - self.spots[home][2])
+                if home is None or z > self.spots[home][2] + (60 if bath else 3):    # up to there it still hangs in the water
+                    if home:
+                        self.rack[home] = None
+                    if home in self.slots:
+                        self.tool_cup.lid_s = self.lid_s[self.half_of(x)] - self.tool_cup.lid0
+                        self.tool_cup.air_mean = self._mean_air(self.tool_cup)
+                        self.tool_cup.out_t = self.t
+                    elif bath:
+                        self._out_of_bath(self.tool_cup)
+                    self.lifted = True
+            elif slot and z <= pick + 2 and self.rack[slot] is None:
                 self.rack[slot] = self.tool_cup
                 self.lifted = False
-        self._z_obstacle(x, y, z, pick)
+                if slot in ("B1", "B2") and self.tool_cup.bath_s < 1.0:
+                    self.tell("basket_into_bath", place=slot)
+                if self.tool_cup.kind == "jug" and self.tool_cup.food.mass < 75:
+                    self.tool_cup.dose_s, self.tool_cup.hand_g = None, 0.0          # empty again
+        self._z_obstacle(x, y, z, slot, pick)
 
-    def _z_obstacle(self, x, y, z, pick) -> None:
-        """What the tool or the cup lands on when it goes down in the wrong place."""
-        floor = -math.inf
-        if x < 900 and z < 1000:
-            slot = self.slot_at(x, y)
+    @staticmethod
+    def _swim(cup, height) -> None:
+        if height > 30 and not cup.up:
+            cup.up = True
+            cup.lifts.append(height)
+        elif height < 5:
+            cup.up = False
+
+    def _out_of_bath(self, cup) -> None:
+        """Pasta that was not moved up and down in the water has a cold, sticky upper side (assumed: up to 15 C colder)."""
+        cup.lifts.pop()                                                   # the last one was the way out
+        if want := self.loads.get(cup.type, {}).get("strokes"):
+            missing = max(0.0, 1.0 - len(cup.lifts) / want)
+            cup.food.temp -= 15.0 * missing
+            cup.stuck = max(cup.stuck, 0.3 * missing * cup.food.mass)
+
+    def _stack(self, cup) -> None:
+        """A used basket stands on the others now."""
+        self.used_stack.append(cup)
+        self.rack["E"] = None
+        self.tell("basket_on_stack", cup=cup, steps=self.used_steps)
+        self._stack_height()
+
+    @property
+    def used_steps(self) -> int:
+        return sum(self.used["full_counts"] if c.food.mass > 60 else 1 for c in self.used_stack)
+
+    def _stack_height(self) -> None:
+        u = self.used
+        self.spots["E"] = (u["x"], u["y"], u["first_z"] + self.used_steps * u["step_mm"])
+
+    def take_used_baskets(self) -> int:
+        """A person takes the whole stack out."""
+        n = len(self.used_stack)
+        self.used_stack.clear()
+        self._stack_height()
+        return n
+
+    def _z_obstacle(self, x, y, z, slot, pick) -> None:
+        """What the tool or the cup lands on when it goes down in the wrong place, and the nozzles above the jug."""
+        floor, full = -math.inf, self.tool_cup is not None and self.lifted
+        rack = x < 900
+        half = self.half_of(x) if rack else None
+        if half and self.lid[half] < 0.97:
+            floor = 1040.0 if full else 940.0                          # the lid
+        elif z < (1000 if rack else 1112) and x < 1330:
             if slot is None:
-                floor = pick + 20
-            elif self.tool_cup is not None and self.lifted:
-                if self.rack[slot] is not None:
+                floor = 885.0 if rack else 1040.0 if abs(x - self.cfg["jug"]["x"]) < 60 and y < 300 else 1100.0
+            elif full:
+                if slot == "E":
+                    floor = pick - 2.0                                 # it stands on the stack
+                elif self.rack[slot] is not None:
                     floor = pick + 90
             elif self.tool_cup is None and self.rack[slot] is not None and self.grip.mech < 8:
                 if not (self.grip.touching or z <= pick + 5):
                     floor = pick + 12
-        lo = self.cfg["axes"]["z"]["min"] - 4
+        axis = self.cfg["axes"]["z"]
+        lo = axis["min"] - 4
         self.z.lo = max(lo, min(floor - self.offset["z"], self.z.mech)) if floor > -math.inf else lo
+        self.z.hi = axis["max"] + 4
+        if self.tool_cup is not None and self.tool_cup.kind == "jug" and slot == "J":
+            self.z.hi = max(pick + self.NOZZLES - self.offset["z"], self.z.mech)
 
-    def _let_go(self, x, y, z, pick) -> None:
+    def _let_go(self, x, y, z) -> None:
         cup, self.tool_cup = self.tool_cup, None
         slot = self.slot_at(x, y)
         if self.lifted:
-            if slot and self.rack[slot] is None and z <= pick + 30:
+            if slot and self.rack[slot] is None and z <= self.spots[slot][2] + 30:
                 self.rack[slot] = cup
             else:
                 self.drop_cup(cup)
                 self.tell("cup_let_go_in_the_air", z=z)
         self.lifted = False
+        if self.rack["E"] is cup:
+            self._stack(cup)
 
     def drop_cup(self, cup=None) -> None:
         """The cup falls out of the tool."""
@@ -453,10 +686,17 @@ class World:
                 cup.stuck *= self.rng.uniform(0.15, 0.6)        # a jerk loosens part of the clump
                 if cup.stuck < 1.0:
                     cup.stuck = 0.0
-            loose = cup.food.mass - cup.stuck - cup.glued
+            stays = cup.glued
+            if cup.thick and "tomato" in cup.food.g:
+                stays += cup.thick * min(1.0, cup.food.g["tomato"] / cup.food.mass * 1.2)
+            loose = cup.food.mass - cup.stuck - stays
             if loose > 0.02:
                 k = 3.0 * min(1.0, (a - 90) / 40)
-                part = cup.food.take(loose * (1 - math.exp(-k * dt)) / cup.food.mass)
+                share = 1 - math.exp(-k * dt)
+                part = cup.food.take(loose * share / cup.food.mass)
+                if cup.water:
+                    part.add(Stuff({"bath_water": cup.water * share}, cup.food.temp))
+                    cup.water *= 1 - share
                 if self.over_drum:
                     b = self._into_drum(part, "cup")
                     if cup not in b.cups:
@@ -488,13 +728,109 @@ class World:
         d.food.add(part)
         return b
 
-    def _sauce(self, pump: Pump, g: float) -> None:
-        if pump.hose_off or not 12 < self.drum.angle < 72:
-            self.spilled += g
-            if not pump.hose_off:
-                self.tell("food_spilled", what=pump.name, grams=g)
+    def _sauce(self, pump: Pump, out: dict) -> None:
+        jug, g, water = self.jug, out.get("liquid", 0.0), out.get("water", 0.0)
+        if pump.hose_off or jug is None:
+            self.spilled += g + water
+            self.tell("sauce_beside_jug", what=pump.name, grams=g + water)
             return
-        self._into_drum(Stuff({pump.name: g}, 6.0), pump.name)
+        if water:
+            jug.food.add(Stuff({"rinse_water": water}, 55.0))
+        if g:
+            self.tell("sauce_into_jug", what=pump.name, grams=g, jug=jug, pump=pump)
+            jug.food.add(Stuff({pump.name: g}, 6.0))
+            if jug.dose_s is None:
+                jug.dose_s = self.t
+
+    # --- lids and bath --------------------------------------------------------------------------------
+
+    def _lids(self, t, dt) -> None:
+        for h in self.lid:
+            v = 0.0
+            if self.k24:
+                v = (self.relay(f"lid_{h}_open") - self.relay(f"lid_{h}_close")) / self.truth.lid_s
+            if v and self.fault.get("lid_stuck") == h:
+                v = 0.0
+            if v:
+                goal = min(max(self.lid[h] + v * dt, 0.0), 1.0)
+                v = (goal - self.lid[h]) / dt
+                self.lid[h] = goal
+            self.lid_v[h] = v
+            self.lid_s[h] += dt * (self.lid[h] > 0.015)
+            if self.lid[h] <= 0.015:                                  # shut, as its switch sees it
+                self.lid_open_t[h] = None
+            elif self.lid_open_t[h] is None:
+                self.lid_open_t[h] = t
+                self.lid_opens[h] += 1
+            elif t - self.lid_open_t[h] > self.cfg["lids"]["max_open_s"]:
+                for s in self.slots:
+                    c = self.rack[s]
+                    if c is not None and c.open_since is None and self.half_of(self.spots[s][0]) == h:
+                        c.open_since = t
+
+    def lid_switch(self, half: str, which: str) -> bool:
+        lie = self.fault.get("lid_switch")                      # (half, which switch, what it says)
+        if lie and lie[0] == half and lie[1] == which:
+            return lie[2]
+        return self.lid[half] >= 0.985 if which == "open" else self.lid[half] <= 0.015
+
+    @property
+    def bath_high(self) -> bool:
+        """The second float switch: water above the rim of the overflow."""
+        return self.bath_kg > self.BATH_FULL_KG + 0.4
+
+    @property
+    def bath_level(self) -> bool:
+        """The float switch; it also interrupts the coil of the heater contactor K6."""
+        return self.bath_kg > self.BATH_LEVEL_KG
+
+    def _bath(self, t, dt) -> None:
+        tr = self.truth
+        if self.bath_c < tr.bath_c - 0.4:
+            self.bath_on = True
+        elif self.bath_c > tr.bath_c + 0.3:
+            self.bath_on = False
+        allowed = self.k24 and self.relay("bath_heat") and self.bath_level and self.mains
+        self.bath_heating = w = tr.bath_w if allowed and self.bath_on and "bath_dead" not in self.fault else 0.0
+        cap = self.bath_kg * 4180.0
+        steam = 900.0 * math.exp((self.bath_c - 96.0) / 18.0)               # W; the bath is open
+        w -= steam + 3.0 * (self.bath_c - AMBIENT)
+        self.bath_kg -= steam / 2.26e6 * dt
+        if "bath_leak" in self.fault:
+            self.bath_kg = max(0.5, self.bath_kg - self.fault["bath_leak"] * dt)
+        for name in self.cfg["bath"]["places"]:
+            c = self.rack[name]
+            if c is None:
+                continue
+            load = self.loads.get(c.type, {})
+            tau = load.get("dip_s", 60) / 3.3                               # assumes that the recipe's times are right
+            heat = c.food.heat_capacity * (self.bath_c - c.food.temp) / tau
+            c.food.temp += (self.bath_c - c.food.temp) * dt / tau
+            w -= heat * 1.12                                                # the steel basket as well
+            c.bath_s += dt
+            if self.bath_c >= 92.0:
+                c.hot_s += dt
+            c.water = 140.0
+        if self.k24 and self.relay("bath_water") and "no_water" not in self.fault:
+            kg = 2.0 / 60.0 * dt
+            self.bath_c += (tr.water_temp - self.bath_c) * kg / (self.bath_kg + kg)
+            self.bath_kg += kg
+        if self.bath_kg > self.BATH_FULL_KG and "overflow_blocked" not in self.fault:
+            self.bath_kg = max(self.BATH_FULL_KG, self.bath_kg - 0.1 * dt)
+        if self.bath_kg > self.BATH_RIM_KG:
+            self.flood += 1000 * (self.bath_kg - self.BATH_RIM_KG)
+            self.bath_kg = self.BATH_RIM_KG
+        self.bath_c = min(100.0, self.bath_c + w * dt / cap)
+        c = self.tool_cup
+        if c is not None and self.lifted and c.water > c.keeps:
+            faster = 2.5 if abs(self.tilt.mech) > 5 else 1.0
+            drip = (c.water - c.keeps) * (1 - math.exp(-dt * faster / 1.6))
+            c.water -= drip
+            x, y, _ = self.tcp
+            if self.slot_at(x, y, 80, 80) not in self.cfg["bath"]["places"]:
+                self.spilled += drip
+
+    loads: dict = {}                                                        # set by the rig: recipes, for the dip times
 
     def _drum(self, t, dt) -> None:
         d, tr = self.drum, self.truth
@@ -527,9 +863,9 @@ class World:
         m = d.food.mass
         if m > 0:
             if d.batch is not None and d.batch.out_g == 0 and m > 100:
-                d.clump = min(25.0, max(0.0, self.rng.gauss(0, 9)))         # some of it hangs on the blades
+                d.clump = self.fault.get("sticky_drum") or min(25.0, max(0.0, self.rng.gauss(0, 9)))    # it hangs on the blades
             if d.clump > 0 and d.rpm > 3:
-                d.clump *= math.exp(-0.25 * d.rpm / 8 * dt)
+                d.clump *= math.exp(-0.25 * d.rpm / 8 * dt * self.fault.get("sticky_share", 1.0))
                 if d.clump < 0.5:
                     d.clump = 0.0
             rest = min(m, 4.0 + 0.008 * m + d.clump)                       # a film always stays
@@ -549,7 +885,7 @@ class World:
                     d.rinses += d.soaked > 4
                     d.soaked = 0.0
         grams = food.mass
-        if d.batch is not None and d.rinses and d.food.mass < 0.3:
+        if d.batch is not None and d.rinses and d.food.mass < self.WASHED_G:
             d.batch, d.food, d.clump, d.rinses = None, Stuff(temp=d.wall), 0.0, 0     # clean again
         if grams <= 0 and water <= 0:
             return
@@ -589,7 +925,7 @@ class World:
 
     def _trough(self, dt) -> None:
         v = 0.0
-        if self.k24 and not self.hand:
+        if self.k24 and self.flap_safe:
             v = self.truth.trough_speed * (self.relay("to_park") - self.relay("to_wash"))
         if v:
             goal = self.trough + v * dt
@@ -666,6 +1002,8 @@ class World:
         if c > 40:
             m = d.food.mass + d.water
             ha = tr.h_a * min(1.3, (m / 600.0) ** 0.6) * (1.0 if d.rpm > 2 else 0.35)
+            if d.food.mass < 25 and w:                              # lens check: plain water is thin, and it boils at the wall (assumed)
+                ha *= 6.0 if temp > 99.0 else 4.0
             q = ha * (d.wall - temp)
             loss = 0.0
             if temp > 45:
@@ -676,13 +1014,17 @@ class World:
                 if d.food.mass > 20 and d.batch is not None:
                     d.food.take(min(0.5, steam / d.food.mass))
                     d.batch.evaporated += steam
+                elif temp > 90:                                     # boiling water of the lens check
+                    d.water = max(0.0, d.water - steam)
             d.food.temp = min(100.0, temp + (q - loss) * dt / c)
             if d.batch is not None and d.batch.out_g < 5 and d.food.mass > 50:
                 d.batch.t_max = max(d.batch.t_max, d.food.temp)
         else:
             d.food.temp = d.wall
         d.wall += (w * tr.heater_eta - q - 1.5 * (d.wall - AMBIENT)) * dt / tr.wall_j_per_k
-        if d.wall > 230.0 and self.thermostat_ok:
+        # The infrared cut-out sees the wall of the pot only while the drum stands high enough; the bulb on the housing is slow.
+        wall = self._through(d.wall, self.pot_glass) + self.pot_offset
+        if (wall > 230.0 and d.angle > 24.0 or d.wall > 320.0) and self.thermostat_ok:
             self.thermostat_ok = False
             self.tell("thermostat_tripped")
 
@@ -703,8 +1045,20 @@ class World:
             seen = 0.7 * AMBIENT + 0.3 * d.wall
         self.ir += (seen + tr.ir_offset - self.ir) * min(1.0, dt / 0.4)
         self.incl += (d.angle + tr.incl_offset - self.incl) * min(1.0, dt / 0.1)
-        x = self.tool_cup.gross if self.tool_cup is not None and self.lifted else 0.0
+        x, cup = 0.0, self.tool_cup
+        if cup is not None and self.lifted:
+            x = cup.gross
+        elif cup is not None and (home := next((s for s, c in self.rack.items() if c is cup), None)) in self.cfg["bath"]["places"] \
+                and self.tcp[2] > self.spots[home][2] + 3:
+            x = 0.87 * cup.tare + 0.03 * cup.food.mass          # hangs in the water: a steel basket keeps most of its weight
         self.wrist += (x - self.wrist) * min(1.0, dt / 0.12)
+        jug = self.rack["J"]
+        x = jug.gross if jug is not None and not (jug is self.tool_cup and self.lifted) else 0.0
+        x += self.fault.get("jug_load", 0.0)
+        step = (x - self.jug_w) * min(1.0, dt / 0.15)
+        self.jug_w += step
+        if abs(step) > 1.0 * dt:
+            self.jug_moved = t
         i, err = self.pocket_at(0)
         b = self.pockets[i]
         x = b.weight * max(0.0, 1.0 - max(0.0, abs(err) - 6) / 20.0) if b is not None else 0.0
@@ -723,7 +1077,8 @@ class World:
             wild = self.fault.get("ir_wild")
             if wild is not None:
                 return wild
-            return self.ir + self.fault.get("ir_shift", 0.0) + g(0, 0.15)
+            seen = self._through(self.ir, self.fault["ir_glass"]) if "ir_glass" in self.fault else self.ir
+            return seen + self.fault.get("ir_shift", 0.0) + g(0, 0.15)
         if name == "incl":
             return self.incl + self.fault.get("incl_shift", 0.0) + g(0, 0.03)
         if name == "wrist":
@@ -734,6 +1089,11 @@ class World:
             busy = self.t - self.wheel_moved
             shake = 5.0 * math.exp(-busy / 0.15) if busy < 1.0 else 0.0
             return self.bowl_w + self.bowl_zero + g(0, self.truth.bowl_noise + shake)
+        if name == "jug":
+            shake = 1.5 * math.exp(-(self.t - self.jug_moved) / 0.2)
+            return self.jug_w * self.fault.get("jug_gain", 1.0) + self.jug_zero + g(0, self.truth.jug_noise + shake)
+        if name == "bath":
+            return self.bath_c + g(0, 0.08)
         if name == "air":
             return self.air + g(0, 0.1)
         if name == "product":
@@ -745,22 +1105,45 @@ class World:
     def is_settled(self, name) -> bool:
         if name == "wrist":
             return self.t - self.arm_moved > 0.6
+        if name == "jug":
+            return self.t - self.jug_moved > 0.5
         return self.t - self.wheel_moved > 0.6 and self.t - self.bowl_moved > 0.5
 
+    def cold_class(self, type_) -> str:
+        return self.loads.get(type_, {}).get("cold_class", "small")
+
+    def _mean_air(self, cup) -> float:
+        t0, sum0 = cup.air0
+        return (self.air_sum - sum0) / (self.t - t0) if self.t - t0 > 1.0 else self.air
+
     def _counter(self, dt) -> None:
-        target = self.fault.get("counter_warm", 2.5)
+        for p in self.pumps.values():
+            p.stand(dt)
+        target = self.fault.get("counter_warm", self.truth.air_c)
         if not self.mains:
             target = max(target, 20.0)
-        elif self.door_open:
-            target = max(target, 6.0)
+        elif max(self.lid.values()) > 0.05:
+            target = max(target, self.truth.air_open_c)
         self.air += (target - self.air) * min(1.0, dt / 240.0)
         self.product += (self.air + 0.5 - self.product) * min(1.0, dt / 2400.0)
-        for c in self.rack.values():
-            if c is not None:
-                c.food.temp = self.product
-                if self.product > c.warmest:
-                    c.warmest = self.product
-        for k, rate in (("wrist", "wrist_drift"), ("bowl", "bowl_drift")):
+        self.air_sum += self.air * dt
+        was, h = self.warmed, self.t - self.warmed["t"]
+        if h >= 5.0:
+            self.warmed = {"t": self.t, "air": self.air_sum, **self.lid_s}
+        for s in self.slots:
+            c = self.rack[s]
+            if c is None:
+                continue
+            if self.product > c.warmest:
+                c.warmest = self.product
+            if h >= 5.0:
+                half = self.half_of(self.spots[s][0])
+                warm_up(c, self.cold_class(c.type), h, (self.air_sum - was["air"]) / h, (self.lid_s[half] - was[half]) / h)
+            if self.lid[self.half_of(self.spots[s][0])] > 0.05:
+                c.food.temp += (12.0 - c.food.temp) * min(1.0, dt / 12000.0)          # 3 -> 5 C in 50 minutes
+            else:
+                c.food.temp += (self.product - c.food.temp) * min(1.0, dt / 2400.0)
+        for k, rate in (("wrist", "wrist_drift"), ("bowl", "bowl_drift"), ("jug", "jug_drift")):
             v = self.fault.get(rate)
             if v:
                 setattr(self, k + "_zero", getattr(self, k + "_zero") + v * dt)
@@ -770,30 +1153,37 @@ class World:
 
     # --- what people do -------------------------------------------------------------------------------
 
-    def put_hand_in(self) -> None:
-        self.hand, self.hand_since = True, self.t
+    def open_flap(self, force=False) -> bool:
+        """False: it is locked. force: somebody tears it open."""
+        if self.bolt and not force:
+            return False
+        self.flap_open = True
+        return True
 
-    def take_hand_out(self) -> None:
-        self.hand = False
+    def close_flap(self) -> None:
+        self.flap_open = False
 
     def take_bowl(self) -> Bowl | None:
-        """Take the bowl out of the window. The hand must be in."""
+        """Take the bowl out of the window. The flap must be open."""
         i, err = self.pocket_at(1)
-        if not self.hand or abs(err) > 25:
+        if not self.flap_open or abs(err) > 25:
             return None
         b, self.pockets[i] = self.pockets[i], None
         return b
 
     def put_bowl(self, bowl: Bowl) -> bool:
         i, err = self.pocket_at(1)
-        if not self.hand or abs(err) > 25 or self.pockets[i] is not None:
+        if not self.flap_open or abs(err) > 25 or self.pockets[i] is not None:
             return False
         self.pockets[i] = bowl
         return True
 
     def open_door(self, force=False) -> bool:
-        if self.mains and not (self.relay("door_unlock") or force):
+        """Without mains the locks stay shut: springs. (Outside there is a red pull handle for every door.)"""
+        if not (self.door_magnet or force):
             return False
+        if self.drives_move and not force:
+            self.tell("door_opens_too_early", moving=self.drives_move)
         self.door_open = True
         return True
 
@@ -803,7 +1193,10 @@ class World:
     def put_cup(self, slot: str, cup: Cup) -> None:
         cup.loaded_t = self.t
         cup.warmest = self.product
-        cup.food.temp = self.product
+        if slot in self.slots:
+            cup.food.temp = self.product
+            cup.lid0 = self.lid_s[self.half_of(self.spots[slot][0])]
+            cup.air0, cup.layers = (self.t, self.air_sum), [3.0, 3.0, 3.0]
         self.rack[slot] = cup
 
     def refill(self, liquid: str, grams: float | None = None) -> float:

@@ -122,8 +122,7 @@ class StepperSlave(Slave):
         if reg == 0x000F:
             return int(m.enabled)
         if reg == 0x0179:
-            sensor = self.pump is not None and self.world.wiring.tube_sensors \
-                and self.pump.tube.liquid_at(self.pump.sensor_depth)
+            sensor = False
             return int(bool(sensor))
         if reg == 0x0191:
             return self.current
@@ -357,7 +356,7 @@ class TemperatureSlave(Slave):
         if fc != 4 or start + n > 4:
             raise Illegal(2)
         w = self.world
-        vals = [w.read_sensor("air"), w.read_sensor("product"), w.read_sensor("water"), None]
+        vals = [w.read_sensor("air"), w.read_sensor("product"), w.read_sensor("water"), w.read_sensor("bath")]
         broken = w.fault.get("temp_broken", ())
         return [0x8000 if v is None or i in broken else _s16(v * 10) for i, v in enumerate(vals)][start:start + n]
 
@@ -376,32 +375,38 @@ def build(world) -> dict[str, dict[int, Slave]]:
         i, err = w.pocket_at(0)
         return i == 0 and abs(err) < 2.5 and "wheel_home_dead" not in w.fault
 
-    def hand():
-        return w.hand or "hand_sensor" in w.fault
 
     button = w.buttons = {"reset": False, "stop": False}
     relay_a = RelaySlave(
         w, 21, ["drum_up", "drum_down", "drum_run", "drum_reverse", "heat", "water", "to_park", "to_wash"],
         [lambda: w.chain, lambda: not w.door_open, lambda: w.trough_at_wash, lambda: w.trough_at_park, wheel_home,
-         lambda: w.thermostat_ok, pulse, hand])
+         lambda: w.heat_loop, None, lambda: w.flap_says_locked])
     relay_b = RelaySlave(
         w, 22, ["ready_light", "beeper", "alarm_light", "door_unlock", "brake_release", "permit_heat",
-                "permit_motion", None],
+                "permit_motion", "flap_unlock"],
         [lambda: w.pumps["cream"].tank < 600, lambda: w.pumps["tomato"].tank < 600, lambda: button["reset"],
-         lambda: button["stop"], lambda: w.trough_water > 1500, turning, None, None])
+         lambda: button["stop"], lambda: w.trough_water > 1500, turning,
+         lambda: w.heat_w > 200, pulse])
+    relay_c = RelaySlave(
+        w, 24, ["lid_left_open", "lid_left_close", "lid_right_open", "lid_right_close", "bath_heat", "bath_water", None, None],
+        [lambda: w.lid_switch("left", "open"), lambda: w.lid_switch("left", "closed"),
+         lambda: w.lid_switch("right", "open"), lambda: w.lid_switch("right", "closed"),
+         lambda: w.bath_level and "bath_level_dead" not in w.fault, lambda: not w.flap_open,
+         lambda: w.pump_door_switch, lambda: w.bath_high or "bath_high_stuck" in w.fault])
     motion = [StepperSlave(w, 1, w.x), StepperSlave(w, 2, w.y), StepperSlave(w, 3, w.z), StepperSlave(w, 4, w.tilt),
               StepperSlave(w, 5, w.wheel), StepperSlave(w, 9, w.grip)]
     process = [StepperSlave(w, 11 + i, p.motor, p) for i, p in enumerate(w.pumps.values())]
-    process += [relay_a, relay_b, AnalogSlave(w, 23)]
+    process += [relay_a, relay_b, AnalogSlave(w, 23), relay_c]
     sensors = [WeightSlave(w, 31, "wrist"), WeightSlave(w, 32, "bowl"), ReadingSlave(w, 33, "ir", 10),
-               ReadingSlave(w, 34, "incl", 100), TemperatureSlave(w, 35), CounterSlave(w, 36)]
+               ReadingSlave(w, 34, "incl", 100), TemperatureSlave(w, 35), CounterSlave(w, 36),
+               WeightSlave(w, 37, "jug")]
     return {name: {s.addr: s for s in slaves}
             for name, slaves in (("motion", motion), ("process", process), ("sensors", sensors))}
 
 
 NAMES = {"x": ("motion", 1), "y": ("motion", 2), "z": ("motion", 3), "tilt": ("motion", 4), "wheel": ("motion", 5),
          "grip": ("motion", 9), "cream": ("process", 11), "tomato": ("process", 12), "spice": ("process", 13),
-         "brine": ("process", 14), "truffle_oil": ("process", 15), "relay_a": ("process", 21),
+         "brine": ("process", 14), "relay_c": ("process", 24), "relay_a": ("process", 21),
          "relay_b": ("process", 22), "analog": ("process", 23), "wrist_scale": ("sensors", 31),
          "bowl_scale": ("sensors", 32), "food_ir": ("sensors", 33), "drum_angle": ("sensors", 34),
-         "temps": ("sensors", 35), "counter": ("sensors", 36)}
+         "temps": ("sensors", 35), "counter": ("sensors", 36), "jug_scale": ("sensors", 37)}

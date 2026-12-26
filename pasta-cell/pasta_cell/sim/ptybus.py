@@ -10,6 +10,7 @@ import os
 import pty
 import random
 import select
+import socket
 import threading
 import time
 import tty
@@ -47,15 +48,32 @@ class Noise:
         self.delay, self.addrs, self.until = delay, addrs, until
 
 
+# PASTA_FAST=1: a socket pair instead of a pseudo-terminal. The telegrams and everything above them stay the same, only
+# pyserial and the serial driver of the kernel are left out. On a busy computer that is several times faster; the test
+# `test_fast_link_gives_the_same_result` proves that a whole dish runs identically on both.
+FAST = os.environ.get("PASTA_FAST") == "1"
+
+
+class _NoSerial:
+    def close(self):
+        pass
+
+
 class SimBus:
     def __init__(self, name, clock, slaves, baud=115200, seed=0):
         self.name, self.clock, self.slaves = name, clock, slaves
         self.byte_time = 10.0 / baud
-        self.master_fd, self.slave_fd = pty.openpty()
-        tty.setraw(self.master_fd)
-        tty.setraw(self.slave_fd)
+        self.fast = FAST
+        if self.fast:
+            a, b = socket.socketpair()
+            self.master_fd, self.slave_fd = a.detach(), b.detach()
+            self.path = "socket pair"
+        else:
+            self.master_fd, self.slave_fd = pty.openpty()
+            tty.setraw(self.master_fd)
+            tty.setraw(self.slave_fd)
+            self.path = os.ttyname(self.slave_fd)
         os.set_blocking(self.master_fd, False)
-        self.path = os.ttyname(self.slave_fd)
         self.queue = []                     # (time, bytes) on their way to the controller
         self.noise: Noise | None = None
         self.cut = False                    # fault: cable broken
@@ -127,10 +145,22 @@ class LockstepPort(SerialPort):
     """The controller's own serial port; only waiting is replaced by letting simulated time run."""
 
     def __init__(self, simbus: SimBus, baud: int, clock):
+        self.fast_fd = os.dup(simbus.slave_fd) if simbus.fast else None
         super().__init__(simbus.path, baud, timer=clock)
         self.simbus = simbus
         self.unread = 0
         self.dead = False
+
+    def _open(self):
+        if self.fast_fd is None:
+            return super()._open()
+        self._ser, self._fd = _NoSerial(), self.fast_fd
+
+    def close(self):
+        super().close()
+        if self.fast_fd is not None:
+            os.close(self.fast_fd)
+            self.fast_fd = None
 
     def write(self, data):
         if self.dead:

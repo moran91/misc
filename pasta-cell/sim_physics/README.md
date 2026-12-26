@@ -75,3 +75,8 @@ One single trial with every setting changed by hand:
 Food pieces are rigid bodies. Sauce is not a liquid here: thick sauce is shown as 2 g balls, thin sauce, film and splashes are separate estimates.
 Friction and stickiness of cold cooked pasta are guesses, because we found no published values. `test-log.md` says which results hang on them and
 which kitchen test settles each one.
+
+## Example recipes
+
+The amounts in `config/recipes.demo.yaml` and `revb/recipes.demo.yaml` are invented. They were changed on 26 December 2026, after the results
+in `results/` and `test-log.md` had been calculated. The portions are up to 14 % smaller now, so a repeat gives slightly different numbers.

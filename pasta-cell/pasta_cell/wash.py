@@ -86,10 +86,11 @@ class Wash:
             raise StopFault("INTERLOCK", why="washing with food in the drum")
         m.content.begin("wash")
         await m.trough.move("wash")
-        cycles = cycles or self.w["cycles"]
+        cycles = cycles or (1 if m.cfg.machine["kitchen_tests"]["one_wash_cycle"] else self.w["cycles"])
         rpm = m.cfg.machine["drum"]["rpm_wash"]
         done = 0
         used = 0.0
+        again = False
         while done < cycles:
             await d.tilt_to(d.wash_deg)
             await d.spin(rpm)
@@ -97,8 +98,8 @@ class Wash:
             used += got
             if got >= self.c["min_litres"]:
                 await sleep(self.clock, self.w["spin_s"])
-                if done == cycles - 1:
-                    self._look_at_water()
+                if done == cycles - 1 and not self._look_at_water(last=again) and not again:
+                    again, cycles = True, cycles + 1             # perhaps only the wall was very hot: rinse once more and look again
                 done += 1
                 await self.empty()
             else:
@@ -110,25 +111,30 @@ class Wash:
 
     async def empty(self) -> None:
         """Tip the drum into the trough and bring it back."""
-        m, d = self.m, self.m.drum
+        d = self.m.drum
         await self._drain_free(15.0)
         await d.tilt_to(d.pour)
         await sleep(self.clock, self.w["drain_s"])
         await d.tilt_to(d.wash_deg)
         await self._drain_free(20.0)
 
-    def _look_at_water(self) -> None:
-        """The drum is full of water of known temperature: the best moment to check the food thermometer."""
+    def _look_at_water(self, last: bool = True) -> bool:
+        """The drum is full of water of known temperature: the best moment to check the food thermometer. False: it is
+        wrong. That is told only when it was the last look."""
         ir, temps = self.io.sensors["ir"], self.io.sensors["temps"].value
         if ir.age > 2.0 or ir.value is None or not temps or temps[2] is None:
-            return
+            return True
         off = ir.value - temps[2]
         usual = self.m.store.get("ir_usual", 0.0)
         self.m.store.put("ir_off", round(off, 1))
-        if abs(off - usual) > self.m.cfg.control["thermal"]["wash_check_c"]:
+        good = abs(off - usual) <= self.m.cfg.control["thermal"]["wash_check_c"]
+        if not good and not last:
+            return False
+        if not good:
             self.m.notes.show("IR_DOUBT", off=round(off - usual))
             self.m.store.put("ir_doubt", True)
         else:
             self.m.store.put("ir_usual", round(usual + 0.1 * (off - usual), 2))
             self.m.notes.clear("IR_DOUBT")
             self.m.store.put("ir_doubt", None)
+        return good

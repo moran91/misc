@@ -77,7 +77,7 @@ Positions are taught with all doors and the flap closed, looking through the pan
 | 2.2 Arm sag with a 0.9 kg cup in front | less than 2 mm more than with an empty tool |
 | 2.3 Pick and return, every slot, both bath places and the jug, 20 times each, empty, then with 650 g of rice | no miss, no touch of a neighbour cup |
 | 2.4 Tip real portions: hot pasta from the basket, extras, sauce from the jug, cheese | less than 8 g of solids or 20 g of sauce left after at most 3 shakes, nothing beside the drum |
-| 2.5 Lids | open and close 200 times, closed: no gap wider than 3 mm; loggers in the middle and in the top layer of a cup of cheese, meat sauce, ravioli and penne, 3 hours in the warm kitchen, lids opened as in a busy hour: note after how many openings each passes 5 C, and set the limits in `machine.yaml` below that |
+| 2.5 Lids | open and close 200 times, closed: no gap wider than 3 mm; loggers in the middle and in the top layer of a cup of cheese, meat sauce, ravioli and penne, 3 hours in the warm kitchen, lids opened as in a busy hour: note after how many seconds of open lid in total each passes 5 C, and set the limits (`max_open_s_total` in `machine.yaml`) below that |
 | 2.6 Power cut with a full cup in the air | arm does not drop, cup stays in the tool |
 
 ### Stage 3: screen, all tests, first weeks
@@ -193,7 +193,7 @@ they were updated in 2026: have your food-safety adviser confirm them.**
 |---|---|
 | Cooked pasta, cooling | 20 C or less after 1 hour, 5 C or less after 2 hours |
 | Cups in the fridge and in the counter | 5 C or less, measured in a dummy cup; above that all open cups are refused |
-| Time of a cup in the counter | at most 180 minutes under working lids, and only for a counted number of lid openings (cheese 12, meat sauce 10, ravioli and gnocchi 22, penne 50; fewer if the counter air is above 1 C); 40 minutes from the moment a lid stays open |
+| Time of a cup in the counter | at most 180 minutes under working lids, and only for a limited total time under an open lid. The program adds up the seconds: with counter air of 0 to 1 C on average cheese 140 s, extras 204 s, ravioli and gnocchi 250 s, penne 520 s, less for older cups and much less when the air is warmer (`max_open_s_total` in `config/machine.yaml`). One opening takes about 20 to 24 s. 40 minutes from the moment a lid stays open |
 | Pasta | full time in water of at least 92 C, so the inside is well above 75 C |
 | Sauce and extras | 90 C in the drum, extras in pieces of 8 mm or smaller |
 | Serving | surface of every dish 78 C or more, measured in the drum before pouring |

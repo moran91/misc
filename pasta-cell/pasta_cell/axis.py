@@ -82,12 +82,15 @@ class Axis:
 
     # --- moving ---------------------------------------------------------------------------------------
 
+    cap = 1.0                                     # share of the full speed that is allowed at present (see Manual)
+
     def start(self, target: float, speed: float = 1.0) -> None:
         """Start a move and return. The caller has asked the guard before."""
         if self.min is not None and not self.min - 1e-6 <= target <= self.max + 1e-6:
             raise StopFault("BAD_TARGET", axis=self.label, value=round(target, 1))
         if not self.known:
             raise StopFault("POSITION_UNKNOWN", axis=self.label)
+        speed = min(speed, self.cap)
         self.target, self.busy = target, True
         self._speed = speed
         self._send()
@@ -142,6 +145,18 @@ class Axis:
                 self.busy = False
                 self.stop()
                 raise StopFault("AXIS_BLOCKED", axis=self.label, name=self.name, alarm="too slow")
+
+    async def creep(self, by: float, speed: float) -> None:
+        """A few mm from wherever it stands, also when nobody knows where that is. Only for getting free after a stop."""
+        while not self.poll(2):
+            await sleep(self.clock, 0.2)
+            if not self.fresh:
+                raise StopFault("DRIVE_SILENT", axis=self.label)
+        self.target, self.busy, self._speed = self.pos + by, True, speed
+        self._send()
+        self.expected_s = abs(by) / (self.v * speed) + 0.5
+        self.started = self.clock.now()
+        await self.wait()
 
     async def move(self, target: float, speed: float = 1.0) -> None:
         self.start(target, speed)

@@ -23,10 +23,10 @@ class Trough:
         self.io.set("to_park", False)
 
     async def move(self, to: str) -> None:
-        """Waits while a hand is in the window and carries on afterwards (rule 6)."""
+        """Locks the flap of the bowl window first, waits while it is open and carries on afterwards (rule 6)."""
         tries = 0
         while self.place != to:
-            await self.m.hand_free()
+            await self.m.flap.lock(drum=True)
             result = await self._run(to, self.timeout)
             if result == "timeout":
                 tries += 1
@@ -35,7 +35,7 @@ class Trough:
                 if tries > 1:
                     raise StopFault("TROUGH_STUCK", to=NAME[to])
                 self.m.log(f"trough does not arrive ({to}), second try")
-                await self.m.hand_free()
+                await self.m.flap.lock(drum=True)
                 await self._run("park" if to == "wash" else "wash", 1.0)
                 await sleep(self.clock, 0.5)
 
@@ -48,8 +48,8 @@ class Trough:
             self.io.set("to_" + to, True)
             while True:
                 await TICK
-                if self.io.get("hand"):
-                    return "hand"
+                if not self.m.flap.locked:
+                    return "flap"
                 if self.place == to:
                     return "there"
                 if self.clock.now() > end:

@@ -13,6 +13,7 @@ devices:                     # `map` is a file in config/devices. Axes and pumps
   grip:        {map: stepper_pr, bus: motion, addr: 9}
   relay_a:     {map: relay8_di8, bus: process, addr: 21}
   relay_b:     {map: relay8_di8, bus: process, addr: 22}
+  relay_c:     {map: relay8_di8, bus: process, addr: 24}
   analog:      {map: analog_out8, bus: process, addr: 23}
   wrist_scale: {map: weight_transmitter, bus: sensors, addr: 31}
   bowl_scale:  {map: weight_transmitter, bus: sensors, addr: 32}
@@ -20,6 +21,7 @@ devices:                     # `map` is a file in config/devices. Axes and pumps
   drum_angle:  {map: inclinometer, bus: sensors, addr: 34}
   temps:       {map: temperature_4ch, bus: sensors, addr: 35}
   counter:     {map: counter_10in, bus: sensors, addr: 36}
+  jug_scale:   {map: weight_transmitter, bus: sensors, addr: 37}
 
 relays:                      # name: [module, number]
   drum_up:       [relay_a, 1]
@@ -35,16 +37,24 @@ relays:                      # name: [module, number]
   alarm_light:   [relay_b, 3]
   door_unlock:   [relay_b, 4]
   brake_release: [relay_b, 5]
-  # Optional, on spare relays: contacts in series with the contactor coils, see README "Recommended wiring".
-  # heat_permit: K1/K2 = the supply of the whole cook head; motion_permit: K3/K4 and K5. Write null if not wired.
+  lid_left_open:   [relay_c, 1]
+  lid_left_close:  [relay_c, 2]
+  lid_right_open:  [relay_c, 3]
+  lid_right_close: [relay_c, 4]
+  bath_heat:       [relay_c, 5]
+  bath_water:      [relay_c, 6]
+  # In series with the coils of the contactors. heat_permit: K1/K2 = the supply of the whole cook head; motion_permit: K3/K4 and
+  # K5/K7. Both are required: without them the program could not take the power away from a heater that is stuck on.
   heat_permit:   [relay_b, 6]
   motion_permit: [relay_b, 7]
+  flap_unlock:   [relay_b, 8]   # pulls the bolt of the window flap back; without power a spring keeps it locked
 
 # These relays are switched on for `hold_s` only and refreshed every `refresh_s`: if the program or the cable
 # dies they open by themselves (needs timed_on in the relay module's map).
 hold_to_run:
   relays: [drum_up, drum_down, drum_run, drum_reverse, heat, water, to_park, to_wash, ready_light, beeper,
-           brake_release, heat_permit, motion_permit]
+           brake_release, heat_permit, motion_permit, lid_left_open, lid_left_close, lid_right_open, lid_right_close,
+           bath_heat, bath_water, flap_unlock]
   hold_s: 2.0
   refresh_s: 0.7
 
@@ -54,24 +64,30 @@ inputs:
   trough_at_wash: [relay_a, 3]
   trough_at_park: [relay_a, 4]
   wheel_home:     [relay_a, 5]
-  thermostat_ok:  [relay_a, 6]
-  water_pulse:    [relay_a, 7]
-  hand:           [relay_a, 8]
+  thermostat_ok:  [relay_a, 6]          # both overheat cut-outs of the drum AND the air that keeps the infrared lenses clean
+  flap_locked:    [relay_a, 8]          # window flap closed AND locked; off = no drive power for wheel and trough
+  water_pulse:    [relay_b, 8]          # only used with water_meter source: input
   cream_low:      [relay_b, 1]
   tomato_low:     [relay_b, 2]
   reset_button:   [relay_b, 3]
   stop_button:    [relay_b, 4]
   drain_high:     [relay_b, 5]
-  # Not in spec rev B, on a spare input: switch that sees 4 marks on the turning drum. Without it nobody can
-  # notice within 3 s that the drum stands still (rule 4). Write null if it is not fitted.
+  # Sees 4 marks on the turning drum. Without it nobody can notice within 3 s that the drum stands still (rule 4).
   drum_turning:   [relay_b, 6]
+  # Current relay around the supply of the heating coils: on while the cooker really heats. Without it a heater that does
+  # not switch off is only noticed when the food gets too hot, many seconds later.
+  heater_on:      [relay_b, 7]
+  lid_left_is_open:    [relay_c, 1]
+  lid_left_is_closed:  [relay_c, 2]
+  lid_right_is_open:   [relay_c, 3]
+  lid_right_is_closed: [relay_c, 4]
+  bath_level:          [relay_c, 5]
+  # Second contact of the switch at the window flap: closed, locked or not. Without it nobody could tell an unlocked flap from an open one.
+  flap_closed:         [relay_c, 6]
+  pump_door_closed:    [relay_c, 7]     # right door of the chilled counter; open = the hardware takes the 24 V off the four pumps
+  bath_high:           [relay_c, 8]     # water above the rim of the overflow: the drain is blocked
 
 analog: {heat: 1, drum_speed: 2}
-
-# Not in spec rev B: a "liquid present" sensor near the end of every sauce tube, on this digital input of the pump's
-# own drive. Without it an empty container is only noticed through the weight of the finished dish, which cannot see
-# a missing 5 g dose (rule 3). null = not fitted.
-tube_sensor: {input: 1, depth_factor: 1.6}     # the sensor sits 1.6 x suck_back_g before the end of the tube
 
 # counter: pulses are counted by the counter module (needed for a fast meter: 660 pulses per litre are 66 per second)
 # input:   pulses on the digital input "water_pulse"; only for slow meters, at most 25 pulses per litre
@@ -79,7 +95,7 @@ water_meter: {source: counter, input: 1, pulses_per_l: 660}
 
 low_level_g: {cream: 600, tomato: 600}         # amount left when the low-level switch reports
 
-# shared:   the hand sensor cuts the wheel drive's only supply, so the drive forgets its position with every hand
+# shared:   the unlocked window flap cuts the wheel drive's only supply, so the drive forgets its position every time
 # separate: the drive's electronics keep their supply (better: the wheel then need not look for its mark every time)
 wheel_supply: shared
 drive_logic_supply: shared    # same question for all other drives: do they go dark when the contactors open?
@@ -87,7 +103,8 @@ drive_logic_supply: shared    # same question for all other drives: do they go d
 timing:
   scan_s: 0.1
   idle_scan_s: 0.2            # while nothing moves
-  stale_s: 0.6                # an input older than this counts as "unsafe"
+  stale_s: 1.0                # an input older than this counts as "unsafe"
+  blind_s: 0.5                # inputs older than this: the work pauses until they have been read again
   lost_s: 1.2                 # a device that has not answered for this long is reported as lost
   drive_boot_s: 4.0           # how long drives may take to wake up after motor power returns
 
@@ -100,16 +117,100 @@ loader:
   grip_a: 150
   close_current_a: 1.5
   normal_current_a: 4.0
+  swim_min_g: 60              # a steel basket weighs at least this much while it hangs in the water; 0 = do not look (plastic basket)
   cup_min_g: 60               # more than this on the wrist scale = there is a cup in the tool
-  tare_tol_g: {kit: 5, finish: 2}   # empty cups differ by about this much
+  hover_margin_mm: 2          # the loader goes sideways this much above the limits of rule 5
+  tool_mm: [100, 112]         # room the tool needs to the left and right of its centre (spec section 3)
   gate_mm: 20                 # waiting place, this far in front of the cook-head zone
-  rack_x_max: 790             # to the right of this the loader must be at travel height (cook head housing)
+  rack_x_max: 830             # to the right of this the loader must be at travel height
   home_speed: 0.35            # share of the normal speed
-  parked: {x: 700, y: 560}    # out of the way while people load cups
+  # Where the loader waits when a door is about to be unlocked: over the left side of the counter; over the right side only
+  # while people load the left half. Never above the place where somebody reaches in.
+  park: {left: {x: 220, y: 440}, right: {x: 775, y: 440}}
   out_of_cold_max_s: 300      # a cup may be out of the counter this long in total
-  finish_residue_ok_g: 3
 
-cup_tare_g: {kit: 260, finish: 90}
+vessels:                      # the four things the cup tool can carry. place: kind of slot in the rack
+  basket: {place: big,   tare_g: 260, tare_tol_g: 6}
+  pan:    {place: big,   tare_g: 260, tare_tol_g: 5}
+  small:  {place: small, tare_g: 120, tare_tol_g: 3, rest_ok_g: 3}
+  jug:    {place: jug,   tare_g: 260, tare_tol_g: 40}
+
+bath:
+  margin_c: 0.4               # dip time counts only while the reading is this much above bath.min_c
+  start_c: 94.0               # a basket goes in only when the water is at least this warm (it cools by about 2.5 C)
+  warm_up_max_min: 40         # after this time without reaching start_c the person is told that something is wrong
+  refill_l_min: 2.0           # flow of the bath valve (assumed, measure: there is no meter in this pipe)
+  level_max_s: 240            # filling up to the level switch may take this long
+  wait_drained_max_s: 30      # a basket whose time is up may hang above the bath this long
+  spare_s: 6                  # the dip should be over this long before the sauce is hot
+  reserve_s: 45               # of the time between dip_s and dip_max_s this much is kept for delays
+  lift_early_s: 14            # a basket is fetched this long before its time is up
+  must_move_c: 0.25           # a cold basket must be seen on the thermometer, otherwise it is a dead sensor
+  water_g: [-8, 60]           # what a drained basket may weigh more than before the bath
+  stroke_gap_s: 40            # strokes of a basket are at least this far apart when they had to wait for the loader
+  stroke_late_s: 40           # a stroke that is this late comes before other work of the loader
+
+jug:
+  present_g: 180              # less than this on the jug scale = the jug is not in its place
+  top_ups: 2                  # corrections at slow speed after a dose
+  first_share: 0.96           # of the fast part; the rest covers errors of the pump
+  empty_share: 1.2            # pumped so many times the contents of the hose and no weight: container empty or hose blocked
+  draw_share: 1.1             # after a dose the pump draws back this many times what the warm part of the hose holds
+  refill_share: 0.9           # so much of it is filled up again at full speed, the rest slowly until the scale notices something
+  refill_wait_s: 420          # a half filled jug waits this long for a new container
+  full_max_s: 1500            # a filled jug may wait this long for the drum, counted from the first gram; then the sauce is thrown away
+  cups_max_s: 1200            # ... and this long for cups that are missing
+  touched_g: 3                # a filled jug that weighs this much more or less after the loading: somebody has touched it, its sauce is not used
+  soon_min: 95                # from this age on the person is asked for a clean jug at the next loading
+  cross_g: 14                 # jug scale and loader scale may differ by this much
+  film_g: 6                   # sauce that stays in the jug (first guess, the machine measures it)
+  film_thick_g: 35            # ... after a liquid with jug_rest_g, that is a tomato sauce (first guess, the machine measures it)
+  foreign_max_g: 8            # more than this in the jug that does not belong into the next dish: a clean jug is needed
+  film_off_g: 12              # its own scale and the loader may differ by this much about what is left in the jug
+  amount_pct: 5               # the sauce that really came out may differ this much from the recipe ...
+  amount_g: 3                 # ... plus this
+  zero_max_g: 25              # the empty jug scale may be this far from its last zero
+
+lines:                        # the four sauce hoses
+  rinse_every_min: 240        # at the latest so long after the first use since the last rinse: program "clean lines"
+  warn_min: 30                # staff is told this long before; afterwards no new dish starts and no order is taken
+  warm_max_min: 20            # after a stop: sauce that stood longer than this in the warm part of a hose is not used (assumed)
+  rinse_x: 2.2                # hot water per hose, times its contents. All four together must fit into the jug
+  jug_full_g: 950             # reading of the jug scale at which the rinse pauses
+
+lens_check:                   # every morning: 300 g of water boil in the drum, then both infrared sensors must show the temperature of boiling water
+  water_g: 300                # not less than 150 (no heat with less in the drum)
+  low_c: 93                   # Water boils at 100 C at sea level and 1 C lower for every 300 m of altitude. The sensors read up to
+  high_c: 104                 # 4 C low in the steam. Above about 600 m low_c must be adjusted. Do not lower it for any other reason:
+                              # with 93 the limit relay still trips at about 250 C at the latest, with 65 at about 365 C
+  time_max_s: 150             # it must boil within this time ...
+  energy_max_kj: 400          # ... and this much heat (needed are about 250), otherwise the thermometer is blind or the heat is missing
+  settle_s: 25                # boiling gently before the thermometers are read: after full power the wall is hotter than the water
+  simmer_w: 1500              # keeps it hot (assumed: about what the steam takes). More heat makes the limit relay show more than 104
+  water_x: 4                  # plain water takes the heat this many times better from the wall than food (assumed)
+  answer_max_s: 90            # so long it boils while somebody looks at the display of the limit relay
+  air_drop_s: 0.3             # the lens air button must open input 21.6 for at least this long
+  air_back_s: 6               # after that the pressure must be back, otherwise the limit relay needs its reset
+  air_again_min: 30           # a passed test of the air counts this long when something else interrupts the check
+  day_starts_h: 4             # the check is due once per day; a day begins at this hour
+
+overheat_test:                # test S4(a) of the build guide, service page only: empty dry drum, full power until the overheating protection cuts
+  deg: 26.7                   # the drum stands between 25 and 28 degrees
+  time_max_s: 240             # hard limit
+  cut_c: 230                  # where the limit relay is set
+  current_max_s: 2            # the cooker must take no current any more this long after the cut
+  cool_c: 60                  # nothing else happens and no door is unlocked before the drum is colder than this
+  cool_max_s: 7200
+  answer_max_s: 120           # so long the two questions wait
+  till_quiet_s: 60            # nobody may be logged in through the till interface for so long
+
+lids:
+lids:
+  switch_s: 0.6               # both switches of a lid closed for longer than this = one of them lies
+
+typical_s:                    # first guess of how long things take; the machine learns the real values (journal, took:*)
+  {dip: 28, extras: 34, jug: 22, lift: 23, serve: 72, pour: 46, wash: 72, stroke: 15}
+dose_s: {tomato: 65, cream: 45, spice: 40, brine: 25}    # one liquid: fill the hose, dose, weigh, draw back
 
 cook_head:
   boot_s: 3                   # its electronics need this long after the supply has come back
@@ -119,15 +220,21 @@ cook_head:
   rpm_max: 30                 # assumed, measure
   turn_marks: 4
   tilt_deg_s: 8.5             # assumed, measure
+  heater_off_s: 1.5           # current still flowing so long after "heat off" = the heater does not switch off
+  # A step of the angle that is bigger than slip_deg plus the way at this speed = the angle sensor has come loose
+  slip_deg: 1.5
+  slip_rest_deg_s: 10         # while the tilt motor should be off (a little more than its speed: its relay may have welded)
+  spill_deg: 8                # food may run out of the drum below this angle: never tilt so far without seeing the angle
   wash_deg: 25
 
 thermal:                      # start values for the heat model, to be tuned on the real cooker with a probe thermometer
+  dry_share: 0.6              # a dish that has lost more water than this leaves is given up: never heat a drum that boils dry
   efficiency: 0.90
   wall_j_per_k: 2300
   wall_to_food_w_per_k: 36
   loss_w_per_k: 2.5
-  overshoot_c: 8              # heat stored in the wall that may still flow into the food after heat off
-  serve_margin_c: 5.0         # the last reading before pouring must be this much above serve_min_c (sensor error, cooling on the way)
+  overshoot_c: 5              # aim so much higher while the goal is not reached yet
+  serve_margin_c: 1.5         # the last reading before pouring must be this much above serve_min_c
   model_margin_c: 1.0         # ... and the energy put in must explain at least serve_min_c + this
   keep_power_w: 1200          # at most this much heat once the cheese is in
   reheat_share: 0.5           # share of the full power to warm up a dish that got too cold while it waited
@@ -139,42 +246,74 @@ thermal:                      # start values for the heat model, to be tuned on 
   power_share: {high: 1.0, medium: 0.7, low: 0.45}
 
 dose:
-  tol_pct: 5
-  prime_slow: 0.3
-  return_to_cold_min: 15      # idle time after which the sauces go back into the cold containers; 0 = never
-  reserve_g: {cream: 150, tomato: 200, spice: 40, brine: 25, truffle_oil: 8}   # never plan to go below this
+  reserve_g: {cream: 200, tomato: 200, spice: 40, brine: 25}   # never plan to go below this
   max_sauce_h: 72             # how long a filled container may be used
 
 bowl:
   nominal_g: 24
   double_factor: 1.6          # heavier than this times nominal = two bowls stuck together
   clean_within_g: 2.5         # a bowl in a place where food was: only this close to the usual weight is it a new one
+  still_there_g: 8            # just before pouring the bowl must weigh the same as when it was brought, within this
   max_fill_g: 1100
-  tol_pct: 5                  # finished weight against what went in
+  light_pct: 2                # more than this missing in the bowl: the drum turns once more; still missing: do not serve, call staff
+  heavy_pct: 5                # more than this too much in the bowl: do not serve
 
-evaporation: {g_per_s: 0.22, from_c: 75}
+evaporation: {share: 1.0, from_c: 60}     # steam of the open drum against the formula in thermal.py; tune on the real cooker
 drum_film_g: 9                # stays in the drum when a dish is poured out
 
+flap:                         # the clear flap in front of the bowl window
+  clear_s: 0.3                # locked for so long before the wheel or the trough moves
+  still_s: 1.0                # wheel and trough have stood still for so long before it is unlocked
+  settle_s: 1.0               # locked for so long before the wheel looks what the person did
+  bolt_in_s: 0.6              # after the magnet was switched off the switch is not believed for so long: the bolt may just be moving
+  bolt_s: 2.0                 # longest time the bolt may take in or out
+  remind_s: 15                # open for so long: "Please close the window" and a beep every 10 s
+  remind_needed_s: 4          # the same when the machine is waiting for it
+
+manual: {speed_share: 0.1}    # "Move by hand" never goes faster than this share of the full speed; 0.1 at most
+
+stop:                         # the hardware does the same by itself when a red button or a door opens the safety chain
+  brake_s: 0.5                # drives brake first; so long after the stop at the latest their supply is cut
+  unlock_s: 2.0               # no door is unlocked before all drives have reported that they stand, or this long after the cut
+
 waits:
+  sauce_rest_c: 76            # while the basket still needs long, the sauce waits at this temperature: it dries up less
+  sauce_rest_s: 80            # ... and is heated up again this long before the basket is ready
+  sauce_max_s: 420            # hot sauce waits this long at most for its basket
   hold_max_s: 480             # a finished dish may wait in the turning drum this long for a free window
   resume_max_s: 180           # an interrupted dish may be finished if the break was shorter than this
   temp_gap_max_min: 30        # counter temperature unknown for longer than this = cups are not used any more
-  hand_clear_s: 1.0           # the window must have been free for this long before the wheel or the trough moves
-  hand_settle_s: 2.0          # ... and this long before the wheel looks what the person did
-  hand_long_s: 45             # after this time the person is told that the machine waits for the window
+  no_cups_s: 300              # the drum is free and other orders could go on: weighed sauce waits this long at most for its missing cups
   window_grace_s: 60          # the next dish is not started while a bowl has been standing in the window for longer
-  cup_in_tool_s: 90           # a cup waits in the tool this long at most, then it goes back into the cold
   # Net below all other limits: a piece of work that takes longer than this stops the machine (0 = waits for a person)
-  step_max_s: {other: 420, heat: 1500, keep warm: 900, throw away: 0, bowl wheel: 420, starting up: 900}
+  step_max_s: {other: 420, heat: 1500, sauce waits: 600, keep warm: 900, throw away: 0, prepare: 0, bowl wheel: 420, starting up: 1500}
 
 wash: {min_litres: 0.5, max_fill_s: 25, no_flow_s: 5, leak_l: 0.1, min_water_c: 45}
 
 counter:
   margin_c: 0.1               # cups are refused when the product temperature comes this close to max_product_c
   warn_below_max_c: 0.7       # first warning this far below the limit
-  age_margin_s: 120           # a cup is refused this long before its time is over, because the way to the drum counts
+  age_margin_s: 600           # a cup is planned for a dish only if it lasts this much longer than its bath
+  openings_margin: 0          # ... and if its lid may open this often more than for the dishes under way
+  opening_s: 24               # so long is a lid open for one cup, a little more than usual (20 to 23 s)
+  first_s: 16                 # ... and so long until the cup hangs in the tool
+  loading_s: 45               # ... and while people load this half
+  ahead_s: 900                # a plan is made for cups that are that much older than now
+  air_ahead_c: 0.15           # ... and for an average of the air that is that much higher
+  air_margin_c: 0.1           # the average of the air counts as warm this far below air_cold_c
+  air_gap_s: 120              # no reading for so long: nobody knows how warm the air was, the cups count as warm
+  air_mean_s: 1800            # cups that are to be put in: the average of the air over about this time tells how long they will last
+  opening_every_s: 300        # a half opens about this often: to find out which cup runs out first
+  fill_chance: 0.8            # a cup is proposed for a free place if it will be used in time with at least this probability; 0 = fill every place
+  dish_every_s: 500           # ... reckoned with a dish so often
+  orders_ahead: 4             # the screen asks for the cups of so many waiting orders, if they will last until then
+  soon_min: 20                # staff is told when a cup has less time than this left ...
+  soon_openings: 1            # ... or its lid may open only so often
 
-order: {max_queue: 40, max_remakes: 1}
+order:
+  max_queue: 40
+  max_remakes: 1
+  max_passed: 1               # an order whose cups are missing lets this many others go first that have everything
 
 web:
   screen: {host: 127.0.0.1, port: 8080}       # touch screen: only from the machine itself

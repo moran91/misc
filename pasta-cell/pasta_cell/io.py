@@ -11,8 +11,11 @@ from .bus import ModbusError
 from .devices import AnalogModule, CounterModule, ReadingDevice, RelayModule, TemperatureModule, WeightTransmitter
 
 UNSAFE = {"safety_ok": False, "door_closed": False, "trough_at_wash": False, "trough_at_park": False,
-          "wheel_home": False, "thermostat_ok": False, "water_pulse": False, "hand": True, "cream_low": False,
-          "tomato_low": False, "reset_button": False, "stop_button": False, "drain_high": True, "drum_turning": False}
+          "wheel_home": False, "thermostat_ok": False, "water_pulse": False, "flap_locked": False, "flap_closed": False, "cream_low": False,
+          "tomato_low": False, "reset_button": False, "stop_button": False, "drain_high": True, "drum_turning": False,
+          "heater_on": False,
+          "lid_left_is_open": False, "lid_left_is_closed": False, "lid_right_is_open": False, "lid_right_is_closed": False,
+          "bath_level": False, "bath_high": True, "pump_door_closed": False}
 
 
 class Sensor:
@@ -58,11 +61,12 @@ class Io:
             d = c["devices"][name]
             return cls(name, buses[d["bus"]], d["addr"], cfg.maps[d["map"]])
 
-        self.modules = {n: dev(n, RelayModule) for n in ("relay_a", "relay_b")}
+        self.modules = {n: dev(n, RelayModule) for n in ("relay_a", "relay_b", "relay_c")}
         self.analog = dev("analog", AnalogModule)
         self.analog_ch = c["analog"]
         self.wrist = dev("wrist_scale", WeightTransmitter)
         self.bowl = dev("bowl_scale", WeightTransmitter)
+        self.jug = dev("jug_scale", WeightTransmitter)
         self.ir = dev("food_ir", ReadingDevice)
         self.incl = dev("drum_angle", ReadingDevice)
         self.temps = dev("temps", TemperatureModule)
@@ -75,6 +79,7 @@ class Io:
         self.val = dict.fromkeys(self.in_wire, None)
         self.edges = dict.fromkeys(self.in_wire, 0)
         self.changed = dict.fromkeys(self.in_wire, -1e9)
+        self.blind = dict.fromkeys(self.in_wire, 0.0)       # seconds without a reading since the last change
         self.read_t = dict.fromkeys(self.modules, -1e9)
         self.tried_t = dict.fromkeys(self.modules, -1e9)
 
@@ -97,9 +102,10 @@ class Io:
         self.sensors = {
             "wrist": Sensor("wrist", self.wrist.read_weight, 1.0, clock),
             "bowl": Sensor("bowl", self.bowl.read_weight, 1.0, clock),
+            "jug": Sensor("jug", self.jug.read_weight, 1.0, clock),
             "ir": Sensor("ir", self.ir.read_value, 1.0, clock),
-            "incl": Sensor("incl", self.incl.read_value, 0.5, clock),
-            "temps": Sensor("temps", self.temps.read_all, 5.0, clock),
+            "incl": Sensor("incl", self.incl.read_value, 0.25, clock),
+            "temps": Sensor("temps", self.temps.read_all, 2.0, clock),
         }
         if self.counter:
             self.sensors["counter"] = Sensor("counter", lambda r: self.counter.read_count(self.meter["input"], r), 1.0, clock)
@@ -120,13 +126,16 @@ class Io:
             except ModbusError:
                 continue
             t = self.clock.now()
+            gap = max(0.0, t - self.read_t[name] - 0.15)
             self.read_t[name] = t
             for n, i in self.in_by_module[name]:
                 v = bits[i]
+                self.blind[n] += gap
                 if v is not self.val[n]:
                     if self.val[n] is not None:
                         self.edges[n] += 1
                     self.changed[n] = t
+                    self.blind[n] = 0.0
                     self.val[n] = v
 
     def fitted(self, name: str) -> bool:
@@ -144,6 +153,10 @@ class Io:
     def since(self, name: str) -> float:
         """Seconds since the input last changed."""
         return self.clock.now() - self.changed[name]
+
+    def seen_since(self, name: str) -> float:
+        """The same without the time in which the module gave no answer."""
+        return self.since(name) - self.blind[name]
 
     def poll_sensors(self) -> None:
         now = self.clock.now()
@@ -252,5 +265,6 @@ class Io:
 
     def devices(self) -> dict:
         return {**self.modules, "analog": self.analog, "wrist_scale": self.wrist, "bowl_scale": self.bowl,
+                "jug_scale": self.jug,
                 "food_ir": self.ir, "drum_angle": self.incl, "temps": self.temps,
                 **({"counter": self.counter} if self.counter else {})}

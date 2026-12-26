@@ -11,9 +11,14 @@ it. So its reading is never believed alone:
 
 from collections import deque
 
-CP = {"water": 4.18, "tomato": 3.9, "cream": 3.4, "brine": 3.9, "truffle_oil": 2.0}
+CP = {"water": 4.18, "tomato": 3.9, "cream": 3.4, "brine": 3.9, "spice": 3.6}
 CP_FOOD = 3.4                    # J/(g K), cooked pasta with solids
 CP_CHEESE = 2.6
+
+
+def steam_w(food_c: float) -> float:
+    """Heat that leaves the open drum with the steam."""
+    return 560.0 * 2.0 ** ((food_c - 85.0) / 10.4)
 
 
 class HeatModel:
@@ -25,6 +30,7 @@ class HeatModel:
         self.food = 5.0
         self.cap = 0.0                # J/K of the food
         self.energy = 0.0             # J put into the wall
+        self.ua_x = 1.0               # plain water takes the heat better than food (lens check)
 
     def add(self, grams: float, cp: float, temp: float) -> None:
         c = grams * cp
@@ -37,21 +43,21 @@ class HeatModel:
         c = self.c
         n = max(1, int(dt / 0.5) + 1)
         h = dt / n
-        ua = c["wall_to_food_w_per_k"] * min(1.3, (self.cap / 2100.0) ** 0.6) * (1.0 if turning else 0.35)
+        ua = c["wall_to_food_w_per_k"] * min(1.3, (self.cap / 2100.0) ** 0.6) * (1.0 if turning else 0.35) * self.ua_x
         for _ in range(n):
             q = ua * (self.wall - self.food) if self.cap > 100 else 0.0
             loss = 0.0
             if self.food > 60:
-                loss = 560.0 * 2.0 ** ((self.food - 85.0) / 10.4)              # steam
+                loss = steam_w(self.food)
             self.wall += (watt * c["efficiency"] - q - c["loss_w_per_k"] * (self.wall - 25.0)) * h / c["wall_j_per_k"]
             if self.cap > 100:
                 self.food = min(100.0, self.food + (q - loss) * h / self.cap)
         self.energy += watt * c["efficiency"] * dt
 
-    def seconds_to(self, target: float, watt: float) -> float:
-        """Calculated heating time from now to `target` at constant power."""
+    def seconds_to(self, target: float, watt: float, food: float | None = None) -> float:
+        """Calculated heating time from now to `target` at constant power. food: a better value of the food temperature."""
         twin = HeatModel(self.c, self.wall)
-        twin.food, twin.cap = self.food, self.cap
+        twin.food, twin.cap, twin.ua_x = self.food if food is None else food, self.cap, self.ua_x
         t = 0.0
         while twin.food < target and t < 900:
             twin.step(2.0, watt)
@@ -100,15 +106,20 @@ class Thermometer:
         den = sum((p[0] - mt) ** 2 for p in pts)
         return sum((p[0] - mt) * (p[1] - mx) for p in pts) / den if den else 0.0
 
+    @property
+    def silent(self) -> float:
+        """Seconds since the last sample."""
+        return self.clock.now() - self.samples[-1][0] if self.samples else 0.0
+
     def trouble(self) -> str | None:
         """Why the sensor cannot be believed, or None."""
         now = self.clock.now()
         if not self.samples:
             return None
-        if now - self.samples[-1][0] > 1.5:
+        if self.silent > 1.5:
             return "does not answer"
         raw = self.samples[-1][1]
-        if not -10.0 <= raw <= 160.0:
+        if not -4.0 <= raw <= 160.0:                   # nothing in this machine is colder than the counter
             return f"shows {raw:.0f} C"
         if self.same_since is not None and now - self.same_since > self.c["frozen_s"]:
             return f"stands still at {raw:.1f} C"

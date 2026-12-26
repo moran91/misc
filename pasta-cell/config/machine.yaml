@@ -16,8 +16,22 @@ rack:
   hover_z: 1050
   travel_z: 1570
   max_age_min: 180          # a cup is never used after this many minutes in the counter with working lids
+  # ... or after its half lid has been open for so many seconds altogether since it was put in: [[minutes in the counter, seconds], ...],
+  # straight lines between them. From the cold tests: 99 % of the cups are at 5 C or below in the middle (sim_physics, 600 kitchens, lids that open for
+  # 18 to 55 s at a time, also when they open mostly at the end). cold: the average of the counter air since then is at most air_cold_c.
+  # warm: it is higher, or nobody knows. Above air_hot_c on average a cup is over after hot_max_min, or
+  # sooner: when minutes times average temperature reach hot_max_c_min. The class of a cup is cold_class in the recipes.
+  max_open_s_total:
+    pasta:  {cold: [[0, 520], [180, 520]],             warm: [[0, 300], [90, 300], [180, 250]]}
+    filled: {cold: [[0, 250], [60, 250], [180, 170]], warm: [[0, 216], [44, 216], [119, 60], [148, 0]]}
+    extras: {cold: [[0, 204], [60, 204], [180, 92]], warm: [[0, 180], [38, 180], [102, 66], [139, 0]]}
+    small:  {cold: [[0, 140], [45, 140], [100, 115], [180, 92]], warm: [[0, 140], [20, 140], [85, 0]]}
+  air_cold_c: 1.0           # set the counter so that its air stays between 0 and 1 C on average
+  air_hot_c: 2.0
+  hot_max_min: 15
+  hot_max_c_min: 75
   max_age_open_min: 40      # ... or this many minutes after a lid stayed open too long
-  max_product_c: 5.0        # Israeli rules for restaurants: chilled ready-to-eat food at 5 C or below
+  max_product_c: 5.0        # rule for restaurants: chilled ready-to-eat food at 5 C or below
 
 lids:                       # two half lids over the rack
   left:  {columns: [A, B, C], x: [0, 464]}
@@ -36,30 +50,61 @@ bath:                       # bought pasta cooker with a grid plate for two bask
   min_c: 92                 # colder than this does not count as dip time
   drain: {lift_mm: 130, hold_s: 4, tilt_deg: 15, shakes: 2}
   refill_ml_per_basket: 250
+  strokes: {lift_mm: 40, every_s: 60}     # a basket is lifted this much and lowered again; how often says the recipe file (strokes)
+  wet_way: {y: 440, keep_x: [1055, 1285], change_x: [1300, 1400]}     # a basket that was in the water crosses keep_x only at this Y
+                            # (never over the jug) and changes its Y only in change_x, above the drip shield
+
+used_baskets:               # stack of used, wet baskets in the wet bay; they never go back into the rack
+  x: 1005
+  y: 216
+  first_z: 1015             # tool height for the first basket
+  step_mm: 20               # each further one stands this much higher (measure!)
+  max: 8
+  free_z: 1305              # sideways over the stack only above this
+  lid: right                # this half lid has to be closed while the loader is low here
+  full_counts: 4            # a basket thrown away with its pasta in it: the next one stands this many steps higher (assumed)
+  ask_at: 4                 # from this many on the person is asked to take them out
 
 jug:                        # dosing place with its own scale
-  x: 1098
+  x: 1163
   y: 140
   pick_z: 1040
   leave: {lift_mm: 6, back_to_y: 240}
   max_age_min: 120
-  tare_ok_g: [230, 330]     # empty jug with a film of sauce
-  slow_below_g: 15          # last part of a dose at slow speed
+  tare_ok_g: [230, 335]     # empty jug with what stays in it of the last sauce (up to 60 g after a tomato sauce)
   settle_s: 0.8
+  carry: {x_min: 1211, z: 1490}     # right of x_min the jug is carried at least this high (drip shield)
 
-cook_zone: {x_min: 1360, y: [200, 270]}   # the loader may be right of this only while the drum stands at LOAD (rule 11); while it travels there, Y stays in this band
-pour:     {x: 1680, y: 250, z: 1520, tilt_deg: 145, shake_deg: 12, shakes: 3, max_retries: 3, residue_ok_g: 8, residue_ok_jug_g: 20}
-drum:     {load_deg: 60, cook_deg: 25, pour_deg: -45, tol_deg: 2.0, tilt_timeout_s: 20,
-           rpm_cook: 18, rpm_gentle: 8, rpm_wash: 25}
+cook_zone: {x_min: 1360, y: [245, 270]}   # the loader may be right of this only while the drum stands at LOAD (rule 11); while it travels there, Y stays in this band
+pour:     {x: 1680, y: 250, z: 1520, tilt_deg: 145, shake_deg: 12, shakes: 3, max_retries: 3, residue_ok_g: 8, residue_ok_jug_g: 20,
+           jug_deg_s: 50, jug_hold_s: 8}         # the jug is tipped slower than the cups, and held tipped for a while
+drum:     {load_deg: 60, cook_deg: 28, pour_deg: -45, tol_deg: 2.0, tilt_timeout_s: 20,
+           rpm_cook: 18, rpm_gentle: 8, rpm_wash: 25,
+           pour: {pause_s: 3, spin_s: 10, rpm: 20, repeats: 1}}     # the drum stands still while it tips, waits, then turns.
+                                   # repeats: so often it turns once more when the bowl scale says that food is missing
 wheel:    {stations: 5, station_deg: 72, bowl_g: [14, 40], max_wait_taken_s: 900}
-trough:   {timeout_s: 25}   # 205 mm with a 24 V actuator; measure and set to 1.5 x the real time
+trough:   {timeout_s: 25}   # 203 mm with a 24 V actuator; measure and set to 1.5 x the real time
 wash:     {cycles: 2, water_l: 0.7, spin_s: 8, drain_s: 6, max_water_c: 65}
-safety:   {serve_min_c: 78.0, wall_max_c: 190, empty_heat_max_s: 15, still_heat_max_s: 3}
-pumps:                      # doses are by weight; g_per_rev is only the starting value for the speed
-  cream:       {addr: 11, g_per_rev: 3.0,  rpm: 230, slow_rpm: 40, tol_g: 4, tank_g: 6000}
-  tomato:      {addr: 12, g_per_rev: 7.0,  rpm: 90,  slow_rpm: 20, tol_g: 5, tank_g: 6000}
-  spice:       {addr: 13, g_per_rev: 3.0,  rpm: 60,  slow_rpm: 15, tol_g: 1.5, tank_g: 1500}
-  brine:       {addr: 14, g_per_rev: 0.6,  rpm: 200, slow_rpm: 60, tol_g: 1.0, tank_g: 1000}
+safety:   {serve_min_c: 78.0, wall_max_c: 190, empty_heat_max_s: 15, still_heat_max_s: 3, heat_min_deg: 25}
+                                   # wall_max_c: limit for the wall temperature that the program CALCULATES. Nothing measures it; the real
+                                   # protection are the two overheat cut-outs. heat_min_deg: no heat below this measured angle, because
+                                   # the infrared cut-out sees the wall of the pot only from there on (cook_deg must be 2 deg higher)
+pumps:                      # doses are by weight; g_per_rev is only the starting value for the speed. rpm and g_per_rev belong to the pump
+                            # head; gear: so often the motor turns for one turn of the head (nothing given: 1). slow_below_g: last part
+                            # of a dose at slow speed. jug_rest_g: so much may stay in the jug when this liquid is in it (otherwise
+                            # pour.residue_ok_jug_g). hose_g: contents of the whole hose; warm_hose_g: of the 0.70 to 0.75 m outside
+                            # the cold cabinet, which the pump draws empty after every dose (cream 34 g, the others assumed: measure!)
+  cream:       {addr: 11, g_per_rev: 4.5,  rpm: 155, slow_rpm: 27, slow_below_g: 10, tol_g: 4, tank_g: 6000,
+                warm_hose_g: 34, hose_g: 60}
+  tomato:      {addr: 12, g_per_rev: 20.0, rpm: 32,  slow_rpm: 6,  gear: 5, slow_below_g: 10, tol_g: 5, tank_g: 6000, jug_rest_g: 60,
+                warm_hose_g: 90, hose_g: 150}
+  spice:       {addr: 13, g_per_rev: 4.5,  rpm: 40,  slow_rpm: 10, slow_below_g: 3,  tol_g: 1.5, tank_g: 1500,
+                warm_hose_g: 34, hose_g: 60}
+  brine:       {addr: 14, g_per_rev: 0.96, rpm: 200, slow_rpm: 38, slow_below_g: 2,  tol_g: 1.0, tank_g: 1000,
+                warm_hose_g: 9, hose_g: 16}
+kitchen_tests:              # both off until they have been tried in the kitchen
+  cheese_before_pasta: false  # small cup into the drum first, then the basket
+  one_wash_cycle: false       # rinse once instead of wash.cycles times
 buses:
   motion:  {baud: 115200, timeout_ms: 60}
   process: {baud: 115200, timeout_ms: 60}

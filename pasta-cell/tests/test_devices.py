@@ -219,7 +219,7 @@ def test_temperature_module_marks_broken_sensor(hw):
     m = TemperatureModule("t", hw["sensors"].master, 35, regmap("temperature_4ch"))
     hw["world"].fault["temp_broken"] = (1,)
     v = m.read_all()
-    assert v[1] is None and v[3] is None and abs(v[0] - hw["world"].air) < 1 and v[2] > 40
+    assert v[1] is None and abs(v[0] - hw["world"].air) < 1 and v[2] > 40 and v[3] > 80      # channel 4: the bath (rev C)
 
 
 def test_infrared_and_angle(hw):

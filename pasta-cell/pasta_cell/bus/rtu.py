@@ -238,8 +238,9 @@ class ModbusMaster:
         return reply
 
     def _let_pass(self, until: float) -> None:
-        while self.port.timer.now() < until:
-            self.port.read(256, until - self.port.timer.now())
+        while (now := self.port.timer.now()) < until:
+            if not self.port.read(256, until - now) and self.port.timer.now() == now:
+                return                                       # the port is gone: nothing can come any more
 
     def _silence(self):
         """Throw away stray bytes; after trouble wait until the line has been quiet for a while."""

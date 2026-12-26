@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulated hands</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="card">
+    <h2>What a person would do at the simulated machine</h2>
+    <p id="state"></p>
+    <div class="row">
+      <button data-do="take">Take the bowl out of the window</button>
+      <button data-do="bowl">Put an empty bowl in</button>
+      <button data-do="flap">Open / close the window</button>
+      <button data-do="door">Open / close the loading door</button>
+      <button data-do="cup">Put in the cups that the screen shows</button>
+      <button data-do="jug">Put in a clean jug</button>
+      <button data-do="baskets">Take the used baskets out</button>
+      <button data-do="pumpdoor">Open / close the door in front of the pumps</button>
+      <button data-do="hoses">Hang the suction hoses into hot water / back</button>
+      <button data-do="fill">Fill all sauce containers</button>
+      <button data-do="air">Press the lens air button for 5 seconds</button>
+      <button data-do="reset">Reset the limit relay</button>
+      <button data-do="technician">Technician comes / goes</button>
+      <button data-do="electrician">Electrician comes / goes</button>
+      <button data-do="estop" class="danger">Red button in / out</button>
+      <button data-do="power" class="danger">Power cut, 20 s</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Break something</h2>
+    <div class="row"><select id="fault"></select><button id="break" class="danger">Break it</button><button data-do="repair">Repair everything</button></div>
+    <p id="broken"></p>
+  </div>
+  <div class="card"><h2>Speed</h2><div class="row"><button data-speed="1">1 x</button><button data-speed="5">5 x</button><button data-speed="20">20 x</button></div></div>
+  <div class="card"><h2>Independent rule watcher</h2><p id="rules"></p></div>
+</main>
+<script src="hands.js"></script>
+</body>
+</html>

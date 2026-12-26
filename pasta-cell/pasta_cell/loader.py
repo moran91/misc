@@ -1,11 +1,15 @@
-"""The loader: X, Y, Z, cup tilt and cup tool. Picks, weighs, tips and returns cups."""
+"""The loader: X, Y, Z, cup tilt and cup tool. Picks, weighs, tips and returns cups, baskets, pans and the jug.
+
+One trip at a time: whoever wants the loader takes `lock` first (see line.py).
+"""
 
 from .axis import Axis
 from .bus import ModbusError
 from .devices import StepperDrive
 from .errors import CupFault, StopFault
 from .kernel import TICK, gather, sleep
-from .planner import Geometry, plan
+from .planner import Geometry, Place, plan
+from .power import Lock
 
 
 class Loader:
@@ -14,6 +18,9 @@ class Loader:
         self.m, self.io, self.clock = m, m.io, m.clock
         self.c = cfg.control["loader"]
         self.pour = cfg.machine["pour"]
+        self.vessels = cfg.control["vessels"]
+        self.drain = cfg.machine["bath"]["drain"]
+        self.lock = Lock(m.clock)
         self.geo = Geometry.from_config(cfg)
         labels = {"x": "left-right", "y": "front-back", "z": "up-down", "tilt": "cup tilt"}
         d = cfg.control["devices"]["axes"]
@@ -35,6 +42,7 @@ class Loader:
         self.brake_open = False
         self.zero = 0.0                     # wrist scale reading with the empty tool
         self.carrying = False               # a cup hangs in the tool (weight has confirmed it)
+        self.landing = False                # on the way down to the used baskets
         self.light = 0                      # readings in a row that say the cup is gone
         self.moved_t = 0.0
 
@@ -52,7 +60,10 @@ class Loader:
     def surely_outside(self) -> bool:
         """True only when we know for certain that the loader is not above the cook head and not on its way there."""
         x = self.x
-        if not x.known or x.world is None or not x.fresh:
+        if not x.known or x.world is None:
+            return False
+        # While it stands still a few lost answers do not matter: nothing moves it but a command from here.
+        if not x.fresh and (x.busy or x.status.running or self.clock.now() - x.t > 1.5):
             return False
         if x.busy and x.target is not None and x.target + x.world_offset > self.geo.zone_x:
             return False
@@ -83,12 +94,14 @@ class Loader:
 
     async def z_to(self, z: float, speed: float = 1.0) -> None:
         self.m.guard.loader_z(z)
+        self._leaves()
         await self.ready_z()
         await self.z.move(z - self.z.world_offset, speed)
         self.moved_t = self.clock.now()
 
     async def xy_to(self, x: float, y: float, speed: float = 1.0) -> None:
         self.m.guard.loader_xy(x, y)
+        self._leaves()
         entering = x > self.geo.zone_x
         if entering and not self.m.store["zone"]:
             self.m.store.put("zone", True)
@@ -104,19 +117,63 @@ class Loader:
         await self.tilt.move(deg, speed)
         self.moved_t = self.clock.now()
 
+    def pick_z(self, p: Place) -> float:
+        """Tool height at which a cup stands in this place; on the stack of used baskets it depends on their number."""
+        return self.m.used.z if p.area == "used" else p.pick_z
+
+    @property
+    def here_now(self) -> tuple:
+        """Like `here`, for whoever has to calculate with it: a drive that has just forgotten its position is a stop with a
+        clear message, not a mistake in the program."""
+        lost = next((a for a in (self.x, self.y, self.z) if not a.known or a.world is None), None)
+        if lost:
+            raise StopFault("POSITION_UNKNOWN", axis=lost.label)
+        return self.here
+
     async def go(self, x: float, y: float, z: float) -> None:
-        for step in plan(self.geo, self.here, (x, y, z)):
+        wet = bool((self.m.store["held"] or {}).get("wet"))
+        for step in plan(self.geo, self.here_now, (x, y, z), self._low, wet):
             if step[0] == "z":
                 await self.z_to(step[1])
             else:
                 await self.xy_to(step[1], step[2])
 
-    async def to_slot(self, slot: str) -> None:
-        x, y = self.geo.slots[slot]
-        await self.go(x, y, self.geo.hover_z)
+    def _low(self, x0: float, x1: float) -> bool:
+        """May the loader go from x0 to x1 at hover height, below the open lids?"""
+        lids = self.m.lids
+        return all(lids.is_open(h) and lids.want[h] == "open" for h in {self.geo.half_at(x0), self.geo.half_at(x1)} if h)
+
+    async def above(self, name: str) -> None:
+        """Stand above a place, high enough to go on in any direction; over the rack with the lid open."""
+        p = self.geo.places[name]
+        if p.lid:
+            self.m.lids.ask(p.lid, "open")                  # it opens while the loader is still on its way
+        y = p.back_y if p.back_y is not None and self.m.store["held"] else p.y
+        here = self.here_now
+        low = p.lid and self._low(here[0], p.x) and here[2] < self.geo.travel_z - 1
+        await self.go(p.x, y, p.free_z if low else self.geo.travel_z)
+        if p.lid:
+            await self.m.lids.opened(p.lid)
 
     async def to_gate(self) -> None:
         await self.go(self.geo.gate_x, self.geo.pour_y, self.geo.travel_z)
+
+    async def park(self, loading: str | None = None) -> None:
+        """Before a door is unlocked: over the left side of the counter, or over the right side while people load the left half.
+        Never above the place where somebody reaches in."""
+        place = "right" if loading == "left" else "left"
+        if self.m.store["aside"] != place:
+            await self.go(self.c["park"][place]["x"], self.c["park"][place]["y"], self.geo.travel_z)
+        self.m.store.update({"aside": place, "arm": None})
+
+    @property
+    def aside(self) -> bool:
+        """It stands in its parking place, also after a restart: written down on arrival, crossed out before it leaves."""
+        return bool(self.m.store["aside"])
+
+    def _leaves(self) -> None:
+        if self.m.store["aside"]:
+            self.m.store.put("aside", None)
 
     def stop(self, retries=0) -> None:
         for a in self.axes:
@@ -154,6 +211,8 @@ class Loader:
                         g.drive.enable()
                     except ModbusError:
                         pass
+                    if abs(g.pos - begin) < 0.5 and begin > self.c["cup_mm"][1] + 1:
+                        raise StopFault("AXIS_BLOCKED", axis=g.label, name="grip", alarm="does not move")
                     break
                 if last is None or abs(g.pos - last) > 0.03:
                     last, since = g.pos, now
@@ -198,63 +257,177 @@ class Loader:
 
     # --- cups -----------------------------------------------------------------------------------------
 
-    async def pick(self, slot: str, cup: dict) -> float:
-        """Take the cup out of the slot and return its weight. CupFault when there is none."""
-        await self.to_slot(slot)
+    async def pick(self, name: str, kind: str, home: str, on_lift=None, **info) -> float:
+        """Take the cup out of a place, lift it until it is free and return its weight. CupFault when there is none.
+        home: the slot (or J) where it belongs. on_lift: called just before it leaves its place. Leaves the loader where it can be weighed: at travel height, or at the
+        draining height above the bath."""
+        p = self.geo.places[name]
+        await self.above(name)
         if abs(self.tilt.pos) > 0.5:
             await self.tilt_to(0)
         await self.open_tool()
         await self.take_zero()
-        held = {"slot": slot, "kind": cup["kind"], "type": cup["type"], "phase": "picking", "then": "ok",
-                "since": self.clock.wall()}
+        held = {"kind": kind, "from": name, "home": home, "phase": "picking", "then": "ok", "why": None,
+                "since": self.clock.wall(), "below": "seat" if p.back_y is not None else None, "wet": p.area == "bath", **info}
+        up = p.pick_z + self.drain["lift_mm"] if p.area == "bath" else self.geo.travel_z
         for attempt in (1, 2):
-            await self.z_to(self.geo.pick_z)
+            await self.z_to(p.pick_z)
             self.m.store.put("held", held)
             at = await self.close_tool()
             lo, hi = self.c["cup_mm"]
             if lo <= at <= hi:
-                await self.z_to(self.geo.hover_z)
+                if on_lift:
+                    on_lift()
+                if p.back_y is not None:                     # from below the nozzles: a little up, back, then up
+                    await self.z_to(p.pick_z + p.lift)
+                    self.m.store.put("held", {**held, "below": "lifted"})
+                    await self.xy_to(p.x, p.back_y)
+                    self.m.store.put("held", {**held, "below": None})
+                if p.lid:
+                    self.m.lids.ask(p.lid, "closed")              # it begins to close as soon as the tool is high enough
+                await self.z_to(up)
                 g = await self.weigh()
                 if g > self.c["cup_min_g"]:
-                    self.m.store.put("held", {**held, "phase": "lifted", "gross_g": round(g, 1)})
+                    self.m.store.put("held", {**held, "phase": "lifted", "gross_g": round(g, 1), "below": None})
                     self.carrying, self.light = True, 0
                     return g
-                self.m.log(f"tool closed at {slot} but nothing hangs in it ({g:.0f} g), try {attempt}")
+                self.m.log(f"tool closed at {name} but nothing hangs in it ({g:.0f} g), try {attempt}")
+                self.m.store.put("held", None)
+                if p.back_y is not None or attempt == 1 and p.lid:
+                    await self.above(name)
                 await self.open_tool()
             else:
-                self.m.log(f"no cup felt at {slot}: tool closed to {at:.2f} mm, try {attempt}")
+                self.m.log(f"no cup felt at {name}: tool closed to {at:.2f} mm, try {attempt}")
                 await self.open_tool()
-                await self.z_to(self.geo.hover_z)
+                self.m.store.put("held", None)
+                if attempt == 2:
+                    await self.z_to(self.geo.travel_z)
         self.m.store.put("held", None)
-        raise CupFault("CUP_NOT_FOUND", slot=slot)
+        if p.lid:
+            self.m.lids.ask(p.lid, "closed")
+        raise CupFault("CUP_NOT_FOUND", slot=name)
 
-    async def place(self, slot: str) -> None:
-        """Put the cup back into its slot."""
+    async def place(self, name: str, keep_lid: bool = False, on_down=None) -> None:
+        """Put down what is in the tool. keep_lid: the next cup comes from the same half. on_down: called when it stands
+        in its place, before the tool opens."""
+        p = self.geo.places[name]
         if abs(self.tilt.pos) > 0.5:
             await self.tilt_to(0)
-        await self.to_slot(slot)
-        held = self.m.store["held"] or {"slot": slot}
-        held = {**held, "tries": held.get("tries", 0) + 1}
+        await self.above(name)
+        if p.area == "used" and not self.m.used.room():
+            raise StopFault("USED_BASKETS_NO_ROOM", n=self.m.used.n)
+        held = self.m.store["held"] or {"home": name, "kind": "?", "phase": "lifted"}
+        held = {**held, "to": name, "down": False}
+        if p.area == "bath":                                 # from here on it counts as wet, however far it gets
+            held["wet"] = True
         self.m.store.put("held", held)
+        if p.area == "used":
+            await self._on_the_stack(held, p)
+            return
+        held = self._goes_down(held)
         for attempt in (1, 2):
-            await self.z_to(self.geo.pick_z)
-            self.m.store.put("held", {**held, "phase": "placing"})
+            if p.back_y is not None and abs(self.here[1] - p.y) > 0.5:
+                await self.z_to(p.pick_z + p.lift)
+                self.m.store.put("held", {**held, "below": "lifted"})
+                await self.xy_to(p.x, p.y)
+                self.m.store.put("held", {**held, "below": "seat"})
+            await self.z_to(p.pick_z)
+            if on_down:
+                on_down()
+                on_down = None
+            self.m.store.put("held", {**held, "phase": "placing", "below": "seat" if p.back_y is not None else None})
             self.carrying = False
             await self.open_tool()
-            await self.z_to(self.geo.hover_z)
+            if p.lid and not keep_lid:
+                self.m.lids.ask(p.lid, "closed")
+            await self.z_to(p.free_z if p.lid and keep_lid else self.geo.travel_z)
             g = await self.weigh()
             if g < self.c["cup_min_g"]:
                 self.m.store.put("held", None)
                 return
-            self.m.log(f"the cup did not stay in {slot} ({g:.0f} g still in the tool), try {attempt}")
+            self.m.log(f"the cup did not stay in {name} ({g:.0f} g still in the tool), try {attempt}")
             await self.close_tool()
-        raise StopFault("CUP_STUCK_IN_TOOL", slot=slot)
+            if p.back_y is not None:                         # pulled up below the nozzles: do not try that twice
+                break
+            if p.lid:
+                await self.m.lids.opened(p.lid)
+        raise StopFault("CUP_STUCK_IN_TOOL", slot=name)
 
-    async def tip(self, tare: float, rest_ok: float) -> tuple[float, int]:
+    def _goes_down(self, held: dict) -> dict:
+        """Counted from here on, and taken back when something else stops the machine (Machine._remember): after two tries the
+        place is thought to be occupied."""
+        held = {**held, "tries": held.get("tries", 0) + 1, "down": True}
+        self.m.store.put("held", held)
+        return held
+
+    async def _on_the_stack(self, held: dict, p: Place) -> None:
+        """A used basket onto the others. Nobody can see how high they really stand: the last part goes slowly."""
+        used = self.m.used
+        self.m.lids.ask(p.shut, "closed")
+        while not self.m.lids.is_closed(p.shut):             # `watch` of the lids reports one that does not move
+            await TICK
+        held = self._goes_down(held)
+        await self.z_to(p.free_z)
+        full = await self.weigh() > self.vessels["basket"]["tare_g"] + 60
+        self.landing = True
+        try:
+            await self.z_to(used.z, 0.4)
+        except StopFault as f:
+            raise used.blocked() if f.code in ("AXIS_BLOCKED", "AXIS_NOT_THERE") else f from None
+        finally:
+            self.landing = False
+        self.m.store.put("held", {**held, "phase": "placing", "full": full})
+        self.carrying = False
+        await self.open_tool()
+        await self.z_to(self.geo.travel_z)
+        if await self.weigh() > self.c["cup_min_g"]:
+            raise StopFault("CUP_STUCK_IN_TOOL", slot=p.name)
+        self.m.store.update({"held": None, "used": used.with_one_more(full)})
+
+    async def swim(self, name: str, lift_mm: float) -> None:
+        """Lift a basket in the bath a little and lower it again, so that hot water gets between the pasta."""
+        p = self.geo.places[name]
+        b = self.m.bath.basket(name)
+        await self.above(name)
+        if abs(self.tilt.pos) > 0.5:
+            await self.tilt_to(0)
+        await self.open_tool()
+        held = {"kind": "basket", "from": name, "to": name, "home": "E", "slot": b["slot"], "phase": "picking", "then": "blocked",
+                "why": "HOT_BASKET", "since": self.clock.wall(), "below": None, "wet": True, "part": "swim", "dish": b["dish"]}
+        await self.z_to(p.pick_z)
+        self.m.store.put("held", held)
+        at = await self.close_tool()
+        lo, hi = self.c["cup_mm"]
+        there = lo <= at <= hi
+        if there:
+            await self.z_to(p.pick_z + lift_mm, 0.5)
+            least = self.c["swim_min_g"]
+            there = not least or await self.weigh() > least         # slipped out? Then never go down onto it with a closed tool
+            if there:
+                await self.z_to(p.pick_z, 0.5)
+        self.m.store.put("held", {**held, "phase": "placing"})
+        await self.open_tool()
+        await self.z_to(self.geo.travel_z)
+        self.m.store.put("held", None)
+        if not there:
+            raise self.m.bath.lost(name)
+
+    async def drip_off(self) -> float:
+        """The basket hangs above the bath: let it drain, tilt and shake it. Returns its weight afterwards."""
+        d = self.drain
+        await sleep(self.clock, d["hold_s"])
+        for _ in range(d["shakes"]):
+            await self.tilt_to(d["tilt_deg"])
+            await self.tilt_to(0)
+        g = await self.weigh()
+        self.m.store.put("held", {**self.m.store["held"], "gross_g": round(g, 1), "drained_t": round(self.clock.wall(), 1)})
+        return g
+
+    async def tip(self, tare: float, rest_ok: float, speed: float = 1.0, hold_s: float = 0.6) -> tuple[float, int]:
         """Over the drum: tip the cup, shake until it is empty. Returns (rest in the cup, number of shakings)."""
         p = self.pour
-        await self.tilt_to(p["tilt_deg"])
-        await sleep(self.clock, 0.6)
+        await self.tilt_to(p["tilt_deg"], speed)
+        await sleep(self.clock, hold_s)
         shakings = 0
         rest = await self.weigh() - tare
         while rest > rest_ok and shakings < p["max_retries"]:
@@ -282,22 +455,45 @@ class Loader:
             return None
         self._seen = s.t
         self.light = self.light + 1 if w.grams - self.zero < self.c["cup_min_g"] * 0.75 else 0
+        if self.light == 1:
+            self.light_z = self.z.world or 1e9
         if self.light >= 4:
             self.carrying = False
-            held = self.m.store["held"] or {}
-            where = "above the drum" if self.inside else "near slot " + str(held.get("slot", "?"))
+            if self.landing:
+                if self.light_z - self.m.used.z > 3.0:           # it stands on something: the stack is higher than counted
+                    return self.m.used.blocked()
+                return None                                      # just arrived, and the work waits for a moment (old inputs)
+            x = self.x.world or 0.0
+            where = "above the drum" if self.inside else "above the cups" if x < self.geo.rack_x_max else "between cups and cooker"
             return StopFault("CUP_LOST", where=where, inside=self.inside)
         return None
 
     # --- reference ------------------------------------------------------------------------------------
 
-    async def home(self, keep_tool: bool, upright_first: bool = False) -> None:
-        """Find the end positions again. Upwards first, then out of the cook-head zone, then forward.
+    async def from_below_nozzles(self, held: dict) -> None:
+        """Stopped with the tool below the sauce nozzles. A jug in the tool must go back before it can go up, and nobody
+        knows where the axes are: a little up to be free of its seat, then forward to the end position of Y (that is
+        where the jug stands), and from there the known way back."""
+        self.m.guard.homing()
+        self._leaves()
+        p = self.geo.places["J"]
+        await self.ready_z()
+        if held["below"] == "seat":
+            await self.z.creep(p.lift, 0.1)
+            self.m.store.put("held", {**held, "below": "lifted"})
+        self.moved_t = self.clock.now()
+        self.zero = self.m.store.get("wrist_zero", 0.0)
+        if await self.weigh() > self.c["cup_min_g"]:                # otherwise the empty tool can go straight up
+            await self.y.home(self.c["home_speed"])
+            await self.y.move(p.back_y - self.y.world_offset, 0.3)
+        self.m.store.put("held", {**held, "below": None})
 
-        keep_tool: a cup may be in the tool, so the tool must not be opened here.
-        """
+    async def home(self, keep_tool: bool, upright_first: bool = False) -> None:
+        """Find the end positions again. Upwards first (then the lids can close), then out of the cook-head zone, then
+        forward. keep_tool: a cup may be in the tool, so the tool must not be opened here."""
         v = self.c["home_speed"]
         self.m.guard.homing()
+        self._leaves()
 
         async def upright():
             await self.tilt.home(v)
@@ -307,6 +503,7 @@ class Loader:
             await upright()
         await self.ready_z()
         await self.z.home(v)
+        self.m.lids.close_all()
         if not upright_first:
             await upright()
         await self.x.home(v)

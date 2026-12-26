@@ -1,113 +1,285 @@
 """The dish line: makes one dish after the other and overlaps work where that is safe.
 
-    loader  | fetch kit | tip | return cup, fetch cheese | tip | return cup |        | fetch next kit |
-    drum    |  (wash)   |     | dose, heat, hold         |     | mix        | pour   | wash           | load position
-    trough  |                                                 | park       |   back |                |
-    wheel   |                                                 | bowl ready |        | present        |
+Two dishes at most are under way: `dish` owns the drum, `next` is being prepared (sauce in the jug, pasta in the bath).
+
+    pumps   | jug n+1                       |        | jug n+2 ...
+    bath    |        basket n | basket n+1           |
+    loader  | extras, jug | dip | lift, pasta, cheese | dip |      | extras, jug |
+    drum    | filled      | heat sauce      | pasta   | mix | pour | wash | filled ...
+    trough  |                                         | park       | back |
+    wheel   |                                         | bowl ready |  present  |
+
+When cups are missing for the next dish, or somebody wants to load, its sauce is weighed all the same while the drum is busy, and
+waits in the jug ("parked"). The loading comes when the drum is washed; no pasta goes into the bath before all cups are there.
+
+Three activities run side by side: _drum_side (the dish in the drum), _prepare_side (the jug) and _bath_side (baskets in
+and out in time). They share one loader; whoever wants it takes loader.lock. When a basket goes in is worked out from
+forecasts, see schedule.py.
 """
 
 from .dish import Dish
+from .dosing import PumpStopped
 from .errors import CupFault, DishFault, Refused, StopFault
 from .guard import SPILL_DEG
 from .kernel import TICK, gather, sleep, until
+from .schedule import Forecast
+from .thermal import CP_FOOD
 from .wheel import WINDOW
+
+SAUCE_C = {"extras": 6.0, "jug": 12.0}          # how cold they come into the drum, for the heat model
+
+
+class _Use:
+    """async with _Use(line, "drum"): ...   the loader is ours. The drum side comes first."""
+
+    def __init__(self, line, who: str, first: bool = False):
+        self.line, self.lock, self.who, self.first = line, line.m.loader.lock, who, first
+
+    async def __aenter__(self):
+        try:
+            self.line.wanted += self.first
+            while not self.lock.free():
+                await TICK
+            self.lock.grab(self.who)
+        finally:
+            self.line.wanted -= self.first
+
+    async def __aexit__(self, *exc):
+        self.lock.give(self.who)
 
 
 class Line:
     def __init__(self, m):
         self.m = m
-        self.dish: Dish | None = None           # owns the drum
-        self.next: Dish | None = None           # its kit cup is in the tool, or on the way
-        self.missed = 0                         # cups in a row that were not where they should be
         self.c = m.cfg.control
+        self.dish: Dish | None = None           # owns the drum
+        self.next: Dish | None = None           # its sauce and pasta are being prepared
+        self.missed = 0                         # cups in a row that were not where they should be
+        self.wanted = 0                         # the drum side waits for the loader
         self.need_bowl = False
         self.poured_at = 0.0                    # wall clock when the last bowl was filled
         self.todo = None                        # what the recovery left to do: (dish, stage)
+        self.stage_t = 0.0                      # when the present stage of `dish` began
+        self.sauce_hot = False                  # the sauce in the drum has had its time
+        self.forecast = Forecast(self)
+        self.rest_in_drum: StopFault | None = None
+        self.finished = False                   # the drum side has gone home, the others follow
+        self.free_t = 0.0                       # since when the drum has had no dish
+        self.looked_t = -9.0                    # when the cups of a parked dish were looked for
+        self.changed_bowls = 0                  # how often in a row the bowl weighed differently just before pouring
 
     # --- the loop -------------------------------------------------------------------------------------
 
+    @property
+    def over(self) -> bool:
+        """The machine is wanted for something else, and nothing is under way any more."""
+        m = self.m
+        return self.finished or bool(m.want) and self.dish is None and (self.next is None or m.want == "loading" and self._can_stay(self.next)) \
+            and self.todo is None and not m.bath.baskets() and m.loader.lock.free() and m.wheel_lock.free()
+
+    def _can_stay(self, d: Dish) -> bool:
+        """Its sauce stands weighed on the jug scale and nothing else of it has been touched: the doors may be opened."""
+        jug = self.m.jug
+        return d.parked and not d.fault and jug.state == "full" and jug.d.get("dish") == d.n and jug.standing and not jug.wet_hoses()
+
     async def run(self) -> None:
-        """Until the machine is wanted for something else (loading, cleaning, jogging)."""
+        self.finished = False
+        await gather(self._drum_side(), self._prepare_side(), self._bath_side())
+
+    def reserved(self) -> list[str]:
+        """Slots whose cups are meant for the two dishes under way."""
+        return [s for d in (self.dish, self.next) if d for s in d.r.get("slots", {}).values()]
+
+    def enter(self, dish: Dish, stage: str) -> None:
+        dish.enter(stage)
+        self.stage_t = self.m.clock.now()
+
+    # --- the drum -------------------------------------------------------------------------------------
+
+    async def _drum_side(self) -> None:
         m = self.m
         if self.todo:
-            (dish, stage), self.todo = self.todo, None
+            dish, stage = self.todo
+            self.dish, self.todo = dish, None
             await self.carry_on(dish, stage)
-        while True:
-            if m.want:
-                if self.next:
-                    await self._give_back(self.next)
-                    self.next = None
-                if m.wheel_lock.free():
-                    return
-                await TICK
-                continue
-            dish, self.next = self.next, None
-            if dish is None:
-                order = None if m.paused else m.orders.next()
-                if order is None:
-                    await self._idle()
-                    continue
-                dish = Dish.new(m, order)
-                dish.enter("FETCH_KIT")
-                try:
-                    with dish.step("fetch kit cup"):
-                        await self.fetch(dish, "kit")
-                except CupFault as f:
-                    self._drop(dish, f)
-                    continue
-            await self.make(dish)
+        while not self.over:
+            await TICK
+            d = self.next
+            if d is not None and self.is_prepared(d) and (d.fault or not d.parked) and self._may_start(d) and m.content.state == "clean" \
+                    and not self.forecast.dip_first(d):
+                self.check_cups(d)
+                await self.make(d)
+        self.finished = True
 
-    async def _idle(self) -> None:
-        """Nothing to do: park, and after a while bring the sauces back into the cold."""
+    def check_cups(self, d: Dish) -> None:
+        """Are the other cups of this dish still good? Their time or the openings of their lid may be over since it was planned.
+        Better to give the dish up now than when it is cooked."""
+        inv = self.m.inventory
+        others = [s for o in (self.dish, self.next) if o and o is not d for s in o.r.get("slots", {}).values()]
+        for part, code in (("extras", "NO_CUP"), ("finish", "NO_FINISH")):
+            type_ = d.recipe.get(part)
+            if type_ and part not in d.r and not d.fault and not inv.cups(type_, others, last_chance=True):
+                d.fault = DishFault(code, label=inv.label(type_))
+
+    def is_prepared(self, d: Dish) -> bool:
+        """Sauce weighed, or lost: then it has to be thrown away."""
+        j = self.m.jug
+        return d.fault is not None or j.state == "full" and j.d.get("dish") == d.n
+
+    def _may_start(self, dish: Dish) -> bool:
+        """Before food goes into the drum: is there a bowl, will the window be free?"""
         m = self.m
-        await TICK
-        warm = self.c["dose"]["return_to_cold_min"] * 60
-        if warm and m.dosing.lines_warm and m.clock.now() - m.dosing.last_used > warm and m.drum.at_load:
-            m.log("long break: sauces go back into the cold containers")
-            await m.dosing.all_to_cold()
+        if m.store["ir_doubt"]:
+            raise StopFault("IR_DOUBT", off="?")
+        jammed = m.wheel.waiting and m.clock.now() - m.wheel.window_since > self.c["waits"]["window_grace_s"]
+        bowls = m.wheel.bowl_ready or m.wheel.bowls > 0
+        self.need_bowl = not bowls
+        return bowls and not jammed
 
-    def _drop(self, dish, fault) -> None:
-        self.m.log(f"dish {dish.n} not started: {fault}")
-        dish.enter("DROPPED")
+    async def make(self, dish: Dish) -> None:
+        """From a full jug to a clean drum."""
+        m = self.m
+        self.dish, self.next, self.sauce_hot = dish, None, False
+        dish.own_drum()
+        m.content.start_dish(dish.n)
+        m.cooking.new_dish()
+        await self._see_through(dish, "FILL")
+
+    async def carry_on(self, dish: Dish, stage: str) -> None:
+        """A dish that was interrupted: finish it when the recovery says so, otherwise throw it away."""
+        await self._see_through(dish, stage)
+
+    async def _see_through(self, dish: Dish, stage: str) -> None:
+        stop = None
+        try:
+            if stage == "DISCARD":
+                raise DishFault("INTERRUPTED")
+            if stage == "FILL":
+                self.enter(dish, "FILL")
+                with dish.step("fill"):
+                    await self.fill_drum(dish)
+                stage = "COOK"
+            await self.finish_from(dish, stage)
+        except DishFault as f:
+            stop = await self.discard(dish, f)
+        await self.clean_up(dish, stop)
+
+    async def fill_drum(self, dish: Dish) -> None:
+        """Extras and sauce. Ends with the empty jug in the tool, outside the cook-head zone."""
+        m = self.m
+        async with _Use(self, "drum", True):
+            if dish.fault:                                             # get rid of the sauce, the rest is not needed
+                held = m.store["held"]
+                if held and held["kind"] != "jug":
+                    await self.put_back()
+                if m.jug.state in ("waste", "full", "dosing"):
+                    if m.jug.contents > 8:
+                        if not m.store["held"]:                        # else it was lifted while the drum was being washed
+                            await self.lift_jug(dish)
+                        await self.tip(dish, "jug")
+                    else:
+                        m.jug.set_dirty()
+                raise dish.fault
+            for part in ("extras", "jug"):
+                if part in m.content.parts or part == "extras" and not dish.recipe.get("extras"):
+                    continue
+                await self.first_load(dish, part)
+                if part == "extras":
+                    with dish.step("extras"):
+                        await self.tip(dish, part)
+                        await self.put_back()
+                    self.check_empty(dish, part)
+                else:
+                    with dish.step("jug"):
+                        await self.tip(dish, part)
+                    self.check_empty(dish, part)
+
+    async def first_load(self, dish: Dish, part: str) -> None:
+        """The next thing for the drum into the tool, if it is not there already."""
+        held = self.m.store["held"]
+        if held and held.get("part") == part and held["phase"] == "lifted":
+            return
+        if held:
+            await self.put_back()
+        if part == "jug":
+            await self.lift_jug(dish)
+            return
+        try:
+            await self.fetch(dish, part)
+        except CupFault as f:
+            raise DishFault(f.code, **f.info) from None
+
+    async def finish_from(self, dish: Dish, stage: str) -> None:
+        """Cook, add pasta and cheese, mix, pour. Also the entry for a dish that was interrupted (see recovery.py)."""
+        m = self.m
+        if stage == "COOK":
+            self.enter(dish, "COOK")
+            await self.cook(dish)
+            stage = "SERVE"
+        if stage == "SERVE":
+            self.enter(dish, "SERVE")
+            with dish.step("serve"):
+                await self.serve(dish)
+        self.enter(dish, "MIX")
+        await self.mix(dish)
+        while True:                                              # here the wheel is ours, the bowl weighed, the trough parked
+            try:
+                self.enter(dish, "POUR")
+                if await self.pour(dish):
+                    return
+            finally:
+                m.wheel_lock.give("line")
+            self.enter(dish, "HOLD")
+            await self.get_ready(dish)
 
     # --- cups -----------------------------------------------------------------------------------------
 
-    def judge_cup(self, kind: str, type_: str, net: float) -> tuple[str, dict] | None:
+    def judge_cup(self, type_: str, net: float) -> tuple[str, dict] | None:
         """Does the weight fit what is supposed to be in the cup? None = yes."""
-        group = self.m.inventory.kits if kind == "kit" else self.m.inventory.finishes
-        slack = self.c["loader"]["tare_tol_g"][kind]
-        want = group[type_]
-        if net < min(0.15 * want["net_g"], 25):
-            return "CUP_EMPTY", {}
-        best = min(group, key=lambda t: abs(net - group[t]["net_g"]))
-        if best != type_ and abs(net - group[best]["net_g"]) <= group[best]["tol_g"] + slack:
-            return "WRONG_CUP", {"looks_like": self.m.inventory.label(best)}
+        inv = self.m.inventory
+        loads, vessel = inv.loads, inv.vessels
+        want = loads[type_]
+        slack = vessel[want["cup"]]["tare_tol_g"]
         if abs(net - want["net_g"]) <= want["tol_g"] + slack:
             return None
+        if net < min(0.15 * want["net_g"], 25):
+            return "CUP_EMPTY", {}
+        group = [t for t in loads if vessel[loads[t]["cup"]]["place"] == vessel[want["cup"]]["place"] and t != type_]
+        best = min(group, key=lambda t: abs(net - loads[t]["net_g"]))
+        if abs(net - loads[best]["net_g"]) <= loads[best]["tol_g"] + slack:
+            return "WRONG_CUP", {"looks_like": inv.label(best)}
         return ("CUP_PARTLY_FULL" if net < want["net_g"] else "CUP_TOO_FULL"), {}
 
-    async def fetch(self, dish: Dish, kind: str) -> None:
-        """Take a cup of the right type out of the counter and weigh it. Tries the next one when it is no good."""
+    async def fetch(self, dish: Dish, part: str) -> None:
+        """Take the right cup out of the counter and weigh it. Tries the next one when it is no good."""
         m, inv = self.m, self.m.inventory
-        type_ = dish.recipe[kind]
+        type_ = dish.recipe[part]
+        kind = inv.loads[type_]["cup"]
+        slots = dish.r.setdefault("slots", {})
         while True:
-            slots = inv.cups(type_)
-            if not slots:
-                raise CupFault("NO_CUP", label=inv.label(type_))
-            slot = slots[0]
+            slot = slots.get(part)
+            if slot is None or not inv.usable(slot, inv.needs(type_)) or inv.slot(slot).get("type") != type_:
+                slots.pop(part, None)
+                others = inv.cups(type_, tuple(self.reserved()), last_chance=True)
+                if not others:
+                    raise CupFault("NO_CUP", label=inv.label(type_))
+                slot = slots[part] = others[0]
+            dish.save()
             try:
-                gross = await m.loader.pick(slot, {"kind": kind, "type": type_})
+                gross = await m.loader.pick(slot, kind, slot, type=type_, dish=dish.n, part=part)
             except CupFault:
                 inv.set_slot(slot, "gone", why="CUP_NOT_FOUND")
                 m.notes.show("CUP_NOT_FOUND", slot, slot=slot)
+                slots.pop(part)
                 self.missed += 1
                 if self.missed >= 3:
                     self.missed = 0
                     raise StopFault("CUPS_NOT_FOUND") from None
                 continue
             self.missed = 0
-            net = gross - self.c["cup_tare_g"][kind]
-            wrong = self.judge_cup(kind, type_, net)
+            net = gross - self.c["vessels"][kind]["tare_g"]
+            wrong = self.judge_cup(type_, net)
+            slots.pop(part)
             if wrong:
                 code, info = wrong
                 m.log(f"cup from {slot}: {net:.0f} g instead of {inv.label(type_)}: {code}")
@@ -115,66 +287,120 @@ class Line:
                 await self.put_back()
                 m.notes.show(code, slot, slot=slot, label=inv.label(type_), grams=round(net), **info)
                 continue
-            dish.r[kind] = {"slot": slot, "type": type_, "loaded": inv.slot(slot)["t"], "gross_g": round(gross, 1),
+            dish.r[part] = {"slot": slot, "type": type_, "loaded": inv.slot(slot)["t"], "gross_g": round(gross, 1),
                             "net_g": round(net, 1)}
             self._after_return("ok", None)
+            dish.save()
             return
 
     def _after_return(self, state: str, why: str | None) -> None:
         """Remember what the cup in the tool will be once it is back in its slot (also needed after a power cut)."""
         self.m.store.put("held", {**self.m.store["held"], "then": state, "why": why})
 
-    async def put_back(self) -> None:
-        """Bring the cup in the tool back to its slot."""
+    async def put_back(self, keep_lid: bool = False) -> None:
+        """Bring what is in the tool back to where it belongs: a cup into its slot, the jug onto its scale."""
         m = self.m
         held = m.store["held"]
-        out = held.get("out_s", 0.0) + m.clock.wall() - held["since"]
-        state, why = held.get("then", "blocked"), held.get("why")
-        await m.loader.place(held["slot"])
-        self.cup_is_back(held, state, why, out)
+        await m.loader.place(held["home"], keep_lid)
+        if held["kind"] == "jug":
+            m.jug.moved_t = m.clock.now()
+        elif held["home"] != "E":
+            self.cup_is_back(held, m.clock.wall() - held["since"])
 
-    def cup_is_back(self, held, state, why, out) -> None:
-        inv = self.m.inventory
-        out += inv.slot(held["slot"]).get("out_s", 0.0)
+    def cup_is_back(self, held: dict, out: float) -> None:
+        inv, state, why = self.m.inventory, held.get("then", "blocked"), held.get("why")
+        out += inv.slot(held["home"]).get("out_s", 0.0)
         if state == "ok" and out > self.c["loader"]["out_of_cold_max_s"]:
             state, why = "blocked", "OUT_TOO_LONG"
-            self.m.notes.show("OUT_TOO_LONG", held["slot"], slot=held["slot"])
-        inv.set_slot(held["slot"], state, why=why, out_s=round(out, 1))
+            self.m.notes.show("OUT_TOO_LONG", held["home"], slot=held["home"])
+        inv.set_slot(held["home"], state, why=why, out_s=round(out, 1))
 
-    async def _give_back(self, dish: Dish) -> None:
-        await self.put_back()
-        dish.enter("DROPPED")
+    async def lift_jug(self, dish: Dish) -> None:
+        """The full jug into the tool. Two scales have weighed it: do they agree?"""
+        m, jug = self.m, self.m.jug
+        said = await jug.weigh()
+        try:
+            gross = await m.loader.pick("J", "jug", "J", part="jug", dish=dish.n, type=None)
+        except CupFault:
+            await sleep(m.clock, 1.0)
+            if jug.reading is not None and jug.reading < jug.c["present_g"]:
+                m.jug.set_unknown()
+                raise StopFault("CUP_LOST", where="at the place of the sauce jug", inside=False) from None
+            raise StopFault("JUG_NOT_CAUGHT") from None                # the scale says that it still stands there
+        jug.moved_t = m.clock.now()
+        await gather(jug.take_zero(), m.loader.to_gate())
+        rec = dish.r.setdefault("jug", {})
+        rec["lifted_g"] = round(gross, 1)
+        differ = abs(gross - said) > self.c["jug"]["cross_g"]
+        times = m.store.get("scales_differ", 0) + 1 if differ else 0
+        m.store.put("scales_differ", times)
+        if differ and not dish.fault:                                 # once can be a splash or a knock, twice is a scale
+            dish.fault = DishFault("SCALES_DIFFER", off=round(gross - said), stop="SCALES_DIFFER_AGAIN" if times >= 2 else None)
 
-    def _cup_still_good(self, dish, kind) -> bool:
-        m = self.m
-        held = m.store["held"]
-        out = m.clock.wall() - held["since"] + m.inventory.slot(held["slot"]).get("out_s", 0.0)
-        return out < self.c["loader"]["out_of_cold_max_s"] and m.inventory.usable(held["slot"])
-
-    async def tip(self, dish: Dish, kind: str) -> None:
-        """Cup in the tool -> food in the drum. Leaves with the loader outside the cook-head zone."""
-        m, lo, rec = self.m, self.m.loader, dish.r[kind]
+    async def tip(self, dish: Dish, part: str) -> None:
+        """What is in the tool -> into the drum. Leaves with the loader outside the cook-head zone."""
+        m, lo, rec = self.m, self.m.loader, dish.r.setdefault(part, {})
         g = lo.geo
+        held = m.store["held"]
+        kind, gross = held["kind"], held["gross_g"]
         await lo.to_gate()
+        m.drum.heat_off()
         await m.drum.tilt_to(m.drum.load)
         await lo.go(g.pour_x, g.pour_y, g.pour_z)
-        held = m.store["held"]
-        m.content.begin(kind, full_g=rec["gross_g"], slot=rec["slot"])
+        m.content.begin(part, full_g=gross, home=held["home"])
         m.store.put("held", {**held, "phase": "tipping", "then": "blocked", "why": "CUP_INTERRUPTED"})
-        tare = self.c["cup_tare_g"][kind]
-        residue = m.cfg.machine["pour"]["residue_ok_g"] if kind == "kit" else self.c["loader"]["finish_residue_ok_g"]
+        p, v = m.cfg.machine["pour"], self.c["vessels"][kind]
+        jug = kind == "jug"
+        tare = m.jug.clean_g if jug else v["tare_g"]
+        rest_ok = m.jug.rest_ok(m.jug.parts) if jug else v.get("rest_ok_g", p["residue_ok_g"])
         try:
-            rest, shakings = await lo.tip(tare, residue)
+            rest, shakings = await lo.tip(tare, rest_ok, p["jug_deg_s"] / lo.tilt.v if jug else 1.0,
+                                           p["jug_hold_s"] if jug else 0.6)
         except StopFault as f:
             if f.code == "DRUM_OFF_LOAD" and not f.info.get("fast"):
                 await self._retreat()
             raise
-        added = rec["gross_g"] - tare - rest             # the difference of two weighings: the true tare drops out
+        added = gross - tare - rest                      # the difference of two weighings: the true tare drops out
         rec.update(added_g=round(added, 1), rest_g=round(rest, 1), shakings=shakings)
-        m.content.add({kind: added})
+        m.content.add({part: added})
+        if part in SAUCE_C:
+            m.cooking.add_food(added, SAUCE_C[part])
         m.store.put("held", {**m.store["held"], "phase": "emptied", "then": "used", "why": None})
-        m.inventory.set_slot(rec["slot"], "used", why=None)
+        if jug:
+            m.jug.emptied(rest <= rest_ok + 10, rest, learn=not m.store.get("scales_differ"))
+        elif held["home"] != "E":
+            m.inventory.set_slot(held["home"], "used", why=None)
+        dish.save()
         await lo.to_gate()
+
+    def check_empty(self, dish: Dish, part: str) -> None:
+        """Did enough of it come out?"""
+        rec = dish.r[part]
+        if part == "jug":
+            much = self.m.jug.rest_ok(rec.get("doses_g") or {}) + 10
+            if dish.fault:
+                raise dish.fault
+        else:
+            tol = self.m.inventory.loads[rec["type"]]["tol_g"]
+            much = tol if self.c["vessels"][self.m.inventory.loads[rec["type"]]["cup"]]["place"] == "small" \
+                else max(tol, 0.04 * self.m.content.grams) + 4
+        if rec["rest_g"] > much:
+            raise DishFault("FOOD_STUCK_IN_CUP", rest=round(rec["rest_g"]))
+        if part == "jug" and not self.sauce_amount_ok(dish):
+            raise DishFault("SAUCE_AMOUNT", off=round(rec["added_g"] - sum(dish.recipe["jug_g"].values())))
+
+    def sauce_amount_ok(self, dish: Dish) -> bool:
+        """What stays in the jug varies. Did the right amount of sauce arrive in the drum, and of every liquid in it? The rest in
+        the jug is a mixture of all that was in it."""
+        rec, c = dish.r["jug"], self.c["jug"]
+        want, pumps = dish.recipe["jug_g"], self.m.cfg.machine["pumps"]
+        total, came = sum(want.values()), rec.get("added_g", 0.0)
+        if abs(came - total) > total * c["amount_pct"] / 100 + c["amount_g"]:
+            return False
+        film = rec.get("film_before_g") or {}
+        there = {k: rec.get("doses_g", {}).get(k, 0.0) + film.get(k, 0.0) for k in {**want, **film}}
+        share = came / max(sum(there.values()), 1.0)
+        return all(abs(there[k] * share - g) <= max(0.04 * g, pumps[k]["tol_g"]) + 0.02 * g for k, g in want.items())
 
     async def _retreat(self) -> None:
         """The drum moves under the loader: cup upright and out, then stop."""
@@ -183,193 +409,459 @@ class Line:
         await lo.tilt_to(0)
         await lo.to_gate()
 
+    # --- sauce and jug --------------------------------------------------------------------------------
+
+    async def _prepare_side(self) -> None:
+        """Starts the next dish and fills the jug for it."""
+        m = self.m
+        while True:
+            await TICK
+            if self.over:
+                return
+            if self.next is None:
+                self._begin_next()
+            d, jug = self.next, m.jug
+            if d is not None and not d.fault:
+                self._look_after(d)
+            mine = d is not None and jug.d.get("dish") == d.n and jug.state == "dosing"
+            if jug.wet_hoses() and not (mine and not d.fault):         # left over from a dose that was given up
+                await self._empty_hoses()
+            if d is None or self.is_prepared(d):
+                continue
+            if not mine and not jug.usable:
+                if m.want or m.paused:
+                    self.drop(d)
+                continue
+            if jug.held or not jug.standing:
+                continue
+            try:
+                with d.step("prepare"):
+                    await jug.fill(d)
+            except DishFault as f:
+                if jug.state == "clean":                              # wrong jug, and nothing has been pumped yet
+                    m.log(f"sauce for dish {d.n}: {f}")
+                    jug.set_dirty()
+                    if m.bath.place_of(d.n) is None:
+                        self.drop(d)
+                    continue
+                m.log(f"sauce for dish {d.n} is lost: {f}")
+                if jug.state == "dosing":
+                    jug.set_waste()
+                d.fault = f
+
+    async def _empty_hoses(self) -> None:
+        jug = self.m.jug
+        try:
+            if jug.door_shut and not jug.lines_spoiled and await jug.powered(1.0):
+                await jug.draw_back()
+        except PumpStopped as p:
+            self.m.log(f"a sauce hose could not be emptied: {p.why}")
+            await sleep(self.m.clock, 5.0)
+
+    def _look_after(self, d: Dish) -> None:
+        """The dish that is being prepared: is its sauce still fresh? And if it is parked: may it go on, or is it to be given up?"""
+        m, now = self.m, self.m.clock.now()
+        if now - self.looked_t < 1.0:                                  # once per second is enough
+            return
+        self.looked_t = now
+        jug, order = m.jug, m.orders.get(d.r["order"])
+        age = m.clock.wall() - jug.d.get("t", 0.0) if jug.d.get("dish") == d.n and jug.state in ("dosing", "full") else 0.0
+        if not 0 <= age < jug.c["full_max_s"] or age and jug.age > jug.max_age - 60:
+            d.fault = DishFault("SAUCE_STOOD", minutes=round(age / 60))
+        elif not d.parked:
+            return
+        elif order is None or order["s"] != "making":
+            d.fault = DishFault("CANCELLED")
+        elif m.want and m.want != "loading" or age > jug.c["cups_max_s"]:
+            d.fault = DishFault("CUPS_LATE")
+        elif self.dish is None and now - max(self.free_t, m.started_t) > self.c["waits"]["no_cups_s"] and m.orders.next() is not None:
+            d.fault = DishFault("CUPS_LATE")                           # the others are not to wait for these cups any longer
+        elif not m.want and m.used.room(self.baskets_under_way() + 1):
+            slots, missing = m.inventory.plan(d.r["dish"], tuple(self.reserved()), now=self.dish is not None)
+            if not missing:
+                m.log(f"all cups for dish {d.n} are there")
+                d.r.pop("parked")
+                d.r["slots"] = slots
+                d.save()
+        if d.fault:
+            m.log(f"the sauce of dish {d.n} is thrown away: {d.fault}")
+
+    def _time_to_park(self, order: dict) -> bool:
+        """Weigh the sauce of an order that cannot go on yet? Only while the drum is busy for longer than that takes: the loading
+        must not wait for it. And not when the jug is so old that it should be changed at this loading."""
+        jug, free = self.m.jug, self.forecast.drum_free_at() if self.dish is not None else None
+        need = sum(self.c["dose_s"][k] for k in self.m.cfg.recipes["dishes"][order["dish"]]["jug_g"])
+        return free is not None and free - self.m.clock.now() > need and jug.age < jug.c["soon_min"] * 60
+
+    def _begin_next(self) -> None:
+        """At most one dish may be ahead, and nothing is begun that the machine cannot finish."""
+        m = self.m
+        m.jug.check_scale()
+        if m.want not in (None, "loading") or m.paused or not m.lens.passed or not m.jug.usable or not m.bath.ready or self.todo:
+            return
+        if m.jug.lines_due or m.jug.door_t is not None:                # hoses must be rinsed; somebody works at the pumps
+            return
+        if m.wheel.bowls + bool(m.wheel.bowl_ready) == 0:
+            self.need_bowl = self.dish is None
+            return
+        order, complete = m.orders.turn(tuple(self.reserved()), now=True, jug_fits=self._jug_fits)
+        if order is None:
+            return
+        if m.jug.odd:
+            m.log("the jug does not weigh what it should weigh with the rest of the last sauce in it: a clean one is needed")
+            m.jug.set_dirty()
+            return
+        foreign = self._foreign(order["dish"])
+        if not self._jug_fits(order["dish"]):                           # too much of another sauce in it for this dish
+            m.log(f"{foreign:.0f} g of the last sauce are still in the jug: a clean one is needed for order {order['id']}")
+            m.jug.set_dirty()                                          # now, so that it is changed at the next loading, whatever that is for
+            return
+        # Cups missing, somebody about to load, or nowhere to put its basket afterwards: only its sauce for now.
+        slots = m.inventory.plan(order["dish"], tuple(self.reserved()), now=True)[0] if complete else {}
+        park = not complete or m.want == "loading" or not m.used.room(self.baskets_under_way() + 1)
+        if park and not self._time_to_park(order) or not complete and m.inventory.no_new_cups:      # nobody can bring cups now
+            return
+        d = Dish.new(m, order)
+        if park:
+            d.r.update(parked=True, slots={})
+            m.log(f"dish {d.n}: its sauce is weighed, then it waits for the loading of cups")
+        else:
+            d.r["slots"] = slots
+        m.orders.goes_ahead(order)
+        self.next = d
+        d.prepare()
+        d.enter("PREPARE")
+        m.orders.set(order["id"], "making", tries=order["tries"] + 1)
+
+    def _jug_fits(self, dish: str) -> bool:
+        return self._foreign(dish) <= self.c["jug"]["foreign_max_g"]
+
+    def _foreign(self, dish: str) -> float:
+        """Grams of another sauce that would get into this dish from the jug."""
+        return self.m.jug.foreign(self.m.cfg.recipes["dishes"][dish]["jug_g"])
+
+    def baskets_under_way(self) -> int:
+        """Baskets that will still come to the stack of used ones."""
+        held = self.m.store["held"] or {}
+        return len(self.m.bath.baskets()) + (held.get("home") == "E" and held.get("part") != "swim") \
+            + sum(self.wants_basket(d) or held.get("part") == "basket" and held.get("dish") == d.n and held["home"] != "E"
+                  for d in (self.dish, self.next) if d)
+
+    def drop(self, d: Dish) -> None:
+        """Nothing has been used up yet: the order goes back into the queue."""
+        o = self.m.orders.get(d.r["order"])
+        if o and o["s"] == "making":
+            self.m.orders.set(o["id"], "waiting", tries=max(0, o["tries"] - 1))
+        d.enter("DROPPED")
+        d.forget()
+        if self.next is d:
+            self.next = None
+
+    # --- the bath -------------------------------------------------------------------------------------
+
+    def _owner(self, b: dict) -> Dish | None:
+        return next((d for d in (self.dish, self.next) if d and d.n == b["dish"] and not b.get("bad")), None)
+
+    def wants_basket(self, d: Dish) -> bool:
+        held = self.m.store["held"]
+        return d.fault is None and not d.parked and (d.stage == "PREPARE" or self._waits_for_basket(d)) and self.m.bath.place_of(d.n) is None \
+            and not (held and held.get("part") == "basket")
+
+    def _waits_for_basket(self, d: Dish) -> bool:
+        return d.stage in ("FILL", "COOK", "SERVE") and (d is not self.dish or "basket" not in self.m.content.parts)
+
+    async def _bath_side(self) -> None:
+        """Baskets into the water at the right moment, and out again when nobody can use them any more."""
+        m, bath, lock = self.m, self.m.bath, self.m.loader.lock
+        while True:
+            await TICK
+            if self.over:
+                return
+            if not lock.free() or self.wanted:
+                continue
+            for p, b in bath.baskets():
+                d = self._owner(b)
+                if d is None or bath.left(p) < 0 or d is not self.dish and bath.left(p) < bath.c["lift_early_s"] + 6 \
+                        or d is self.dish and not self._waits_for_basket(d):
+                    why = "BATH_TOO_LONG" if d or bath.left(p) < 30 else "DISH_GIVEN_UP"
+                    async with _Use(self, "bath"):
+                        if m.store["held"]:                            # the first load of the next dish waits in the tool
+                            await self.put_back()
+                        await self.throw_basket(p, why)
+                    break
+            else:
+                p = next((p for p, _ in bath.baskets() if self._time_to_swim(p)), None)
+                if p is not None:
+                    async with _Use(self, "bath"):
+                        with m.step("stroke", bath.basket(p)["dish"]):
+                            await m.loader.swim(p, bath.b["strokes"]["lift_mm"])
+                        bath.lifted(p)
+                    continue
+                for d in (self.dish, self.next):
+                    if d and not m.store["held"] and self.wants_basket(d) and self.forecast.time_to_dip(d):
+                        async with _Use(self, "bath"):
+                            await self.dip(d)
+                        break
+
+    def _time_to_swim(self, place: str) -> bool:
+        """Lift and lower the basket now? When it is due and nobody else needs the loader; when it is late, in any case."""
+        m, bath = self.m, self.m.bath
+        if not bath.lifts_missing(place) or m.store["held"] or bath.left(place) < 40.0:
+            return False
+        due, now, trip = bath.lift_due(place), m.clock.now(), self.forecast.typical("stroke") + 4.0
+        if due > 0:
+            return False
+        return due < -bath.c["stroke_late_s"] or not any(a < now + trip and b > now for a, b in self.forecast.busy())
+
+    async def dip(self, d: Dish) -> None:
+        """Basket from the counter into the bath."""
+        m, bath = self.m, self.m.bath
+        try:
+            with d.step("dip"):
+                await self.fetch(d, "basket")
+                place = bath.free_place()
+                rec = d.r["basket"]
+                await m.loader.place(place, on_down=lambda: bath.put(
+                    place, dish=d.n, slot=rec["slot"], type=rec["type"], net_g=rec["net_g"], gross_g=rec["gross_g"]))
+        except CupFault as f:
+            d.fault = DishFault(f.code, **f.info)
+
+    async def lift_basket(self, place: str) -> dict:
+        """Basket out of the water, drained and weighed; it hangs above the bath. Returns what the bath knows."""
+        m, bath = self.m, self.m.bath
+        b = bath.basket(place)
+        try:
+            await m.loader.pick(place, "basket", "E", on_lift=lambda: bath.leaving(place), type=b["type"],
+                                dish=b["dish"], part="basket", slot=b["slot"])
+        except CupFault:
+            raise bath.lost(place) from None
+        info = bath.taken(place)
+        self._after_return("blocked", "BATH_TOO_LONG")
+        await m.loader.drip_off()
+        return info
+
+    async def throw_basket(self, place: str, why: str) -> None:
+        """A basket that will not be used: drained, and with its pasta onto the stack of used baskets."""
+        b = self.m.bath.basket(place)
+        self.m.log(f"basket in {place} is not used: {why}")
+        await self.lift_basket(place)
+        self._after_return("blocked", why)
+        await self.put_back()
+        self.m.notes.show("HOT_BASKET", label=self.m.inventory.label(b["type"]))
+
+    async def basket_to_gate(self, d: Dish) -> None:
+        """Wait for the right moment, then bring the drained basket in front of the cook head. The loader stays ours."""
+        m, bath, clock = self.m, self.m.bath, self.m.clock
+        waste = 0
+        while True:
+            await TICK
+            if d.fault:
+                raise d.fault
+            place = bath.place_of(d.n)
+            if place is None or m.store["held"]:
+                continue
+            lift = self.forecast.typical("lift")
+            begin = max(self.forecast.hot_at(d) - lift, clock.now() + bath.ready_in(place) - 7.0)
+            if clock.now() < begin and bath.left(place) > bath.c["lift_early_s"]:
+                continue
+            async with _Use(self, "serve", True):
+                with d.step("lift"):
+                    if bath.place_of(d.n) != place or bath.left(place) < 1.5:      # gone while we waited for the loader
+                        continue
+                    await m.loader.above(place)
+                    await until(clock, lambda: bath.ready_in(place) <= 0 or bath.left(place) < 6.0, 600.0)
+                    alive = bath.thermometer_alive(place)
+                    info = await self.lift_basket(place)
+                load = m.inventory.loads[info["type"]]
+                rec = d.r["basket"]
+                held = m.store["held"]
+                lifts_ok = info.get("lifts", 0) >= bath.lifts_needed(info["type"])
+                rec.update(dip_s=round(info["hot_s"], 1), in_bath_s=info["in_s"], water_min_c=info["min_c"], lifts=info.get("lifts", 0),
+                           water_max_c=info["max_c"], drained_g=held["gross_g"])
+                d.save()
+                if not alive:
+                    raise DishFault("BATH_SENSOR_DEAD", stop=True)
+                lo_g, hi_g = bath.c["water_g"]
+                if not lo_g <= held["gross_g"] - info["gross_g"] <= hi_g:
+                    raise DishFault("BASKET_WEIGHT", off=round(held["gross_g"] - info["gross_g"]))
+                late = info["in_s"] > load["dip_max_s"]
+                full = info["hot_s"] >= load["dip_s"] and lifts_ok
+                if not late and full and await until(
+                        clock, lambda: self.sauce_hot or self.forecast.hot_at(d) - clock.now() < 4.0,
+                        bath.c["wait_drained_max_s"]):
+                    self._after_return("used", None)
+                    await m.loader.to_gate()
+                    m.loader.lock.owner = "drum"                       # goes on in serve()
+                    return
+                m.log("the basket could not be used in time" if late or full
+                      else "the basket had to come out before its time was full")
+                await self.put_back()
+                m.notes.show("HOT_BASKET", label=m.inventory.label(info["type"]))
+                waste += 1
+                if waste > 1:
+                    raise DishFault("BATH_TOO_LONG")
+
     # --- one dish -------------------------------------------------------------------------------------
 
-    async def make(self, dish: Dish) -> None:
-        """From a kit cup in the tool to a clean drum. Sets self.next when the next kit was fetched meanwhile."""
-        m = self.m
-        if not await self._may_start(dish):
-            return
-        self.dish = dish
-        m.orders.set(dish.r["order"], "making", dish=dish.r["dish"], tries=m.orders.get(dish.r["order"])["tries"] + 1)
-        dish.own_drum()
-        m.content.start_dish(dish.n)
-        m.cooking.new_dish()
-        stop = None
-        try:
-            dish.enter("TIP_KIT")
-            with dish.step("tip kit"):
-                await self.tip(dish, "kit")
-            await self.finish_from(dish, "COOK")
-        except DishFault as f:
-            stop = await self.discard(dish, f)
-        await self.clean_up(dish, stop)
-
-    async def carry_on(self, dish: Dish, stage: str) -> None:
-        """A dish that was interrupted: finish it when the recovery says so, otherwise throw it away."""
-        self.dish = dish
-        stop = None
-        try:
-            if stage == "DISCARD":
-                raise DishFault("INTERRUPTED")
-            await self.finish_from(dish, stage)
-        except DishFault as f:
-            stop = await self.discard(dish, f)
-        await self.clean_up(dish, stop)
-
-    async def finish_from(self, dish: Dish, stage: str) -> None:
-        """Cook, add cheese, mix, pour. Also the entry for a dish that was interrupted (see recovery.py)."""
-        m = self.m
-        rec = dish.r["kit"]
-        kit = m.inventory.kits[rec["type"]]
-        short = kit["net_g"] - rec["added_g"]
-        if short > max(kit["tol_g"], 0.05 * dish.total_g):
-            raise DishFault("FOOD_STUCK_IN_CUP", rest=round(rec["rest_g"]))
-        if stage == "COOK":
-            dish.enter("COOK")
-            await gather(self.cook(dish), self.loader_while_cooking(dish))
-            stage = "TIP_FINISH"
-        if stage == "TIP_FINISH":
-            if dish.recipe.get("finish") and "finish" not in m.content.parts:
-                dish.enter("TIP_FINISH")
-                await self.add_finish(dish)
-            stage = "MIX"
-        dish.enter("MIX")
-        await self.mix(dish)
-        while True:                                              # here the wheel is ours, the bowl weighed, the trough parked
-            try:
-                dish.enter("POUR")
-                if await self.pour(dish):
-                    return
-            finally:
-                m.wheel_lock.give("line")
-            dish.enter("HOLD")
-            await self.get_ready(dish)
-
-    async def _may_start(self, dish: Dish) -> bool:
-        """Before food goes into the drum: is there a bowl, will the window be free, is the cup still cold?"""
-        m = self.m
-        if m.store["ir_doubt"]:
-            raise StopFault("IR_DOUBT", off="?")
-        while True:
-            if not self._cup_still_good(dish, "kit"):
-                m.log("cup was out of the cold for too long before the dish could start")
-                await self._give_back(dish)
-                return False
-            if m.orders.get(dish.r["order"])["s"] != "waiting":                    # cancelled meanwhile
-                await self._give_back(dish)
-                return False
-            jammed = m.wheel.waiting and m.clock.now() - m.wheel.window_since > self.c["waits"]["window_grace_s"]
-            bowls = m.wheel.bowl_ready or m.wheel.bowls > 0
-            self.need_bowl = not bowls
-            if bowls and not jammed:
-                return True
-            if m.want or m.clock.wall() - m.store["held"]["since"] > self.c["waits"]["cup_in_tool_s"]:
-                await self._give_back(dish)
-                await until(m.clock, lambda: m.want or (m.wheel.bowls > 0 and not m.wheel.waiting), 3600.0)
-                return False
-            await TICK
-
-    async def loader_while_cooking(self, dish: Dish) -> None:
-        m = self.m
-        if m.store["held"]:
-            with dish.step("return kit cup"):
-                await self.put_back()
-        if dish.recipe.get("finish") and "finish" not in m.content.parts:
-            await self._fetch_finish(dish)
-
-    async def _fetch_finish(self, dish: Dish) -> None:
-        try:
-            with dish.step("fetch cheese cup"):
-                await self.fetch(dish, "finish")
-                await self.m.loader.to_gate()
-        except CupFault as f:
-            raise DishFault("NO_FINISH", **f.info) from None
-
     async def cook(self, dish: Dish) -> None:
+        """Sauce and extras to their temperature, while the loader brings the basket."""
         m, d, r = self.m, self.m.drum, dish.recipe
-        await d.tilt_to(d.cook)
-        await d.spin(m.cfg.machine["drum"]["rpm_gentle" if r["cook"].get("gentle") else "rpm_cook"])
-        doses = {k: g for k, g in (r.get("doses_g") or {}).items() if k not in m.content.parts}
-        sauce = sum(doses.values())
-        if m.cooking.model.cap == 0:
-            m.cooking.add_food(m.content.grams)
-        for k, g in doses.items():
-            m.cooking.add_liquid(k, g)
-        done = [not doses]
+        cook = r["cook"]
+        there = [False]
+        self.sauce_hot = False
 
-        async def dose():
-            if doses:
-                with dish.step("add sauces"):
-                    await self.dose(dish, doses)
-            done[0] = True
+        def waiting() -> float:
+            """How hot the sauce has to be while it waits for its basket."""
+            w, place = self.c["waits"], m.bath.place_of(dish.n)
+            soon = (m.store["held"] or {}).get("part") == "basket" or place and m.bath.ready_in(place) < w["sauce_rest_s"]
+            return self.goal(dish) - 1.0 if soon else w["sauce_rest_c"]
 
         async def heat():
-            # Not before some sauce is in: dry pasta would burn on.
-            await until(m.clock, lambda: done[0] or m.dosing.flowing > 0.25 * sauce, 60.0)
+            await d.tilt_to(d.cook)
+            await d.spin(m.cfg.machine["drum"]["rpm_gentle" if cook.get("gentle") else "rpm_cook"])
+            known = m.cooking.model.cap / CP_FOOD                     # after a restart the heat model knows less than the journal
+            missing = sum(m.content.parts.values()) - known
+            if missing > 0.05 * known + 5:
+                m.cooking.add_food(missing, 6.0)
             with dish.step("heat"):
-                await m.cooking.heat_to(self.goal(dish), r["cook"]["hold_s"],
-                                        self.c["thermal"]["power_share"][r["cook"]["power"]])
+                await m.cooking.heat_to(self.goal(dish), cook["sauce_hold_s"], self.share(dish))
+            dish.r["sauce"] = {**(dish.r.get("sauce") or {}), "c": round(m.cooking.temperature, 1), "hold_s": cook["sauce_hold_s"]}
+            dish.save()
+            self.sauce_hot = True
+            if not there[0]:
+                with dish.step("sauce waits"):
+                    # The limit counts from the first time the sauce was hot, also over stops: it dries up meanwhile.
+                    dish.r["sauce"].setdefault("t", round(m.clock.wall()))
+                    waited = m.clock.wall() - dish.r["sauce"]["t"]
+                    await m.cooking.keep(self.c["waits"]["sauce_max_s"] - waited, lambda: there[0], goal=waiting)
+                if not there[0]:
+                    raise DishFault("NO_BASKET")
 
-        await gather(dose(), heat())
+        async def loader():
+            if m.store["held"]:
+                async with _Use(self, "drum", True):
+                    with dish.step("return jug"):
+                        await self.put_back()
+            if self.cheese_first(dish):
+                while self.forecast.hot_at(dish) - m.clock.now() > self.forecast.typical("lift"):
+                    await TICK
+                async with _Use(self, "serve", True):                  # the basket comes later, see serve()
+                    if m.store["held"]:
+                        await self.put_back()
+                    await self.fetch_cheese(dish)
+                    m.loader.lock.owner = "drum"
+            else:
+                await self.basket_to_gate(dish)
+            there[0] = True
+
+        try:
+            await gather(heat(), loader())
+        except BaseException:
+            for who in ("serve", "drum"):
+                m.loader.lock.give(who)
+            raise
+
+    def cheese_first(self, dish: Dish) -> bool:
+        """Kitchen test: small cup into the hot sauce, then the pasta."""
+        return self.m.cfg.machine["kitchen_tests"]["cheese_before_pasta"] and bool(dish.recipe.get("finish")) \
+            and not {"finish", "basket"} & set(self.m.content.parts)
+
+    async def fetch_cheese(self, dish: Dish) -> None:
+        """The small cup from the counter to the gate."""
+        if (self.m.store["held"] or {}).get("part") != "finish":
+            try:
+                await self.fetch(dish, "finish")
+            except CupFault as f:
+                raise DishFault("NO_FINISH", **f.info) from None
+        await self.m.loader.to_gate()
 
     def goal(self, dish: Dish) -> float:
-        """Cooking target. Raised where the cold cheese would pull the dish too low."""
-        m, r = self.m, dish.recipe
-        need = m.cooking.need + 2.0
-        cap = max(m.cooking.model.cap, 500.0)
-        cold = (m.inventory.finishes[r["finish"]]["net_g"] if r.get("finish") else 0) * 2.6
-        need += cold * (need - 5.0) / cap
-        return min(max(r["cook"]["target_c"], need), 90.0)
+        return float(dish.recipe["cook"]["sauce_c"])
 
-    async def dose(self, dish: Dish, wanted: dict) -> None:
-        m = self.m
-        m.content.begin("doses", wanted=wanted)
-        for k, g in wanted.items():
-            m.inventory.take(k, g)                             # first the books, then the pump
-        got = await m.dosing.dose(wanted)
-        m.content.add(got)
-        dish.r.setdefault("doses_g", {}).update(got)
-        dish.r.setdefault("wanted_g", {}).update(wanted)
-        dish.save()
+    def share(self, dish: Dish) -> float:
+        return self.c["thermal"]["power_share"][dish.recipe["cook"]["power"]]
 
-    async def add_finish(self, dish: Dish) -> None:
+    async def serve(self, dish: Dish) -> None:
+        """Pasta into the drum, and right after it the cheese. In between the drum goes on mixing and stays warm."""
         m, d = self.m, self.m.drum
-        if m.store["held"] and not self._cup_still_good(dish, "finish"):
-            await self.put_back()                              # it waited too long in the tool: take another one
-        if not m.store["held"]:
-            await self._fetch_finish(dish)
-        with dish.step("add cheese"):
+        gentle = m.cfg.machine["drum"]["rpm_gentle"]
+        while m.loader.lock.owner != "drum":                     # after an interruption the loader may be busy elsewhere
+            if m.loader.lock.free():
+                m.loader.lock.grab("drum")
+            else:
+                await TICK
+        try:
+            if self.cheese_first(dish):
+                await self.fetch_cheese(dish)
+                await self.tip(dish, "finish")
+                m.cooking.add_cheese(dish.r["finish"]["added_g"])
+                self.check_empty(dish, "finish")
+                there = [False]
+
+                async def basket():
+                    await self.put_back()
+                    m.loader.lock.give("drum")
+                    await self.basket_to_gate(dish)
+                    there[0] = True
+
+                async def warm():
+                    await d.tilt_to(d.cook)
+                    await d.spin(m.cfg.machine["drum"]["rpm_gentle"])
+                    await m.cooking.keep(self.c["waits"]["sauce_max_s"], lambda: there[0], goal=m.cooking.need + 4.0)
+                    if not there[0]:
+                        raise DishFault("NO_BASKET")
+                await gather(basket(), warm())
+            if "basket" not in m.content.parts:
+                await self.tip(dish, "basket")
+                m.cooking.add_food(dish.r["basket"]["added_g"], (m.bath.temp or 92.0) - 8.0)
+                self.check_empty(dish, "basket")
+            if not dish.recipe.get("finish") or "finish" in m.content.parts:
+                return
+            back = [False]
+
+            async def fetch():
+                held = m.store["held"]
+                if held and held.get("part") != "finish":
+                    slot = dish.r.get("slots", {}).get("finish")
+                    await self.put_back(bool(slot) and m.lids.half_of(slot) == m.loader.geo.places[held["home"]].lid)
+                await self.fetch_cheese(dish)
+                back[0] = True
+
+            async def stir():
+                await d.tilt_to(d.cook)
+                await d.spin(gentle)
+                await m.cooking.keep(300.0, lambda: back[0], goal=m.cooking.need + 4.0)
+
+            await gather(fetch(), stir())
             await self.tip(dish, "finish")
-        m.cooking.add_cheese(dish.r["finish"]["added_g"])
-        want = m.inventory.finishes[dish.r["finish"]["type"]]
-        if want["net_g"] - dish.r["finish"]["added_g"] > want["tol_g"] + self.c["loader"]["finish_residue_ok_g"]:
-            raise DishFault("FOOD_STUCK_IN_CUP", rest=round(dish.r["finish"]["rest_g"]))
+            m.cooking.add_cheese(dish.r["finish"]["added_g"])
+            self.check_empty(dish, "finish")
+        except BaseException:
+            for who in ("serve", "drum"):
+                m.loader.lock.give(who)
+            raise
 
     async def mix(self, dish: Dish) -> None:
         m, d, r = self.m, self.m.drum, dish.recipe
-        await d.tilt_to(d.cook)
-        if not d.turning:
-            await d.spin(m.cfg.machine["drum"]["rpm_gentle" if r["cook"].get("gentle") else "rpm_cook"])
-        extra = {k: g for k, g in (r.get("after_heat_g") or {}).items() if k not in m.content.parts}
-
-        async def oil():
-            if extra:
-                with dish.step("add oil"):
-                    await self.dose(dish, extra)
 
         async def cup():
-            if m.store["held"]:
-                with dish.step("return cheese cup"):
+            try:
+                if m.store["held"]:
                     await self.put_back()
+            finally:
+                m.loader.lock.give("drum")
 
-        await self.get_ready(dish, r["mix_s"], oil(), cup())
+        async def drum():
+            await d.tilt_to(d.cook)
+            await d.spin(m.cfg.machine["drum"]["rpm_gentle" if r["cook"].get("gentle") else "rpm_cook"])
+
+        await gather(self.get_ready(dish, r["cook"]["mix_s"], drum()), cup())
 
     # --- bowl -----------------------------------------------------------------------------------------
 
-    async def get_ready(self, dish: Dish, mix_s: float = 0.0, *others) -> None:
-        """Keep the dish mixed and warm until the others are done, a weighed bowl stands at the pour point and the
-        trough is parked. Returns holding the wheel."""
+    async def get_ready(self, dish: Dish, mix_s: float = 0.0, start=None) -> None:
+        """Keep the dish mixed and warm until a weighed bowl stands at the pour point and the trough is parked. `start`
+        brings the drum into the mixing position. Returns holding the wheel."""
         m, cooking = self.m, self.m.cooking
         ready = [False]
 
@@ -380,20 +872,22 @@ class Line:
                     await m.trough.move("park")
                 if m.wheel.bowl_ready:
                     return
-                await m.trough.move("wash")                       # a hand came in meanwhile: start again
+                await m.trough.move("wash")                       # the window was opened meanwhile: start again
                 m.wheel_lock.give("line")
 
         async def side_work():
-            await gather(bowl_and_trough(), *others)
+            await bowl_and_trough()
             ready[0] = True
 
         async def warm():
+            if start:
+                await start
             if mix_s:
                 with dish.step("mix"):
                     await cooking.keep(mix_s)
             if not ready[0] or not cooking.hot_enough:
                 if dish.stage != "HOLD":
-                    dish.enter("HOLD")
+                    self.enter(dish, "HOLD")
                 with dish.step("keep warm"):
                     t = m.clock.now()
                     try:
@@ -415,9 +909,9 @@ class Line:
         """Take the wheel and bring an empty bowl to the pour point. Returns holding the lock."""
         m = self.m
         while True:
-            # First the keeper has to look what a hand has changed, otherwise the screen goes on asking for a bowl
+            # First the keeper has to look what a person has changed, otherwise the screen goes on asking for a bowl
             # that was taken long ago.
-            if m.wheel_lock.free() and not m.wheel.doubt and (waste or not m.wheel.waiting) and not m.io.get("hand"):
+            if m.wheel_lock.free() and not m.wheel.doubt and (waste or not m.wheel.waiting) and not m.flap.opened:
                 m.wheel_lock.grab("line")
                 try:
                     if await m.wheel.fetch_bowl():
@@ -432,7 +926,7 @@ class Line:
             await TICK
 
     async def pour(self, dish: Dish) -> bool:
-        """Drum -> bowl. Decides whether the dish may be served (rule 3). False: a hand came into the window before
+        """Drum -> bowl. Decides whether the dish may be served (rule 3). False: the window was opened before
         anything had left the drum, so nothing has happened yet."""
         m, r = self.m, dish.r
         cook = m.cooking
@@ -443,17 +937,44 @@ class Line:
         if got is None:
             return False
         r.update(temp_final_c=round(temp, 1), temp_max_c=round(cook.t_max or temp, 1), expected_g=round(expected, 1),
-                 heat_kj=round(cook.model.energy / 1000), poured_g=round(got, 1), poured=self.poured_at)
-        tol = self.c["bowl"]["tol_pct"] / 100
+                 heat_kj=round(cook.model.energy / 1000), steam_g=round(cook.steam_g, 1),
+                 poured_g=round(got, 1), poured=self.poured_at)
+        light, heavy = (self.c["bowl"][k] / 100 * expected for k in ("light_pct", "heavy_pct"))
+        # After a power cut part of the steam is a guess: as much as that may be missing in addition, but never more than heavy_pct.
+        slack = min(cook.unseen_g, heavy - light)
         why = None
         if temp < cook.need:
             why = "TOO_COLD"
-        elif abs(got - expected) > tol * expected or abs(m.content.grams - dish.total_g) > 0.06 * dish.total_g:
+        elif not -light - slack <= got - expected <= heavy:
             why = "WEIGHT_OFF"
+        elif not self.complete(dish):
+            why = "NOT_COMPLETE"
         self._watch_trend(got / expected)
+        self._look_for_rest(expected, got, slack)
         r["result"], r["why"] = ("do_not_serve", why) if why else ("ready", None)
         await self._bowl_done(dish)
         return True
+
+    def _look_for_rest(self, expected: float, got: float, slack: float = 0.0) -> None:
+        """The drum has turned once more and food is still missing: somebody has to look into the drum before it is washed."""
+        if expected - got > self.c["bowl"]["light_pct"] / 100 * expected + slack:
+            self.rest_in_drum = StopFault("FOOD_STUCK_IN_DRUM", grams=round(expected - got))
+
+    def complete(self, dish: Dish) -> bool:
+        """The last gate of rule 3: does the record itself prove everything that is needed?"""
+        r, loads, parts = dish.r, self.m.inventory.loads, self.m.content.parts
+        try:
+            b = loads[dish.recipe["basket"]]
+            bath_ok = b["dip_s"] <= r["basket"]["dip_s"] and r["basket"]["in_bath_s"] <= b["dip_max_s"] \
+                and r["basket"]["lifts"] >= self.m.bath.lifts_needed(dish.recipe["basket"])
+            sauce_ok = r["sauce"]["hold_s"] >= dish.recipe["cook"]["sauce_hold_s"] and r["sauce"]["c"] >= self.goal(dish) - 3
+            doses, aimed = r["jug"]["doses_g"], r["jug"]["aimed_g"]
+            pumps = self.m.cfg.machine["pumps"]
+            jug_ok = self.sauce_amount_ok(dish) and all(abs(doses[k] - aimed[k]) <= pumps[k]["tol_g"] + 0.1
+                                                        for k in dish.recipe["jug_g"])
+            return bath_ok and sauce_ok and jug_ok and all(p in parts for p in (*dish.cups, "jug"))
+        except (KeyError, TypeError):
+            return False
 
     async def _empty_into_bowl(self, expected: float | None) -> float | None:
         """Tip the drum over the weighed bowl. Returns the grams in the bowl, or None when it was called off before
@@ -462,11 +983,26 @@ class Line:
         if not m.wheel.bowl_ready:
             return None
         pocket, tare = m.wheel.weighed
+        # It may have been weighed long ago. Does it still stand there, alone and empty?
+        now = await m.scales.steady("bowl", since=m.clock.now(), spread=3.0, timeout=10.0)
+        if not m.wheel.bowl_ready:                                         # the window has been opened meanwhile
+            return None
+        if abs(now - tare) > self.c["bowl"]["still_there_g"]:
+            m.log(f"the bowl at the pour point has changed by {now - tare:.0f} g since it was weighed")
+            m.wheel.doubt.add(pocket)
+            m.wheel.weighed = None
+            self.changed_bowls += 1
+            if self.changed_bowls >= 3:                                    # it is not the bowl
+                self.changed_bowls = 0
+                raise StopFault("SCALE_RESTLESS", scale="bowl scale")
+            return None
+        self.changed_bowls = 0
         m.content.begin("pour", pocket=pocket)
         m.wheel.set_pocket(pocket, "waste", why="INTERRUPTED")             # until we know better
         self.pour_pocket = pocket
         try:
-            d.start_spin(m.cfg.machine["drum"]["rpm_gentle"])
+            d.stop_spin()                                                  # it stands still while the food slides out
+            self.poured_at = m.clock.wall()                                # from here on the time runs in which it must be eaten
             await d.tilt_to(d.pour)
         except Refused as why:
             if m.guard.flowing:
@@ -474,22 +1010,25 @@ class Line:
             m.log(f"pouring called off: {why}")
             m.wheel.set_pocket(pocket, "bowl")
             m.content.not_poured()
+            d.start_spin(m.cfg.machine["drum"]["rpm_gentle"])
             await d.tilt_to(d.cook)
             return None
+        program = m.cfg.machine["drum"]["pour"]
         got = 0.0
-        for attempt in range(4):
+        for turn in range(1 + program["repeats"]):
+            await sleep(m.clock, program["pause_s"])
+            await d.spin(program["rpm"])                                   # and now what still hangs on the blades and the wall
+            await sleep(m.clock, program["spin_s"])
+            d.stop_spin()
             await sleep(m.clock, 1.5)
             got = await m.scales.steady("bowl", since=m.clock.now(), spread=4.0, timeout=20.0) - tare
             if got > self.c["bowl"]["max_fill_g"]:
                 raise StopFault("BOWL_FULL")
-            if expected is None or got > expected * 0.98 - 4:
+            if expected is None:                                           # nobody knows how much it should be: turn again
+                continue
+            if got >= expected * (1 - self.c["bowl"]["light_pct"] / 100):
                 break
-            m.log(f"{expected - got:.0f} g still hang in the drum, shaking")
-            d.start_spin(m.cfg.machine["drum"]["rpm_cook"])
-            await d.tilt_to(d.pour + 12)
-            await d.tilt_to(d.pour)
-            await sleep(m.clock, 2.0)
-        self.poured_at = m.clock.wall()                                    # the bowl is full now; the trough may have to wait
+            m.log(f"{expected - got:.0f} g are missing in the bowl after turn {turn + 1}")
 
         async def trough_back():
             await until(m.clock, lambda: d.angle is not None and d.angle > SPILL_DEG + 2, 20.0)
@@ -529,24 +1068,24 @@ class Line:
         m, d, r = self.m, self.m.drum, dish.r
         m.log(f"dish {dish.n} is lost: {fault}")
         d.heat_off()
-        dish.enter("DISCARD")
+        self.enter(dish, "DISCARD")
         r["result"], r["why"] = "do_not_serve", fault.code
         r["why_info"] = {k: v for k, v in fault.info.items() if k != "stop"}
         r["temp_max_c"] = None if m.cooking.t_max is None else round(m.cooking.t_max, 1)
         dish.save()
-        if fault.info.get("liquid"):
-            m.inventory.block_liquid(fault.info["liquid"], fault.code)
-        if m.store["held"]:
-            if m.loader.inside:
-                await m.loader.tilt_to(0)
-                await m.loader.to_gate()
-            await self.put_back()
+        async with _Use(self, "drum", True):
+            if m.store["held"]:
+                if m.loader.inside:
+                    await m.loader.tilt_to(0)
+                    await m.loader.to_gate()
+                await self.put_back()
         if m.content.state == "food":
             await self.throw_away(dish)
         else:
             r["result"] = "lost"
             m.orders.lost(r["order"], fault.code)
-        return StopFault(fault.code, **r["why_info"]) if fault.info.get("stop") else None
+        stop = fault.info.get("stop")                         # True: with the same message; or the code of another one
+        return StopFault(fault.code if stop is True else stop, **r["why_info"]) if stop else None
 
     async def throw_away(self, dish: Dish) -> None:
         """Food in the drum -> bowl marked "do not serve"."""
@@ -559,12 +1098,16 @@ class Line:
                 while True:
                     await self._bowl_for(waste=True)
                     await m.trough.move("park")
-                    got = await self._empty_into_bowl(None)
+                    known = m.content.certain and m.content.parts
+                    expected = m.content.grams - m.cooking.steam_g - self.c["drum_film_g"] if known else None
+                    got = await self._empty_into_bowl(expected)
                     if got is not None:
                         break
                     await m.trough.move("wash")
                     m.wheel_lock.give("line")
                 dish.r["poured_g"], dish.r["poured"] = round(got, 1), self.poured_at
+                if expected:                                       # a lost dish may have steamed for a long time: less exact
+                    self._look_for_rest(expected, got, slack=15.0 + 0.2 * expected)
                 await self._bowl_done(dish)
             finally:
                 m.wheel_lock.give("line")
@@ -572,38 +1115,44 @@ class Line:
     # --- afterwards -----------------------------------------------------------------------------------
 
     async def clean_up(self, dish: Dish, stop: StopFault | None) -> None:
-        """Trough back, then wash the drum, present the bowl and fetch the next kit cup at the same time."""
+        """Trough back, then wash the drum. Meanwhile the bowl goes to the window and the first load of the next dish comes
+        to the gate."""
         m = self.m
-        dish.enter("WASH")
+        self.enter(dish, "WASH")
         await m.trough.move("wash")
+        if self.rest_in_drum:                                          # after Start the recovery washes the drum and closes the record
+            await m.drum.tilt_to(m.drum.load)
+            raise self.rest_in_drum
 
         async def wash():
-            with dish.step("wash"):
-                await m.wash.run()
+            if m.content.state != "clean":
+                with dish.step("wash"):
+                    await m.wash.run()
                 m.cooking.after_wash()
-                await m.drum.tilt_to(m.drum.load)
+            await m.drum.tilt_to(m.drum.load)
 
-        async def fetch_next():
-            if stop or m.want or m.paused or m.store["held"]:
-                return
-            order = m.orders.next()
-            if order is None or m.wheel.bowls == 0:
-                return
-            nxt = Dish.new(m, order)
-            nxt.enter("FETCH_KIT")
-            try:
-                with nxt.step("fetch kit cup"):
-                    await self.fetch(nxt, "kit")
+        async def early():
+            """The tool stands ready with the first load when the drum is clean."""
+            while m.content.state != "clean":
+                await TICK
+                d = self.next
+                if d is None or d.fault or d.parked or stop or not self.is_prepared(d) or not self._may_start(d) \
+                        or self.forecast.drum_free_at() - m.clock.now() > 14.0 or m.store["held"]:
+                    continue
+                async with _Use(self, "drum", True):
+                    part = "extras" if d.recipe.get("extras") else "jug"
+                    try:
+                        await self.first_load(d, part)
+                    except DishFault as f:
+                        d.fault = f
+                        return
                     await m.loader.to_gate()
-            except CupFault as f:
-                self._drop(nxt, f)
                 return
-            self.next = nxt
 
-        await gather(wash(), fetch_next())
+        await gather(wash(), early())
         dish.enter("DONE")
         dish.close()
-        self.dish = None
+        self.dish, self.free_t = None, m.clock.now()
         if stop:
             raise stop
 
@@ -613,13 +1162,12 @@ class Keeper:
 
     def __init__(self, m):
         self.m = m
-        self.asked_empty = False
 
     async def run(self) -> None:
-        m, w = self.m, self.m.wheel
+        m = self.m
         while True:
             await TICK
-            if not m.wheel_lock.free() or m.io.get("hand") or m.io.since("hand") < m.cfg.control["waits"]["hand_settle_s"]:
+            if not m.wheel_lock.free() or m.flap.opened or m.wheel.doubt and m.io.since("flap_locked") < m.flap.c["settle_s"]:
                 continue
             job = self._job()
             if job is None:
@@ -656,7 +1204,7 @@ class Keeper:
         return [i for i in range(w.n) if w.pocket(i)["s"] in ("none", "double")]
 
     async def look_what_happened(self) -> None:
-        """A hand was in the window. Weigh the pockets it can have reached: was the dish taken, was a bowl put in?"""
+        """The window was open. Weigh the pockets it can have reached: was the dish taken, was a bowl put in?"""
         m, w = self.m, self.m.wheel
         if m.trough.place != "wash":
             await m.trough.move("wash")

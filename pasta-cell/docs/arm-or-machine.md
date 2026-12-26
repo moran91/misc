@@ -6,7 +6,7 @@ An arm would work too, but it costs more, needs more room and does not make a si
 ## Why cooking decides, not moving
 
 The drum is the slowest station. For each dish it has to heat the sauce, mix, pour and be rinsed. The loader waits for it most of the time.
-In the computer tests the whole machine makes about 9 to 11 dishes an hour. Whether the loader moves at 0.5 or at 2 metres per second changes almost nothing. A second drum would nearly double the output; a faster arm would not.
+In the computer tests the whole machine makes about 9 dishes an hour when the same dish is repeated, and about 6 with 12 different dishes in random order, because people then have to put in cups about once per dish. Whether the loader moves at 0.5 or at 2 metres per second changes almost nothing. A second drum would nearly double the output; a faster arm would not.
 The first design heated the cold pasta in the drum as well. That made the drum even slower and left cold cores, so the pasta moved to a water bath
 (numbers in `../sim_physics/test-log.md`).
 

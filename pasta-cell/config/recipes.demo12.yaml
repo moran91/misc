@@ -1,0 +1,36 @@
+# Second demo menu: invented dishes and amounts, for tests with more kinds of cups than the rack holds twice (10 kinds of baskets and pans,
+# 8 of small cups, 12 dishes). No restaurant cooks like this. The fields are explained in recipes.demo.yaml.
+version: 2
+liquids: [cream, tomato, spice, brine]
+loads:
+  penne:        {cup: basket, label: "Penne", net_g: 240, tol_g: 15, contents_g: {pasta: 240}, dip_s: 90, dip_max_s: 180, strokes: 1, cold_class: pasta}
+  penne_mush:   {cup: basket, label: "Penne + mushrooms", net_g: 275, tol_g: 15, contents_g: {pasta: 240, mushrooms: 35}, dip_s: 90, dip_max_s: 180, strokes: 1, cold_class: pasta}
+  fusilli:      {cup: basket, label: "Fusilli", net_g: 250, tol_g: 15, contents_g: {pasta: 250}, dip_s: 90, dip_max_s: 180, strokes: 1, cold_class: pasta}
+  tagliatelle:  {cup: basket, label: "Tagliatelle", net_g: 230, tol_g: 15, contents_g: {pasta: 230}, dip_s: 90, dip_max_s: 180, strokes: 1, cold_class: pasta}
+  ravioli_mush: {cup: basket, label: "Ravioli + mushrooms", net_g: 210, tol_g: 12, contents_g: {ravioli: 180, mushrooms: 30}, dip_s: 350, dip_max_s: 420, strokes: 3, cold_class: filled}
+  ravioli_two:  {cup: basket, label: "Ravioli", net_g: 190, tol_g: 12, contents_g: {ravioli: 190}, dip_s: 350, dip_max_s: 420, strokes: 3, cold_class: filled}
+  tortellini:   {cup: basket, label: "Tortellini", net_g: 210, tol_g: 12, contents_g: {ravioli: 210}, dip_s: 300, dip_max_s: 370, strokes: 3, cold_class: filled}
+  gnocchi:      {cup: basket, label: "Gnocchi", net_g: 220, tol_g: 12, contents_g: {gnocchi: 220}, dip_s: 255, dip_max_s: 330, strokes: 3, cold_class: filled}
+  pan_ragu:     {cup: pan, label: "Meat sauce", net_g: 180, tol_g: 12, contents_g: {meat_sauce: 180}, cold_class: extras}
+  pan_veg:      {cup: pan, label: "Roasted vegetables", net_g: 150, tol_g: 12, contents_g: {vegetables: 150}, cold_class: extras}
+  tomatoes:     {cup: small, label: "Cherry tomatoes, basil", net_g: 53, tol_g: 5, contents_g: {cherry_tomatoes: 50, basil: 3}, cold_class: extras}
+  spinach:      {cup: small, label: "Spinach", net_g: 35, tol_g: 5, contents_g: {spinach: 35}, cold_class: extras}
+  olives:       {cup: small, label: "Olives", net_g: 30, tol_g: 5, contents_g: {olives: 30}, cold_class: extras}
+  fin_standard: {cup: small, label: "Parmesan 15 + mozzarella 25", net_g: 40, tol_g: 5, contents_g: {parmesan: 15, mozzarella: 25}, cold_class: small}
+  fin_extra:    {cup: small, label: "Parmesan 25 + mozzarella 15", net_g: 40, tol_g: 5, contents_g: {parmesan: 25, mozzarella: 15}, cold_class: small}
+  fin_truffle:  {cup: small, label: "Parmesan 25 + mozzarella 25 + truffle oil 1.5", net_g: 51.5, tol_g: 5, contents_g: {parmesan: 25, mozzarella: 25, truffle_oil: 1.5}, cold_class: small}
+  fin_parmesan: {cup: small, label: "Parmesan 22", net_g: 22, tol_g: 5, contents_g: {parmesan: 22}, cold_class: small}
+  fin_mozza:    {cup: small, label: "Mozzarella 45", net_g: 45, tol_g: 5, contents_g: {mozzarella: 45}, cold_class: small}
+dishes:
+  d01: {label: "Dish 1", basket: penne_mush, finish: fin_truffle, jug_g: {cream: 240, spice: 24, brine: 14}, cook: {sauce_c: 90, sauce_hold_s: 5, power: high, mix_s: 35}, allergens: [gluten, milk]}
+  d02: {label: "Dish 2", basket: penne_mush, finish: fin_standard, jug_g: {tomato: 220, cream: 60, spice: 16, brine: 8}, cook: {sauce_c: 90, sauce_hold_s: 5, power: high, mix_s: 35}, allergens: [gluten, milk]}
+  d03: {label: "Dish 3", basket: penne, extras: tomatoes, finish: fin_standard, jug_g: {tomato: 260, spice: 18, brine: 9}, cook: {sauce_c: 90, sauce_hold_s: 60, power: high, mix_s: 35}, allergens: [gluten, milk]}
+  d04: {label: "Dish 4", basket: ravioli_mush, finish: fin_truffle, jug_g: {cream: 180, spice: 14, brine: 8}, cook: {sauce_c: 90, sauce_hold_s: 5, power: medium, mix_s: 30, gentle: true}, allergens: [gluten, milk, egg]}
+  d05: {label: "Dish 5", basket: gnocchi, finish: fin_standard, jug_g: {tomato: 170, cream: 45, spice: 14, brine: 5}, cook: {sauce_c: 90, sauce_hold_s: 5, power: medium, mix_s: 30, gentle: true}, allergens: [gluten, milk]}
+  d06: {label: "Dish 6", basket: penne, extras: pan_ragu, finish: fin_extra, jug_g: {cream: 80, spice: 16, brine: 8}, cook: {sauce_c: 90, sauce_hold_s: 70, power: medium, mix_s: 35}, allergens: [gluten, milk]}
+  d07: {label: "Dish 7", basket: fusilli, extras: olives, finish: fin_parmesan, jug_g: {tomato: 260, spice: 20, brine: 8}, cook: {sauce_c: 90, sauce_hold_s: 30, power: high, mix_s: 35}, allergens: [gluten, milk]}
+  d08: {label: "Dish 8", basket: tagliatelle, extras: spinach, finish: fin_parmesan, jug_g: {cream: 230, spice: 14, brine: 10}, cook: {sauce_c: 90, sauce_hold_s: 20, power: high, mix_s: 35}, allergens: [gluten, milk]}
+  d09: {label: "Dish 9", basket: ravioli_two, finish: fin_mozza, jug_g: {tomato: 220, cream: 20, spice: 10, brine: 4}, cook: {sauce_c: 90, sauce_hold_s: 5, power: medium, mix_s: 30, gentle: true}, allergens: [gluten, milk, egg]}
+  d10: {label: "Dish 10", basket: tortellini, finish: fin_extra, jug_g: {cream: 190, spice: 26, brine: 6}, cook: {sauce_c: 90, sauce_hold_s: 5, power: medium, mix_s: 30, gentle: true}, allergens: [gluten, milk, egg]}
+  d11: {label: "Dish 11", basket: fusilli, extras: pan_veg, finish: fin_mozza, jug_g: {tomato: 180, spice: 20, brine: 8}, cook: {sauce_c: 90, sauce_hold_s: 60, power: high, mix_s: 35}, allergens: [gluten, milk]}
+  d12: {label: "Dish 12", basket: tagliatelle, finish: fin_truffle, jug_g: {cream: 260, spice: 20, brine: 12}, cook: {sauce_c: 90, sauce_hold_s: 5, power: high, mix_s: 35}, allergens: [gluten, milk]}

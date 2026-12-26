@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasta machine</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div id="status" role="status"><span id="lamp"></span><span id="now">Connecting</span></div>
+  <nav id="tabs">
+    <button data-tab="dishes">Dishes</button>
+    <button data-tab="load">Cups</button>
+    <button data-tab="sauces">Sauces</button>
+    <button data-tab="clean">Cleaning</button>
+    <button data-tab="service">Service</button>
+  </nav>
+  <button id="stop">Stop</button>
+</header>
+<main id="page"></main>
+<div id="cover" hidden></div>
+<div id="toast" role="alert" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -40,12 +40,12 @@ def test_nothing_read_yet_means_unsafe(make):
 def test_input_goes_unsafe_when_the_module_is_silent(make):
     io, world, slaves, scans, _ = make()
     scans(1)
-    assert io.get("safety_ok") and io.get("door_closed") and not io.get("hand")
+    assert io.get("safety_ok") and io.get("door_closed") and io.get("flap_locked")
     slaves["process"][21].dead = True
     scans(0.3)
     assert io.get("safety_ok")                                  # one lost reply does not stop the machine
     scans(0.6)
-    assert not io.get("safety_ok") and not io.get("door_closed") and io.get("hand")
+    assert not io.get("safety_ok") and not io.get("door_closed") and not io.get("flap_locked")
     slaves["process"][21].dead = False
     scans(0.6)
     assert io.get("safety_ok")

@@ -3,11 +3,12 @@ what the machine tells them, and in the end the repaired machine has to make one
 
 import random
 
-from .faults import ALL, FAULTS, LENGTH
+from .faults import FAULTS, LENGTH
 from .operator import Person
 from .rig import Rig
 
 LIMIT_S = 4 * 3600.0
+LONG_STEAM_G = 80.0                     # a dish that is cooked without waiting loses 30 to 60 g
 SAFE_CODES = ("STOPPED_BY_PERSON",)
 
 
@@ -17,6 +18,7 @@ def run_case(name: str, stage: str, seed: int = 1, wiring=None, trace=None, over
     dishes = list(_recipes(overrides))
     a = f.recipe or r.choice(dishes)
     b = r.choice(dishes)
+    b = f.second or b
     with Rig(seed=r.randrange(10 ** 6), wiring=wiring, allow=f.extra, overrides=overrides) as rig:
         w = rig.world
         rig.dish_a = a
@@ -29,6 +31,8 @@ def run_case(name: str, stage: str, seed: int = 1, wiring=None, trace=None, over
         if not rig.run(300, lambda: rig.machine.mode == "ready"):
             return {**res, "ok": False, "problems": ["did not start"], "violations": rig.monitor.found}
         t0 = [None]
+        air = [w.air]
+        rig.after_scan.append(lambda rig: air.__setitem__(0, max(air[0], w.air)))
 
         def strike(rig):
             if t0[0] is None:
@@ -51,7 +55,7 @@ def run_case(name: str, stage: str, seed: int = 1, wiring=None, trace=None, over
             m = rig.machine
             if person.technician >= 3:
                 return True
-            if m is None or m.mode != "ready" or m.line.dish or m.line.next or person.job or w.hand or rig._later:
+            if m is None or m.mode != "ready" or m.line.dish or m.line.next or person.job or w.flap_open or rig._later:
                 return False
             if any((m.orders.get(o) or {}).get("s") in ("waiting", "making", "ready") for o in orders):
                 return False
@@ -81,7 +85,9 @@ def run_case(name: str, stage: str, seed: int = 1, wiring=None, trace=None, over
             rig.check_records()
             res["records"] = [(x["n"], x["dish"], x["result"], x.get("why")) for x in rig.machine.records.read_all()
                               if "event" not in x]
-            res["log"] = [(t, x) for t, x, q in rig.machine.events]
+            res["steam"] = {str(x["n"]): x.get("steam_g") or 0 for x in rig.machine.records.read_all() if "event" not in x}
+            res["log"] = rig.whole_log()
+        res["air_max"] = round(air[0], 2)
         res["served"] = len(rig.monitor.served)
         res["violations"] = rig.monitor.found
         res["seconds"] = round(w.t)
@@ -96,8 +102,11 @@ def _recipes(overrides):
 
 
 def _order(rig, dish) -> int:
-    while rig.machine is None:
+    """Like the till: tries again while the machine takes no orders (sauce hoses due, overheat test)."""
+    while rig.machine is None or rig.machine.jug.lines_due or rig.machine.mode == "overheat" or rig.machine.want == "overheat" \
+            or rig.world.electrician_here and rig.machine.mode != "ready":
         rig.scan()
+        assert rig.world.t < LIMIT_S
     return int(rig.press("order", dish=dish))
 
 
@@ -108,13 +117,20 @@ def _judge(f, res) -> list[str]:
     if not res["struck"]:
         bad.append("the fault never struck")
     switched_off = "switches the machine off and on" in res["person"]
+    # The weight of the steam is a calculation. A dish that had to wait long has lost so much that the bowl may look 2 % too light.
+    steamy = [int(n) for n, g in res.get("steam", {}).items() if g > LONG_STEAM_G]
     for c in dict.fromkeys(res["stops"]):
+        if c == "FOOD_STUCK_IN_DRUM" and steamy:
+            continue
         if c not in f.stop and not (switched_off and c in ("POWER_UP", "RESTARTED")):
             bad.append(f"stopped with {c}")
     if not f.quiet_ok and not res["stops"]:
         bad.append("nobody was told")
+    fair = ("SAUCE_AMOUNT",)                                     # see WIDENED: tomato that stays in the jug
     for n, dish, result, why in res.get("records", []):
-        if why and why not in f.dish + ("INTERRUPTED",) * bool(f.stop):
+        if why == "WEIGHT_OFF" and n in steamy:
+            continue
+        if why and why not in f.dish + ("INTERRUPTED",) * bool(f.stop) + fair:
             bad.append(f"dish {n} refused: {why}")
     if not res["hung"] and not res["after"]:
         bad.append("not healthy afterwards")

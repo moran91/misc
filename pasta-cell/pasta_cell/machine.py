@@ -8,45 +8,54 @@ from collections import deque
 from contextlib import contextmanager
 from pathlib import Path
 
+from .bath import Bath
 from .content import Content
 from .cooking import Cooking
 from .dish import LABEL
-from .dosing import Dosing
+from .dosing import Jug
 from .drum import RelayCookHead
-from .errors import CommandError, CupFault, DishFault, Fault, Refused, SafetyTrip, StopFault
+from .errors import CommandError, Fault, Refused, SafetyTrip, StopFault
 from .guard import Guard
 from .inventory import Inventory
 from .io import Io
 from .kernel import TICK, first
+from .lens import LensCheck
+from .lids import Lids
 from .line import Keeper, Line
 from .loader import Loader
+from .flap import Flap
 from .manual import Cleaning, Manual
 from .notes import Notes
 from .orders import Orders
+from .overheat import OverheatTest
 from .power import Lock, Power
 from .recovery import Recovery
 from .scales import Scales
 from .store import Records, StorageError, Store
 from .trough import Trough
+from .used import UsedBaskets
 from .wash import Wash
 from .wheel import Wheel
 
-DEVICE_LABEL = {"relay_a": "relay module A", "relay_b": "relay module B", "analog": "analog output module",
+DEVICE_LABEL = {"relay_a": "relay module A", "relay_b": "relay module B", "relay_c": "relay module C",
+                "analog": "analog output module",
                 "wrist_scale": "loader scale", "bowl_scale": "bowl scale", "food_ir": "food thermometer",
-                "drum_angle": "drum angle sensor", "temps": "counter thermometer", "counter": "water meter module"}
+                "drum_angle": "drum angle sensor", "temps": "counter thermometer", "counter": "water meter module",
+                "jug_scale": "jug scale"}
 
 
 class Machine:
     """modes: stopped     outputs safe, waits for a person to press Start (alarm says why)
               recovering  see recovery.py
               ready       works through the orders
-              loading     motors off, door unlocked
+              loading     loader parked, motors off, doors unlocked
               cleaning, manual"""
 
     def __init__(self, cfg, buses: dict, clock, data_dir, sync: bool = True):
         self.cfg, self.clock, self.buses = cfg, clock, buses
         t = cfg.control["timing"]
         self.scan_s, self.stale_s, self.lost_s = t["scan_s"], t["stale_s"], t["lost_s"]
+        self.blind_s, self.blind_t = t["blind_s"], None
         self.idle_scan_s = t["idle_scan_s"]
         data = Path(data_dir)
         self.store = Store(data, sync)
@@ -61,12 +70,15 @@ class Machine:
         self.loader = Loader(self, buses)
         self.drum = RelayCookHead(self)
         self.trough = Trough(self)
+        self.flap = Flap(self)
         self.wheel = Wheel(self, buses)
-        self.dosing = Dosing(self, buses)
+        self.lids, self.bath, self.used = Lids(self), Bath(self), UsedBaskets(self)
+        self.jug = Jug(self, buses)
         self.wash = Wash(self)
         self.inventory = Inventory(self)
         self.orders = Orders(self)
         self.cooking = Cooking(self)
+        self.lens, self.overheat = LensCheck(self), OverheatTest(self)
         self.wheel_lock = Lock(clock)
         self.line, self.keeper = Line(self), Keeper(self)
         self.panel = None                         # cleaning or manual mode, while active
@@ -77,7 +89,14 @@ class Machine:
         self.window_state = "none"
         self.want = None                          # loading, cleaning or manual, as soon as the present dish is done
         self.paused = False
+        self.stopped_t = -1e9
         self.question = None                      # {"code", "options", "answer"}
+        self.leaving: StopFault | None = None     # the loader drives aside, then the machine stops with this message
+        self.till_t = -1e9                        # when the till last asked for something
+        self.orderly = False                      # the last stop was only for loading cups
+        self.loading_side = None                  # the half that is open for loading
+        self.opening = False                      # the loader is on its way to its parking place, then the doors are unlocked
+        self.doors = True                         # people may open the doors as soon as everything stands still
         self.steps: list[dict] = []               # pieces of work going on now, see step()
         self.calm_t = 0.0                         # last moment at which a person held everything up
         self.last_dishes: list[dict] = []
@@ -115,6 +134,8 @@ class Machine:
             trip = StopFault("STORAGE", why=str(e))
         self._take_commands()
         self._advance(trip)
+        self.power.scan()
+        self.io.set("door_unlock", self.doors and self.power.at_rest and not self.store["arm"] and not self.overheat.hot)
         self.io.flush()
         try:
             self._housekeeping()
@@ -132,7 +153,8 @@ class Machine:
         if self.mode in ("stopped", "loading"):
             return self.task is None
         return self.mode == "ready" and self.line.dish is None and self.line.next is None and self.wheel_lock.free() \
-            and self.want is None and not self.steps and (self.paused or self.orders.next() is None)
+            and self.want is None and not self.steps and not self.bath.baskets() \
+            and all(self.lids.is_closed(h) for h in self.lids.halves) and (self.paused or self.orders.next() is None)
 
     def _poll_drives(self) -> None:
         """What moves is read in every scan, the rest now and then. X always: rule 11 hangs on it."""
@@ -152,12 +174,28 @@ class Machine:
             else:
                 resting.append(self.wheel)
         resting[self.turn % len(resting)].poll()
-        pumps = list(self.dosing.pumps.values())
+        pumps = [p for p in self.jug.pumps.values() if p.awake]
         busy = [p for p in pumps if p.busy]
         if busy:
             min(busy, key=lambda p: p.tried).poll()
-        elif self.turn % 5 == 0:
+        elif pumps and self.turn % 5 == 0:
             pumps[self.turn // 5 % len(pumps)].poll()
+
+    def _blind(self) -> bool:
+        """After a disturbance on a bus the picture of the machine is old for a moment. The work then pauses instead of
+        deciding on old inputs; the relays that need refreshing open by themselves after 2 s. When it lasts, the
+        interlocks refuse and the supervisor reports the module. A turning tilt motor or pump is never left alone."""
+        now, io, x = self.clock.now(), self.io, self.loader.x
+        if self.drum.tilting or any(p.busy for p in self.jug.pumps.values()):
+            self.blind_t = None
+            return False
+        old = any(now - io.read_t[n] > self.blind_s for n in io.modules) or io.sensors["incl"].age > 1.0 \
+            or self.power.motors and x.known and not x.fresh
+        if not old:
+            self.blind_t = None
+            return False
+        self.blind_t = self.blind_t if self.blind_t is not None else now
+        return now - self.blind_t < self.lost_s
 
     def _advance(self, trip) -> None:
         """Let the activity go on until its next await, or hand it the trouble."""
@@ -168,52 +206,149 @@ class Machine:
         try:
             if trip:
                 self.task.throw(trip)
+            elif self._blind():
+                return
             else:
                 self.task.send(None)
         except StopIteration:
             self.task = None
         except StopFault as f:
-            self._stop(f)
+            self._trouble(f)
         except Fault as f:
-            self._stop(StopFault(f.code, **f.info))
+            self._trouble(StopFault(f.code, **f.info))
         except Refused as r:
             unseen = self._unseen()                                  # refused only because nobody could look?
-            self._stop(StopFault("DEVICE_LOST", device=unseen) if unseen else StopFault("INTERLOCK", why=r.why))
+            self._trouble(StopFault("DEVICE_LOST", device=unseen) if unseen else StopFault("INTERLOCK", why=r.why))
         except StorageError as e:
             self._stop(StopFault("STORAGE", why=str(e)))
         except Exception as e:                                       # a mistake in this program: outputs off, person called
             self.log(traceback.format_exc())
             self._stop(StopFault("PROGRAM_ERROR", why=f"{type(e).__name__}: {e}"))
 
-    def _stop(self, fault: StopFault) -> None:
-        if self.task is not None:
+    # --- the loader above the place where people have to reach in -------------------------------------
+
+    def _sends_inside(self, code: str) -> bool:
+        return bool(self.cfg.messages.get(code, {}).get("inside"))
+
+    def _trouble(self, fault: StopFault) -> None:
+        """When the message sends somebody into the machine, the loader drives aside before everything is switched off."""
+        if self.leaving is not None:
+            old, self.leaving = self.leaving, None
+            if fault is not old:
+                self.log(f"the loader could not drive aside: {fault}")
+            self._stop(fault if isinstance(fault, SafetyTrip) else old)
+        elif self._sends_inside(fault.code) and self._can_leave(fault):
             self.task.close()
-            self.task = None
-        self.power.off()
-        self.io.set("door_unlock", True)
-        self.wheel_lock.owner = None
-        self.steps.clear()
-        self.line, self.keeper = Line(self), Keeper(self)
-        self.panel = self.question = self.want = None
-        self.guard.flowing = False
-        self.mode, self.doing = "stopped", ""
-        self.alarm = fault
-        self.beep(8)
-        self.log(f"STOPPED: {fault}")
+            self._forget_work()
+            self.log(f"{fault}: the loader drives aside first")
+            self._remember(fault)
+            self.leaving, self.mode, self.started_t = fault, "recovering", self.clock.now()
+            self.task = self._leave(fault)
+        else:
+            self._stop(fault)
+
+    # After these the way may be blocked, or nobody knows where the loader is.
+    STAYS = ("AXIS_BLOCKED", "AXIS_NOT_THERE", "HOMING_FAILED", "LOADER_OVER_DRUM", "DRUM_OFF_LOAD")
+
+    def _can_leave(self, fault: StopFault) -> bool:
+        lo = self.loader
+        return self.task is not None and not isinstance(fault, SafetyTrip) and fault.code not in self.STAYS and self.power.motors \
+            and not lo.aside and self.io.get("safety_ok") and self.io.get("door_closed") and lo.known \
+            and not any(a.status.fault for a in lo.axes)
+
+    async def _leave(self, fault: StopFault) -> None:
+        """Everything else stops, then up and away. Ends with the message that was the reason."""
+        lo = self.loader
+        self.drum.stop()
+        self.io.set("heat_permit", False)
+        self.trough.off()
+        self.wash.close()
+        self.lids.off()
+        for p in (*self.jug.pumps.values(), self.wheel):
+            if p.busy:
+                p.stop()
+        self.say("Loader moves aside")
+        for a in lo.axes:                                            # the tool, too, finishes what it was doing
+            await a.settle(1.5)
+        lo.grip.stop()                                               # it may still be pressing on a cup
+        if abs(lo.tilt.pos) > 0.5:
+            await lo.tilt_to(0)
+        held = self.store["held"]
+        if held and held.get("below"):                               # the tool is below the sauce nozzles
+            await lo.from_below_nozzles(held)
+        if lo.z.world < lo.geo.travel_z - 0.5:
+            await lo.z_to(lo.geo.travel_z)
+        await lo.park("left" if fault.info.get("side") == "left" else None)
+        raise fault
+
+    @property
+    def arm(self) -> str | None:
+        """Does the loader hang somewhere above the machine while it stands still? `locked`: the doors stay shut because of it."""
+        if self.power.motors or self.loader.aside:
+            return None
+        return "locked" if self.store["arm"] else "above"
+
+    def _with_arm(self, text: dict) -> dict:
+        """The warning comes before everything else that the message tells people to do."""
+        arm = self.arm
+        return {**text, "arm": arm, "do": (self.cfg.messages["ARM_" + arm.upper()]["do"] if arm else []) + text["do"]}
+
+    def _remember(self, fault: StopFault) -> None:
+        """What has to survive the program."""
         try:
             if self.cfg.messages.get(fault.code, {}).get("locked"):
                 self.store.put("locked", {"code": fault.code, "info": fault.info})
             if fault.code == "CUP_LOST" and fault.info.get("inside"):
                 self.content.set_unknown()                          # the cup itself may lie in the drum
+            held = self.store["held"]
+            if held and held.get("down") and fault.code not in ("AXIS_BLOCKED", "AXIS_NOT_THERE", "CUP_STUCK_IN_TOOL", "USED_BASKETS_BLOCKED"):
+                self.store.put("held", {**held, "down": False, "tries": held["tries"] - 1})      # not the fault of the place
+        except StorageError as e:
+            self.log(f"journal: {e}")
+
+    def _forget_work(self) -> None:
+        self.wheel_lock.owner = self.loader.lock.owner = None
+        self.orderly = False
+        self.steps.clear()
+        self.line, self.keeper = Line(self), Keeper(self)
+        self.panel = self.question = self.want = None
+        self.opening = False
+        self.guard.flowing = False
+
+    def _stop(self, fault: StopFault) -> None:
+        if self.task is not None:
+            self.task.close()
+            self.task = None
+        self.leaving = None
+        self.power.off()
+        self.doors = True                                            # but see Power.at_rest
+        self._forget_work()
+        self.mode, self.doing = "stopped", ""
+        self.stopped_t = self.clock.now()
+        self.alarm = fault
+        self.beep(8)
+        self.log(f"STOPPED: {fault}")
+        self._remember(fault)
+        try:
             self.store.put("running", None)
+            if self._sends_inside(fault.code) and not self.loader.aside:
+                self.store.put("arm", fault.code)                    # the doors stay locked until the loader is aside or a technician is here
         except StorageError as e:
             self.log(f"journal: {e}")
 
     # --- supervisor -----------------------------------------------------------------------------------
 
     def _supervise(self) -> StopFault | None:
+        flap = self.flap.scan()
         self.wheel.watch()
-        faults = [self.wash.watch(), self.drum.watch(), self.loader.watch_cup()]
+        self.jug.watch_door()
+        faults = [flap, self.wash.watch(), self.drum.watch(), self.loader.watch_cup(), self.lids.watch(), self.bath.watch()]
+        if self.leaving is not None:                                 # only what can hinder the loader counts now
+            for f in faults:
+                if f and f.code == "CUP_LOST":
+                    self.log(f"while the loader drives aside: {f}")
+                    self._remember(f)
+            faults = [f for f in faults if f and f.code in self.STAYS]
         if self.mode in ("stopped", "loading"):
             return None
         io = self.io
@@ -222,10 +357,12 @@ class Machine:
             if now - io.read_t["relay_a"] > self.stale_s:
                 return StopFault("DEVICE_LOST", device=DEVICE_LABEL["relay_a"])
             return SafetyTrip("DOOR_OPEN" if not io.get("door_closed") else "EMERGENCY_STOP")
+        if io.on("motion_permit") and not io.get("door_closed"):
+            return SafetyTrip("DOOR_OPEN")
         lost = self.lost_devices()
         if lost:
             return StopFault("DEVICE_LOST", device=", ".join(lost))
-        if not io.get("thermostat_ok"):
+        if not io.get("thermostat_ok") and not self.lens.air_test and self.mode != "overheat" and self.leaving is None:
             return StopFault("THERMOSTAT")
         return next((f for f in faults if f), None) or self._too_long()
 
@@ -233,7 +370,9 @@ class Machine:
         """Every wait in this program has its own limit. This is the net below them, in case one was forgotten: the
         machine must never stand there without telling anybody why."""
         now, limit = self.clock.now(), self.cfg.control["waits"]["step_max_s"]
-        if self.io.get("hand") or self.question or self.mode not in ("ready", "recovering"):
+        if self.leaving is not None:
+            return StopFault("NO_PROGRESS", what="loader moves aside") if now - self.started_t > 60.0 else None
+        if self.flap.opened or self.question or self.mode not in ("ready", "recovering"):
             self.calm_t = now
             return None
         for s in self.steps:
@@ -263,8 +402,8 @@ class Machine:
         out = [DEVICE_LABEL[n] for n, d in self.io.devices().items() if n != "temps" and lost(d.stats)]
         if self.power.motors:
             out += [a.label + " drive" for a in self.loader.axes if lost(a.drive.stats)]
-            out += [p.label + " pump" for p in self.dosing.pumps.values() if lost(p.drive.stats)]
-            if self.wheel.awake and not self.io.get("hand") and lost(self.wheel.drive.stats):
+            out += [p.label + " pump" for p in self.jug.pumps.values() if p.awake and lost(p.drive.stats)]
+            if self.wheel.awake and self.flap.locked and lost(self.wheel.drive.stats):
                 out.append("bowl wheel drive")
         return out
 
@@ -272,41 +411,73 @@ class Machine:
 
     async def _live(self) -> None:
         """Everything between Start and the next stop."""
+        self.line, self.keeper = Line(self), Keeper(self)            # also after loading: only the journal and the sensors count
         self.mode, self.started_t = "recovering", self.clock.now()
         self.store.put("running", True)
-        self.io.set("door_unlock", False)
+        self._lock_doors()
         await Recovery(self).run()
+        self.store.put("arm", None)
+        await self.lens.run()
+        self.orderly = False
         while True:
             self.mode, self.doing = "ready", ""
             await first(self.line.run(), self.keeper.run())
             want, self.want = self.want, None
+            if want is None:                                         # taken back at the last moment
+                continue
             if want == "loading":
-                self.doing = "Loader moves aside"
-                p = self.cfg.control["loader"]["parked"]
-                await self.loader.go(p["x"], p["y"], self.loader.geo.travel_z)
                 break
+            if want == "lens":                                       # a new day has begun
+                self.mode, self.started_t = "recovering", self.clock.now()
+                await self.lens.run()
+                continue
+            if want == "overheat":
+                await self.overheat.run()
+                continue
             self.mode = want
             self.panel = Cleaning(self) if want == "cleaning" else Manual(self)
+            movers = (*self.loader.axes, self.wheel) if want == "manual" else ()
             try:
+                for a in movers:
+                    a.cap = self.cfg.control["manual"]["speed_share"]
                 await self.panel.run()
             finally:
                 self.panel = None
+                for a in movers:
+                    a.cap = 1.0
+            if self.want == "doors":                                 # asked for on the cleaning page
+                self.want = self.loading_side = None
+                break
+        self.opening = True                                          # whoever presses "load" once more now means this loading
+        await self._open_for_loading()
         self.power.off()
-        self.io.set("door_unlock", True)
+        self.opening, self.want = False, None
+        self.doors = True
         self.store.put("running", None)
-        self.mode, self.doing = "loading", ""
+        self.mode, self.doing, self.orderly = "loading", "", True
 
-    async def hand_free(self) -> None:
-        """Wait until the bowl window has been free for a moment (rule 6). _ask_for_things tells the person."""
-        while self.io.get("hand") or self.io.since("hand") < self.cfg.control["waits"]["hand_clear_s"]:
+    def _lock_doors(self) -> None:
+        self.doors = False
+        self.io.set("door_unlock", False)
+
+    async def _open_for_loading(self) -> None:
+        """Loader to its parking place, one half of the rack open. (With an open door the lids have no power: they stay as they are.)"""
+        side = self.loading_side
+        self.doing = "Loader moves aside"
+        await self.loader.park(side)
+        for h in self.lids.halves:
+            self.lids.ask(h, "open" if h == side else "closed")
+        while not all(self.lids.is_open(h) if h == side else self.lids.is_closed(h) for h in self.lids.halves):
             await TICK
 
-    async def ask(self, code: str, options: dict) -> str:
-        """Show a question with buttons and wait for the answer."""
-        self.question = {"code": code, "options": options, "answer": None}
+    async def ask(self, code: str, options: dict, until=None, **info) -> str | None:
+        """Show a question with buttons and wait for the answer, or until until() is true: then the answer is None."""
+        self.question = {"code": code, "options": options, "answer": None, "info": info}
         self.beep(4)
         try:
             while self.question["answer"] is None:
+                if until and until():
+                    return None
                 await TICK
             self.log(f"answer to {code}: {self.question['answer']}")
             return self.question["answer"]
@@ -335,11 +506,11 @@ class Machine:
                 self.orders.set(p.get("order"), "failed", why="STOOD_TOO_LONG")
                 self.beep(6)
         shown = w.pocket(w.shown) if w.shown is not None else {"s": "unknown"}
-        # Ready only while it is certain: once a hand has been in, the wheel has to look first whether the bowl is
+        # Ready only while it is certain: once the window has been open, the wheel has to look first whether the bowl is
         # still there. The warning stays until it is certain that the bad bowl is gone.
         state = {"dish": "none" if w.shown in w.doubt else "ready", "waste": "do_not_serve"}.get(shown["s"], "none")
         self.window_state = "none" if w.busy or w.shown is None else state
-        io.set("ready_light", self.window_state == "ready")
+        io.set("ready_light", self.window_state == "ready" and self.flap.state == "unlocked")
         io.set("alarm_light", (self.alarm is not None and self.alarm.code not in ("POWER_UP", "RESTARTED"))
                or self.window_state == "do_not_serve")
         if self.beeps and now - self.beep_t > 0.3:
@@ -356,6 +527,8 @@ class Machine:
             self._stop(StopFault("CONTACTOR_STUCK"))
         if self.scans % 5 == 0:
             self._ask_for_things(shown)
+        if self.mode == "ready" and not self.want and not self.paused and not self.lens.passed and self.orders.next() is not None:
+            self.want = "lens"                                       # a new day has begun while the machine was on
         if self.content.state == "food" and now - self.alive_t > 8.0 and self.mode in ("ready", "recovering") \
                 and self.line.dish is not None:
             self.alive_t = now
@@ -379,11 +552,6 @@ class Machine:
     def _ask_for_things(self, shown: dict) -> None:
         """The to-do list on the screen."""
         n, w = self.notes, self.wheel
-        if self.mode in ("ready", "recovering", "cleaning") and self.io.get("hand") \
-                and self.io.since("hand") > self.cfg.control["waits"]["hand_long_s"]:
-            n.show("HAND_LONG")
-        else:
-            n.clear("HAND_LONG")
         if self.window_state == "ready":
             n.show("TAKE_BOWL", label=shown.get("label", "?"), order=shown.get("order", "?"))
         else:
@@ -394,8 +562,8 @@ class Machine:
         else:
             n.clear("DO_NOT_SERVE")
         if self.mode != "ready":
-            n.clear("BOWLS_LOW")
-            n.clear("LOAD_CUPS")
+            for code in ("BOWLS_LOW", "LOAD_CUPS", "LOAD_NOW"):
+                n.clear(code)
             return
         doubles = [i for i in range(w.n) if w.pocket(i)["s"] == "double"]
         if doubles:
@@ -406,12 +574,44 @@ class Machine:
             n.show("BOWLS_LOW", left=w.bowls)
         elif w.bowls > 2:
             n.clear("BOWLS_LOW")
-        waiting = self.orders.waiting()
-        if waiting and self.line.dish is None and self.line.next is None and self.orders.next() is None:
-            need = sorted({x for o in waiting for x in self.inventory.missing(o["dish"])})
-            n.show("LOAD_CUPS", need=", ".join(need))
+        wish = self.inventory.requests()
+        turn = self._waits_for_cups()
+        code = "LOAD_NOW" if any(r["order"] == turn for r in wish) else "LOAD_CUPS"
+        for c in ("LOAD_NOW", "LOAD_CUPS"):
+            if wish and c == code:
+                n.show(c, need=", ".join(f"{r['label']} into {r['slot']}" for r in wish))
+            else:
+                n.clear(c)
+        self._stations()
+
+    def _waits_for_cups(self) -> int | None:
+        """The order that comes next, if it cannot go on because of its cups. As long as another one can go on, nobody has to hurry."""
+        nxt = self.line.next
+        if nxt is not None:
+            return nxt.r["order"] if nxt.parked and not nxt.fault else None
+        order, complete = self.orders.turn(tuple(self.line.reserved()), now=True)
+        if order is None:                                            # nothing else to do than those whose cups did not come in time
+            order = next((o for o in self.orders.waiting() if not self.inventory.dry(o["dish"])), None)
+        return None if order is None or complete else order["id"]
+
+    def _stations(self) -> None:
+        """Bath, jug and used baskets: what keeps the next dish waiting?"""
+        n = self.notes
+        for codes, trouble in ((("USED_BASKETS_SOON", "USED_BASKETS_FULL"), self.used.trouble(self.line.baskets_under_way() + 1)),
+                               (("LINES_DUE", "LINES_SOON"), self.jug.lines_trouble()),
+                               (("PUMP_DOOR",), self.jug.door_trouble()),
+                               (("BATH_HIGH", "BATH_NO_WATER", "BATH_FILLING", "BATH_SENSOR", "BATH_COLD", "BATH_WARMING"), self.bath.trouble()),
+                               (("JUG_CHANGE", "JUG_TOUCHED", "JUG_OLD", "JUG_MISSING", "JUG_NOT_EMPTY", "JUG_WRONG"),
+                                self.jug.trouble())):
+            for c in codes:
+                if trouble is None or trouble[0] != c:
+                    n.clear(c)
+            if trouble:
+                n.show(trouble[0], **trouble[1])
+        if self.jug.trouble() is None and self.jug.age > self.jug.c["soon_min"] * 60:
+            n.show("JUG_SOON", minutes=max(1, round((self.jug.max_age - self.jug.age) / 60)))
         else:
-            n.clear("LOAD_CUPS")
+            n.clear("JUG_SOON")
 
     def beep(self, times: int) -> None:
         self.beeps = max(self.beeps, times * 2)
@@ -496,22 +696,45 @@ class Machine:
         io = self.io
         if self.store["locked"]:
             raise CommandError("This has to be repaired first. Then the technician presses \"Repaired\".")
-        if self.clock.now() - io.read_t["relay_a"] > self.stale_s:
-            raise CommandError("The relay module does not answer. Is the control cabinet switched on?")
+        for n in ("relay_a", "relay_b", "relay_c"):              # the door switch and the lid switches are read through them
+            if self.clock.now() - io.read_t[n] > self.stale_s:
+                raise CommandError(f"The {DEVICE_LABEL[n]} does not answer. Is the control cabinet switched on? If it is, call the technician.")
         if not io.get("door_closed"):
             raise CommandError("Close the loading door first.")
         if not io.get("safety_ok"):
             raise CommandError("Pull out the red emergency stop button first.")
         if not io.get("thermostat_ok"):
-            raise CommandError("The overheating protection of the cooker has tripped. Press its reset button first.")
+            raise CommandError("The overheating protection of the cooker has no contact. Is the small air pump for the lenses running? If it is, "
+                               "press the reset button of the protection first.")
 
     def cmd_repaired(self):
         """Pressed by the technician, never by the staff: the page asks once more."""
         if not self.store["locked"]:
             raise CommandError("There is nothing to confirm.")
         self.log(f"confirmed as repaired: {self.store['locked']['code']}")
-        self.store.put("locked", None)
+        self.store.update({"locked": None, "angle_slipped": None, "blind_deg": 0.0})
         self.alarm = StopFault("POWER_UP")
+
+    def cmd_throw_away(self):
+        """Staff promise to throw the "do not serve" bowl away. Only then its flap is unlocked."""
+        return self.flap.confirm_waste()
+
+    def cmd_scales_zero(self):
+        """Pressed by the technician after work on the loader scale or the jug scale: tool empty, jug taken off. A new or
+        repaired scale has another zero, and from a zero far away from the old one the machine would never start again."""
+        if self.mode != "stopped":
+            raise CommandError("Only while the machine is stopped.")
+        if self.store["held"]:
+            raise CommandError("The machine still has something in the cup tool. Press Start first.")
+        new = {}
+        for n in ("wrist", "jug"):
+            s = self.io.sensors[n]
+            if s.value is None or s.age > 3.0 or not s.value.ok or not s.value.stable:
+                raise CommandError(f"The {'loader' if n == 'wrist' else 'jug'} scale gives no steady weight.")
+            new[n + "_zero"] = round(s.value.grams, 1)
+        self.store.update({**new, "scales_differ": 0})
+        self.jug.set_unknown()                                       # the jug was off: a clean one, please
+        self.log(f"new zero of the scales: {new}")
 
     def cmd_stop_now(self):
         if self.mode in ("stopped", "loading"):
@@ -527,7 +750,15 @@ class Machine:
             raise CommandError("There is no such question any more.")
         self.question["answer"] = choice
 
+    def till_seen(self) -> None:
+        """Called by the thread of the till interface: somebody who can order is logged in."""
+        self.till_t = self.clock.now()
+
     def cmd_order(self, dish: str, ref: str | None = None):
+        if self.mode == "overheat" or self.want == "overheat":
+            raise CommandError("No orders now: the overheating protection is being tested.")
+        if self.jug.lines_due:
+            raise CommandError("No new orders: first the sauce hoses have to be cleaned (page \"Clean\").")
         o = self.orders.add(dish, ref)
         self.log(f"order {o['id']}: {dish}")
         return str(o["id"])
@@ -536,16 +767,25 @@ class Machine:
         self.orders.cancel(int(order))
 
     def _wish(self, what: str) -> str:
-        if self.mode != "ready":
+        if self.mode != "ready" or self.opening:
             raise CommandError("Not now. First the machine must be started and ready.")
         self.want = what
-        return "The machine finishes the present dish first." if self.line.dish else ""
+        return "The machine finishes the present dish first." if self.line.dish or self.line.next else ""
 
-    def cmd_load(self):
-        if self.mode == "stopped":                       # motors are off and the door is open anyway
-            self.mode = "loading"
+    def cmd_load(self, side: str | None = None):
+        """side: which half of the rack to open; without it the half where most is to be done."""
+        if side not in self.lids.halves:
+            side = self.inventory.side_to_load()
+        if self.mode == "stopped" and not self.loader.aside:
+            raise CommandError("Press Start first. The loader then drives aside, and after that the doors are unlocked.")
+        if self.mode == "stopped":                       # motors are off
+            self.mode, self.loading_side = "loading", next((h for h in self.lids.halves if self.lids.is_open(h)), side)
             return ""
-        return self._wish("loading")
+        if self.opening:
+            return ""
+        text = self._wish("loading")
+        self.loading_side = side
+        return text
 
     def cmd_load_cancel(self):
         if self.want == "loading":
@@ -555,12 +795,31 @@ class Machine:
         if self.mode not in ("loading", "stopped"):
             raise CommandError("Press \"Load cups\" first.")
         held = self.store["held"]
-        if held and held["slot"] == slot:
+        if held and held["home"] == slot:
             raise CommandError("The machine holds the cup of this place. Leave the place empty.")
         self.inventory.load(slot, type)
         self.notes.clear("CUP_GONE", slot)
         for code in ("CUP_NOT_FOUND", "CUP_EMPTY", "WRONG_CUP", "CUP_PARTLY_FULL", "CUP_TOO_FULL", "OUT_TOO_LONG"):
             self.notes.clear(code, slot)
+
+    def cmd_clean_jug(self):
+        """A person has put a clean, empty jug on the jug scale."""
+        if self.mode not in ("loading", "stopped"):
+            raise CommandError("Press \"Load cups\" first.")
+        held = self.store["held"]
+        if held and held["kind"] == "jug":
+            raise CommandError("The machine still holds the jug. Press Start first.")
+        self.jug.fresh_one()
+        for code in ("JUG_CHANGE", "JUG_TOUCHED", "JUG_OLD", "JUG_MISSING", "JUG_WRONG", "JUG_NOT_EMPTY"):
+            self.notes.clear_all(code)
+        self.log("a clean jug was put in")
+
+    def cmd_baskets_out(self):
+        """A person has taken the whole stack of used baskets out."""
+        if self.mode not in ("loading", "stopped"):
+            raise CommandError("Press \"Load cups\" first.")
+        self.log(f"{self.used.n} used baskets were taken out")
+        self.used.taken_out()
 
     def cmd_load_done(self):
         if self.mode != "loading":
@@ -590,8 +849,22 @@ class Machine:
             raise CommandError("Not in this mode.")
         return self.panel.request(action, **args)
 
+    def cmd_overheat(self):
+        """Overheat test, service page only. Two questions follow before anything gets hot."""
+        why = self.overheat.refuse()
+        if why:
+            raise CommandError(why)
+        self.want = "overheat"
+
+    def cmd_unlock_arm(self):
+        """The technician stands at the machine, holds the arm or has put a prop under it, and wants the doors open."""
+        if not self.store["arm"]:
+            raise CommandError("The doors are not held shut.")
+        self.log("the technician has unlocked the doors although the arm hangs above the machine")
+        self.store.put("arm", None)
+
     def cmd_calibrate(self, liquid: str, pumped_g: float, weighed_g: float):
-        p = self.dosing.pumps.get(liquid)
+        p = self.jug.pumps.get(liquid)
         ratio = float(weighed_g) / float(pumped_g)
         if p is None or not 0.7 < ratio < 1.4:
             raise CommandError("These numbers cannot be right. Measure again.")
@@ -609,38 +882,54 @@ class Machine:
         labels = {k: v["label"] for k, v in self.cfg.recipes["dishes"].items()}
         alarm = None
         if self.alarm is not None:
-            alarm = {**self.notes.text(self.alarm.code, self.alarm.info), "locked": bool(self.store["locked"])}
+            alarm = {**self._with_arm(self.notes.text(self.alarm.code, self.alarm.info)), "locked": bool(self.store["locked"])}
         q = None
         if self.question:
-            q = {**self.notes.text(self.question["code"]), "options": self.question["options"]}
+            q = {**self.notes.text(self.question["code"], self.question.get("info")), "options": self.question["options"]}
+            q = self._with_arm(q) if self._sends_inside(q["code"]) else q
         return {
-            "mode": self.mode, "doing": self.doing, "paused": self.paused, "want": self.want, "clock": wall,
+            "mode": self.mode, "doing": self.doing, "paused": self.paused, "want": "loading" if self.opening else self.want, "clock": wall,
             "alarm": alarm, "question": q, "notes": self.notes.as_list(),
             "window": {"state": self.window_state, "label": shown.get("label"),
                        "order": shown.get("order"), "dish": shown.get("dish"), "why": shown.get("why"),
-                       "since": shown.get("poured")},
-            "hand": self.io.get("hand"), "door_closed": self.io.get("door_closed"),
+                       "confirmed": bool(shown.get("confirmed")), "since": shown.get("poured")},
+            "flap": self.flap.state, "door_closed": self.io.get("door_closed"),
             "dish": {"n": d.n, "label": d.r["label"], "order": d.r["order"], "stage": d.stage,
-                     "stage_label": LABEL[d.stage], "target": d.recipe.get("cook", {}).get("target_c")} if d else None,
-            "next": self.line.next.r["label"] if self.line.next else None,
+                     "stage_label": LABEL[d.stage], "target": d.recipe.get("cook", {}).get("sauce_c")} if d else None,
+            "next": {"n": x.n, "label": x.r["label"], "order": x.r["order"], "waits": x.parked} if (x := self.line.next) else None,
             "temp": self.cooking.temperature,
             "orders": [{"id": o["id"], "ref": o.get("ref"), "label": labels.get(o["dish"], o["dish"]), "state": o["s"],
-                        "why": self.notes.text(o["why"])["title"] if o.get("why") else None, "since": o["t"]}
+                        "why": self.notes.text(o["why"])["title"] if o.get("why") else None, "since": o["t"],
+                        "can_cancel": self.orders.can_cancel(o)}
                        for o in self.orders.all()[-30:]],
             "menu": [{"id": k, "label": v, "missing": inv.missing(k), "allergens":
                       self.cfg.recipes["dishes"][k].get("allergens", [])} for k, v in labels.items()],
-            "slots": {n: {**inv.slot(n), "minutes": round(inv.age(n) / 60) if inv.slot(n).get("t") else None,
+            "slots": {n: {**inv.slot(n), "left_min": max(0, int(inv.left(n) // 60)) if inv.slot(n)["s"] == "ok" else None,
+                          "openings_left": inv.openings_left(n) if inv.slot(n)["s"] == "ok" else None,
+                          "row": inv.kind_of(n), "half": inv.places[n].lid, "minutes": round(inv.age(n) / 60) if inv.slot(n).get("t") else None,
                           "label": inv.label(inv.slot(n)["type"]) if inv.slot(n).get("type") else None,
                           "why": self.notes.text(inv.slot(n)["why"], {"slot": n, "slots": n})["title"]
                           if inv.slot(n).get("why") else None} for n in inv.slots},
-            "held": (self.store["held"] or {}).get("slot"),
-            "max_age_min": self.cfg.machine["rack"]["max_age_min"],
-            "types": {"kit": {k: v["label"] for k, v in inv.kits.items()},
-                      "finish": {k: v["label"] for k, v in inv.finishes.items()}},
+            "held": (self.store["held"] or {}).get("home"),
+            "lids": {h: "open" if self.lids.is_open(h) else "closed" if self.lids.is_closed(h) else "between"
+                     for h in self.lids.halves},
+            "lid_open_s": round(max(self.lids.open_for(h) for h in self.lids.halves)), "loading_side": self.loading_side,
+            "requests": inv.requests(), "proposals": inv.proposals(),
+            "types": {k: {"label": v["label"], "cup": v["cup"], "place": inv.vessels[v["cup"]]["place"]}
+                      for k, v in inv.loads.items()},
+            "bath": {"temp": self.bath.temp, "ready": self.bath.ready, "level": self.bath.level_ok,
+                     "places": {p: ({"slot": b["slot"], "dish": b["dish"], "ready_in": round(self.bath.ready_in(p)),
+                                     "left": round(self.bath.left(p))} if (b := self.bath.basket(p)) else None)
+                                for p in self.bath.places}},
+            "used_baskets": {"n": self.used.n, "steps": self.used.steps, "max": self.used.max},
+            "jug": {"state": self.jug.state, "grams": self.jug.reading, "age_min": round(self.jug.age / 60),
+                    "kept_for": x["order"] if (x := self.store["next"]) and x.get("parked") and self.jug.state == "full"
+                    and self.jug.d.get("dish") == x["n"] else None},
             "liquids": {n: {"left": round(inv.liquid(n)["left"]), "full": self.cfg.machine["pumps"][n]["tank_g"],
                             "label": n.replace("_", " "), "blocked": inv.liquid(n).get("why")} for n in self.cfg.liquids},
+            "pump_door_closed": self.io.get("pump_door_closed"), "lines_left_min": self.jug.lines_left_min,
             "bowls": w.bowls, "pockets": [w.pocket(i)["s"] for i in range(w.n)],
-            "drum": {"state": self.content.state, "angle": self.drum.angle},
+            "drum": {"state": self.content.state, "angle": self.drum.angle, "hot": self.overheat.hot},
             "counter_c": inv.product_c, "panel": self.panel.view() if self.panel else None,
             "warnings": self.cfg.warnings,
         }
@@ -667,6 +956,10 @@ class Machine:
         """Orderly end of the program."""
         if self.mode != "stopped":
             self._stop(StopFault("STOPPED_BY_PERSON"))
-        for _ in range(3):
+        for _ in range(20):                                          # the drives brake first, then their supply goes
             self.io.flush()
+            self.power.scan()
+            if not self.io.on("motion_permit") and not self.io.unsure:
+                break
+            self.clock.sleep(0.05)
         self.store.close()

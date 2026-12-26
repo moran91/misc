@@ -4,6 +4,7 @@
 class Content:
     """state:  clean    washed, may take food
                food     a dish or part of one; `parts` says what went in
+               water    a little water for the check of the infrared sensors (see lens.py)
                dirty    poured out, not washed yet
                unknown  only a person can tell
 
@@ -50,7 +51,7 @@ class Content:
         self.store.put("drum", {**self._d, **change, "t": round(self.clock.wall(), 1)})
 
     def begin(self, what: str, **info) -> None:
-        """About to do `what`: kit, finish, doses, pour, wash."""
+        """About to do `what`: extras, jug, basket, finish, pour, wash, or `unknown`."""
         change = {"pending": {"what": what, **info}}
         if what == "pour":
             change["pending"]["before"] = self.pending
@@ -77,6 +78,13 @@ class Content:
 
     def poured(self) -> None:
         self._put(state="dirty", pending=None)
+
+    def set_water(self, grams: float) -> None:
+        self._put(state="water", pending=None, dish=None, **{"in": {"water": round(grams, 1)}})
+
+    @property
+    def heatable(self) -> bool:
+        return self.state in ("food", "water")
 
     def set_dirty(self) -> None:
         self._put(state="dirty", pending=None)

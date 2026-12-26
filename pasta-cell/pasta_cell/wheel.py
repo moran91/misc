@@ -1,8 +1,8 @@
 """The bowl wheel: five pockets, the pour point with the bowl scale (station 0) and the hand-off window (station 1).
 
-What makes it difficult is the hand sensor: it cuts the wheel's motor power (rule 6), and a drive without a separate
-logic supply then forgets its position. So after every hand in the window the wheel looks for its home mark again
-before anything is poured, and it finds out what the person did by weighing: there is no other sensor for bowls.
+What makes it difficult is the flap in front of the window: unlocked, it cuts the wheel's motor power (rule 6), and a drive
+without a separate logic supply then forgets its position. So whenever the flap was unlocked the wheel looks for its home mark
+again before anything is poured, and it finds out what the person did by weighing: there is no other sensor for bowls.
 """
 
 from .axis import wake_drive
@@ -15,10 +15,12 @@ POUR, WINDOW = 0, 1
 
 
 class _Interrupted(Exception):
-    """A hand came in, or the drive lost its memory."""
+    """The flap was opened, or the drive lost its memory."""
 
 
 class Wheel:
+    cap = 1.0                             # like Axis.cap
+
     def __init__(self, m, buses):
         cfg = m.cfg
         self.m, self.io, self.clock = m, m.io, m.clock
@@ -41,7 +43,7 @@ class Wheel:
         self.moved_t = 0.0
         self.empty = None                 # reading of the empty bowl scale, taken between two pockets on the last turn
         self.weighed = None               # (pocket, scale reading) of the empty bowl standing at the pour point
-        # Pockets a hand may have changed since they were last weighed. After a start of the program: all of them.
+        # Pockets somebody may have changed since they were last weighed. After a start of the program: all of them.
         self.doubt: set[int] = set(range(self.n))
         self.window_since = 0.0           # when the pocket in the window arrived there
 
@@ -71,7 +73,7 @@ class Wheel:
 
     @property
     def shown(self) -> int | None:
-        """The pocket standing in the window. Remembered over a restart; stays valid while a hand is in."""
+        """The pocket standing in the window. Remembered over a restart; stays valid while the flap is open."""
         return self.m.store["window"]
 
     @shown.setter
@@ -98,11 +100,7 @@ class Wheel:
         return True
 
     def watch(self) -> None:
-        if self.io.get("hand"):
-            if self.shown is not None:
-                self.doubt.add(self.shown)
-            else:                         # it came in while the wheel was turning: any dish may be gone
-                self.doubt.update(i for i in range(self.n) if self.pocket(i)["s"] in ("dish", "waste"))
+        if not self.m.flap.locked:        # which bowls are in doubt says flap.py
             self.weighed = None
             if self.busy:
                 self.stop()
@@ -126,7 +124,7 @@ class Wheel:
 
     async def _wake(self) -> None:
         await wake_drive(self.drive, self.clock, self.m.cfg.control["timing"]["drive_boot_s"], "bowl wheel",
-                         lambda: self.io.get("hand"))
+                         lambda: not self.m.flap.locked)
         t = self.clock.now()
         while not self.poll():
             await TICK
@@ -134,9 +132,24 @@ class Wheel:
                 raise StopFault("DRIVE_SILENT", axis="bowl wheel")
         self.awake = True
 
+    async def _check_memory(self) -> None:
+        """A drive that was without supply for a moment nobody saw has forgotten its settings: it would turn too far and too fast."""
+        for _ in range(8):
+            try:
+                if self.drive.read("pulses_per_rev") == self.drive.ppr:
+                    return
+                self.lost_power()
+                self.m.log("the wheel drive had lost its settings")
+                raise _Interrupted
+            except ModbusError:
+                await TICK
+        raise StopFault("DEVICE_LOST", device="bowl wheel drive")
+
     async def _turn(self, target: float, speed: float, look=None) -> None:
-        """One absolute move in drive degrees, or until look() is true. Raises _Interrupted when a hand comes in."""
+        """One absolute move in drive degrees, or until look() is true. Raises _Interrupted when the flap opens."""
+        await self._check_memory()
         self.m.guard.wheel()
+        speed = min(speed, self.cap)
         self.weighed = self.shown = None
         self.busy = True
         self.empty = None
@@ -149,7 +162,7 @@ class Wheel:
             while True:
                 await TICK
                 now = self.moved_t = self.clock.now()
-                if self.io.get("hand") or not self.awake:
+                if not self.m.flap.locked or not self.awake:
                     raise _Interrupted
                 if self.t < self.started:
                     if now - self.t > 1.5:
@@ -199,7 +212,7 @@ class Wheel:
         self.zero = None
         tries = 0
         while tries < 3:
-            await self.m.hand_free()
+            await self.m.flap.lock(drum=self.m.trough.place != "wash")
             try:
                 if not self.awake:
                     await self._wake()
@@ -220,7 +233,7 @@ class Wheel:
     async def _seek(self, speed) -> bool:
         edges = []
         last = [self.io.get("wheel_home")]
-        v = self.c["v"] * speed
+        v = self.c["v"] * min(speed, self.cap)
         module = self.io.in_wire["wheel_home"][0]
 
         def look():
@@ -243,7 +256,7 @@ class Wheel:
         t = begin = self.clock.now()
         while self.t < t:
             await TICK
-            if self.io.get("hand") or not self.awake:
+            if not self.m.flap.locked or not self.awake:
                 raise _Interrupted
             if self.clock.now() - begin > 2.0:
                 raise StopFault("DEVICE_LOST", device="bowl wheel drive")
@@ -256,18 +269,17 @@ class Wheel:
         if abs(target - self.pos) > 0.75 * self.step:
             await self._turn(target - way * self.step / 2, 1.0)
             empty = await self.m.scales.steady("bowl", since=self.moved_t)
-            if self.io.get("hand") or self.zero is None or not self.awake \
-                    or self.io.since("hand") < self.m.cfg.control["waits"]["hand_clear_s"]:
+            if not self.m.flap.locked or self.zero is None or not self.awake or self.io.since("flap_locked") < 1.0:
                 raise _Interrupted
         await self._turn(target, 1.0)
         self.empty = empty
 
     async def go(self, pocket: int, station: int, weigh: bool = False) -> None:
-        """Bring a pocket to a station by the shorter way. Waits for hands, looks for home when lost.
+        """Bring a pocket to a station by the shorter way. Locks the flap first, looks for home when lost.
         weigh: what stands at the pour point afterwards is to be weighed with judge()."""
         off = 0
         while True:
-            await self.m.hand_free()
+            await self.m.flap.lock(drum=self.m.trough.place != "wash")
             if self.zero is None or not self.awake:
                 await self.home()
             want = self.zero + (station - pocket) * self.step
@@ -277,11 +289,11 @@ class Wheel:
                 try:
                     await (self._turn_weighing(want) if weigh else self._turn(want, 1.0))
                 except _Interrupted:
-                    self.m.log("wheel interrupted by a hand in the window")
+                    self.m.log("the wheel was interrupted, it starts again")
                     continue
             if (pocket - station) % self.n == 0:                     # pocket 0 at the pour point: the mark must be there
                 await sleep(self.clock, 0.15)
-                if not self.io.get("wheel_home") and not self.io.get("hand"):
+                if not self.io.get("wheel_home") and self.m.flap.locked:
                     off += 1
                     if off > 2:
                         raise StopFault("WHEEL_HOME")
@@ -300,7 +312,7 @@ class Wheel:
             return "unknown"
         empty = self.empty
         total = await self.m.scales.steady("bowl", since=self.moved_t)
-        if self.pocket_at(POUR) != i:                                # a hand came in meanwhile
+        if self.pocket_at(POUR) != i:                                # the flap was opened meanwhile
             return "unknown"
         g = total - empty
         old = self.pocket(i)["s"]
